@@ -100,6 +100,12 @@
       "build": 20261119,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaMaster.dll",
       "notes": "ChromaMaster v1.3.0 (2026.11.21): Overhauled maximizer limiter (-24.9 dB IM reduction, -20% CPU), ADSR envelope, 5-band moveable parametric EQ + mono-safe space delay, Direct2D GPU spectrum & 3D waterfall, plus Click-to-Type numeric knob entry and safe SW_HIDE close parity."
+    },
+    "ChromaDarkHeart": {
+      "version": "1.1.0",
+      "build": 20261128,
+      "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaDarkHeart.dll",
+      "notes": "ChromaDarkHeart v1.1.0 (2026.11.28): Human-Engine Mandelbrot Bitcrusher & Cardiac Pitch-Dive upgraded to full 2027 suite standards: added K-weighted ITU-R BS.1770 Equal-Loudness [MATCH] mode (with -55 dBFS noise-floor freeze), phase-aligned parallel dry/wet fractional delay eliminating ADAA/wavefold comb filtering, lock-free atomic parameters + 250ms sample-rate guard, 30 trademark-clean studio presets, Click-to-Type, CrashVault [RECOVER], FeedbackShield, and safe SW_HIDE close."
     }
   }
 }

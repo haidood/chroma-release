@@ -1205,6 +1205,62 @@ const DATA = [
     "icon": "DYN",
     "plugins": [
       {
+        "id": "chromadarkheart",
+        "name": "ChromaDarkHeart",
+        "latest": "v1.1.0",
+        "screen_image": "assets/ChromaDarkHeart_Screen.png",
+        "type": "Human-Engine Mandelbrot Bitcrusher, 2x Wavefolder, Sub Stack & Cardiac Pitch-Dive",
+        "summary": "29-parameter analog-grit and rhythmic plunge processor featuring 4 ADAA drive stages (Tube, 2x Wavefold, Diode, Rectifier), continuous 1.0\u201316.0 bit quantization (Linear, Mu-Law, Asymmetric), jittered sample-rate reduction, dual-head pitch dive with +/-12/24 st octave stack, ITU-R BS.1770 K-weighted Equal-Loudness [MATCH], and phase-aligned parallel dry/wet blending.",
+        "glossary": [
+          {
+            "term": "ITU-R BS.1770 Equal-Loudness [MATCH] & Phase-Aligned Parallel Blend",
+            "simple": "Heavy bitcrushing and wavefolding can suddenly boost perceived volume by +8 dB or smear stereo highs via ADAA filter delay when mixed 50/50 with the dry signal. Toggling [MATCH] continuously measures K-weighted loudness on both paths (freezing safely below -55 dBFS) while fractional Lagrange delay aligns the dry tap so parallel grit punches cleanly with zero comb hollowing."
+          },
+          {
+            "term": "Bi-Phasic Human Cardiac Pulse & Fractional ZOH Crushing",
+            "simple": "Static lofi plugins repeat like stiff oscillators. ChromaDarkHeart synthesizes a bi-phasic lub-DUB / P-QRS-T cardiac curve synced to your project BPM (or resting heart rate) that subtly breathes into Pre-Drive, ZDF post-filter cutoff, and sample-rate reduction, keeping basslines and drums organic while holding sub-bass mono below 110 Hz."
+          }
+        ],
+        "known_issues": [
+          "None currently open in v1.1.0."
+        ],
+        "versions": [
+          {
+            "version": "v1.1.0",
+            "date": "2026-11-28",
+            "title": "Equal-Loudness [MATCH], Phase-Aligned Dry Tap, Lock-Free Atomic Core & 30 Presets",
+            "card_image": "assets/ChromaDarkHeart_v1.1.0_Release_Card.png",
+            "highlights": [
+              "**K-Weighted ITU-R BS.1770-4 Equal-Loudness `[ MATCH ]` Mode**: Added a dedicated `MATCH` toggle in Filter & Master that matches wet crushed loudness to the dry signal cleanly (`\u00b112 dB`, `-55 dBFS` room-noise freeze).",
+              "**Phase-Matched Parallel Wet/Dry Alignment (`ChromaDryPhaseAlign`)**: Sub-sample Lagrange fractional delay aligns the dry tap with ADAA & `2x` wavefold wet group delay, eliminating upper-mid comb filtering at `50%` parallel mix.",
+              "**Lock-Free Atomic Core & 30 Studio Presets**: Converted all `29` parameters to lock-free `std::atomic<float>` with `250 ms` sample-rate swap protection, trademark-clean preset bank (`24 -> 30` presets), Native Steinberg VST 3.8.1 (`47/47` PASS), Click-to-Type, CrashVault `[RECOVER]`, and `12h` `[FEEDBACK]`."
+            ],
+            "hotkeys": [
+              [
+                "Click Heart or [ SLAM DIVE ]",
+                "Trigger Real-Time Pitch & SRR Plunge",
+                "Plunges audio smoothly down `-24..+12 st` while sweeping filter & sample rate (`MS`, `BPM SYNC`, or `AUTO-ENV` / MIDI notes)."
+              ],
+              [
+                "Click [ MATCH ] Pill",
+                "Toggle Equal-Loudness Compensation",
+                "Keeps perceived output volume consistent when auditioning hot Tube/Wavefold/Bitcrush patches."
+              ],
+              [
+                "Click Knob -> Type Number + Enter",
+                "Exact Numeric Value Entry",
+                "Enter exact `bit`, `Hz`, `st`, `ms`, `BPM`, or `dB` directly on any dial (`Esc` cancels, `Spacebar` stays free for DAW transport)."
+              ],
+              [
+                "Double-Click / Right-Click Knob",
+                "Reset to Default",
+                "Snaps any dial back to its calibrated baseline setting instantly."
+              ]
+            ]
+          }
+        ]
+      },
+      {
         "id": "chromacomp",
         "name": "ChromaComp",
         "latest": "v3.0.0",
@@ -2244,7 +2300,8 @@ function showHotkeysPortal() {
     ["ChromaCore: Drag HARM SEQ 16x12 Grid", "Live Scale Pattern Painter", "Paint melodies, arps, basslines, or 4-voice chord pads synced to Circle-of-5ths wedges."],
     ["ChromaCore: Right-Click Any Knob", "14-Source Mod Matrix Bind", "Route LFOs, Envelopes, Velocity, Chaos, or Macros directly to any synth parameter."],
     ["ChromaMaster: Double-Click / Wheel EQ", "5-Band Moveable EQ Canvas", "Create, drag, or wheel-Q 5 parametric bands live over the 3D/2D Direct2D FFT spectrum."],
-    ["ChromaVerb: Space Skin / EQ Nodes", "3 GPU Skins + Decay EQ", "Cycle `Eclipse Sonar`, `Abyssal Sonar`, and `Astral Vault`; double-click/Delete Post-EQ nodes."]
+    ["ChromaVerb: Space Skin / EQ Nodes", "3 GPU Skins + Decay EQ", "Cycle `Eclipse Sonar`, `Abyssal Sonar`, and `Astral Vault`; double-click/Delete Post-EQ nodes."],
+    ["ChromaDarkHeart: [ MATCH ] + Click-to-Type", "BS.1770 Auto-Gain & Preset Lock", "Toggle K-weighted loudness matching (`±12 dB` slew, `-55 dBFS` freeze) across all 30 dark distortion presets; type exact values on any dial."]
   ];
   c.innerHTML = `
     <div class="hero-box">
