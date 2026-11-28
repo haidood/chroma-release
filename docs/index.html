@@ -1207,24 +1207,61 @@ const DATA = [
       {
         "id": "chromadarkheart",
         "name": "ChromaDarkHeart",
-        "latest": "v1.1.0",
+        "latest": "v1.2.0",
         "screen_image": "assets/ChromaDarkHeart_Screen.png",
-        "type": "Human-Engine Mandelbrot Bitcrusher, 2x Wavefolder, Sub Stack & Cardiac Pitch-Dive",
-        "summary": "29-parameter analog-grit and rhythmic plunge processor featuring 4 ADAA drive stages (Tube, 2x Wavefold, Diode, Rectifier), continuous 1.0\u201316.0 bit quantization (Linear, Mu-Law, Asymmetric), jittered sample-rate reduction, dual-head pitch dive with +/-12/24 st octave stack, ITU-R BS.1770 K-weighted Equal-Loudness [MATCH], and phase-aligned parallel dry/wet blending.",
+        "type": "Living Organ Bio-Analog & Human-Engine Mandelbrot Bitcrusher / Dive",
+        "summary": "30-parameter wet-analog biological organ & bitcrush/dive processor combining a [ORGANIC] Living Organ core (Windkessel arterial sag, Stethoscope thoracic cavity, Vagal HRV breathing, Adrenaline pulse, Hard-Saturated Sub-Slam compression) with 4 ADAA drive stages, 1.0\u201316.0 bit crushing, +/-24 st octave pitch dive, and BS.1770 Equal-Loudness [MATCH] across 40 studio presets.",
         "glossary": [
           {
-            "term": "ITU-R BS.1770 Equal-Loudness [MATCH] & Phase-Aligned Parallel Blend",
-            "simple": "Heavy bitcrushing and wavefolding can suddenly boost perceived volume by +8 dB or smear stereo highs via ADAA filter delay when mixed 50/50 with the dry signal. Toggling [MATCH] continuously measures K-weighted loudness on both paths (freezing safely below -55 dBFS) while fractional Lagrange delay aligns the dry tap so parallel grit punches cleanly with zero comb hollowing."
+            "term": "[ ORGANIC ] Living Organ Engine (Windkessel + Thoracic Cavity + Vagal Adrenaline)",
+            "simple": "Instead of rigid digital steps, toggling [ORGANIC] swaps bitcrushing for living biological physics: a 2-element Windkessel arterial pressure chamber that compresses and sags pitch smoothly under load, a coupled chest-cavity + stethoscope bell acoustic chamber with warm dermal high-frequency absorption, silence-gated hemodynamic bruit turbulence, and a breathing vagal/adrenaline pulse that speeds up on intense drops and settles back cleanly."
+          },
+          {
+            "term": "ITU-R BS.1770 Equal-Loudness [MATCH] & Hard Sub-Slam Anchor",
+            "simple": "Heavy crushing and wavefolding can boost output levels or blur sub weight. [MATCH] continuously levels K-weighted loudness cleanly (+/-12 dB with a -55 dBFS noise-floor freeze), while our mono Sub-Keep anchor adds brickwall sub compression + ADAA odd/even sub saturation capped at 240 Hz so the fundamental hits like an armored club slab."
           },
           {
             "term": "Bi-Phasic Human Cardiac Pulse & Fractional ZOH Crushing",
-            "simple": "Static lofi plugins repeat like stiff oscillators. ChromaDarkHeart synthesizes a bi-phasic lub-DUB / P-QRS-T cardiac curve synced to your project BPM (or resting heart rate) that subtly breathes into Pre-Drive, ZDF post-filter cutoff, and sample-rate reduction, keeping basslines and drums organic while holding sub-bass mono below 110 Hz."
+            "simple": "Static lofi plugins repeat like stiff oscillators. ChromaDarkHeart synthesizes a bi-phasic lub-DUB cardiac curve synced to your project BPM (or resting heart rate) that breathes into Pre-Drive, ZDF post-filter cutoff, and sample-rate reduction, keeping basslines and drums alive."
           }
         ],
         "known_issues": [
-          "None currently open in v1.1.0."
+          "None currently open in v1.2.0."
         ],
         "versions": [
+          {
+            "version": "v1.2.0",
+            "date": "2026-11-28",
+            "title": "Living Organ Bio-Analog Engine, Hard Sub-Slam Compression & 40 Presets",
+            "card_image": "assets/ChromaDarkHeart_v1.2.0_Release_Card.png",
+            "highlights": [
+              "**[ ORGANIC ] Living Organ Core (`VESSEL`, `THORAX`, `BRUIT`)**: Models a 2-element Windkessel arterial chamber (smooth Hermite elastic sag & hydraulic compression), Stethoscope thoracic cavity resonators (`52\u2013180 Hz` & `160\u2013700 Hz` bell + dermal HF absorption), Vagal lung breathing HRV, and Sympathetic audio-reactive Adrenaline.",
+              "**Hard-Saturated & Brickwall-Compressed Sub-Bass Anchor**: Upgraded `< 110 Hz` mono `SUB KEEP` with `4 ms / 55 ms` brickwall sub leveling + asymmetric ADAA sub saturation capped at `240 Hz` so sub-bass stays glued, saturated, and rock-solid under heavy wavefolding.",
+              "**Wet-Lab Hemodynamic Fluid Visualizer & 40 Presets (`30 -> 40`)**: Added `8` Bio-Analog organ presets plus `Crush Overdrive 201` and `Hard Sub Slam Comp` while preserving all `30` Hybrid presets and legacy DAW chunks cleanly."
+            ],
+            "hotkeys": [
+              [
+                "Click [ ORGANIC ] Pill",
+                "Switch Hybrid <-> Bio-Analog Engine",
+                "Engages Windkessel arterial flow, Stethoscope thoracic cavity resonance, and hemodynamic fluid scope."
+              ],
+              [
+                "Click Heart or [ SLAM DIVE ]",
+                "Trigger Real-Time Pitch & SRR Plunge",
+                "Plunges audio smoothly down `-24..+12 st` while sweeping filter, vessel sag, and sample rate."
+              ],
+              [
+                "Click [ MATCH ] Pill",
+                "Toggle Equal-Loudness Compensation",
+                "Keeps perceived output volume consistent when auditioning hot Tube/Wavefold/Bitcrush/Organic patches."
+              ],
+              [
+                "Click Knob -> Type Number + Enter",
+                "Exact Numeric Value Entry",
+                "Enter exact `%`, `bit`, `Hz`, `st`, `ms`, `BPM`, or `dB` directly on any dial (`Esc` cancels, `Spacebar` stays free for DAW transport)."
+              ]
+            ]
+          },
           {
             "version": "v1.1.0",
             "date": "2026-11-28",
