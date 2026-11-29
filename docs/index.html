@@ -1207,28 +1207,61 @@ const DATA = [
       {
         "id": "chromadarkheart",
         "name": "ChromaDarkHeart",
-        "latest": "v1.2.0",
+        "latest": "v1.2.1",
         "screen_image": "assets/ChromaDarkHeart_Screen.png",
         "type": "Living Organ Bio-Analog & Human-Engine Mandelbrot Bitcrusher / Dive",
-        "summary": "30-parameter wet-analog biological organ & bitcrush/dive processor combining a [ORGANIC] Living Organ core (Windkessel arterial sag, Stethoscope thoracic cavity, Vagal HRV breathing, Adrenaline pulse, Hard-Saturated Sub-Slam compression) with 4 ADAA drive stages, 1.0\u201316.0 bit crushing, +/-24 st octave pitch dive, and BS.1770 Equal-Loudness [MATCH] across 40 studio presets.",
+        "summary": "30-parameter wet-analog biological organ & bitcrush/dive processor combining a complementary <110 Hz sub crossover (20\u201365 Hz pure core + 65\u2013260 Hz saturated growl + 2.5ms/42ms sub slam + oversampled ADAA bus clip) with the [ORGANIC] Living Organ core, 4 ADAA drive stages, 1.0\u201316.0 bit crushing, +/-24 st octave pitch dive, and BS.1770 [MATCH] across 40 studio presets.",
         "glossary": [
+          {
+            "term": "Complementary < 110 Hz Sub Crossover & Dual-Band Air-Tight Sub Slam",
+            "simple": "Distorting a bass whole-cloth turns sub frequencies into stereo phase mud. ChromaDarkHeart extracts and strips the distorted wet low-end below 110 Hz, levels the clean mono sub through fast 2.5 ms / 42 ms FET-style compression, preserves a pure 20\u201365 Hz fundamental core while saturating 65\u2013260 Hz harmonics for small-speaker translation, and locks mids and sub together with an oversampled ADAA bus clipper."
+          },
           {
             "term": "[ ORGANIC ] Living Organ Engine (Windkessel + Thoracic Cavity + Vagal Adrenaline)",
             "simple": "Instead of rigid digital steps, toggling [ORGANIC] swaps bitcrushing for living biological physics: a 2-element Windkessel arterial pressure chamber that compresses and sags pitch smoothly under load, a coupled chest-cavity + stethoscope bell acoustic chamber with warm dermal high-frequency absorption, silence-gated hemodynamic bruit turbulence, and a breathing vagal/adrenaline pulse that speeds up on intense drops and settles back cleanly."
           },
           {
-            "term": "ITU-R BS.1770 Equal-Loudness [MATCH] & Hard Sub-Slam Anchor",
-            "simple": "Heavy crushing and wavefolding can boost output levels or blur sub weight. [MATCH] continuously levels K-weighted loudness cleanly (+/-12 dB with a -55 dBFS noise-floor freeze), while our mono Sub-Keep anchor adds brickwall sub compression + ADAA odd/even sub saturation capped at 240 Hz so the fundamental hits like an armored club slab."
-          },
-          {
-            "term": "Bi-Phasic Human Cardiac Pulse & Fractional ZOH Crushing",
-            "simple": "Static lofi plugins repeat like stiff oscillators. ChromaDarkHeart synthesizes a bi-phasic lub-DUB cardiac curve synced to your project BPM (or resting heart rate) that breathes into Pre-Drive, ZDF post-filter cutoff, and sample-rate reduction, keeping basslines and drums alive."
+            "term": "ITU-R BS.1770 Equal-Loudness [MATCH] & Bi-Phasic Human Cardiac Pulse",
+            "simple": "[MATCH] continuously levels K-weighted loudness cleanly (+/-12 dB with a -55 dBFS noise-floor freeze), while our bi-phasic lub-DUB cardiac curve synced to your project BPM (or resting heart rate) breathes into Pre-Drive, ZDF post-filter cutoff, and sample-rate reduction."
           }
         ],
         "known_issues": [
-          "None currently open in v1.2.0."
+          "None currently open in v1.2.1."
         ],
         "versions": [
+          {
+            "version": "v1.2.1",
+            "date": "2026-11-28",
+            "title": "Air-Tight Complementary Sub Crossover, Dual-Band Sub Slam & Oversampled Bus Clip",
+            "card_image": "assets/ChromaDarkHeart_v1.2.1_Release_Card.png",
+            "highlights": [
+              "**Complementary Wet-Sub Stripper (`< 110 Hz`) + Strict Mono Core**: Strips distorted wavefold/crush sub-mud via a complementary 2-pole TPT LPF before re-injecting the mono sub anchor \u2014 zero phase clash between growling mids and sub weight.",
+              "**Dual-Band Sub Saturation (`20\u201365 Hz` Core + `65\u2013260 Hz` Growl) & `2.5 ms / 42 ms` FET Sub Slam**: Pins loud vs quiet sub notes cleanly while keeping sub-bass fundamental pure on big systems and richly audible on laptop/phone speakers, locked into an oversampled ADAA bus clipper.",
+              "**Updated 150 BPM Bass Presets (`Air-Tight Crush OD` & `Air-Tight Sub Slam`)**: Tuned presets #38 and #39 for aggressive folded crush overdrive (`2:01` style) and brickwall-glued saturated sub slam (`2:15` style), backed by automated mono coherence and sub-harmonic tests."
+            ],
+            "hotkeys": [
+              [
+                "Click [ ORGANIC ] Pill",
+                "Switch Hybrid <-> Bio-Analog Engine",
+                "Engages Windkessel arterial flow, Stethoscope thoracic cavity resonance, and hemodynamic fluid scope."
+              ],
+              [
+                "Click Heart or [ SLAM DIVE ]",
+                "Trigger Real-Time Pitch & SRR Plunge",
+                "Plunges audio smoothly down `-24..+12 st` while sweeping filter, vessel sag, and sample rate."
+              ],
+              [
+                "Click [ MATCH ] Pill",
+                "Toggle Equal-Loudness Compensation",
+                "Keeps perceived output volume consistent when auditioning hot Tube/Wavefold/Bitcrush/Organic patches."
+              ],
+              [
+                "Click Knob -> Type Number + Enter",
+                "Exact Numeric Value Entry",
+                "Enter exact `%`, `bit`, `Hz`, `st`, `ms`, `BPM`, or `dB` directly on any dial (`Esc` cancels, `Spacebar` stays free for DAW transport)."
+              ]
+            ]
+          },
           {
             "version": "v1.2.0",
             "date": "2026-11-28",

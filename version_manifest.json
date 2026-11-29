@@ -102,10 +102,10 @@
       "notes": "ChromaMaster v1.3.0 (2026.11.21): Overhauled maximizer limiter (-24.9 dB IM reduction, -20% CPU), ADSR envelope, 5-band moveable parametric EQ + mono-safe space delay, Direct2D GPU spectrum & 3D waterfall, plus Click-to-Type numeric knob entry and safe SW_HIDE close parity."
     },
     "ChromaDarkHeart": {
-      "version": "1.2.0",
+      "version": "1.2.1",
       "build": 20261128,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaDarkHeart.dll",
-      "notes": "ChromaDarkHeart v1.2.0 (2026.11.28): Living Organ Bio-Analog Engine & Hard Sub-Slam Compression! Added [ORGANIC] biological analog mode (2-element Windkessel arterial sag, Stethoscope thoracic cavity resonance & dermal HF rolloff, Vagal breathing HRV, and Sympathetic Adrenaline pulse), wet-lab hemodynamic fluid visualizer, Hard-Saturated Brickwall Sub-Bass compression (<110 Hz ADAA mono pin), 40 factory presets (8 Living Organ + 2 Crush Overdrive & Sub Slam patches), BS.1770 [MATCH], phase-aligned dry/wet, Click-to-Type, CrashVault [RECOVER], FeedbackShield, and safe SW_HIDE close."
+      "notes": "ChromaDarkHeart v1.2.1 (2026.11.28): Air-Tight Complementary Sub-Crossover & Dual-Band Sub-Slam Compression! Strips distorted wet low-end mud below 110 Hz before re-injecting a 20-65 Hz mono fundamental core + 65-260 Hz saturated growl slammed through fast 2.5ms/42ms FET-style compression and oversampled ADAA bus clipping, alongside the [ORGANIC] Living Organ Engine, 40 studio presets (Air-Tight Crush OD & Air-Tight Sub Slam), BS.1770 [MATCH], Click-to-Type, CrashVault, FeedbackShield, and safe SW_HIDE close."
     }
   }
 }
