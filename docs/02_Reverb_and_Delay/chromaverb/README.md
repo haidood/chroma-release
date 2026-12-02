@@ -1,27 +1,45 @@
-# ChromaVerb (`v3.2.0`)
+# ChromaVerb (`v3.3.0`)
 
-> **Studio Algorithmic Multi-Room FDN Reverb & Shimmer**  
-> Lush, zero-metallic algorithmic studio reverb powered by a 16-line unitary Feedback Delay Network, phase-coherent cascaded Jot damping, 2-stage velvet output diffusion, constant-power dry/wet mix, forward octave-up shimmer, and a 184 FPS Direct2D Eclipse Sonar Event Horizon GPU interface.
+> **Architectural Multi-Room FDN Reverb, Tempo Pre-Reverb & Shimmer**  
+> Lush, zero-metallic algorithmic studio reverb powered by 5 architectural reflection geometries, a 16-line unitary FDN with Jot damping, 2-stage velvet diffusion, tempo-synced Pre-Delay & Pre-Reverb Echo, Abbey Road Pre-Tank Lo/Hi-Cut filters, an [ADVANCED] GPU studio cockpit, and 40 factory presets.
 
-### 🎛️ Plugin Interface (`v3.2.0`)
+### 🎛️ Plugin Interface (`v3.3.0`)
 
 ![ChromaVerb Live Interface](../../assets/ChromaVerb_Screen.png)
 
-![ChromaVerb v3.2.0 Release Card](../../assets/ChromaVerb_v3.2.0_Release_Card.png)
+![ChromaVerb v3.3.0 Release Card](../../assets/ChromaVerb_v3.3.0_Release_Card.png)
 
 ---
 
 ## 📚 Tech-to-Music Translator (How It Actually Works in Plain English)
 
-### 🔹 8x8 Fast Walsh-Hadamard Unitary Matrix (FDN)
-In a real concert hall, sound bounces off thousands of walls and blends into a smooth wash. Cheap digital reverbs only use a few echoes that sound like a ringing metal pipe. An 8x8 Hadamard Matrix takes 8 separate delay lines and cross-mixes every single echo into all 8 rooms simultaneously without losing or gaining a single decibel of energy—creating an endlessly dense, silky reverb tail.
+### 🔹 Architectural Room Reflections & Tempo-Synced Pre-Reverb (v3.3.0)
+A vocal booth, steel EMT plate, wood room, concert hall, and stone cathedral all scatter their first echoes on completely different time grids. ChromaVerb maps each space model to its true 16-tap reflection schedule while letting you lock Pre-Delay to project BPM (1/32 through 1/4, including dotted), feed back rhythmic Pre-Reverb Echo, or shape input mud & sibilance with Abbey Road Pre-Tank Lo-Cut / Hi-Cut filters inside the [ADVANCED] drawer.
+
+### 🔹 16-Line Fast Walsh-Hadamard Unitary Matrix (FDN) & Velvet Diffusion
+In a real concert hall, sound bounces off thousands of surfaces cleanly. A 16-line Hadamard FDN cross-mixes echoes across 16 mutually prime delay lines with cascaded Jot damping and modulated velvet diffusers—creating an endlessly dense, silky tail without metallic ringing.
 
 ### 🔹 C1 Continuous Polynomial Hann Shimmer Window
-Shimmer reverb pitches your reverb tail up by +12 semitones (one octave) by slicing the audio into tiny overlapping grains. Using a smooth polynomial 'Hann window' fades the edges of every grain in and out seamlessly so the octave-up halo sounds like an angelic choir instead of a glitchy pitch-shifter.
+Shimmer reverb pitches your reverb tail up by +12 semitones (one octave) by slicing audio into overlapping polynomial Hann grains so octave halos blossom smoothly like strings or choir voices.
 
 ---
 
 ## 🗂️ Version & Patch History
+
+- **[`v3.3.0` (2026-12-02) — Architectural Room Geometries, Tempo-Synced Pre-Reverb, Abbey Filters & [ADVANCED] GPU Drawer](./v3.3.0_2026-12-02.md)**
+  - **5 Architectural Early Reflection Profiles (`ER LEVEL` & `DIFFUSION`)**: Differentiates Wood Studio Room (`3.8–41 ms`), Dense Steel Plate (`1.6–19 ms`), Tight Tiled Booth (`2.4–24 ms`), Plaster Chamber/Hall (`7.9–68 ms`), and Stone Cathedral Vault (`14.1–92 ms`) with continuous ER Level (`0–200%`) and Diffusion (`SLAP <-> VELVET`) shaping.
+  - **Tempo-Synced Pre-Delay (`OFF`, `1/32`..`1/4`) & Warm `PRE-ECHO`**: Locks pre-delay to host DAW tempo cleanly without clicks, with optional `220 Hz–6.2 kHz` analog pre-reverb echo bloom before tank excitation.
+  - **Abbey Road Pre-Tank Filters, `MOD RATE` & `[ ADVANCED ]` GPU Cockpit (`40` Presets)**: Added pre-tank `LO-CUT` (`20–600 Hz`) and `HI-CUT` (`1.5–20 kHz`) double-precision filters, `0.25x–4.0x` Modulation Rate scaling, 8 surgical new presets (`33 Abbey Road Vocal`..`40 Glass Shimmer Blm`), and a collapsible Direct2D drawer with 10 instant room pills.
+
+  **⌨️ Hotkeys & Gestures Quick Reference:**
+
+  | Key / Gesture | Action | Description |
+  |---|---|---|
+  | `Click [ ADVANCED ] Pill (Bottom Strip)` | **Toggle Advanced Acoustics Cockpit** | Opens all 10 instant room pills, Tempo-Synced Pre-Delay, Pre-Echo, ER Level, Diffusion, Abbey Lo/Hi-Cut, Mod Rate, and Ducking. |
+  | `Click Knob -> Type Number + Enter` | **Exact Numeric Value Entry** | Click any dial (Top Deck, Strip, or Advanced Drawer) and immediately type exact ms, Hz, %, or multiplier + Enter. |
+  | `Right-Click Any Knob` | **Reset to Factory Default** | Instantly restores the calibrated factory baseline for that dial. |
+  | `Double-Click / Delete EQ Node` | **Sculpt Decay & Post EQ** | Add, drag, or delete interactive Post-EQ bands directly on the 256-bin GPU spectrum. |
+
 
 - **[`v3.2.0` (2026-11-19) — Lush Studio DSP Overhaul, Eclipse Sonar Event Horizon Stereo Wavefronts, 0-100% Knob Clamp & Click-to-Type](./v3.2.0_2026-11-19.md)**
   - **Phase-Coherent Cascaded Jot Damping + 11.5 kHz Air Silk**: Replaced parallel 1-pole band splitting inside the 16-line FDN with cascaded proportional low/high shelves, gentle 11.5 kHz air humidity absorption, and 46 Hz sub-mud control — eliminating boxy crossover notches for open, silky studio tails.
@@ -69,7 +87,7 @@ Shimmer reverb pitches your reverb tail up by +12 semitones (one octave) by slic
 
 ## 🛠️ Known Issues & Bug Reporting
 
-- A host crash reported by a tester after loading ChromaVerb is not yet confirmed by a crash dump; if it recurs, please send %APPDATA%\ChromaAudio\CrashReports\host_shield_log.txt.
+- None currently open in v3.3.0.
 
 **Found a bug or weird preset behavior?**  
 Click the **`[ FEEDBACK ]`** button in the top-right header of the plugin! It automatically snapshots your patch, EQ curve, and screenshot, copies a diagnostic summary to your Clipboard (`Ctrl+V` ready for Discord), or opens a pre-filled [GitHub Bug Report](https://github.com/haidood/chroma-release/issues/new).

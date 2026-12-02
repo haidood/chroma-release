@@ -1039,24 +1039,61 @@ const DATA = [
       {
         "id": "chromaverb",
         "name": "ChromaVerb",
-        "latest": "v3.2.0",
+        "latest": "v3.3.0",
         "screen_image": "assets/ChromaVerb_Screen.png",
-        "type": "Studio Algorithmic Multi-Room FDN Reverb & Shimmer",
-        "summary": "Lush, zero-metallic algorithmic studio reverb powered by a 16-line unitary Feedback Delay Network, phase-coherent cascaded Jot damping, 2-stage velvet output diffusion, constant-power dry/wet mix, forward octave-up shimmer, and a 184 FPS Direct2D Eclipse Sonar Event Horizon GPU interface.",
+        "type": "Architectural Multi-Room FDN Reverb, Tempo Pre-Reverb & Shimmer",
+        "summary": "Lush, zero-metallic algorithmic studio reverb powered by 5 architectural reflection geometries, a 16-line unitary FDN with Jot damping, 2-stage velvet diffusion, tempo-synced Pre-Delay & Pre-Reverb Echo, Abbey Road Pre-Tank Lo/Hi-Cut filters, an [ADVANCED] GPU studio cockpit, and 40 factory presets.",
         "glossary": [
           {
-            "term": "8x8 Fast Walsh-Hadamard Unitary Matrix (FDN)",
-            "simple": "In a real concert hall, sound bounces off thousands of walls and blends into a smooth wash. Cheap digital reverbs only use a few echoes that sound like a ringing metal pipe. An 8x8 Hadamard Matrix takes 8 separate delay lines and cross-mixes every single echo into all 8 rooms simultaneously without losing or gaining a single decibel of energy\u2014creating an endlessly dense, silky reverb tail."
+            "term": "Architectural Room Reflections & Tempo-Synced Pre-Reverb (v3.3.0)",
+            "simple": "A vocal booth, steel EMT plate, wood room, concert hall, and stone cathedral all scatter their first echoes on completely different time grids. ChromaVerb maps each space model to its true 16-tap reflection schedule while letting you lock Pre-Delay to project BPM (1/32 through 1/4, including dotted), feed back rhythmic Pre-Reverb Echo, or shape input mud & sibilance with Abbey Road Pre-Tank Lo-Cut / Hi-Cut filters inside the [ADVANCED] drawer."
+          },
+          {
+            "term": "16-Line Fast Walsh-Hadamard Unitary Matrix (FDN) & Velvet Diffusion",
+            "simple": "In a real concert hall, sound bounces off thousands of surfaces cleanly. A 16-line Hadamard FDN cross-mixes echoes across 16 mutually prime delay lines with cascaded Jot damping and modulated velvet diffusers\u2014creating an endlessly dense, silky tail without metallic ringing."
           },
           {
             "term": "C1 Continuous Polynomial Hann Shimmer Window",
-            "simple": "Shimmer reverb pitches your reverb tail up by +12 semitones (one octave) by slicing the audio into tiny overlapping grains. Using a smooth polynomial 'Hann window' fades the edges of every grain in and out seamlessly so the octave-up halo sounds like an angelic choir instead of a glitchy pitch-shifter."
+            "simple": "Shimmer reverb pitches your reverb tail up by +12 semitones (one octave) by slicing audio into overlapping polynomial Hann grains so octave halos blossom smoothly like strings or choir voices."
           }
         ],
         "known_issues": [
-          "A host crash reported by a tester after loading ChromaVerb is not yet confirmed by a crash dump; if it recurs, please send %APPDATA%\\ChromaAudio\\CrashReports\\host_shield_log.txt."
+          "None currently open in v3.3.0."
         ],
         "versions": [
+          {
+            "version": "v3.3.0",
+            "date": "2026-12-02",
+            "title": "Architectural Room Geometries, Tempo-Synced Pre-Reverb, Abbey Filters & [ADVANCED] GPU Drawer",
+            "card_image": "assets/ChromaVerb_v3.3.0_Release_Card.png",
+            "highlights": [
+              "**5 Architectural Early Reflection Profiles (`ER LEVEL` & `DIFFUSION`)**: Differentiates Wood Studio Room (`3.8\u201341 ms`), Dense Steel Plate (`1.6\u201319 ms`), Tight Tiled Booth (`2.4\u201324 ms`), Plaster Chamber/Hall (`7.9\u201368 ms`), and Stone Cathedral Vault (`14.1\u201392 ms`) with continuous ER Level (`0\u2013200%`) and Diffusion (`SLAP <-> VELVET`) shaping.",
+              "**Tempo-Synced Pre-Delay (`OFF`, `1/32`..`1/4`) & Warm `PRE-ECHO`**: Locks pre-delay to host DAW tempo cleanly without clicks, with optional `220 Hz\u20136.2 kHz` analog pre-reverb echo bloom before tank excitation.",
+              "**Abbey Road Pre-Tank Filters, `MOD RATE` & `[ ADVANCED ]` GPU Cockpit (`40` Presets)**: Added pre-tank `LO-CUT` (`20\u2013600 Hz`) and `HI-CUT` (`1.5\u201320 kHz`) double-precision filters, `0.25x\u20134.0x` Modulation Rate scaling, 8 surgical new presets (`33 Abbey Road Vocal`..`40 Glass Shimmer Blm`), and a collapsible Direct2D drawer with 10 instant room pills."
+            ],
+            "hotkeys": [
+              [
+                "Click [ ADVANCED ] Pill (Bottom Strip)",
+                "Toggle Advanced Acoustics Cockpit",
+                "Opens all 10 instant room pills, Tempo-Synced Pre-Delay, Pre-Echo, ER Level, Diffusion, Abbey Lo/Hi-Cut, Mod Rate, and Ducking."
+              ],
+              [
+                "Click Knob -> Type Number + Enter",
+                "Exact Numeric Value Entry",
+                "Click any dial (Top Deck, Strip, or Advanced Drawer) and immediately type exact ms, Hz, %, or multiplier + Enter."
+              ],
+              [
+                "Right-Click Any Knob",
+                "Reset to Factory Default",
+                "Instantly restores the calibrated factory baseline for that dial."
+              ],
+              [
+                "Double-Click / Delete EQ Node",
+                "Sculpt Decay & Post EQ",
+                "Add, drag, or delete interactive Post-EQ bands directly on the 256-bin GPU spectrum."
+              ]
+            ]
+          },
           {
             "version": "v3.2.0",
             "date": "2026-11-19",
