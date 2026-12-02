@@ -1277,17 +1277,17 @@ const DATA = [
       {
         "id": "chromadrive",
         "name": "ChromaDrive",
-        "latest": "v1.0.0",
+        "latest": "v1.1.0",
         "screen_image": "assets/ChromaDrive_Screen.png",
-        "type": "Phase-Coherent 4-Band Multiband Distortion & Saturation Sculptor",
-        "summary": "47-parameter 4-band multiband distortion workstation pairing exact double-precision Linkwitz-Riley (LR4) crossovers and phase-aligned parallel Dry/Wet with 8 anti-aliased 2x ADAA distortion engines (Warm Tape, Triode Tube, Hard Clip, Diode Fuzz, Wavefold, Rectify, Bit Crush, Sub Slam), per-band Dynamics/Bias/Width/Solo/Mute, strict Sub-Bass Mono Anchor, ITU-R BS.1770 [MATCH], and 36 studio presets.",
+        "type": "Phase-Coherent 4-Band Multiband Distortion & Filter-Drive Reactor",
+        "summary": "47-parameter 4-band multiband reactor pairing exact double-precision Linkwitz-Riley (LR4) crossovers and phase-aligned parallel Dry/Wet with 16 non-redundant anti-aliased distortion & resonant filter-drive engines (Warm Tape, Triode Tube, Hard Clip, Diode Fuzz, Wavefold, Rectify, Bit Crush, Sub Slam + Creamy Filter, Acid Scream, Iron Transformer, Reso Grind, Phase Warp, Chebyshev, Class-B Crossover & Cyber Comb), Dark Blood-Red Reactor UI, ITU-R BS.1770 [MATCH], strict Sub-Bass Mono Anchor, and 52 studio presets.",
         "glossary": [
           {
             "term": "Symmetric 4-Band LR4 Crossover & Phase-Matched Parallel Dry/Wet",
             "simple": "Cheap multiband splitters smear phase when you blend Dry and Wet back together, hollowing out vocals and snares. ChromaDrive matches every crossover band with complementary double-precision allpasses and sub-sample dry alignment so 50% parallel saturation sums cleanly with zero comb-filtering."
           },
           {
-            "term": "8 Anti-Aliased 2x ADAA Engines + Sub Slam & Dynamic Drive",
+            "term": "16 Anti-Aliased Distortion & Resonant Filter-Drive Engines",
             "simple": "Run warm Tape on lows, sinusoidal Wavefold or Diode grit on mids, and crispy Air saturation up top simultaneously. Negative DYN compresses peaks smoothly into the saturator (bus glue), while positive DYN pushes drive dynamically on drum and synth transients."
           },
           {
@@ -1296,9 +1296,42 @@ const DATA = [
           }
         ],
         "known_issues": [
-          "None currently open in v1.0.0."
+          "None currently open in v1.1.0."
         ],
         "versions": [
+          {
+            "version": "v1.1.0",
+            "date": "2026-12-02",
+            "title": "Dark Blood-Red Reactor UI, 16 Distortion/Filter-Drive Engines & 52 Presets",
+            "card_image": "assets/ChromaDrive_v1.1.0_Release_Card.png",
+            "highlights": [
+              "**Dark Blood-Red Reactor UI (`BLOOD REACTOR`)**: Redesigned blood-obsidian chassis, glowing crimson-to-ember transfer curve and stereo peak meters, and a grouped 16-engine band shaper selector with zero static GDI+ allocations.",
+              "**8 New Non-Redundant Distortion & Filter-Drive Engines (`16` Total)**: Added Liquid TPT `Creamy Filter`, Envelope `Acid Scream`, hysteresis `Iron Transformer`, reactive `Reso Grind`, self-FM `Phase Warp`, `Chebyshev` odd/even harmonic multiplier, Class-B `Crossover` pinch, and 256-sample `Cyber Comb` \u2014 all verified `< -110 dBFS` idle silence.",
+              "**16 New 2027 Club Bass & Winding Grinding Presets (`52` Total) + `V1`/`V2` Chunks**: Includes presets `#37`\u2013`#52` (`2027 Winding Bass`, `Club Grinder Sub`, `Blood Reactor Bass`, `Hydraulic Neuro Wnd`, `Cyber Comb Growl`, `UK Bassline Grind`) with seamless `CHROMADRIVE_V1` 8-mode session recall."
+            ],
+            "hotkeys": [
+              [
+                "Drag X1 / X2 / X3 Handles",
+                "Move Crossover Frequencies",
+                "Drag vertical crossover lines (`Lo/Mid`, `Mid/Hi`, `Hi/Air`) directly over the live log spectrum or click a `B1..B4` pill to inspect that band's transfer curve."
+              ],
+              [
+                "Click Band Shaper `< Engine >`",
+                "Cycle or Pick 16 Engines",
+                "Step through all 16 distortion and filter-drive topologies per band (`01..08` classics + `09..16` filter-drive/flux/comb) via arrows or popup menu."
+              ],
+              [
+                "Click [ MATCH ] Pill",
+                "Toggle ITU-R BS.1770 Auto-Gain",
+                "Locks perceived output loudness (`+/-12 dB` slew, `-55 dBFS` freeze) when driving hot saturation or switching presets."
+              ],
+              [
+                "Click Knob -> Type Value + Enter",
+                "Exact Numeric Value Entry",
+                "Type exact `Hz`, `dB`, or `%` directly on any dial or crossover handle (`Esc` cancels, `Spacebar` stays free for DAW transport)."
+              ]
+            ]
+          },
           {
             "version": "v1.0.0",
             "date": "2026-12-02",

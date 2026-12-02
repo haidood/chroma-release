@@ -2,7 +2,7 @@
 
 | Plugin | Latest Version | Type | Documentation & Release History |
 |---|---|---|---|
-| **ChromaDrive** | `v1.0.0` | Phase-Coherent 4-Band Multiband Distortion & Saturation Sculptor | [Open Folder](./chromadrive/README.md) |
+| **ChromaDrive** | `v1.1.0` | Phase-Coherent 4-Band Multiband Distortion & Filter-Drive Reactor | [Open Folder](./chromadrive/README.md) |
 | **ChromaDarkHeart** | `v1.2.1` | Living Organ Bio-Analog & Human-Engine Mandelbrot Bitcrusher / Dive | [Open Folder](./chromadarkheart/README.md) |
 | **ChromaComp** | `v3.0.0` | Analog VCA / Opto Bus & Mastering Compressor with 24-Band EQ | [Open Folder](./chromacomp/README.md) |
 | **ChromaTransientShaper** | `v3.0.0` | Differential Envelope Transient Designer | [Open Folder](./chromatransientshaper/README.md) |
