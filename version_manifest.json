@@ -106,6 +106,12 @@
       "build": 20261128,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaDarkHeart.dll",
       "notes": "ChromaDarkHeart v1.2.1 (2026.11.28): Air-Tight Complementary Sub-Crossover & Dual-Band Sub-Slam Compression! Strips distorted wet low-end mud below 110 Hz before re-injecting a 20-65 Hz mono fundamental core + 65-260 Hz saturated growl slammed through fast 2.5ms/42ms FET-style compression and oversampled ADAA bus clipping, alongside the [ORGANIC] Living Organ Engine, 40 studio presets (Air-Tight Crush OD & Air-Tight Sub Slam), BS.1770 [MATCH], Click-to-Type, CrashVault, FeedbackShield, and safe SW_HIDE close."
+    },
+    "ChromaDrive": {
+      "version": "1.0.0",
+      "build": 20261202,
+      "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaDrive.dll",
+      "notes": "ChromaDrive v1.0.0 (2026.12.02): Phase-Coherent 4-Band Multiband Distortion & Saturation Sculptor! Features exact double-precision Linkwitz-Riley 4th-order crossovers with matched parallel dry/wet fractional delay (zero comb filtering), 8 anti-aliased distortion engines (Warm Tape, Triode Tube, Hard Clip, Diode Fuzz, Wavefold, Rectify, Bit Crush, Sub Slam) with 2x ADAA oversampling, per-band Dynamics/Bias/Width/Solo/Mute, strict Sub-Bass Mono Anchor, ITU-R BS.1770 K-weighted [MATCH], 36 studio presets, interactive log-frequency spectrum + transfer curve UI, Click-to-Type, CrashVault [RECOVER], HostShield, and safe SW_HIDE close."
     }
   }
 }

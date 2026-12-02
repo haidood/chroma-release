@@ -1242,6 +1242,66 @@ const DATA = [
     "icon": "DYN",
     "plugins": [
       {
+        "id": "chromadrive",
+        "name": "ChromaDrive",
+        "latest": "v1.0.0",
+        "screen_image": "assets/ChromaDrive_Screen.png",
+        "type": "Phase-Coherent 4-Band Multiband Distortion & Saturation Sculptor",
+        "summary": "47-parameter 4-band multiband distortion workstation pairing exact double-precision Linkwitz-Riley (LR4) crossovers and phase-aligned parallel Dry/Wet with 8 anti-aliased 2x ADAA distortion engines (Warm Tape, Triode Tube, Hard Clip, Diode Fuzz, Wavefold, Rectify, Bit Crush, Sub Slam), per-band Dynamics/Bias/Width/Solo/Mute, strict Sub-Bass Mono Anchor, ITU-R BS.1770 [MATCH], and 36 studio presets.",
+        "glossary": [
+          {
+            "term": "Symmetric 4-Band LR4 Crossover & Phase-Matched Parallel Dry/Wet",
+            "simple": "Cheap multiband splitters smear phase when you blend Dry and Wet back together, hollowing out vocals and snares. ChromaDrive matches every crossover band with complementary double-precision allpasses and sub-sample dry alignment so 50% parallel saturation sums cleanly with zero comb-filtering."
+          },
+          {
+            "term": "8 Anti-Aliased 2x ADAA Engines + Sub Slam & Dynamic Drive",
+            "simple": "Run warm Tape on lows, sinusoidal Wavefold or Diode grit on mids, and crispy Air saturation up top simultaneously. Negative DYN compresses peaks smoothly into the saturator (bus glue), while positive DYN pushes drive dynamically on drum and synth transients."
+          },
+          {
+            "term": "ITU-R BS.1770 [MATCH] & Sub-Bass Mono Anchor",
+            "simple": "[MATCH] keeps output volume perceptually steady (`\u00b10.7 dB`) against the raw input when switching hot presets or boosting Input Drive, while [SUB MONO] locks Band 0 cleanly to dead-center mono for club translation."
+          }
+        ],
+        "known_issues": [
+          "None currently open in v1.0.0."
+        ],
+        "versions": [
+          {
+            "version": "v1.0.0",
+            "date": "2026-12-02",
+            "title": "Launch Release: 4-Band Phase-Coherent LR4 Core, 8 ADAA Topologies & 36 Presets",
+            "card_image": "assets/ChromaDrive_v1.0.0_Release_Card.png",
+            "highlights": [
+              "**Symmetric 4-Band LR4 Crossovers (`0.0000 dB` Clean Sum)**: Drag `X1` (`40\u2013500 Hz`), `X2` (`250\u20134000 Hz`), and `X3` (`1.5\u201314 kHz`) directly over the live 48-bin log spectrum or type exact Hz values into Master Console crossover pills.",
+              "**8 Per-Band Distortion Engines + `2x HQ` Oversampling**: Independently choose `WARM TAPE`, `TRIODE TUBE`, `HARD CLIP`, `DIODE FUZZ`, `WAVEFOLD`, `RECTIFY`, `BIT CRUSH`, or `SUB SLAM` (`2.5 ms / 42 ms` FET sub glue) per band, with Bias, Dynamics, Mix, Level, M/S Width, `[S]` Solo, and `[M]` Mute.",
+              "**Modern 6-Pillar Suite Parity**: Phase-aligned parallel `DRY / WET`, ITU-R BS.1770 K-weighted `[MATCH]`, soft-knee ADAA `-0.3 dBFS` `[CLIP]`, lock-free `47`-parameter engine, `36` presets, Click-to-Type, CrashVault `[RECOVER]`, `12h` `[FEEDBACK]`, and Steinberg VST 3.8.1 (`47/47` PASS)."
+            ],
+            "hotkeys": [
+              [
+                "Drag X1 / X2 / X3 on Spectrum",
+                "Move 4-Band Crossovers Live",
+                "Reshape low/mid/high split points directly on the live spectrum (`Shift` on knobs/pills for fine tuning)."
+              ],
+              [
+                "Click Band Zone or [B1..B4]",
+                "Inspect Band Transfer Curve",
+                "Updates the live $y=f(x)$ shaper transfer curve and peak tracer for that band."
+              ],
+              [
+                "Click [ MATCH ] / [ SUB MONO ]",
+                "Toggle Equal-Loudness & Sub Lock",
+                "Keeps loudness calibrated to raw dry input while pinning Band 0 strictly mono."
+              ],
+              [
+                "Click Knob or Crossover Pill -> Type + Enter",
+                "Exact Numeric Value Entry",
+                "Type exact `Hz`, `%`, or `dB` directly on any of the 28 knobs or 3 crossover pills (`Esc` cancels)."
+              ]
+            ]
+          }
+        ]
+      },
+      {
         "id": "chromadarkheart",
         "name": "ChromaDarkHeart",
         "latest": "v1.2.1",
@@ -2408,7 +2468,8 @@ function showHotkeysPortal() {
     ["ChromaCore: Right-Click Any Knob", "14-Source Mod Matrix Bind", "Route LFOs, Envelopes, Velocity, Chaos, or Macros directly to any synth parameter."],
     ["ChromaMaster: Double-Click / Wheel EQ", "5-Band Moveable EQ Canvas", "Create, drag, or wheel-Q 5 parametric bands live over the 3D/2D Direct2D FFT spectrum."],
     ["ChromaVerb: Space Skin / EQ Nodes", "3 GPU Skins + Decay EQ", "Cycle `Eclipse Sonar`, `Abyssal Sonar`, and `Astral Vault`; double-click/Delete Post-EQ nodes."],
-    ["ChromaDarkHeart: [ MATCH ] + Click-to-Type", "BS.1770 Auto-Gain & Preset Lock", "Toggle K-weighted loudness matching (`±12 dB` slew, `-55 dBFS` freeze) across all 30 dark distortion presets; type exact values on any dial."]
+    ["ChromaDarkHeart: [ MATCH ] + Click-to-Type", "BS.1770 Auto-Gain & Preset Lock", "Toggle K-weighted loudness matching (`±12 dB` slew, `-55 dBFS` freeze) across all 30 dark distortion presets; type exact values on any dial."],
+    ["ChromaDrive: Drag X1/X2/X3 or Click Pill + Type", "4-Band Multiband Curve & Splits", "Drag crossover handles over the live spectrum, click `B1..B4` to inspect the transfer curve, or type exact `Hz` / `dB` / `%` directly on any control."]
   ];
   c.innerHTML = `
     <div class="hero-box">
