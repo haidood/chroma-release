@@ -71,7 +71,7 @@ Every plugin across the suite now ships with **32-bit DIB offscreen caches**, **
 ### 📁 [Reverb & Delay](docs/02_Reverb_and_Delay/README.md)
 | Plugin | Latest Build | UI Screen | Description | Release Notes & Guide |
 |---|---|---|---|---|
-| **[ChromaVerb](docs/02_Reverb_and_Delay/chromaverb/README.md)** | `v3.3.0` | [Screen](docs/assets/ChromaVerb_Screen.png) | Architectural Multi-Room FDN Reverb, Tempo Pre-Reverb & Shimmer | [Overview & Glossary](docs/02_Reverb_and_Delay/chromaverb/README.md) ([`v3.3.0`](docs/02_Reverb_and_Delay/chromaverb/v3.3.0_2026-12-02.md) • [`v3.2.0`](docs/02_Reverb_and_Delay/chromaverb/v3.2.0_2026-11-19.md) • [`v3.1.0`](docs/02_Reverb_and_Delay/chromaverb/v3.1.0_2026-11-18.md)) |
+| **[ChromaVerb](docs/02_Reverb_and_Delay/chromaverb/README.md)** | `v3.4.0` | [Screen](docs/assets/ChromaVerb_Screen.png) | Architectural Multi-Room FDN Reverb, Grand Halls, Cathedrals & Shimmer | [Overview & Glossary](docs/02_Reverb_and_Delay/chromaverb/README.md) ([`v3.4.0`](docs/02_Reverb_and_Delay/chromaverb/v3.4.0_2026-12-02.md) • [`v3.3.0`](docs/02_Reverb_and_Delay/chromaverb/v3.3.0_2026-12-02.md) • [`v3.2.0`](docs/02_Reverb_and_Delay/chromaverb/v3.2.0_2026-11-19.md)) |
 | **[ChromaDelay](docs/02_Reverb_and_Delay/chromadelay/README.md)** | `v3.0.0` | [Screen](docs/assets/ChromaDelay_Screen.png) | Bouncing Stereo Ping-Pong Tape & BBD Delay | [Overview & Glossary](docs/02_Reverb_and_Delay/chromadelay/README.md) ([`v3.0.0`](docs/02_Reverb_and_Delay/chromadelay/v3.0.0_2026-11-21.md) • [`v2.9.0`](docs/02_Reverb_and_Delay/chromadelay/v2.9.0_2026-11-05.md) • [`v2.8.0`](docs/02_Reverb_and_Delay/chromadelay/v2.8.0_2026-10-21.md)) |
 
 ### 📁 [Dynamics & Saturation](docs/03_Dynamics_and_Transient/README.md)

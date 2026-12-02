@@ -42,10 +42,10 @@
       "notes": "ChromaComp v3.0.0 (2026.11.21): Full 2027 Astral Slate & Glacier Mist (P3) overhaul; replaced legacy glossy buttons, eliminated all 4 header/meter/EQ overlaps, unified 4x SSAA dials + double-precision 64-bit EQ across 44.1-192 kHz, SEH HostShield, Click-to-Type numeric entry, CrashVault [RECOVER], FeedbackShield, and safe SW_HIDE close."
     },
     "ChromaVerb": {
-      "version": "3.3.0",
+      "version": "3.4.0",
       "build": 20261202,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaVerb.dll",
-      "notes": "ChromaVerb v3.3.0 (2026.12.02): Architectural Room Profiles, Tempo-Synced Pre-Reverb & [ADVANCED] GPU Cockpit! Added 5 physical wall-reflection geometries (Wood Studio, Steel Plate, Tight Booth, Chamber/Hall, Stone Cathedral), DAW BPM-synced Pre-Delay (1/32..1/4 + dotted), warm Pre-Reverb Echo, Abbey Road Pre-Tank Lo/Hi-Cut filters, ER Level, Diffusion, Mod Rate scaling, 8 surgical presets (33-40), and a collapsible [ADVANCED] Direct2D GPU drawer."
+      "notes": "ChromaVerb v3.4.0 (2026.12.02): Grand Halls, Cathedrals & Deep-Space Expansion! Expands ChromaVerb from 10 to 16 acoustic spaces (adding Symphony Hall, Scoring Stage, Gothic Basilica, Crystal Cathedral, Deep Nebula & Black Hole Void across 7 architectural ER geometries), introduces 16 grand ambient & cosmic presets (41-56, 56 total), upgrades the [ADVANCED] GPU cockpit to a 2x8 full-width room grid, and preserves 100% backward compatibility with CHROMAVERB_V1 DAW chunks via CHROMAVERB_V2."
     },
     "ChromaDelay": {
       "version": "3.0.0",
