@@ -1,13 +1,13 @@
-# ChromaDrive (`v1.1.0`)
+# ChromaDrive (`v1.2.0`)
 
 > **Phase-Coherent 4-Band Multiband Distortion & Filter-Drive Reactor**  
-> 47-parameter 4-band multiband reactor pairing exact double-precision Linkwitz-Riley (LR4) crossovers and phase-aligned parallel Dry/Wet with 16 non-redundant anti-aliased distortion & resonant filter-drive engines (Warm Tape, Triode Tube, Hard Clip, Diode Fuzz, Wavefold, Rectify, Bit Crush, Sub Slam + Creamy Filter, Acid Scream, Iron Transformer, Reso Grind, Phase Warp, Chebyshev, Class-B Crossover & Cyber Comb), Dark Blood-Red Reactor UI, ITU-R BS.1770 [MATCH], strict Sub-Bass Mono Anchor, and 52 studio presets.
+> 47-parameter 4-band multiband reactor pairing exact double-precision Linkwitz-Riley (LR4) crossovers and phase-aligned parallel Dry/Wet with 16 non-redundant anti-aliased distortion & resonant filter-drive engines, a brushed carbon & scarlet weathered chassis, a categorized 2-pane preset browser (9 categories x 8 presets with Engineer's Notes), ITU-R BS.1770 [MATCH], strict Sub-Bass Mono Anchor, and 72 studio presets.
 
-### 🎛️ Plugin Interface (`v1.1.0`)
+### 🎛️ Plugin Interface (`v1.2.0`)
 
 ![ChromaDrive Live Interface](../../assets/ChromaDrive_Screen.png)
 
-![ChromaDrive v1.1.0 Release Card](../../assets/ChromaDrive_v1.1.0_Release_Card.png)
+![ChromaDrive v1.2.0 Release Card](../../assets/ChromaDrive_v1.2.0_Release_Card.png)
 
 ---
 
@@ -25,6 +25,21 @@ Run warm Tape on lows, sinusoidal Wavefold or Diode grit on mids, and crispy Air
 ---
 
 ## 🗂️ Version & Patch History
+
+- **[`v1.2.0` (2026-12-02) — Scarlet & Crimson Ride Chassis Wear, 2-Pane Preset Browser, DSP Recon & 72 Presets](./v1.2.0_2026-12-02.md)**
+  - **Scarlet & Crimson Ride Weathered UI (`SCARLET RIDE`)**: Cooler brushed carbon-graphite cards and bezels accented in luminous scarlet, crimson, and ember with static-baked edge scuffs, corner heat patina, and recessed rack screws at zero 60 FPS overhead.
+  - **Categorized 2-Pane Preset Browser (`9 Categories x 8 Presets`) & 72 Studio Presets**: Floating preset drawer with left-pane category switching, right-pane 4-band short engine badges (`SLAM · GRND · ACID · CHEB`), live hover Engineer's Notes, and 20 new `Extreme FX`, `Winding Grind`, and `Scarlet Studio` patches (`52 -> 72`).
+  - **DSP Recon Upgrades**: Instant resonator state reset on live mode switches, 8 ms `BIAS` slewing to eliminate filter/comb zippering, and `DYN`-modulated `Sub Slam` glue vs. transient punch verified across all 16 topologies (`< -110 dBFS` silence floor).
+
+  **⌨️ Hotkeys & Gestures Quick Reference:**
+
+  | Key / Gesture | Action | Description |
+  |---|---|---|
+  | `Click Preset Box or Use Wheel` | **Open 2-Pane Categorized Preset Browser** | Browse `9 Categories x 8 Presets` with per-band topology badges and live hover Engineer's Notes (`Esc` closes). |
+  | `Drag X1 / X2 / X3 Handles` | **Move Crossover Frequencies** | Drag vertical crossover lines (`Lo/Mid`, `Mid/Hi`, `Hi/Air`) directly over the live log spectrum or click `B1..B4` to inspect the transfer curve. |
+  | `Click [ MATCH ] Pill` | **Toggle ITU-R BS.1770 Auto-Gain** | Locks perceived output loudness (`+/-12 dB` slew, `-55 dBFS` freeze) when driving hot saturation or switching presets. |
+  | `Click Knob -> Type Value + Enter` | **Exact Numeric Value Entry** | Type exact `Hz`, `dB`, or `%` directly on any dial or crossover handle (`Esc` cancels, `Spacebar` stays free for DAW transport). |
+
 
 - **[`v1.1.0` (2026-12-02) — Dark Blood-Red Reactor UI, 16 Distortion/Filter-Drive Engines & 52 Presets](./v1.1.0_2026-12-02.md)**
   - **Dark Blood-Red Reactor UI (`BLOOD REACTOR`)**: Redesigned blood-obsidian chassis, glowing crimson-to-ember transfer curve and stereo peak meters, and a grouped 16-engine band shaper selector with zero static GDI+ allocations.
@@ -60,7 +75,7 @@ Run warm Tape on lows, sinusoidal Wavefold or Diode grit on mids, and crispy Air
 
 ## 🛠️ Known Issues & Bug Reporting
 
-- None currently open in v1.1.0.
+- None currently open in v1.2.0.
 
 **Found a bug or weird preset behavior?**  
 Click the **`[ FEEDBACK ]`** button in the top-right header of the plugin! It automatically snapshots your patch, EQ curve, and screenshot, copies a diagnostic summary to your Clipboard (`Ctrl+V` ready for Discord), or opens a pre-filled [GitHub Bug Report](https://github.com/haidood/chroma-release/issues/new).

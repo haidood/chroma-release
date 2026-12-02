@@ -108,10 +108,10 @@
       "notes": "ChromaDarkHeart v1.2.1 (2026.11.28): Air-Tight Complementary Sub-Crossover & Dual-Band Sub-Slam Compression! Strips distorted wet low-end mud below 110 Hz before re-injecting a 20-65 Hz mono fundamental core + 65-260 Hz saturated growl slammed through fast 2.5ms/42ms FET-style compression and oversampled ADAA bus clipping, alongside the [ORGANIC] Living Organ Engine, 40 studio presets (Air-Tight Crush OD & Air-Tight Sub Slam), BS.1770 [MATCH], Click-to-Type, CrashVault, FeedbackShield, and safe SW_HIDE close."
     },
     "ChromaDrive": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "build": 20261202,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaDrive.dll",
-      "notes": "ChromaDrive v1.1.0 (2026.12.02): Dark Blood-Red Reactor UI + 16 Distortion & Resonant Filter-Drive Engines! Expands the 4-band phase-coherent LR4 architecture with 8 new non-redundant engines (Creamy Filter, Acid Scream, Iron Transformer, Reso Grind, Phase Warp, Chebyshev Harmonics, Class-B Crossover & Cyber Comb) alongside the 8 classic ADAA shapers, 52 studio presets (featuring 16 new 2027 club bass & electronic winding grinding bass presets), V2/V1 chunk compatibility, zero-leak silence floor (< -110 dBFS), ITU-R BS.1770 [MATCH], strict Sub-Bass Mono Anchor, Click-to-Type, CrashVault [RECOVER], HostShield, and safe SW_HIDE close."
+      "notes": "ChromaDrive v1.2.0 (2026.12.02): Scarlet & Crimson Ride Weathered Chassis + Categorized 2-Pane Preset Browser + DSP Recon! Replaces the dark blood palette with brushed carbon-graphite panels, anodized hardware wear & rack screws framed in vivid scarlet/crimson, introduces a floating 2-pane categorized preset drawer (9 categories x 8 presets with per-band badges & Engineer's Notes), expands presets 52 -> 72 (+20 new Winding Grind, Extreme FX & Scarlet Studio patches), adds mode-switch resonator clearing, smoothed Bias control & DYN-modulated Sub Slam punch/glue, verified < -110 dBFS silence floor, V2/V1 chunk recall, Click-to-Type, CrashVault [RECOVER], HostShield, and safe SW_HIDE close."
     }
   }
 }
