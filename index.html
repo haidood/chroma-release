@@ -8,6 +8,8 @@
 <meta name="keywords" content="Chroma Audio, VST3 plugins Windows, free VST stereo widener, free transient shaper VST3, multiband distortion VST, architectural reverb plugin, wavetable synth VST, mastering limiter VST, Polar.sh audio plugins">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://haidood.github.io/chroma-release/">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="docs/assets/chroma_icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Chroma Audio">
 <meta property="og:title" content="Chroma Audio Suite — 18 Native VST3/VST2 Plugins &amp; 2 Free Plugins">
@@ -285,20 +287,185 @@
     padding: 12px;
     margin: 12px 0;
   }
+  /* True-to-Size Interactive VST Showcase & Callout Pins */
+  .top-logo-link {
+    display: flex;
+    align-items: center;
+    padding: 3px 6px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+  .top-logo-link:hover {
+    transform: translateY(-1px);
+    filter: drop-shadow(0 0 8px rgba(110, 195, 228, 0.45));
+  }
+  .top-logo-img {
+    height: 30px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+  }
+  .gui-stage-wrap {
+    background: radial-gradient(circle at 50% 0%, #151c28 0%, #090b10 75%);
+    border: 1px solid var(--border-gunmetal);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 18px;
+  }
+  .gui-stage-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .gui-stage {
+    position: relative;
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    border-radius: 8px;
+    overflow: visible;
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.62);
+  }
+  .gui-stage img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    border: 1px solid #2b3545;
+    cursor: zoom-in;
+  }
+  .callout-pin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #162334, #0c131d);
+    border: 2px solid var(--ice-cyan);
+    color: #fff;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 6;
+    box-shadow: 0 0 0 4px rgba(110, 195, 228, 0.18), 0 4px 12px rgba(0,0,0,0.7);
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .callout-pin::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 0;
+    border: 6px solid transparent;
+  }
+  .callout-pin.dir-down::after { top: 100%; left: 50%; transform: translateX(-50%); border-top-color: var(--ice-cyan); }
+  .callout-pin.dir-up::after { bottom: 100%; left: 50%; transform: translateX(-50%); border-bottom-color: var(--ice-cyan); }
+  .callout-pin.dir-left::after { right: 100%; top: 50%; transform: translateY(-50%); border-right-color: var(--ice-cyan); }
+  .callout-pin.dir-right::after { left: 100%; top: 50%; transform: translateY(-50%); border-left-color: var(--ice-cyan); }
+  .callout-pin:hover, .callout-pin.active {
+    transform: translate(-50%, -50%) scale(1.18);
+    background: linear-gradient(180deg, #2fb0de, #176c8f);
+    border-color: #f6d379;
+    box-shadow: 0 0 0 6px rgba(246, 211, 121, 0.25), 0 6px 18px rgba(0,0,0,0.8);
+    z-index: 12;
+  }
+  .callout-pin.active.dir-down::after { border-top-color: #f6d379; }
+  .callout-pin.active.dir-up::after { border-bottom-color: #f6d379; }
+  .callout-pin.active.dir-left::after { border-right-color: #f6d379; }
+  .callout-pin.active.dir-right::after { border-left-color: #f6d379; }
+  .pin-tooltip {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 220px;
+    max-width: 280px;
+    background: #0d121a;
+    border: 1px solid #f6d379;
+    border-radius: 7px;
+    padding: 9px 12px;
+    text-align: left;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.82);
+    pointer-events: none;
+    white-space: normal;
+  }
+  .callout-pin:hover .pin-tooltip, .callout-pin.active .pin-tooltip {
+    display: block;
+  }
+  .pins-hidden .callout-pin { display: none !important; }
+  .callout-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .callout-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-gunmetal);
+    border-left: 3px solid var(--ice-cyan);
+    border-radius: 7px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .callout-card:hover, .callout-card.active {
+    background: #161d29;
+    border-color: #f6d379;
+    border-left-color: #f6d379;
+  }
+  .lightbox-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 7, 11, 0.92);
+    z-index: 9999;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow: auto;
+  }
+  .lightbox-overlay.open { display: flex; }
+  .lightbox-overlay img {
+    max-width: none;
+    width: auto;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid #3c4d66;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.85);
+  }
 </style>
 </head>
 <body>
+  <div class="lightbox-overlay" id="guiLightbox" onclick="closeLightbox()">
+    <div style="margin-bottom:12px;display:flex;align-items:center;gap:14px;">
+      <span id="lightboxTitle" style="font-size:14px;font-weight:700;color:var(--text-platinum);"></span>
+      <button class="hw-btn" style="border-color:var(--ice-cyan);color:var(--ice-cyan);" onclick="closeLightbox()">✕ Close 1:1 View (Esc)</button>
+    </div>
+    <img id="lightboxImg" src="" alt="True-to-size 1:1 GUI">
+  </div>
   <div class="top-ribbon">
     <div class="brand-group">
-      <div class="brand-title">CHROMA // AUDIO SUITE</div>
-      <div class="suite-badge">STORE, RELEASE HUB &amp; DSP GUIDE</div>
+      <div class="brand-title" style="cursor:pointer;" onclick="showSuiteOverview()">CHROMA // AUDIO SUITE</div>
+      <div class="suite-badge">STORE, LANDING PAGES &amp; DSP GUIDE</div>
     </div>
     <div class="ribbon-actions">
       <button class="hw-btn" style="background:linear-gradient(180deg,rgba(45,185,135,0.28),rgba(20,90,68,0.35));border-color:#2db987;color:#a8f7da;" onclick="showStorePortal()">🛒 STORE &amp; BUNDLES</button>
       <a class="hw-btn" style="border-color:#d8b35a;color:#f4d482;" href="https://polar.sh/chromaaudio/portal" target="_blank" rel="noopener">🔑 MANAGE LICENSES</a>
       <button class="hw-btn" style="border-color:var(--ice-cyan);color:var(--ice-cyan);" onclick="showHotkeysPortal()">⌨️ HOTKEYS</button>
       <button class="hw-btn" onclick="showFeedbackPortal()">[ FEEDBACK ]</button>
-      <a class="hw-btn hw-btn-update" href="https://github.com/haidood/chroma-release" target="_blank" rel="noopener">▲ GITHUB REPO</a>
+      <a class="hw-btn hw-btn-update" href="https://github.com/haidood/chroma-release" target="_blank" rel="noopener">▲ GITHUB</a>
+      <div class="top-logo-link" title="Chroma Audio — Home" onclick="showSuiteOverview()">
+        <img id="topRightLogo" class="top-logo-img" src="docs/assets/chroma_logo.png" alt="Chroma Audio Logo">
+      </div>
     </div>
   </div>
 
@@ -1568,6 +1735,50 @@ const DATA = [
         ]
       },
       {
+        "id": "chromacrush",
+        "name": "ChromaCrush",
+        "latest": "v1.0.0",
+        "screen_image": "assets/ChromaCrush_Screen.png",
+        "type": "Dual-Stage Spectral & Analog Bitcrusher + ADAA Waveshaper",
+        "summary": "Precision dual-stage bitcrusher, sample-rate reducer, and oversampled ADAA waveshaper delivering everything from warm 12-bit vintage sampler character to surgical digital destruction with phase-matched parallel blend.",
+        "glossary": [
+          {
+            "term": "Bit-Depth vs. Sample-Rate Reduction (SRR)",
+            "simple": "Bit reduction lowers vertical resolution for gritty quantization texture (classic 12-bit/8-bit crunch), while Sample-Rate Reduction lowers horizontal time resolution to create metallic aliasing chimes and sci-fi ringing."
+          },
+          {
+            "term": "Oversampled ADAA Waveshaping",
+            "simple": "Anti-Derivative Anti-Aliasing smooths harsh digital foldback harmonics during heavy distortion so basslines and leads stay thick and musical instead of brittle."
+          }
+        ],
+        "known_issues": [
+          "Verified 18/18 VST2 open tests and 47/47 official Steinberg VST 3.8.1 validator checks."
+        ],
+        "versions": [
+          {
+            "version": "v1.0.0",
+            "date": "2026-11-25",
+            "title": "Dual-Stage Spectral/Analog Bitcrusher, 30 Studio Presets & Steinberg VST 3.8.1",
+            "highlights": [
+              "**Dual-Stage Bit/SRR + ADAA Drive Core**: Sculpt vintage 12-bit sampler warmth, asymmetric crunch, or razor-sharp digital decimation with anti-aliasing filter shaping.",
+              "**30 Factory Presets & Astral Slate P3 UI**: Zero static GDI+ allocations, Click-to-Type numeric entry, CrashVault `[RECOVER]`, SEH HostShield, and `47/47` Steinberg VST 3.8.1 validation."
+            ],
+            "hotkeys": [
+              [
+                "Click Knob -> Type Number + Enter",
+                "Exact Numeric Value Entry",
+                "Enter exact bit-depth, Hz, dB, or % values directly on any control (`Esc` cancels, `Spacebar` stays free for DAW transport)."
+              ],
+              [
+                "Double-Click / Right-Click Knob",
+                "Reset to Default",
+                "Instantly resets any dial back to its calibrated default."
+              ]
+            ]
+          }
+        ]
+      },
+      {
         "id": "chromacomp",
         "name": "ChromaComp",
         "latest": "v3.0.0",
@@ -2571,7 +2782,7 @@ const STORE = {
       "free": false,
       "bundle": "FX",
       "checkout_url": "https://buy.polar.sh/polar_cl_AUO1jFDDEx1NlwS45zzYYWHifEAUyYwUxODu74dJYoM",
-      "screen_image": "assets/ChromaAudio_Suite_Hero.png"
+      "screen_image": "assets/ChromaCrush_Screen.png"
     },
     {
       "sku": "CHRM-FREE-WIDENER",
@@ -2639,6 +2850,243 @@ const STORE = {
 };
 let activePluginId = "suite_overview";
 let activeSubView = "overview"; // "overview" or version string e.g. "v2.8.5"
+
+function assetPrefix() {
+  return (window.location.pathname.includes("/docs/")) ? "" : "docs/";
+}
+
+(function syncTopLogoPath() {
+  const el = document.getElementById("topRightLogo");
+  if (el) el.src = assetPrefix() + "assets/chroma_logo.png";
+})();
+
+const PLUGIN_CALLOUTS = {
+  chromacore: [
+    { x: 50, y: 6,  dir: "down", title: "Preset Browser, Scale & CrashVault", what: "Browse 96 concert-pitch A=440 Hz patches, toggle 80%/100% scale, or 1-click recover from CrashVault." },
+    { x: 24, y: 28, dir: "down", title: "Triple Wavetable & Vector Oscillators", what: "Blend 3 dual-quantized wavetable oscillators with stereo unison, FM, and hardware-precision thermal drift." },
+    { x: 52, y: 42, dir: "down", title: "Dual-Lane Vector Scope & HARM SEQ", what: "Monitor live stereo harmonics or paint Circle-of-5ths progressions and 16-bar MSEG performer curves." },
+    { x: 78, y: 32, dir: "left", title: "4-Pole Non-Linear Ladder & Dual Filters", what: "Sculpt creamy resonant sweeps with staggered Butterworth-to-Ladder pole damping and zero low-mid honk." },
+    { x: 50, y: 82, dir: "up",   title: "Macros, FX Rack & Live Keyboard", what: "Automate 8 assignable macros, right-click top FX tabs (Distort/EQ/Delay/Reverb) for instant bypass, and audition live." }
+  ],
+  chromamaster: [
+    { x: 48, y: 7,  dir: "down", title: "72-Preset Categorized Browser & Header", what: "Switch instantly between Streaming -14, Loud Commercial -8, and Club & Festival masters with CrashVault backup." },
+    { x: 44, y: 34, dir: "down", title: "Direct2D GPU Spectrum & 3D Waterfall", what: "Inspect real-time stereo spectrum, 5 moveable 64-bit EQ nodes, and phase-safe stereo width at 60 FPS." },
+    { x: 22, y: 72, dir: "up",   title: "ADSR Punch & Multiband Saturation", what: "Add analog console glue, sub-bass focus, and transient snap before hitting the final limiter." },
+    { x: 64, y: 72, dir: "up",   title: "Mono-Safe Space & 5-Band EQ Controls", what: "Widen upper harmonics while locking low frequencies mono for clean club PA and phone translation." },
+    { x: 88, y: 54, dir: "left", title: "4x True-Peak ISP Limiter & LUFS Meters", what: "Push competitive commercial loudness with -24.9 dB intermodulation reduction and click-to-type 0.1 dB ceiling control." }
+  ],
+  chromavoice: [
+    { x: 45, y: 7,  dir: "down", title: "LIVE: 5ms Mode & Preset Selector", what: "Toggle 1-click 5ms live tracking with dynamic VST2/VST3 latency compensation and adaptive room-noise gating." },
+    { x: 28, y: 44, dir: "right",title: "Circle-of-5ths Key & Note Exclusion", what: "Left-click wedges to lock scale/key; right-click passing notes to exclude them cleanly during live takes." },
+    { x: 60, y: 38, dir: "down", title: "3D Spatial Harmony & Doubler Orbs", what: "Drag 3D orbs to pan L/R doublers and +5/+9 polyphonic harmony layers, or drive chords live via MIDI." },
+    { x: 26, y: 76, dir: "up",   title: "Hard-Tune Lock & Smart ±48 st PSOLA", what: "Dial from transparent studio correction to zero-lag hard-lock pitch with natural vocal formant shifting." },
+    { x: 78, y: 76, dir: "up",   title: "Vocal Chain Dynamics & Output Trim", what: "Shape presence, breath control, and final vocal level with exact Click-to-Type 0.1 st / 0.1 dB entry." }
+  ],
+  chromaverb: [
+    { x: 48, y: 7,  dir: "down", title: "56 Presets & 16 Architectural Spaces", what: "Jump between Concert Halls, Scoring Stage, Gothic Basilica, Crystal Cathedral, Deep Nebula, and Abyssal Void." },
+    { x: 50, y: 38, dir: "down", title: "Edge-to-Edge GPU Decay & Spatial EQ", what: "Visualize live reverb tail motion and carve pre-tank LO-CUT / HI-CUT tone directly on the spectrum." },
+    { x: 20, y: 78, dir: "up",   title: "BPM-Synced Pre-Delay & Warm PRE-ECHO", what: "Lock pre-delay from 1/32 to 1/4 note to keep lead vocals and plucks crisp ahead of massive tails." },
+    { x: 52, y: 78, dir: "up",   title: "ER Level, Diffusion & Modulation Rate", what: "Blend early reflections, lush tank density, and pitch-free tail chorus inside the 2x8 Advanced Cockpit." },
+    { x: 84, y: 78, dir: "up",   title: "Dry/Wet Mix & Output Stage", what: "Dial exact parallel space with Click-to-Type numeric entry and full V1/V2 session recall." }
+  ],
+  chromadrive: [
+    { x: 46, y: 7,  dir: "down", title: "2-Pane Categorized Browser (72 Presets)", what: "Explore 9x8 categorized presets with 4-band intensity badges and Engineer's Notes on the weathered scarlet chassis." },
+    { x: 50, y: 32, dir: "down", title: "4-Band LR4 Crossover & Live Transfer", what: "Drag 0.0000 dB zero-ripple crossover handles to split Sub, Low-Mid, High-Mid, and Air independently." },
+    { x: 26, y: 66, dir: "up",   title: "16 Non-Redundant Distortion Engines", what: "Assign Tube, Diode, Wavefold, Rectifier, Tape, Fuzz, or Grind engines per band with 8ms BIAS & DYN modulation." },
+    { x: 62, y: 66, dir: "up",   title: "Sub-Bass Mono Lock & Dynamic Sub Slam", what: "Keep sub energy laser-tight in mono while saturating upper bass harmonics for 2027 club translation." },
+    { x: 88, y: 66, dir: "left", title: "BS.1770 [MATCH], Dry Alignment & Clip", what: "Audition hot distortion at equal loudness with phase-matched parallel dry/wet and -0.3 dBFS bus ceiling." }
+  ],
+  chromadarkheart: [
+    { x: 46, y: 7,  dir: "down", title: "40 Presets & [ORGANIC] Bio-Analog Toggle", what: "Switch between surgical bit/fold overdrive and the Living Organ Windkessel arterial modeling engine." },
+    { x: 50, y: 40, dir: "down", title: "Living Heart Core & [SLAM DIVE] Trigger", what: "Click the central heart (or trigger via MIDI/Auto-Env) for synchronized pitch & sample-rate plunges." },
+    { x: 20, y: 72, dir: "up",   title: "Drive, Crush & VESSEL/THORAX/BRUIT", what: "Shape thoracic cavity resonance, dermal HF absorption, vagal HRV drift, and sympathetic adrenaline grit." },
+    { x: 52, y: 76, dir: "up",   title: "Dual-Band Sub-Slam & <110 Hz Mud Strip", what: "Combine 20–65 Hz mono sub core + 65–260 Hz growl through a 2.5/42 ms FET comp and oversampled ADAA clip." },
+    { x: 84, y: 72, dir: "up",   title: "BS.1770 [MATCH] & Phase-Aligned Mix", what: "Auto-match loudness (±12 dB) with fractional dry-tap delay alignment for zero comb-filtering." }
+  ],
+  chromacrush: [
+    { x: 46, y: 8,  dir: "down", title: "30 Studio Presets & Safety Ribbon", what: "Load vintage 12-bit sampler warmth or extreme digital destruction presets with CrashVault & HostShield." },
+    { x: 50, y: 36, dir: "down", title: "Live Transfer & Bit/Aliasing Visualizer", what: "See exact quantization steps, sample-rate decimation, and waveshaping foldback in real time." },
+    { x: 24, y: 74, dir: "up",   title: "Bit Depth & Sample-Rate Reduction", what: "Dial smooth 24-bit down to 2-bit grit and sweep sample-rate down for metallic chime harmonics." },
+    { x: 56, y: 74, dir: "up",   title: "Oversampled ADAA Waveshaper & Tone", what: "Stack analog saturation after digital crush with anti-aliasing filter control to tame harsh highs." },
+    { x: 84, y: 74, dir: "up",   title: "Phase-Matched Dry/Wet & Output Trim", what: "Blend crushed texture cleanly in parallel with exact Click-to-Type numeric knob entry." }
+  ],
+  chromapulse: [
+    { x: 46, y: 7,  dir: "down", title: "2-Tier Header, Kits & Hotkey Sheet (F1)", what: "Load drum kits, press F1 for shortcuts, or press Tab to play all 16 pads right from your QWERTY keyboard." },
+    { x: 26, y: 44, dir: "right",title: "16-Pad Velocity Drum Matrix & Slicer", what: "Drop any WAV loop to auto-slice across 16 choke-grouped pads with [NEXT SEC >] instant section browsing." },
+    { x: 64, y: 36, dir: "down", title: "P3 Acoustic EQ & Waveform Chop Editor", what: "Sculpt individual pads with 64-bit parametric EQ and 2x ADAA punch saturation." },
+    { x: 50, y: 76, dir: "up",   title: "Step Sequencer, Ratchets & Multi-Out", what: "Paint rolls/ratchets (2–8 + Click) and route Kick directly to dedicated Out 3/4 for instant DAW sidechain." },
+    { x: 88, y: 26, dir: "left", title: "Docked Master Punch & Level Card", what: "Glue the full kit with master bus compression and peak metering inside one unified cockpit." }
+  ],
+  chromax: [
+    { x: 46, y: 7,  dir: "down", title: "32 Sound-Design Presets & Header", what: "Audition tearout bass, formant vowel leads, and acid patches with CrashVault recovery." },
+    { x: 24, y: 34, dir: "right",title: "Morphing Wavefold & Formant Oscillators", what: "Sweep custom spectral tables like Formant Vowel Talk, French Formant Duck, and Apex Fold." },
+    { x: 56, y: 34, dir: "down", title: "24 dB Analog Ladder & Diode Acid Filters", what: "Drive aggressive resonant peaks with zero-click real-time routing and unison stacking." },
+    { x: 48, y: 66, dir: "up",   title: "16-Step Performer Modulation Lane", what: "Draw rhythmic filter/wavetable automation synced tightly to your DAW BPM." },
+    { x: 50, y: 86, dir: "up",   title: "Collapsible 8+8 Macro Bank", what: "Expand 16 assignable performance macros for instant one-knob bass drops and builds." }
+  ],
+  chromadeep: [
+    { x: 46, y: 8,  dir: "down", title: "24 Cinematic & Bass Presets", what: "Load deep sub basses, obsidian horn brass, and evolving pads with 100% lock-free audio DSP." },
+    { x: 50, y: 36, dir: "down", title: "3-Spline Oscillator Morph Engine", what: "Blend three custom spline curves continuously for rich analog warmth and organic motion." },
+    { x: 22, y: 64, dir: "up",   title: "Filter, Envelope & Drift Controls", what: "Shape punchy bass plucks or slow cinematic swells with Click-to-Type precision." },
+    { x: 54, y: 68, dir: "up",   title: "Collapsible 4+4 Performance Macros", what: "Map multiple modulation destinations to clean macro dials docked right above the keyboard." },
+    { x: 50, y: 88, dir: "up",   title: "Interactive Live Audition Keyboard", what: "Preview bass and chord voicings directly inside the plugin window." }
+  ],
+  chromacomp: [
+    { x: 46, y: 8,  dir: "down", title: "30 Mixing Presets & Analog Harm Modes", what: "Switch between clean VCA, HARM 2 TUBE, HARM 3 TAPE, and high-impact SMASH ratios." },
+    { x: 50, y: 34, dir: "down", title: "Real-Time Gain Reduction & 24-Band EQ", what: "Track compression depth alongside 64-bit PrecisionBiquad tone shaping with zero shelf instability." },
+    { x: 24, y: 74, dir: "up",   title: "Threshold, Ratio, Attack & Release", what: "Grab fast drum transients or apply smooth opto-style vocal leveling." },
+    { x: 60, y: 74, dir: "up",   title: "External Sidechain & Detector Filter", what: "Route external kick tracks (Inputs 3/4) and high-pass the detector so low sub never pumps the bus." },
+    { x: 86, y: 74, dir: "up",   title: "Parallel Mix & Makeup Gain", what: "Blend crushed New-York parallel drums cleanly with exact numeric entry." }
+  ],
+  chromadelay: [
+    { x: 46, y: 8,  dir: "down", title: "24 Echo Presets & Tape/BBD Modes", what: "Switch between warm 15 IPS tape, analog BBD, and pristine digital stereo delay lines." },
+    { x: 50, y: 36, dir: "down", title: "7-Zone P3 Acoustic Feedback EQ", what: "Carve lows and highs inside the feedback loop so echoes sit effortlessly behind vocals and synths." },
+    { x: 24, y: 74, dir: "up",   title: "BPM Sync, Manual ms & Ping-Pong", what: "Lock dotted-eighth stereo bounces or free-running slapbacks with zero zipper noise." },
+    { x: 58, y: 74, dir: "up",   title: "Live Envelope Ducker & Stereo Meter Well", what: "Automatically tuck delay tails out of the way while the lead is playing, then swell into the gaps." },
+    { x: 84, y: 74, dir: "up",   title: "Dry/Wet Mix & Output Stage", what: "Set exact parallel blend with Click-to-Type numeric control." }
+  ],
+  chromafhaser: [
+    { x: 46, y: 8,  dir: "down", title: "56 Presets & 4/6/8-Stage Matrix Modes", what: "Sweep vintage analog phasers, optical vowel dual-phase, comb matrices, and BBD flangers." },
+    { x: 34, y: 40, dir: "right",title: "Phase & Mod Orbit Radar", what: "Watch stereo L/R phase rotation and LFO orbit depth live beside the Hero Dry/Wet dial." },
+    { x: 72, y: 40, dir: "left", title: "64-Bit 24-Band Spectral EQ", what: "Target exact frequency pockets with zero EQ LFO clipping." },
+    { x: 32, y: 76, dir: "up",   title: "Rate, Depth, Feedback & Stereo Spread", what: "Sculpt subtle stereo movement or dramatic jet-engine resonant sweeps." },
+    { x: 84, y: 76, dir: "up",   title: "Docked IN/OUT Trims & Hero Dry/Wet", what: "Balance gain staging effortlessly with zero static GDI+ overhead." }
+  ],
+  chromaslice: [
+    { x: 46, y: 8,  dir: "down", title: "24 Presets & Inertial [THROW] Trigger", what: "Load rhythmic trance gates and slam the inertial [THROW] button for instant build-up fills." },
+    { x: 50, y: 40, dir: "down", title: "16-Step Click-Free Performer Grid", what: "Draw gated grooves with 2.5% raised-cosine micro-ramps and a 1.5ms anti-aliasing slew floor." },
+    { x: 22, y: 76, dir: "up",   title: "Hero Rate & Swing Controls", what: "Sync tightly to DAW tempo from 1/4 pulses to 1/32 stutter patterns." },
+    { x: 58, y: 76, dir: "up",   title: "2x5 Shaping & Filter Controls", what: "Sculpt attack/release smoothness, stereo offset, and resonant gate filtering." },
+    { x: 88, y: 42, dir: "left", title: "0..-36 dB Gain-Reduction LED Scale", what: "Monitor exact rhythmic attenuation depth at a glance." }
+  ],
+  chromascramble: [
+    { x: 46, y: 8,  dir: "down", title: "12 Glitch Presets & 10-Module Tab Strip", what: "Jump across 10 dedicated FX modules (Pitch, Gate, Reverse, Tape Stop, Filter, Bitcrush, Repeat & more)." },
+    { x: 50, y: 42, dir: "down", title: "Beat-Aligned Live Waveform MSEG Backdrop", what: "Draw synced glitch probability and modulation envelopes directly over your incoming audio waveform." },
+    { x: 24, y: 76, dir: "up",   title: "4x SSAA Module Dials & Anti-Aliased Slew", what: "Automate smooth 2.0ms anti-aliased transitions with zero harsh clicks." },
+    { x: 58, y: 76, dir: "up",   title: "Trigger Timing & Sync Controls", what: "Lock stutters and tape stops to bars, beats, or triplets." },
+    { x: 84, y: 76, dir: "up",   title: "Master Wet/Dry & Full-Curve CrashVault", what: "Blend subtle ear-candy glitches in parallel with automatic curve recovery." }
+  ],
+  chromadesigner: [
+    { x: 46, y: 8,  dir: "down", title: "24-Preset Browser & Safety Header", what: "Load drum punch, vocal de-room, or synth tail presets with instant undo & CrashVault." },
+    { x: 50, y: 36, dir: "down", title: "Live D.E.T. Envelope Curve & Dual CV", what: "Watch independent Attack and Sustain control-voltage meters react in real time." },
+    { x: 28, y: 72, dir: "up",   title: "Attack & Sustain Contour Dials", what: "Add snappy stick attack to drums or tighten muddy room sustain without a compressor." },
+    { x: 64, y: 72, dir: "up",   title: "Sidechain & Frequency Focus Controls", what: "Target specific transient bands or key from an external track (Inputs 3/4)." },
+    { x: 84, y: 72, dir: "up",   title: "Sanitized +0.0 dB Output & Mix", what: "Level-match dry vs sculpted audio with exact numeric Click-to-Type input." }
+  ],
+  chromawidener: [
+    { x: 46, y: 8,  dir: "down", title: "FREE Plugin — 16 Stereo Presets", what: "100% free forever via Polar.sh: widen synths, vocals, and mix buses with zero phase collapse." },
+    { x: 50, y: 36, dir: "down", title: "Multiband Width & -1..+1 Phase Meter", what: "Expand stereo image per frequency band while verifying mono safety on the live correlation meter." },
+    { x: 22, y: 74, dir: "up",   title: "Exposed Sub-Bass Mono Maker (20–300 Hz)", what: "Fold everything below your chosen frequency cleanly to dead-center mono for club systems." },
+    { x: 56, y: 74, dir: "up",   title: "Per-Band Solo / Mute Audition", what: "Isolate lows, mids, or highs to dial width surgically without guesswork." },
+    { x: 84, y: 74, dir: "up",   title: "Master Dry/Wet & 250ms Swap Guard", what: "Blend stereo expansion smoothly with zero clicks across sample-rate changes." }
+  ],
+  chromatransientshaper: [
+    { x: 46, y: 8,  dir: "down", title: "FREE Plugin — 16 Mixing Presets", what: "100% free forever via Polar.sh: sculpt drum punch, bass snap, and acoustic room decay." },
+    { x: 50, y: 34, dir: "down", title: "Real-Time Dual-Trace Scope", what: "Compare incoming transient peaks against the shaped envelope live at 60 FPS." },
+    { x: 26, y: 70, dir: "up",   title: "Eclipse Monolith Attack Dial", what: "Boost crisp kick/snare crack or soften overly sharp guitar picks in one turn." },
+    { x: 56, y: 70, dir: "up",   title: "Hero Sustain & 2x2 Tone Controls", what: "Extend drum bloom or gate out boxy room tails cleanly." },
+    { x: 84, y: 70, dir: "up",   title: "Surge/Gain Delta Well & Output Trim", what: "Monitor exact dynamic delta in real time with Click-to-Type numeric precision." }
+  ]
+};
+
+let showGuidePins = true;
+let activePinIndex = 0;
+
+function toggleGuidePins() {
+  showGuidePins = !showGuidePins;
+  const st = document.getElementById("guiStage");
+  const btn = document.getElementById("pinToggleBtn");
+  if (st) st.classList.toggle("pins-hidden", !showGuidePins);
+  if (btn) btn.textContent = showGuidePins ? "👁️ Hide Knob Guide" : "👁️ Show Knob Guide";
+}
+
+function highlightCallout(idx) {
+  activePinIndex = idx;
+  document.querySelectorAll(".callout-pin").forEach((el, i) => el.classList.toggle("active", i === idx));
+  document.querySelectorAll(".callout-card").forEach((el, i) => el.classList.toggle("active", i === idx));
+}
+
+function openLightbox(src, title) {
+  const lb = document.getElementById("guiLightbox");
+  const img = document.getElementById("lightboxImg");
+  const ttl = document.getElementById("lightboxTitle");
+  if (img) img.src = src;
+  if (ttl) ttl.textContent = title + " — True 1:1 Native Resolution";
+  if (lb) lb.classList.add("open");
+}
+
+function closeLightbox() {
+  const lb = document.getElementById("guiLightbox");
+  if (lb) lb.classList.remove("open");
+}
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeLightbox();
+});
+
+function copyPluginLink(pid) {
+  const url = "https://haidood.github.io/chroma-release/#" + pid;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url);
+  }
+  const btn = document.getElementById("copyLinkBtn");
+  if (btn) {
+    const prev = btn.textContent;
+    btn.textContent = "✓ Copied Link!";
+    setTimeout(() => { btn.textContent = prev; }, 1800);
+  }
+}
+
+function renderInteractiveShowcase(p) {
+  if (!p.screen_image) return "";
+  const scrPath = assetPrefix() + p.screen_image;
+  const pins = PLUGIN_CALLOUTS[p.id] || [];
+  activePinIndex = 0;
+
+  const pinHtml = pins.map((pt, i) => `
+    <div class="callout-pin dir-${pt.dir} ${i === 0 ? 'active' : ''}"
+         style="left:${pt.x}%;top:${pt.y}%;"
+         onmouseenter="highlightCallout(${i})"
+         onclick="event.stopPropagation(); highlightCallout(${i})">
+      ${i + 1}
+      <div class="pin-tooltip">
+        <div style="font-size:12px;font-weight:700;color:#f6d379;margin-bottom:3px;">${i + 1}. ${pt.title}</div>
+        <div style="font-size:11.5px;color:var(--text-titanium);line-height:1.4;">${pt.what}</div>
+      </div>
+    </div>
+  `).join('');
+
+  const cardHtml = pins.map((pt, i) => `
+    <div class="callout-card ${i === 0 ? 'active' : ''}"
+         onmouseenter="highlightCallout(${i})"
+         onclick="highlightCallout(${i})">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;">
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#132030;border:1px solid var(--ice-cyan);color:#fff;font-family:Consolas,monospace;font-size:11px;font-weight:700;">${i + 1}</span>
+        <span style="font-size:13.5px;font-weight:700;color:var(--text-platinum);">${pt.title}</span>
+      </div>
+      <div style="font-size:12.5px;color:var(--text-titanium);line-height:1.45;">${pt.what}</div>
+    </div>
+  `).join('');
+
+  return `
+    <div class="gui-stage-wrap">
+      <div class="gui-stage-toolbar">
+        <div style="font-size:13px;font-weight:700;color:var(--text-platinum);">
+          🎛️ Interactive True-to-Size Interface Guide <span style="color:var(--text-steel);font-weight:400;">— hover or click numbered pins to explore controls</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          ${pins.length ? `<button id="pinToggleBtn" class="hw-btn" style="padding:5px 11px;font-size:11.5px;border-color:var(--ice-cyan);color:var(--ice-cyan);" onclick="toggleGuidePins()">${showGuidePins ? "👁️ Hide Knob Guide" : "👁️ Show Knob Guide"}</button>` : ''}
+          <button class="hw-btn" style="padding:5px 11px;font-size:11.5px;" onclick="openLightbox('${scrPath}', '${p.name} (${p.latest})')">🔍 View 1:1 Native Size</button>
+        </div>
+      </div>
+      <div id="guiStage" class="gui-stage ${showGuidePins ? '' : 'pins-hidden'}">
+        <img src="${scrPath}" alt="${p.name} True-to-Size Interface" onclick="openLightbox('${scrPath}', '${p.name} (${p.latest})')">
+        ${pinHtml}
+      </div>
+    </div>
+    ${pins.length ? `<div class="section-hdr">🎯 What You Can Do With ${p.name}</div><div class="callout-grid">${cardHtml}</div>` : ''}
+  `;
+}
 
 function formatPrice(cents) {
   if (!cents || cents <= 0) return "FREE ($0)";
@@ -2718,10 +3166,14 @@ function findPlugin(pid) {
 function selectPlugin(pid, subView) {
   activePluginId = pid;
   activeSubView = subView;
+  if (window.location.hash !== "#" + pid) {
+    history.replaceState(null, "", "#" + pid);
+  }
   renderSidebar();
   const found = findPlugin(pid);
   if (!found) return;
   const p = found.plugin;
+  document.title = p.name + " " + p.latest + " — Chroma Audio Suite";
   const c = document.getElementById("content");
 
   const sp = findStorePlugin(p.id, p.name);
@@ -2738,7 +3190,8 @@ function selectPlugin(pid, subView) {
         <a class="hw-btn" style="${btnStyle}padding:8px 18px;font-size:13px;" href="${sp.checkout_url}" target="_blank" rel="noopener">${btnLabel}</a>
         <button class="hw-btn" style="border-color:#d8b35a;color:#f4d482;padding:8px 14px;" onclick="showStorePortal()">Save up to 61% with Bundles →</button>
         <a class="hw-btn" style="padding:8px 12px;" href="${STORE.portal_url}" target="_blank" rel="noopener">🔑 Manage License</a>
-        <span style="font-size:11.5px;color:var(--text-steel);margin-left:auto;">VST3 + VST2 (64-bit Win) • 3 Workstations • Activates Online Once, Runs Offline Forever</span>
+        <button id="copyLinkBtn" class="hw-btn" style="padding:8px 12px;" onclick="copyPluginLink('${p.id}')">🔗 Copy Page Link</button>
+        <span style="font-size:11.5px;color:var(--text-steel);margin-left:auto;">VST3 + VST2 (64-bit Win) • 3 Workstations • Offline Forever</span>
       </div>
     `;
   }
@@ -2756,11 +3209,7 @@ function selectPlugin(pid, subView) {
   `;
 
   if (subView === "overview") {
-    if (p.screen_image) {
-      const scrPath = (window.location.pathname.includes("/docs/")) ? p.screen_image : ("docs/" + p.screen_image);
-      html += `<div class="section-hdr">🎛️ Plugin Interface (${p.latest})</div>`;
-      html += `<img class="release-card-img" src="${scrPath}" alt="${p.name} Live Interface">`;
-    }
+    html += renderInteractiveShowcase(p);
     const pluginDemos = AUDIO_DEMOS.filter(d => d.pluginId === p.id);
     if (pluginDemos.length > 0) {
       html += renderAudioDemoDeck(pluginDemos, `🎧 Listen Live — 100% Real ${p.name} Audio Demos`);
@@ -3201,7 +3650,33 @@ function showSuiteOverview() {
   c.scrollTop = 0;
 }
 
-showSuiteOverview();
+function routeFromHash() {
+  const h = (window.location.hash || "").replace(/^#/, "").toLowerCase().trim();
+  if (!h || h === "overview" || h === "suite_overview") {
+    showSuiteOverview();
+    return;
+  }
+  if (h === "store" || h === "shop" || h === "pricing" || h === "bundles") {
+    showStorePortal();
+    return;
+  }
+  if (h === "hotkeys" || h === "shortcuts") {
+    showHotkeysPortal();
+    return;
+  }
+  if (h === "feedback") {
+    showFeedbackPortal();
+    return;
+  }
+  if (findPlugin(h)) {
+    selectPlugin(h, "overview");
+    return;
+  }
+  showSuiteOverview();
+}
+
+window.addEventListener("hashchange", routeFromHash);
+routeFromHash();
 </script>
 </body>
 </html>
