@@ -3425,17 +3425,17 @@ const AUDIO_DEMOS = [
   },
   {
     pluginId: "chromadrive",
-    badge: "CHROMADRIVE v1.2.0 // DRY vs. WET",
-    title: "Dry Bass -> 4-Band Neuro Fold Distortion",
-    preset: "0:00–0:04.0 Dry Reese Bass -> 0:04.0+ Preset #11: Neuro Fold Bass (16-Engine LR4 Multiband + BS.1770 Match)",
+    badge: "CHROMADRIVE v1.2.1 // DRY -> CYBER COMB -> ACID",
+    title: "Clean Bass -> Cyber Comb Growl & Acid Scream",
+    preset: "0:00–0:03.7 Dry ChromaCore Bass -> 0:03.7+ Preset #41 Cyber Comb Growl -> 0:07.5+ Preset #42 Acid Filter Scream (BS.1770 MATCH ON)",
     file: "assets/audio/ChromaDrive_Bass_Dry_vs_Wet.mp3",
     accent: "#e24756"
   },
   {
     pluginId: "chromadarkheart",
-    badge: "CHROMADARKHEART v1.2.1 // DRY vs. WET",
-    title: "Dry Bass -> Bio-Analog Organic Sub Slam",
-    preset: "0:00–0:04.0 Dry Reese Bass -> 0:04.0+ Preset #40: Air-Tight Sub Slam (Windkessel Arterial Flow + Dual Sub-Slam)",
+    badge: "CHROMADARKHEART v1.2.2 // DRY -> SUB SLAM + DIVE",
+    title: "Clean Bass -> Organic Sub Slam + Live [SLAM DIVE]",
+    preset: "0:00–0:03.7 Dry ChromaCore Bass -> 0:03.7+ Preset #40 Air-Tight Sub Slam (Organic Windkessel) -> 0:07.5 Real [SLAM DIVE] Drop",
     file: "assets/audio/ChromaDarkHeart_SubSlam_Dry_vs_Wet.mp3",
     accent: "#c94a8d"
   },
@@ -3460,7 +3460,7 @@ function renderAudioDemoDeck(demos, heading) {
       <div style="font-size:15px;font-weight:700;color:var(--text-platinum);">${d.title}</div>
       <div style="font-size:12px;color:var(--text-titanium);line-height:1.4;">${d.preset}</div>
       <audio controls preload="metadata" style="width:100%;height:36px;margin-top:4px;filter:invert(0.92) hue-rotate(180deg) contrast(0.95);border-radius:6px;">
-        <source src="${prefix + d.file}?v=3" type="audio/mpeg">
+        <source src="${prefix + d.file}?v=4" type="audio/mpeg">
       </audio>
     </div>
   `).join('');
