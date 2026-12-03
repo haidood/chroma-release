@@ -1,7 +1,7 @@
 # ChromaVerb (`v3.4.0`)
 
 > **Architectural Multi-Room FDN Reverb, Grand Halls, Cathedrals & Shimmer**  
-> Lush, zero-metallic algorithmic studio reverb featuring 16 SpaceModels across 7 architectural reflection geometries (from Wood Room & Tiled Booth to Symphony Hall, Scoring Stage, Gothic Basilica, Crystal Cathedral, Deep Nebula & Black Hole Void), a 16-line unitary FDN with Jot damping, tempo-synced Pre-Delay & Pre-Reverb Echo, Abbey Road Pre-Tank Lo/Hi-Cut filters, a 2x8 [ADVANCED] GPU studio cockpit, and 56 factory presets.
+> Lush, zero-metallic algorithmic studio reverb featuring 16 SpaceModels across 7 architectural reflection geometries (from Wood Room & Tiled Booth to Symphony Hall, Scoring Stage, Gothic Basilica, Crystal Cathedral, Deep Nebula & Abyssal Void), a 16-line unitary FDN with Jot damping, tempo-synced Pre-Delay & Pre-Reverb Echo, Pre-Tank Tone Lo/Hi-Cut filters, a 2x8 [ADVANCED] GPU studio cockpit, and 56 factory presets.
 
 ### 🎛️ Plugin Interface (`v3.4.0`)
 
@@ -14,7 +14,7 @@
 ## 📚 Tech-to-Music Translator (How It Actually Works in Plain English)
 
 ### 🔹 Architectural Room Reflections & Tempo-Synced Pre-Reverb (v3.3.0)
-A vocal booth, steel EMT plate, wood room, concert hall, and stone cathedral all scatter their first echoes on completely different time grids. ChromaVerb maps each space model to its true 16-tap reflection schedule while letting you lock Pre-Delay to project BPM (1/32 through 1/4, including dotted), feed back rhythmic Pre-Reverb Echo, or shape input mud & sibilance with Abbey Road Pre-Tank Lo-Cut / Hi-Cut filters inside the [ADVANCED] drawer.
+A vocal booth, steel plate, wood room, concert hall, and stone cathedral all scatter their first echoes on completely different time grids. ChromaVerb maps each space model to its true 16-tap reflection schedule while letting you lock Pre-Delay to project BPM (1/32 through 1/4, including dotted), feed back rhythmic Pre-Reverb Echo, or shape input mud & sibilance with Pre-Tank Tone Lo-Cut / Hi-Cut filters inside the [ADVANCED] drawer.
 
 ### 🔹 16-Line Fast Walsh-Hadamard Unitary Matrix (FDN) & Velvet Diffusion
 In a real concert hall, sound bounces off thousands of surfaces cleanly. A 16-line Hadamard FDN cross-mixes echoes across 16 mutually prime delay lines with cascaded Jot damping and modulated velvet diffusers—creating an endlessly dense, silky tail without metallic ringing.
@@ -27,30 +27,30 @@ Shimmer reverb pitches your reverb tail up by +12 semitones (one octave) by slic
 ## 🗂️ Version & Patch History
 
 - **[`v3.4.0` (2026-12-02) — Grand Halls, Cathedrals & Deep-Space Expansion (16 Spaces, 7 ER Geometries & 56 Presets)](./v3.4.0_2026-12-02.md)**
-  - **6 New Monumental SpaceModels (`10 -> 16`) & `7` ER Geometries**: Added `Symphony Hall`, `Scoring Stage`, `Gothic Basilica`, `Crystal Cathedral`, `Deep Nebula`, and `Black Hole Void` with longer 11–162 ms architectural reflection schedules, crystal harmonic halos, and up to `2.15x` room scale.
-  - **16 Vast Hall, Cathedral & Cosmic Presets (`41..56`, Total `56`)**: Ready-to-drop presets including `41 Grand Symphony Hall`, `42 Vienna Golden Hall`, `43 Epic Film Score`, `45 Gothic Stone Nave`, `47 Pipe Organ Basilica`, `48 Crystal Glass Dome`, `51 Deep Nebula Drift`, and `54 Black Hole Horizon`.
+  - **6 New Monumental SpaceModels (`10 -> 16`) & `7` ER Geometries**: Added `Symphony Hall`, `Scoring Stage`, `Gothic Basilica`, `Crystal Cathedral`, `Deep Nebula`, and `Abyssal Void` with longer 11–162 ms architectural reflection schedules, crystal harmonic halos, and up to `2.15x` room scale.
+  - **16 Vast Hall, Cathedral & Cosmic Presets (`41..56`, Total `56`)**: Ready-to-drop presets including `41 Grand Symphony Hall`, `42 Golden Concert Hall`, `43 Epic Film Score`, `45 Gothic Stone Nave`, `47 Pipe Organ Basilica`, `48 Crystal Glass Dome`, `51 Deep Nebula Drift`, and `54 Event Horizon Void`.
   - **2×8 `[ ADVANCED ]` Room Cockpit & `CHROMAVERB_V2` Chunks**: Expanded the Direct2D `[ADVANCED]` drawer into a crisp 2-row × 8-column selector grid separating Studio/Vintage spaces from Grand Halls, Cathedrals & Deep Space, while translating legacy `CHROMAVERB_V1` 10-model chunks automatically.
 
   **⌨️ Hotkeys & Gestures Quick Reference:**
 
   | Key / Gesture | Action | Description |
   |---|---|---|
-  | `Click [ ADVANCED ] Pill (Bottom Strip)` | **Toggle 16-Space & Pre-Reverb Cockpit** | Opens all 16 selectable Studio/Hall/Cathedral/Deep-Space buttons alongside Tempo-Synced Pre-Delay, Pre-Echo, ER Level, Diffusion, Abbey Lo/Hi-Cut, Mod Rate, and Ducking. |
+  | `Click [ ADVANCED ] Pill (Bottom Strip)` | **Toggle 16-Space & Pre-Reverb Cockpit** | Opens all 16 selectable Studio/Hall/Cathedral/Deep-Space buttons alongside Tempo-Synced Pre-Delay, Pre-Echo, ER Level, Diffusion, Pre-Tank Lo/Hi-Cut, Mod Rate, and Ducking. |
   | `MouseWheel on Space Dropdown` | **Cycle All 16 SpaceModels** | Quickly audition Studio Rooms, Symphony Halls, Cathedrals, and Deep-Space tanks over live audio. |
   | `Click Knob -> Type Number + Enter` | **Exact Numeric Value Entry** | Click any dial (Top Deck, Strip, or Advanced Drawer) and immediately type exact ms, Hz, %, or multiplier + Enter. |
   | `Double-Click / Delete EQ Node` | **Sculpt Decay & Post EQ** | Add, drag, or delete interactive Post-EQ bands directly on the 256-bin GPU spectrum. |
 
 
-- **[`v3.3.0` (2026-12-02) — Architectural Room Geometries, Tempo-Synced Pre-Reverb, Abbey Filters & [ADVANCED] GPU Drawer](./v3.3.0_2026-12-02.md)**
+- **[`v3.3.0` (2026-12-02) — Architectural Room Geometries, Tempo-Synced Pre-Reverb, Pre-Tank Filters & [ADVANCED] GPU Drawer](./v3.3.0_2026-12-02.md)**
   - **5 Architectural Early Reflection Profiles (`ER LEVEL` & `DIFFUSION`)**: Differentiates Wood Studio Room (`3.8–41 ms`), Dense Steel Plate (`1.6–19 ms`), Tight Tiled Booth (`2.4–24 ms`), Plaster Chamber/Hall (`7.9–68 ms`), and Stone Cathedral Vault (`14.1–92 ms`) with continuous ER Level (`0–200%`) and Diffusion (`SLAP <-> VELVET`) shaping.
   - **Tempo-Synced Pre-Delay (`OFF`, `1/32`..`1/4`) & Warm `PRE-ECHO`**: Locks pre-delay to host DAW tempo cleanly without clicks, with optional `220 Hz–6.2 kHz` analog pre-reverb echo bloom before tank excitation.
-  - **Abbey Road Pre-Tank Filters, `MOD RATE` & `[ ADVANCED ]` GPU Cockpit (`40` Presets)**: Added pre-tank `LO-CUT` (`20–600 Hz`) and `HI-CUT` (`1.5–20 kHz`) double-precision filters, `0.25x–4.0x` Modulation Rate scaling, 8 surgical new presets (`33 Abbey Road Vocal`..`40 Glass Shimmer Blm`), and a collapsible Direct2D drawer with 10 instant room pills.
+  - **Pre-Tank Tone Filters, `MOD RATE` & `[ ADVANCED ]` GPU Cockpit (`40` Presets)**: Added pre-tank `LO-CUT` (`20–600 Hz`) and `HI-CUT` (`1.5–20 kHz`) double-precision filters, `0.25x–4.0x` Modulation Rate scaling, 8 surgical new presets (`33 Classic Bandpass Voc`..`40 Glass Shimmer Blm`), and a collapsible Direct2D drawer with 10 instant room pills.
 
   **⌨️ Hotkeys & Gestures Quick Reference:**
 
   | Key / Gesture | Action | Description |
   |---|---|---|
-  | `Click [ ADVANCED ] Pill (Bottom Strip)` | **Toggle Advanced Acoustics Cockpit** | Opens all 10 instant room pills, Tempo-Synced Pre-Delay, Pre-Echo, ER Level, Diffusion, Abbey Lo/Hi-Cut, Mod Rate, and Ducking. |
+  | `Click [ ADVANCED ] Pill (Bottom Strip)` | **Toggle Advanced Acoustics Cockpit** | Opens all 10 instant room pills, Tempo-Synced Pre-Delay, Pre-Echo, ER Level, Diffusion, Pre-Tank Lo/Hi-Cut, Mod Rate, and Ducking. |
   | `Click Knob -> Type Number + Enter` | **Exact Numeric Value Entry** | Click any dial (Top Deck, Strip, or Advanced Drawer) and immediately type exact ms, Hz, %, or multiplier + Enter. |
   | `Right-Click Any Knob` | **Reset to Factory Default** | Instantly restores the calibrated factory baseline for that dial. |
   | `Double-Click / Delete EQ Node` | **Sculpt Decay & Post EQ** | Add, drag, or delete interactive Post-EQ bands directly on the 256-bin GPU spectrum. |

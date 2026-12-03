@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://haidood.github.io/chroma-release/sitemap.xml

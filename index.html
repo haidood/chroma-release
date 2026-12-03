@@ -3,7 +3,46 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chroma Audio Suite // Release Notes, Version Cards & DSP Guide</title>
+<title>Chroma Audio Suite — 18 Native Windows VST3/VST2 Plugins, Free Plugins &amp; Store</title>
+<meta name="description" content="Chroma Audio Suite: 18 native 64-bit Windows VST3 &amp; VST2 audio plugins including free stereo widener &amp; transient shaper, 16-engine multiband distortion, architectural reverb, wavetable synths, and mastering tools.">
+<meta name="keywords" content="Chroma Audio, VST3 plugins Windows, free VST stereo widener, free transient shaper VST3, multiband distortion VST, architectural reverb plugin, wavetable synth VST, mastering limiter VST, Polar.sh audio plugins">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://haidood.github.io/chroma-release/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chroma Audio">
+<meta property="og:title" content="Chroma Audio Suite — 18 Native VST3/VST2 Plugins &amp; 2 Free Plugins">
+<meta property="og:description" content="Download 2 free plugins ($0), browse $9.99–$39.99 singles or the $99 All-Access Suite, and audition real bit-exact audio demos rendered straight from our compiled VSTs.">
+<meta property="og:url" content="https://haidood.github.io/chroma-release/">
+<meta property="og:image" content="https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chroma Audio Suite — 18 Native Windows VST3/VST2 Plugins">
+<meta name="twitter:description" content="2 Free Plugins ($0), $9.99 FX, $39.99–$99 Bundles &amp; Real Bit-Exact Plugin Audio Demos. 18/18 Steinberg VST 3.8.1 validated.">
+<meta name="twitter:image" content="https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Chroma Audio Suite",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Windows 10, Windows 11 (64-bit VST3 & VST2)",
+  "softwareVersion": "2026.12.02",
+  "url": "https://haidood.github.io/chroma-release/",
+  "image": "https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png",
+  "description": "18 native 64-bit Windows VST3 and VST2 audio plugins for music producers: synthesizers, multiband distortion, architectural reverb, live pitch correction, mastering limiter, plus 2 free plugins.",
+  "offers": {
+    "@type": "AggregateOffer",
+    "priceCurrency": "USD",
+    "lowPrice": "0.00",
+    "highPrice": "99.00",
+    "offerCount": "22"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Chroma Audio LLC",
+    "url": "https://haidood.github.io/chroma-release/"
+  }
+}
+</script>
 <style>
   :root {
     --bg-carbon: #090b0e;
@@ -252,12 +291,14 @@
   <div class="top-ribbon">
     <div class="brand-group">
       <div class="brand-title">CHROMA // AUDIO SUITE</div>
-      <div class="suite-badge">RELEASE HUB & PLAIN-ENGLISH DSP GUIDE</div>
+      <div class="suite-badge">STORE, RELEASE HUB &amp; DSP GUIDE</div>
     </div>
     <div class="ribbon-actions">
-      <button class="hw-btn" style="border-color:var(--ice-cyan);color:var(--ice-cyan);" onclick="showHotkeysPortal()">⌨️ ALL HOTKEYS &amp; SHORTCUTS</button>
-      <button class="hw-btn" onclick="showFeedbackPortal()">[ FEEDBACK / PASTE BUG REPORT ]</button>
-      <a class="hw-btn hw-btn-update" href="https://github.com/haidood/chroma-release" target="_blank">▲ GITHUB REPO &amp; BINARIES</a>
+      <button class="hw-btn" style="background:linear-gradient(180deg,rgba(45,185,135,0.28),rgba(20,90,68,0.35));border-color:#2db987;color:#a8f7da;" onclick="showStorePortal()">🛒 STORE &amp; BUNDLES</button>
+      <a class="hw-btn" style="border-color:#d8b35a;color:#f4d482;" href="https://polar.sh/chromaaudio/portal" target="_blank" rel="noopener">🔑 MANAGE LICENSES</a>
+      <button class="hw-btn" style="border-color:var(--ice-cyan);color:var(--ice-cyan);" onclick="showHotkeysPortal()">⌨️ HOTKEYS</button>
+      <button class="hw-btn" onclick="showFeedbackPortal()">[ FEEDBACK ]</button>
+      <a class="hw-btn hw-btn-update" href="https://github.com/haidood/chroma-release" target="_blank" rel="noopener">▲ GITHUB REPO</a>
     </div>
   </div>
 
@@ -340,7 +381,7 @@ const DATA = [
               "**Eliminated Critical 440x Audio-Rate VCO Thermal Drift FM Bug**: Fixed `vcoDriftPhase` multiplying by `oscBaseInc` (`440.0 / sampleRate`) instead of `invSampleRate`, which had been vibrating every voice's drift and Osc 1 stereo phase twin at `96.8\u2013250.8 Hz` audio rate stepped every 16 samples. VCO thermal drift now glides smoothly at `0.18\u20130.46 Hz` (`\u00b10.45 cents`) with zero metallic FM sidebands.",
               "**Pure Concert-Pitch Polyphonic Chords (`A = 440.00 Hz`)**: Tightened hardcoded polyphonic voice-card dispersion from `\u00b15.4 cents` (`16.4 cents` peak-to-peak chord spread) down to a genuine hardware-precision `\u00b10.25\u20130.75 cents`, keeping complex jazz/dark chords (`Cm9`, `Abmaj7`, `Fm9`) crystal pure in tune.",
               "**Staggered 4-Pole Ladder Filter Damping (`FILT_LP24`)**: Replaced identical cascaded double-Q SVF damping (`R^2` nasal honk around `150\u2013200 Hz`) with staggered Butterworth-to-Ladder pole damping (`R1 / R2`), eliminating hollow cardboard low-mid ringing while preserving full sub-bass weight and creamy high-resonance squelch.",
-              "**25 Out-of-Tune + 38 Hard-Panned Factory Presets Fixed (`88/88` Audited)**: Migrated 25 legacy presets that accidentally placed fine chorus/Reese detune (`0.501\u20130.505`) on `kParamOsc2Pitch` (`+10c` to `+48c` sharp!) to exact `0 st` coarse pitch + symmetric concert-pitch-centered `Osc1Fine / Osc2Fine` (`\u00b14c` to `\u00b112c`), centered 38 legacy presets accidentally panned 96\u2013100% hard L/R from the old 105-float layout, and fixed `Cyberpunk 2077 Reese Bass` serial `HP24` Filter 2 routing that was choking `65 Hz` sub bass.",
+              "**25 Out-of-Tune + 38 Hard-Panned Factory Presets Fixed (`88/88` Audited)**: Migrated 25 legacy presets that accidentally placed fine chorus/Reese detune (`0.501\u20130.505`) on `kParamOsc2Pitch` (`+10c` to `+48c` sharp!) to exact `0 st` coarse pitch + symmetric concert-pitch-centered `Osc1Fine / Osc2Fine` (`\u00b14c` to `\u00b112c`), centered 38 legacy presets accidentally panned 96\u2013100% hard L/R from the old 105-float layout, and fixed `Neon Dystopia Reese Bass` serial `HP24` Filter 2 routing that was choking `65 Hz` sub bass.",
               "**Internal Reverb Anti-Ringing Polish**: Removed the accidental `kParamReverbTrebleAir -> midGainDB` assignment (up to `+18 dB` mid honk) and upgraded `LateReverbTank` to quadrature per-comb LFO phases to eliminate static comb ringing."
             ],
             "hotkeys": [
@@ -1042,11 +1083,11 @@ const DATA = [
         "latest": "v3.4.0",
         "screen_image": "assets/ChromaVerb_Screen.png",
         "type": "Architectural Multi-Room FDN Reverb, Grand Halls, Cathedrals & Shimmer",
-        "summary": "Lush, zero-metallic algorithmic studio reverb featuring 16 SpaceModels across 7 architectural reflection geometries (from Wood Room & Tiled Booth to Symphony Hall, Scoring Stage, Gothic Basilica, Crystal Cathedral, Deep Nebula & Black Hole Void), a 16-line unitary FDN with Jot damping, tempo-synced Pre-Delay & Pre-Reverb Echo, Abbey Road Pre-Tank Lo/Hi-Cut filters, a 2x8 [ADVANCED] GPU studio cockpit, and 56 factory presets.",
+        "summary": "Lush, zero-metallic algorithmic studio reverb featuring 16 SpaceModels across 7 architectural reflection geometries (from Wood Room & Tiled Booth to Symphony Hall, Scoring Stage, Gothic Basilica, Crystal Cathedral, Deep Nebula & Abyssal Void), a 16-line unitary FDN with Jot damping, tempo-synced Pre-Delay & Pre-Reverb Echo, Pre-Tank Tone Lo/Hi-Cut filters, a 2x8 [ADVANCED] GPU studio cockpit, and 56 factory presets.",
         "glossary": [
           {
             "term": "Architectural Room Reflections & Tempo-Synced Pre-Reverb (v3.3.0)",
-            "simple": "A vocal booth, steel EMT plate, wood room, concert hall, and stone cathedral all scatter their first echoes on completely different time grids. ChromaVerb maps each space model to its true 16-tap reflection schedule while letting you lock Pre-Delay to project BPM (1/32 through 1/4, including dotted), feed back rhythmic Pre-Reverb Echo, or shape input mud & sibilance with Abbey Road Pre-Tank Lo-Cut / Hi-Cut filters inside the [ADVANCED] drawer."
+            "simple": "A vocal booth, steel plate, wood room, concert hall, and stone cathedral all scatter their first echoes on completely different time grids. ChromaVerb maps each space model to its true 16-tap reflection schedule while letting you lock Pre-Delay to project BPM (1/32 through 1/4, including dotted), feed back rhythmic Pre-Reverb Echo, or shape input mud & sibilance with Pre-Tank Tone Lo-Cut / Hi-Cut filters inside the [ADVANCED] drawer."
           },
           {
             "term": "16-Line Fast Walsh-Hadamard Unitary Matrix (FDN) & Velvet Diffusion",
@@ -1067,15 +1108,15 @@ const DATA = [
             "title": "Grand Halls, Cathedrals & Deep-Space Expansion (16 Spaces, 7 ER Geometries & 56 Presets)",
             "card_image": "assets/ChromaVerb_v3.4.0_Release_Card.png",
             "highlights": [
-              "**6 New Monumental SpaceModels (`10 -> 16`) & `7` ER Geometries**: Added `Symphony Hall`, `Scoring Stage`, `Gothic Basilica`, `Crystal Cathedral`, `Deep Nebula`, and `Black Hole Void` with longer 11\u2013162 ms architectural reflection schedules, crystal harmonic halos, and up to `2.15x` room scale.",
-              "**16 Vast Hall, Cathedral & Cosmic Presets (`41..56`, Total `56`)**: Ready-to-drop presets including `41 Grand Symphony Hall`, `42 Vienna Golden Hall`, `43 Epic Film Score`, `45 Gothic Stone Nave`, `47 Pipe Organ Basilica`, `48 Crystal Glass Dome`, `51 Deep Nebula Drift`, and `54 Black Hole Horizon`.",
+              "**6 New Monumental SpaceModels (`10 -> 16`) & `7` ER Geometries**: Added `Symphony Hall`, `Scoring Stage`, `Gothic Basilica`, `Crystal Cathedral`, `Deep Nebula`, and `Abyssal Void` with longer 11\u2013162 ms architectural reflection schedules, crystal harmonic halos, and up to `2.15x` room scale.",
+              "**16 Vast Hall, Cathedral & Cosmic Presets (`41..56`, Total `56`)**: Ready-to-drop presets including `41 Grand Symphony Hall`, `42 Golden Concert Hall`, `43 Epic Film Score`, `45 Gothic Stone Nave`, `47 Pipe Organ Basilica`, `48 Crystal Glass Dome`, `51 Deep Nebula Drift`, and `54 Event Horizon Void`.",
               "**2\u00d78 `[ ADVANCED ]` Room Cockpit & `CHROMAVERB_V2` Chunks**: Expanded the Direct2D `[ADVANCED]` drawer into a crisp 2-row \u00d7 8-column selector grid separating Studio/Vintage spaces from Grand Halls, Cathedrals & Deep Space, while translating legacy `CHROMAVERB_V1` 10-model chunks automatically."
             ],
             "hotkeys": [
               [
                 "Click [ ADVANCED ] Pill (Bottom Strip)",
                 "Toggle 16-Space & Pre-Reverb Cockpit",
-                "Opens all 16 selectable Studio/Hall/Cathedral/Deep-Space buttons alongside Tempo-Synced Pre-Delay, Pre-Echo, ER Level, Diffusion, Abbey Lo/Hi-Cut, Mod Rate, and Ducking."
+                "Opens all 16 selectable Studio/Hall/Cathedral/Deep-Space buttons alongside Tempo-Synced Pre-Delay, Pre-Echo, ER Level, Diffusion, Pre-Tank Lo/Hi-Cut, Mod Rate, and Ducking."
               ],
               [
                 "MouseWheel on Space Dropdown",
@@ -1097,18 +1138,18 @@ const DATA = [
           {
             "version": "v3.3.0",
             "date": "2026-12-02",
-            "title": "Architectural Room Geometries, Tempo-Synced Pre-Reverb, Abbey Filters & [ADVANCED] GPU Drawer",
+            "title": "Architectural Room Geometries, Tempo-Synced Pre-Reverb, Pre-Tank Filters & [ADVANCED] GPU Drawer",
             "card_image": "assets/ChromaVerb_v3.3.0_Release_Card.png",
             "highlights": [
               "**5 Architectural Early Reflection Profiles (`ER LEVEL` & `DIFFUSION`)**: Differentiates Wood Studio Room (`3.8\u201341 ms`), Dense Steel Plate (`1.6\u201319 ms`), Tight Tiled Booth (`2.4\u201324 ms`), Plaster Chamber/Hall (`7.9\u201368 ms`), and Stone Cathedral Vault (`14.1\u201392 ms`) with continuous ER Level (`0\u2013200%`) and Diffusion (`SLAP <-> VELVET`) shaping.",
               "**Tempo-Synced Pre-Delay (`OFF`, `1/32`..`1/4`) & Warm `PRE-ECHO`**: Locks pre-delay to host DAW tempo cleanly without clicks, with optional `220 Hz\u20136.2 kHz` analog pre-reverb echo bloom before tank excitation.",
-              "**Abbey Road Pre-Tank Filters, `MOD RATE` & `[ ADVANCED ]` GPU Cockpit (`40` Presets)**: Added pre-tank `LO-CUT` (`20\u2013600 Hz`) and `HI-CUT` (`1.5\u201320 kHz`) double-precision filters, `0.25x\u20134.0x` Modulation Rate scaling, 8 surgical new presets (`33 Abbey Road Vocal`..`40 Glass Shimmer Blm`), and a collapsible Direct2D drawer with 10 instant room pills."
+              "**Pre-Tank Tone Filters, `MOD RATE` & `[ ADVANCED ]` GPU Cockpit (`40` Presets)**: Added pre-tank `LO-CUT` (`20\u2013600 Hz`) and `HI-CUT` (`1.5\u201320 kHz`) double-precision filters, `0.25x\u20134.0x` Modulation Rate scaling, 8 surgical new presets (`33 Classic Bandpass Voc`..`40 Glass Shimmer Blm`), and a collapsible Direct2D drawer with 10 instant room pills."
             ],
             "hotkeys": [
               [
                 "Click [ ADVANCED ] Pill (Bottom Strip)",
                 "Toggle Advanced Acoustics Cockpit",
-                "Opens all 10 instant room pills, Tempo-Synced Pre-Delay, Pre-Echo, ER Level, Diffusion, Abbey Lo/Hi-Cut, Mod Rate, and Ducking."
+                "Opens all 10 instant room pills, Tempo-Synced Pre-Delay, Pre-Echo, ER Level, Diffusion, Pre-Tank Lo/Hi-Cut, Mod Rate, and Ducking."
               ],
               [
                 "Click Knob -> Type Number + Enter",
@@ -2337,8 +2378,279 @@ const DATA = [
     ]
   }
 ];
+const STORE = {
+  "portal_url": "https://polar.sh/chromaaudio/portal",
+  "plugins": [
+    {
+      "sku": "CHRM-SYNTH-CORE",
+      "id": "chromacore",
+      "name": "ChromaCore",
+      "tier": "flagship",
+      "price_cents": 3999,
+      "msrp_cents": 6900,
+      "free": false,
+      "bundle": "SYNTH",
+      "checkout_url": "https://buy.polar.sh/polar_cl_QkXhaHwXcwG1YH72gcFi3TfE1CyCvA8QC6wdd1vy70F",
+      "screen_image": "assets/ChromaCore_Screen.png"
+    },
+    {
+      "sku": "CHRM-MASTER",
+      "id": "chromamaster",
+      "name": "ChromaMaster",
+      "tier": "flagship",
+      "price_cents": 3999,
+      "msrp_cents": 6900,
+      "free": false,
+      "bundle": "MIX",
+      "checkout_url": "https://buy.polar.sh/polar_cl_rN7E1pUvqMuRy3ae1GlihTD5BtjS4sw9cLem20GsThA",
+      "screen_image": "assets/ChromaMaster_Screen.png"
+    },
+    {
+      "sku": "CHRM-VOICE",
+      "id": "chromavoice",
+      "name": "ChromaVoice",
+      "tier": "hero",
+      "price_cents": 2999,
+      "msrp_cents": 4900,
+      "free": false,
+      "bundle": "MIX",
+      "checkout_url": "https://buy.polar.sh/polar_cl_a80KzPXEconiYFLzcG79nmNyofcl8X1ZAk2HW09u9Qx",
+      "screen_image": "assets/ChromaVoice_Screen.png"
+    },
+    {
+      "sku": "CHRM-VERB",
+      "id": "chromaverb",
+      "name": "ChromaVerb",
+      "tier": "hero",
+      "price_cents": 2499,
+      "msrp_cents": 4900,
+      "free": false,
+      "bundle": "FX",
+      "checkout_url": "https://buy.polar.sh/polar_cl_tkQ5qWZfR1THtY6jpGA8dGlRi5lugnvDOUEII096YQ6",
+      "screen_image": "assets/ChromaVerb_Screen.png"
+    },
+    {
+      "sku": "CHRM-DRIVE",
+      "id": "chromadrive",
+      "name": "ChromaDrive",
+      "tier": "hero",
+      "price_cents": 1999,
+      "msrp_cents": 3900,
+      "free": false,
+      "bundle": "FX",
+      "checkout_url": "https://buy.polar.sh/polar_cl_QAUlB1cc3hBc4luGOfn44STfqHyzaMN6Y846x0yRhbc",
+      "screen_image": "assets/ChromaDrive_Screen.png"
+    },
+    {
+      "sku": "CHRM-DARKHEART",
+      "id": "chromadarkheart",
+      "name": "ChromaDarkHeart",
+      "tier": "hero",
+      "price_cents": 1999,
+      "msrp_cents": 3900,
+      "free": false,
+      "bundle": "FX",
+      "checkout_url": "https://buy.polar.sh/polar_cl_IB2Hf6fgffk7uI9MappIFFFUNbF4bSokSn4R61iS9hB",
+      "screen_image": "assets/ChromaDarkHeart_Screen.png"
+    },
+    {
+      "sku": "CHRM-SYNTH-PULSE",
+      "id": "chromapulse",
+      "name": "ChromaPulse",
+      "tier": "hero",
+      "price_cents": 2499,
+      "msrp_cents": 4900,
+      "free": false,
+      "bundle": "SYNTH",
+      "checkout_url": "https://buy.polar.sh/polar_cl_kDpbMd7vXcNUq4p0qAmKhnKuYttOHTbu5N0JW3fj5el",
+      "screen_image": "assets/ChromaPulse_Screen.png"
+    },
+    {
+      "sku": "CHRM-SYNTH-X",
+      "id": "chromax",
+      "name": "ChromaX",
+      "tier": "hero",
+      "price_cents": 2499,
+      "msrp_cents": 4900,
+      "free": false,
+      "bundle": "SYNTH",
+      "checkout_url": "https://buy.polar.sh/polar_cl_I3rqpdaiuqTYtAAMaw1FMhk4XV6GLbDR7bCdS3mzUyp",
+      "screen_image": "assets/ChromaX_Screen.png"
+    },
+    {
+      "sku": "CHRM-SYNTH-DEEP",
+      "id": "chromadeep",
+      "name": "ChromaDeep",
+      "tier": "hero",
+      "price_cents": 1999,
+      "msrp_cents": 3900,
+      "free": false,
+      "bundle": "SYNTH",
+      "checkout_url": "https://buy.polar.sh/polar_cl_3rubQ6rahE3Z0RqXrXnlU5ncbkKL9khR8A38e3QZ0B1",
+      "screen_image": "assets/ChromaDeep_Screen.png"
+    },
+    {
+      "sku": "CHRM-FX-COMP",
+      "id": "chromacomp",
+      "name": "ChromaComp",
+      "tier": "impulse",
+      "price_cents": 999,
+      "msrp_cents": 2900,
+      "free": false,
+      "bundle": "MIX",
+      "checkout_url": "https://buy.polar.sh/polar_cl_2ebEjrlWMzljqJUybfoOwiNqtLCJ6ZIpCoixm03khre",
+      "screen_image": "assets/ChromaComp_Screen.png"
+    },
+    {
+      "sku": "CHRM-FX-DELAY",
+      "id": "chromadelay",
+      "name": "ChromaDelay",
+      "tier": "impulse",
+      "price_cents": 999,
+      "msrp_cents": 2900,
+      "free": false,
+      "bundle": "FX",
+      "checkout_url": "https://buy.polar.sh/polar_cl_4wyk0a8OhgNu5yEdMJLrsqGDuGqzWmcJb2Lvw25Icg4",
+      "screen_image": "assets/ChromaDelay_Screen.png"
+    },
+    {
+      "sku": "CHRM-FX-FHASER",
+      "id": "chromafhaser",
+      "name": "ChromaFhaser",
+      "tier": "impulse",
+      "price_cents": 999,
+      "msrp_cents": 2900,
+      "free": false,
+      "bundle": "FX",
+      "checkout_url": "https://buy.polar.sh/polar_cl_fD4DgP9nIVi8RIrLayNmbRdqHfV9yVlTeX8wA1pzLNo",
+      "screen_image": "assets/ChromaFhaser_Screen.png"
+    },
+    {
+      "sku": "CHRM-FX-SLICE",
+      "id": "chromaslice",
+      "name": "ChromaSlice",
+      "tier": "impulse",
+      "price_cents": 999,
+      "msrp_cents": 2900,
+      "free": false,
+      "bundle": "FX",
+      "checkout_url": "https://buy.polar.sh/polar_cl_Yh0TXb8qDJxfYFI47hA9hyN2nfzThQFNsfNsg1op30w",
+      "screen_image": "assets/ChromaSlice_Screen.png"
+    },
+    {
+      "sku": "CHRM-FX-SCRAMBLE",
+      "id": "chromascramble",
+      "name": "ChromaScramble",
+      "tier": "impulse",
+      "price_cents": 999,
+      "msrp_cents": 2900,
+      "free": false,
+      "bundle": "FX",
+      "checkout_url": "https://buy.polar.sh/polar_cl_N5hkBKcu2Kg79gZ02EG3hj3ODp8ob07lEPSwR2EGkND",
+      "screen_image": "assets/ChromaScramble_Screen.png"
+    },
+    {
+      "sku": "CHRM-FX-DESIGNER",
+      "id": "chromadesigner",
+      "name": "ChromaDesigner",
+      "tier": "impulse",
+      "price_cents": 999,
+      "msrp_cents": 2900,
+      "free": false,
+      "bundle": "MIX",
+      "checkout_url": "https://buy.polar.sh/polar_cl_XfxwYO1hh7JxY9dYhYIlFjolUVeP3gwUWtvdV0DIEvJ",
+      "screen_image": "assets/ChromaDesigner_Screen.png"
+    },
+    {
+      "sku": "CHRM-FX-CRUSH",
+      "id": "chromacrush",
+      "name": "ChromaCrush",
+      "tier": "impulse",
+      "price_cents": 999,
+      "msrp_cents": 2900,
+      "free": false,
+      "bundle": "FX",
+      "checkout_url": "https://buy.polar.sh/polar_cl_AUO1jFDDEx1NlwS45zzYYWHifEAUyYwUxODu74dJYoM",
+      "screen_image": "assets/ChromaAudio_Suite_Hero.png"
+    },
+    {
+      "sku": "CHRM-FREE-WIDENER",
+      "id": "chromawidener",
+      "name": "ChromaWidener",
+      "tier": "freebie",
+      "price_cents": 0,
+      "msrp_cents": 1900,
+      "free": true,
+      "bundle": "MIX",
+      "checkout_url": "https://buy.polar.sh/polar_cl_8JHXYYnlVRFxjoWnzPAMrQkaW9Ig7ErrIg2P42UYlmF",
+      "screen_image": "assets/ChromaWidener_Screen.png"
+    },
+    {
+      "sku": "CHRM-FREE-TRANSIENT",
+      "id": "chromatransientshaper",
+      "name": "ChromaTransientShaper",
+      "tier": "freebie",
+      "price_cents": 0,
+      "msrp_cents": 1900,
+      "free": true,
+      "bundle": "MIX",
+      "checkout_url": "https://buy.polar.sh/polar_cl_7zeEWtnUPGES1wtkFA7BYr3hXOsj0LfLJh2SF10Bze4",
+      "screen_image": "assets/ChromaTransientShaper_Screen.png"
+    }
+  ],
+  "bundles": [
+    {
+      "sku": "CHRM-BUNDLE-FX",
+      "name": "Chroma Creative FX & Distortion Bundle (8 Plugins)",
+      "description": "Includes ChromaDrive, ChromaDarkHeart, ChromaCrush, ChromaVerb, ChromaDelay, ChromaFhaser, ChromaSlice, and ChromaScramble.",
+      "price_cents": 3999,
+      "msrp_cents": 9900,
+      "count": 8,
+      "checkout_url": "https://buy.polar.sh/polar_cl_rN3X6phy7ef1qintmYTUSchnjPhOxxRqHlhze0QVLtr"
+    },
+    {
+      "sku": "CHRM-BUNDLE-MIX",
+      "name": "Chroma Mixing & Mastering Bundle (6 Plugins)",
+      "description": "Includes ChromaMaster, ChromaVoice, ChromaComp, ChromaDesigner, plus free ChromaWidener and ChromaTransientShaper.",
+      "price_cents": 4999,
+      "msrp_cents": 12900,
+      "count": 6,
+      "checkout_url": "https://buy.polar.sh/polar_cl_pmNY5jMfqGDHRn2eKUOFBTpbWga1XE4KbD1xQ2usI9K"
+    },
+    {
+      "sku": "CHRM-BUNDLE-SYNTH",
+      "name": "Chroma Instruments & Drums Bundle (4 VSTi Plugins)",
+      "description": "Includes ChromaCore, ChromaPulse, ChromaX, and ChromaDeep.",
+      "price_cents": 5999,
+      "msrp_cents": 14900,
+      "count": 4,
+      "checkout_url": "https://buy.polar.sh/polar_cl_v4VM6buYDMmFX4wfRuFX67XhfwwohFzmKa4Db0YvXPA"
+    },
+    {
+      "sku": "CHRM-BUNDLE-ALL",
+      "name": "Chroma Complete All-Access Suite (All 18 Plugins)",
+      "description": "Lifetime perpetual unlock for all 18 Windows VST3/VST2 plugins (Synths, Effects, Distortion, Vocals, and Mastering) on up to 3 workstations.",
+      "price_cents": 9900,
+      "msrp_cents": 14900,
+      "count": 18,
+      "checkout_url": "https://buy.polar.sh/polar_cl_s3fzAIR75o9R3uGODsMqNi4cmwHjQvWu2OWPm0sJydH"
+    }
+  ]
+};
 let activePluginId = "suite_overview";
 let activeSubView = "overview"; // "overview" or version string e.g. "v2.8.5"
+
+function formatPrice(cents) {
+  if (!cents || cents <= 0) return "FREE ($0)";
+  const d = (cents / 100).toFixed(2);
+  return "$" + (d.endsWith(".00") ? d.slice(0, -3) : d);
+}
+
+function findStorePlugin(pid, pname) {
+  const idLow = (pid || "").toLowerCase();
+  const nameLow = (pname || "").toLowerCase();
+  return (STORE.plugins || []).find(s => s.id === idLow || s.name.toLowerCase() === nameLow) || null;
+}
 
 function formatMarkdownBold(text) {
   return text
@@ -2349,11 +2661,15 @@ function formatMarkdownBold(text) {
 function renderSidebar() {
   const sb = document.getElementById("sidebar");
   let html = `
-    <div class="cat-header"><span>SUITE OVERVIEW</span><span>[15]</span></div>
+    <div class="cat-header"><span>SUITE OVERVIEW</span><span>[18]</span></div>
     <div class="plugin-group">
       <div class="plugin-row ${activePluginId === 'suite_overview' ? 'active' : ''}" onclick="showSuiteOverview()">
         <span>◆ Chroma // Audio Overview</span>
         <span class="ver-tag">SUITE</span>
+      </div>
+      <div class="plugin-row ${activePluginId === 'store_portal' ? 'active' : ''}" onclick="showStorePortal()">
+        <span>🛒 Store, Freebies &amp; Bundles</span>
+        <span class="ver-tag" style="color:#6cf0be;border-color:#2db987;">SHOP</span>
       </div>
       <div class="plugin-row ${activePluginId === 'hotkeys_portal' ? 'active' : ''}" onclick="showHotkeysPortal()">
         <span>⌨️ All Hotkeys &amp; Gestures</span>
@@ -2408,6 +2724,25 @@ function selectPlugin(pid, subView) {
   const p = found.plugin;
   const c = document.getElementById("content");
 
+  const sp = findStorePlugin(p.id, p.name);
+  let buyBar = "";
+  if (sp && sp.checkout_url) {
+    const btnLabel = sp.free
+      ? `🎁 Download ${p.name} Free ($0) →`
+      : `🛒 Buy ${p.name} — ${formatPrice(sp.price_cents)} →`;
+    const btnStyle = sp.free
+      ? "background:linear-gradient(180deg,#24a879,#1a7c59);border-color:#3ce0a8;color:#fff;"
+      : "background:linear-gradient(180deg,#2b88b8,#1b5f86);border-color:#6ec3e4;color:#fff;";
+    buyBar = `
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border-subtle);">
+        <a class="hw-btn" style="${btnStyle}padding:8px 18px;font-size:13px;" href="${sp.checkout_url}" target="_blank" rel="noopener">${btnLabel}</a>
+        <button class="hw-btn" style="border-color:#d8b35a;color:#f4d482;padding:8px 14px;" onclick="showStorePortal()">Save up to 61% with Bundles →</button>
+        <a class="hw-btn" style="padding:8px 12px;" href="${STORE.portal_url}" target="_blank" rel="noopener">🔑 Manage License</a>
+        <span style="font-size:11.5px;color:var(--text-steel);margin-left:auto;">VST3 + VST2 (64-bit Win) • 3 Workstations • Activates Online Once, Runs Offline Forever</span>
+      </div>
+    `;
+  }
+
   let html = `
     <div class="hero-box">
       <div class="hero-type">${found.cat.title} // ${p.type}</div>
@@ -2416,6 +2751,7 @@ function selectPlugin(pid, subView) {
         <span class="suite-badge">${p.latest}</span>
       </div>
       <div class="hero-summary">${p.summary}</div>
+      ${buyBar}
     </div>
   `;
 
@@ -2460,7 +2796,7 @@ function selectPlugin(pid, subView) {
     if (latestHotkeys.length > 0) {
       html += `<div style="font-size:13px;font-weight:700;color:var(--ice-cyan);margin-bottom:8px;">Plugin-Specific Hotkeys &amp; Gestures (${p.latest})</div>`;
       html += renderHotkeyTable(latestHotkeys, "Key / Gesture", "Action", "Description");
-      html += `<div style="font-size:13px;font-weight:700;color:var(--text-titanium);margin:14px 0 8px 0;">Universal Controls (Active on All 15 Plugins)</div>`;
+      html += `<div style="font-size:13px;font-weight:700;color:var(--text-titanium);margin:14px 0 8px 0;">Universal Controls (Active on All 18 Plugins)</div>`;
     }
     html += renderHotkeyTable(univHotkeys, "Shortcut / Gesture", "Function", "Behavior");
     html += `</div></div>`;
@@ -2625,18 +2961,42 @@ const AUDIO_DEMOS = [
   {
     pluginId: "chromacore",
     badge: "CHROMACORE v2.9.8 // REAL VST2 RENDER",
-    title: "Cyberpunk Dark Detuned Reese Bass",
-    preset: "Preset #24: Cyberpunk 2077 Reese Bass (Symmetric +/-12c Concert-Pitch Reese + Dual Ladder Sweep)",
+    title: "Neon Dystopia Detuned Reese Bass",
+    preset: "Preset #24: Neon Dystopia Reese Bass (Symmetric +/-12c Concert-Pitch Reese + Dual Ladder Sweep)",
     file: "assets/audio/ChromaCore_Dark_Reese_Bass.mp3",
     accent: "var(--ice-cyan)"
   },
   {
     pluginId: "chromaverb",
-    badge: "CHROMAVERB v3.2.0 // DRY vs. WET",
+    badge: "CHROMAVERB v3.4.0 // DRY vs. WET",
     title: "Dry Pluck -> Lush Eclipse Scoring Hall",
-    preset: "0:00-0:04.7 Glass Pluck + Light ChromaDelay -> 0:04.8+ Real Cascaded Jot Studio Hall Bloom",
+    preset: "0:00–0:04.7 Glass Pluck + Light ChromaDelay -> 0:04.8+ Real ChromaVerb v3.4.0 Studio Hall Bloom",
     file: "assets/audio/ChromaVerb_Eclipse_Dry_vs_Wet.mp3",
     accent: "#f2bc42"
+  },
+  {
+    pluginId: "chromadrive",
+    badge: "CHROMADRIVE v1.2.0 // DRY vs. WET",
+    title: "Dry Bass -> 4-Band Neuro Fold Distortion",
+    preset: "0:00–0:04.0 Dry Reese Bass -> 0:04.0+ Preset #11: Neuro Fold Bass (16-Engine LR4 Multiband + BS.1770 Match)",
+    file: "assets/audio/ChromaDrive_Bass_Dry_vs_Wet.mp3",
+    accent: "#e24756"
+  },
+  {
+    pluginId: "chromadarkheart",
+    badge: "CHROMADARKHEART v1.2.1 // DRY vs. WET",
+    title: "Dry Bass -> Bio-Analog Organic Sub Slam",
+    preset: "0:00–0:04.0 Dry Reese Bass -> 0:04.0+ Preset #40: Air-Tight Sub Slam (Windkessel Arterial Flow + Dual Sub-Slam)",
+    file: "assets/audio/ChromaDarkHeart_SubSlam_Dry_vs_Wet.mp3",
+    accent: "#c94a8d"
+  },
+  {
+    pluginId: "chromamaster",
+    badge: "CHROMAMASTER v1.3.0 // DRY vs. MASTERED",
+    title: "Unmastered Synth Mix -> Club & Festival Master",
+    preset: "0:00–0:04.0 Dry Pad+Bass Mix -> 0:04.0+ Preset #5: Club & Festival Heavy (4x True-Peak ISP Limiter + Mono Sub)",
+    file: "assets/audio/ChromaMaster_Mix_Dry_vs_Wet.mp3",
+    accent: "#2db987"
   }
 ];
 
@@ -2651,7 +3011,7 @@ function renderAudioDemoDeck(demos, heading) {
       <div style="font-size:15px;font-weight:700;color:var(--text-platinum);">${d.title}</div>
       <div style="font-size:12px;color:var(--text-titanium);line-height:1.4;">${d.preset}</div>
       <audio controls preload="metadata" style="width:100%;height:36px;margin-top:4px;filter:invert(0.92) hue-rotate(180deg) contrast(0.95);border-radius:6px;">
-        <source src="${prefix + d.file}?v=2" type="audio/mpeg">
+        <source src="${prefix + d.file}?v=3" type="audio/mpeg">
       </audio>
     </div>
   `).join('');
@@ -2663,6 +3023,106 @@ function renderAudioDemoDeck(demos, heading) {
   `;
 }
 
+function showStorePortal() {
+  activePluginId = "store_portal";
+  activeSubView = "overview";
+  renderSidebar();
+  const c = document.getElementById("content");
+  const prefix = (window.location.pathname.includes("/docs/")) ? "" : "docs/";
+
+  const freebies = (STORE.plugins || []).filter(p => p.free);
+  const singles = (STORE.plugins || []).filter(p => !p.free);
+  const bundles = STORE.bundles || [];
+
+  const freeCards = freebies.map(p => `
+    <div style="background:linear-gradient(180deg,#101a19,#0a0f12);border:1px solid #245c4b;border-left:4px solid #2db987;border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:10px;">
+      <img src="${prefix + p.screen_image}" alt="${p.name}" style="width:100%;height:140px;object-fit:cover;border-radius:6px;border:1px solid #203733;background:#07090e;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:16px;font-weight:700;color:var(--text-platinum);">${p.name}</span>
+        <span style="font-family:Consolas,monospace;font-size:12px;font-weight:700;color:#6cf0be;background:rgba(45,185,135,0.16);border:1px solid #2db987;padding:2px 9px;border-radius:4px;">FREE ($0)</span>
+      </div>
+      <div style="font-size:12.5px;color:var(--text-titanium);">Full 64-bit Windows VST3 + VST2 perpetual license — no strings attached. Instant Polar.sh key delivery.</div>
+      <div style="display:flex;gap:8px;margin-top:auto;">
+        <a class="hw-btn" style="flex:1;text-align:center;background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;padding:8px 12px;" href="${p.checkout_url}" target="_blank" rel="noopener">🎁 Get Free ($0) →</a>
+        <button class="hw-btn" onclick="selectPlugin('${p.id}','overview')">Details</button>
+      </div>
+    </div>
+  `).join('');
+
+  const bundleCards = bundles.map(b => {
+    const isAll = b.sku === "CHRM-BUNDLE-ALL";
+    const pct = b.msrp_cents > 0 ? Math.round((1 - (b.price_cents / b.msrp_cents)) * 100) : 0;
+    const borderCol = isAll ? "#f2bc42" : "var(--ice-cyan)";
+    const bgGrad = isAll ? "linear-gradient(180deg,#1a1711,#0c0d12)" : "linear-gradient(180deg,#11161f,#0b0d12)";
+    const btnGrad = isAll ? "background:linear-gradient(180deg,#d9a338,#9c6f19);border-color:#f6d379;color:#0b0d12;" : "background:linear-gradient(180deg,#2b88b8,#1b5f86);border-color:#6ec3e4;color:#fff;";
+    return `
+      <div style="background:${bgGrad};border:1px solid ${borderCol};border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="font-family:Consolas,monospace;font-size:11px;font-weight:700;color:${borderCol};">${isAll ? "★ BEST VALUE // ALL 18 PLUGINS" : `${b.count} PLUGINS BUNDLE`}</span>
+          <span style="font-family:Consolas,monospace;font-size:11px;color:#6cf0be;background:rgba(45,185,135,0.14);border:1px solid rgba(45,185,135,0.4);padding:2px 7px;border-radius:4px;">SAVE ${pct}%</span>
+        </div>
+        <div style="font-size:17px;font-weight:700;color:var(--text-platinum);">${b.name}</div>
+        <div style="display:flex;align-items:baseline;gap:10px;">
+          <span style="font-size:24px;font-weight:800;color:${isAll ? "#f6d379" : "var(--text-platinum)"};">${formatPrice(b.price_cents)}</span>
+          <span style="font-size:13px;color:var(--text-steel);text-decoration:line-through;">${formatPrice(b.msrp_cents)} MSRP</span>
+        </div>
+        <div style="font-size:12.5px;color:var(--text-titanium);line-height:1.5;">${b.description}</div>
+        <a class="hw-btn" style="margin-top:auto;text-align:center;padding:9px 14px;font-size:13px;${btnGrad}" href="${b.checkout_url}" target="_blank" rel="noopener">🛒 Buy Bundle — ${formatPrice(b.price_cents)} →</a>
+      </div>
+    `;
+  }).join('');
+
+  const singleCards = singles.map(p => {
+    const hasDoc = !!findPlugin(p.id);
+    return `
+      <div style="background:var(--bg-panel);border:1px solid var(--border-gunmetal);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:8px;">
+        <img src="${prefix + p.screen_image}" alt="${p.name}" style="width:100%;height:112px;object-fit:cover;border-radius:6px;border:1px solid var(--border-subtle);background:#07090e;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+          <span style="font-size:14.5px;font-weight:700;color:var(--text-platinum);">${p.name}</span>
+          <span style="font-family:Consolas,monospace;font-size:13px;font-weight:700;color:var(--ice-cyan);">${formatPrice(p.price_cents)}</span>
+        </div>
+        <div style="font-size:11px;color:var(--text-steel);font-family:Consolas,monospace;">SKU: ${p.sku} • VST3 + VST2 • 3 Machines</div>
+        <div style="display:flex;gap:8px;margin-top:auto;padding-top:4px;">
+          <a class="hw-btn" style="flex:1;text-align:center;background:linear-gradient(180deg,#2679a6,#195476);border-color:#5bb5dc;color:#fff;padding:6px 10px;" href="${p.checkout_url}" target="_blank" rel="noopener">Buy ${formatPrice(p.price_cents)} →</a>
+          ${hasDoc ? `<button class="hw-btn" style="padding:6px 10px;" onclick="selectPlugin('${p.id}','overview')">Docs</button>` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  c.innerHTML = `
+    <div class="hero-box" style="border-left:4px solid #2db987;">
+      <div class="hero-type">CHROMA AUDIO OFFICIAL STORE // POWERED BY POLAR.SH</div>
+      <div class="hero-title">
+        <span>Itemized Plugins, Free Lead Magnets &amp; Suite Bundles</span>
+      </div>
+      <div class="hero-summary">
+        Every license is <strong>perpetual</strong> (no subscriptions), covers <strong>up to 3 workstations</strong>, activates online once via Polar.sh, and then runs <strong>100% offline forever</strong>. Every paid plugin also includes a built-in <strong>14-day free trial</strong>.
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+        <a class="hw-btn" style="border-color:#d8b35a;color:#f4d482;padding:8px 16px;" href="${STORE.portal_url}" target="_blank" rel="noopener">🔑 Open Polar Customer Portal (Keys, Downloads &amp; Machines) →</a>
+        <button class="hw-btn" style="padding:8px 14px;" onclick="showSuiteOverview()">🎧 Hear 6 Real Plugin Audio Demos</button>
+      </div>
+    </div>
+
+    <div class="section-hdr">🎁 Start Free — 2 Full Plugins ($0 Forever)</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:28px;">
+      ${freeCards}
+    </div>
+
+    <div class="section-hdr">🔥 Value Bundles — Save Up to 61%</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-bottom:28px;">
+      ${bundleCards}
+    </div>
+
+    <div class="section-hdr">🎛️ Individual Plugins — Buy Only What You Need ($9.99 – $39.99)</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-bottom:28px;">
+      ${singleCards}
+    </div>
+  `;
+  c.scrollTop = 0;
+}
+
 function showSuiteOverview() {
   activePluginId = "suite_overview";
   activeSubView = "overview";
@@ -2671,7 +3131,7 @@ function showSuiteOverview() {
   const heroPath = (window.location.pathname.includes("/docs/")) ? "assets/ChromaAudio_Suite_Hero.png" : "docs/assets/ChromaAudio_Suite_Hero.png";
   const suiteHotkeys = [
     ["Click Knob -> Type Number + Enter", "Exact Numeric Value Entry (VST3+VST2)", "Type integers or decimals (e.g. -5, 5, 1200, 75) directly into any dial or fader (`Esc` cancels; `Spacebar` stays free for DAW transport)."],
-    ["Double-Click / Right-Click Knob", "Reset to Factory Default", "Instantly snaps any dial, pan knob, or slider cleanly back to its factory default across all 15 plugins."],
+    ["Double-Click / Right-Click Knob", "Reset to Factory Default", "Instantly snaps any dial, pan knob, or slider cleanly back to its factory default across all 18 plugins."],
     ["Shift + Mouse Drag / Wheel", "Precision Fine Control", "Adjust parameters in ultra-fine steps (`0.1 st` Pitch on ChromaVoice, `0.1 dB` trim on ChromaMaster)."],
     ["ChromaVoice Circle of 5ths + Orbs", "Target Steering, Exclusion & 3D Pan", "Left-click wedge to set key / target; Right-click wedge to exclude passing notes (Right-click center resets); drag 3D orbs for L/R doubler & +5/+9 layers."],
     ["ChromaPulse F1 / Tab / 2-8+Click", "Pad Play, Ratchets & Pattern Keys", "`F1` opens hotkey sheet; `Tab` turns `1-4/Q-R/A-F/Z-V` into a 4x4 drum pad kit; `2-8` / `R` / `T` / `M` / `A` / `G` + Click edits step rolls; `Ctrl+Z` undoes."],
@@ -2699,6 +3159,9 @@ function showSuiteOverview() {
   }
   gridHtml += `</div>`;
 
+  const allBundle = (STORE.bundles || []).find(b => b.sku === "CHRM-BUNDLE-ALL");
+  const allBundleUrl = allBundle ? allBundle.checkout_url : STORE.portal_url;
+
   c.innerHTML = `
     <img class="release-card-img" style="margin-top:0;" src="${heroPath}" alt="Chroma Audio Suite Overview">
     <div class="hero-box">
@@ -2707,8 +3170,13 @@ function showSuiteOverview() {
       <div class="hero-summary">
         "Chroma" comes from <em>khrōma</em> — tonal richness and harmonic color. All 18 plugins ship with <strong>official Steinberg VST 3.8.1 validation (846/846 tests passed)</strong> + 64-bit VST2, including <strong>ChromaDrive v1.2.0</strong> (Scarlet Ride weathered chassis, 16 engines &amp; 2-pane browser), <strong>ChromaVerb v3.4.0</strong> (16 Architectural Spaces &amp; 2x8 Advanced Cockpit), <strong>ChromaVoice v4.3.1</strong> (5ms Live DSP), and built-in <strong>14-day free trials</strong> &amp; <strong>Polar.sh licensing</strong>.
       </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border-subtle);">
+        <button class="hw-btn" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;padding:9px 18px;font-size:13px;" onclick="showStorePortal()">🎁 Get 2 Free Plugins ($0) &amp; Shop Store →</button>
+        <a class="hw-btn" style="background:linear-gradient(180deg,#d9a338,#9c6f19);border-color:#f6d379;color:#0b0d12;padding:9px 18px;font-size:13px;" href="${allBundleUrl}" target="_blank" rel="noopener">★ All-Access Suite (All 18 Plugins) — $99 →</a>
+        <a class="hw-btn" style="border-color:#d8b35a;color:#f4d482;padding:9px 14px;font-size:12.5px;" href="${STORE.portal_url}" target="_blank" rel="noopener">🔑 Customer Portal</a>
+      </div>
     </div>
-    ${renderAudioDemoDeck(AUDIO_DEMOS, "🎧 Listen Live — 100% Real Compiled Plugin Audio Demos (No Fake Synths)")}
+    ${renderAudioDemoDeck(AUDIO_DEMOS, "🎧 Listen Live — 6 Real Compiled Plugin Audio Demos (Bit-Exact DLL Audio)")}
     <div class="section-hdr" style="justify-content:space-between;">
       <span>⌨️ Suite-Wide Pro Workflow &amp; Hotkeys</span>
       <button class="hw-btn" style="padding:4px 10px;font-size:11.5px;border-color:var(--ice-cyan);color:var(--ice-cyan);" onclick="showHotkeysPortal()">Open Full 18-Plugin Hotkeys Reference →</button>
