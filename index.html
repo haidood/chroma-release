@@ -1183,24 +1183,63 @@ const DATA = [
       {
         "id": "chromadeep",
         "name": "ChromaDeep",
-        "latest": "v3.0.0",
+        "latest": "v4.0.0",
         "screen_image": "assets/ChromaDeep_Screen.png",
-        "type": "7-Tab Modular Delay & Sub-Bass Synthesizer",
-        "summary": "Deep sub-bass, physical resonator, and dub-techno chord synthesizer with a 7-tab modular delay and dual ZDF filter sculpting rack.",
+        "type": "3D Fractal Geometry Lattice & 4-Engine Hybrid Synth",
+        "summary": "Generative 3D fractal geometry lattice & mathematical formula cycler synthesizer built atop a 4-engine hybrid core (HD Wavetable, 1024-Partial Additive, 2-Op FM, Physical Resonator) with dual ZDF filters, studio reverb, and modular delay.",
         "glossary": [
           {
-            "term": "Zero-Delay Feedback (ZDF) 4-Pole Ladder with Inter-Stage Tube Warmth",
-            "simple": "Standard digital filters have a 1-sample delay in their resonance loop that makes high resonance sound pinched and plastic. Zero-Delay Feedback solves the analog circuit instantaneously, and v2.9.0 adds tube saturation between all 4 ladder poles plus automatic resonance damping when notes stop\u2014giving you liquid analog sweeps with zero post-note whistling."
+            "term": "3D Fractal Geometry Lattice & Defined Spine",
+            "simple": "Every preset starts musical and pre-sculpted along the luminous central spine line. Turn GROWTH up (or grab any of the 12 pitch-class branch tips C..B directly in 3D) to grow recursive fractal branches across an interactive 3D mathematical manifold\u2014each branch mutating wavetable morph, additive partials, FM index/ratio, physical resonator feedback, filter sweeps, and stereo orbit in real time."
           },
           {
-            "term": "Sub-Harmonic Phase Locking",
-            "simple": "Low bass waves are huge and slow. If a synth starts a bass note at a random point in the wave cycle every time you hit a key, some notes punch hard and others sound weak. Phase locking ensures every single bass hit starts at the exact same millisecond."
+            "term": "8-Formula Mathematical Cycler & [PLANT SEED]",
+            "simple": "Cycle between 8 iconic mathematical surfaces\u2014Lorenz Attractor, Fibonacci Spiral, Julia Fractal, Lissajous Torus, Clifford Chaos, Rossler Spiral, Hyperbolic Saddle, and Klein Manifold\u2014to re-map how harmonics branch out. Find a branch timbre you love? Click [PLANT SEED] to bake its 8-gene DNA permanently into the synth spine and grow a brand-new generation from it."
+          },
+          {
+            "term": "Zero-Delay Feedback (ZDF) 4-Pole Ladder with Inter-Stage Tube Warmth",
+            "simple": "Standard digital filters have a 1-sample delay in their resonance loop that makes high resonance sound pinched and plastic. Zero-Delay Feedback solves the analog circuit instantaneously with per-stage tube saturation and automatic resonance damping when notes stop."
           }
         ],
         "known_issues": [
-          "None currently open in v2.9.0."
+          "None currently open in v4.0.0."
         ],
         "versions": [
+          {
+            "version": "v4.0.0",
+            "date": "2026-12-03",
+            "title": "3D Fractal Geometry Lattice, 8-Formula Mathematical Cycler & Per-Note 12-Branch DNA Morphogenesis",
+            "card_image": "",
+            "hotkeys": [
+              [
+                "Drag Any Branch Tip (C..B)",
+                "Sculpt Branch DNA Reach",
+                "Pull any of the 12 recursive fractal branch tips outward or inward along the 3D manifold to tailor that pitch class's timbral intensity."
+              ],
+              [
+                "Drag 3D Stage (or Shift+Drag)",
+                "Orbit Camera / Sweep Landscape",
+                "Drag the 3D wireframe terrain to orbit the camera; hold Shift+Drag to sweep the mathematical LANDSCAPE phase live."
+              ],
+              [
+                "Scroll Wheel on 3D Stage",
+                "Smooth Fractal Growth",
+                "Grow or retract all 12 branches symmetrically off the defined spine line without leaving the viewport."
+              ],
+              [
+                "[ PLANT SEED ] / [ MUTATE DNA ]",
+                "Generational Sound Evolution",
+                "Bake the selected branch's 8-gene DNA into the 4-engine synth spine and sprout a new fractal generation, or mutate a fresh seed instantly."
+              ]
+            ],
+            "highlights": [
+              "**New `LATTICE` Hero Stage (8-Tab Architecture)**: Opens directly into an interactive 3D wireframe mathematical landscape with a luminous defined central spine and 12 recursive fractal geometry branches (`C..B`), while keeping all 7 deep-edit engine tabs (`SYNTH`, `OSC EDIT`, `MSEG`, `MOD MATRIX`, `REVERB`, `DELAY`, `MASTER FX`) 1 click away.",
+              "**8 Famous Mathematical Attractors & Surfaces**: Cycle instantaneously across *Lorenz Attractor*, *Fibonacci Spiral*, *Julia Fractal*, *Lissajous Torus*, *Clifford Chaos*, *Rossler Spiral*, *Hyperbolic Saddle*, and *Klein Manifold* (`< [Formula v] >`), each reshaping both the 3D topology and per-voice harmonic DNA.",
+              "**Pre-Canned Until You Grow It**: Every factory preset loads with a curated formula and musical starting timbre\u2014sweep `GROWTH`, `MUTATION`, `ATONALITY`, and `LANDSCAPE` or switch between `PER-NOTE DNA` (unique harmonic genome per pitch class) and `UNIFIED SPINE`.",
+              "**1-Click `[PLANT SEED]`, `[MUTATE DNA]` & `[RESET SPINE]`**: Lock any branch's evolved sound permanently into the underlying 4-engine synth core with `[PLANT SEED]`, or jump back to the pure spine line anytime.",
+              "**100% Backwards-Compatible & Steinberg VST 3.8.1 Certified**: Appends 7 DAW-automatable parameters (`95..101`, `102` total) with full `CHROMADEEP_V1` legacy session recall, lock-free real-time audio DSP, `-121.8 dBFS` idle silence floor, and **47/47** official Steinberg validator pass."
+            ]
+          },
           {
             "version": "v3.0.0",
             "date": "2026-11-21",
@@ -2925,11 +2964,11 @@ const PLUGIN_CALLOUTS = {
     { x: 50, y: 86, dir: "up",   title: "Collapsible 8+8 Macro Bank", what: "Expand 16 assignable performance macros for instant one-knob bass drops and builds." }
   ],
   chromadeep: [
-    { x: 46, y: 8,  dir: "down", title: "24 Cinematic & Bass Presets", what: "Load deep sub basses, obsidian horn brass, and evolving pads with 100% lock-free audio DSP." },
-    { x: 50, y: 36, dir: "down", title: "3-Spline Oscillator Morph Engine", what: "Blend three custom spline curves continuously for rich analog warmth and organic motion." },
-    { x: 22, y: 64, dir: "up",   title: "Filter, Envelope & Drift Controls", what: "Shape punchy bass plucks or slow cinematic swells with Click-to-Type precision." },
-    { x: 54, y: 68, dir: "up",   title: "Collapsible 4+4 Performance Macros", what: "Map multiple modulation destinations to clean macro dials docked right above the keyboard." },
-    { x: 50, y: 88, dir: "up",   title: "Interactive Live Audition Keyboard", what: "Preview bass and chord voicings directly inside the plugin window." }
+    { x: 18, y: 17, dir: "down", title: "8-Formula Mathematical Cycler", what: "Cycle Lorenz, Fibonacci Spiral, Julia Fractal, Lissajous Torus, Clifford Chaos, Rossler, Hyperbolic Saddle & Klein Manifold live." },
+    { x: 48, y: 17, dir: "down", title: "PER-NOTE DNA & [PLANT SEED]", what: "Assign unique fractal DNA per pitch class (C..B) and click [PLANT SEED] to bake your favorite branch into the synth spine." },
+    { x: 38, y: 48, dir: "right",title: "3D Wireframe Manifold & 12 Fractal Branches", what: "Drag any branch tip to sculpt individual note timbre, drag empty terrain to orbit 3D view, or scroll to grow branches off the spine." },
+    { x: 87, y: 26, dir: "left", title: "Hero GROWTH & Genome Shaping Dials", what: "Sweep GROWTH, MUTATION, ATONALITY, and LANDSCAPE to evolve pre-canned presets into living harmonic sculptures." },
+    { x: 87, y: 55, dir: "left", title: "Live 8-Gene DNA Telemetry & Tone Sculpt", what: "Monitor real-time Wavetable, Additive, FM, Resonator, Filter, Drive & Stereo DNA deltas alongside F1 Cutoff and Reverb." }
   ],
   chromacomp: [
     { x: 46, y: 8,  dir: "down", title: "30 Mixing Presets & Analog Harm Modes", what: "Switch between clean VCA, HARM 2 TUBE, HARM 3 TAPE, and high-impact SMASH ratios." },
@@ -3399,6 +3438,14 @@ function showFeedbackPortal() {
 }
 
 const AUDIO_DEMOS = [
+  {
+    pluginId: "chromadeep",
+    badge: "CHROMADEEP v4.0.0 // 3D FRACTAL LATTICE",
+    title: "3D Fractal Geometry Lattice Morphogenesis",
+    preset: "0:00–0:03.2 Pure Spine (GROWTH 0%) -> 0:03.2+ Live GROWTH 0%->92% across Fibonacci Spiral, Julia Fractal & Klein Manifold (PER-NOTE DNA ON)",
+    file: "assets/audio/ChromaDeep_Fractal_Lattice.mp3",
+    accent: "#72d8ff"
+  },
   {
     pluginId: "chromacore",
     badge: "CHROMACORE v2.9.8 // REAL VST2 RENDER",

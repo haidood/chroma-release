@@ -24,10 +24,10 @@
       "notes": "ChromaPulse v3.4.0 (2026.11.21): Full 2027 Astral Slate & Glacier Mist (P3) workstation overhaul; relocated Master Stage knobs (MAGIC/SWING/MASTER) cleanly out of the top header into a dedicated docked card; unified 4x SSAA machined titanium dials, P3 acoustic mixing zones EQ with zero text clipping, Click-to-Type numeric knob entry, CrashVault [RECOVER], FeedbackShield, safe SW_HIDE close, and smart 16-pad WAV auto-slicer."
     },
     "ChromaDeep": {
-      "version": "3.0.0",
-      "build": 20261121,
+      "version": "4.0.0",
+      "build": 20261203,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaDeep.dll",
-      "notes": "ChromaDeep v3.0.0 (2026.11.21): Full 2027 Astral Slate & Glacier Mist (P3) redesign; clean 2-tier header, collapsible 4+4 macro bank eliminating keyboard clipping, unified 4x SSAA machined dials, SEH HostShield, Click-to-Type numeric entry, CrashVault [RECOVER], FeedbackShield, and safe SW_HIDE close."
+      "notes": "ChromaDeep v4.0.0 (2026.12.03): 3D Fractal Geometry Lattice & Mathematical Formula Cycler Synthesizer! Adds an interactive 3D wireframe mathematical manifold with 8 famous attractors/surfaces (Lorenz, Fibonacci Spiral, Julia Fractal, Lissajous Torus, Clifford Chaos, Rossler Spiral, Hyperbolic Saddle, Klein Manifold) and 12 recursive fractal geometry branches (C..B) growing outward from a defined central spine to drive lock-free per-note or unified 8-gene DNA modulation across all 4 engines and dual ZDF filters, with drag-to-sculpt branch tips, 1-click [PLANT SEED] / [MUTATE DNA] / [RESET SPINE], Click-to-Type, CrashVault, HostShield, and full backwards-compatible CHROMADEEP_V1 session recall."
     },
     "ChromaX": {
       "version": "3.0.0",

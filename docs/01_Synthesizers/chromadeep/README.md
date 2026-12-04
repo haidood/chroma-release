@@ -1,27 +1,45 @@
-# ChromaDeep (`v3.0.0`)
+# ChromaDeep (`v4.0.0`)
 
-> **7-Tab Modular Delay & Sub-Bass Synthesizer**  
-> Deep sub-bass, physical resonator, and dub-techno chord synthesizer with a 7-tab modular delay and dual ZDF filter sculpting rack.
+> **3D Fractal Geometry Lattice & 4-Engine Hybrid Synth**  
+> Generative 3D fractal geometry lattice & mathematical formula cycler synthesizer built atop a 4-engine hybrid core (HD Wavetable, 1024-Partial Additive, 2-Op FM, Physical Resonator) with dual ZDF filters, studio reverb, and modular delay.
 
-### 🎛️ Plugin Interface (`v3.0.0`)
+### 🎛️ Plugin Interface (`v4.0.0`)
 
 ![ChromaDeep Live Interface](../../assets/ChromaDeep_Screen.png)
-
-![ChromaDeep v3.0.0 Release Card](../../assets/ChromaDeep_v3.0.0_Release_Card.png)
 
 ---
 
 ## 📚 Tech-to-Music Translator (How It Actually Works in Plain English)
 
-### 🔹 Zero-Delay Feedback (ZDF) 4-Pole Ladder with Inter-Stage Tube Warmth
-Standard digital filters have a 1-sample delay in their resonance loop that makes high resonance sound pinched and plastic. Zero-Delay Feedback solves the analog circuit instantaneously, and v2.9.0 adds tube saturation between all 4 ladder poles plus automatic resonance damping when notes stop—giving you liquid analog sweeps with zero post-note whistling.
+### 🔹 3D Fractal Geometry Lattice & Defined Spine
+Every preset starts musical and pre-sculpted along the luminous central spine line. Turn GROWTH up (or grab any of the 12 pitch-class branch tips C..B directly in 3D) to grow recursive fractal branches across an interactive 3D mathematical manifold—each branch mutating wavetable morph, additive partials, FM index/ratio, physical resonator feedback, filter sweeps, and stereo orbit in real time.
 
-### 🔹 Sub-Harmonic Phase Locking
-Low bass waves are huge and slow. If a synth starts a bass note at a random point in the wave cycle every time you hit a key, some notes punch hard and others sound weak. Phase locking ensures every single bass hit starts at the exact same millisecond.
+### 🔹 8-Formula Mathematical Cycler & [PLANT SEED]
+Cycle between 8 iconic mathematical surfaces—Lorenz Attractor, Fibonacci Spiral, Julia Fractal, Lissajous Torus, Clifford Chaos, Rossler Spiral, Hyperbolic Saddle, and Klein Manifold—to re-map how harmonics branch out. Find a branch timbre you love? Click [PLANT SEED] to bake its 8-gene DNA permanently into the synth spine and grow a brand-new generation from it.
+
+### 🔹 Zero-Delay Feedback (ZDF) 4-Pole Ladder with Inter-Stage Tube Warmth
+Standard digital filters have a 1-sample delay in their resonance loop that makes high resonance sound pinched and plastic. Zero-Delay Feedback solves the analog circuit instantaneously with per-stage tube saturation and automatic resonance damping when notes stop.
 
 ---
 
 ## 🗂️ Version & Patch History
+
+- **[`v4.0.0` (2026-12-03) — 3D Fractal Geometry Lattice, 8-Formula Mathematical Cycler & Per-Note 12-Branch DNA Morphogenesis](./v4.0.0_2026-12-03.md)**
+  - **New `LATTICE` Hero Stage (8-Tab Architecture)**: Opens directly into an interactive 3D wireframe mathematical landscape with a luminous defined central spine and 12 recursive fractal geometry branches (`C..B`), while keeping all 7 deep-edit engine tabs (`SYNTH`, `OSC EDIT`, `MSEG`, `MOD MATRIX`, `REVERB`, `DELAY`, `MASTER FX`) 1 click away.
+  - **8 Famous Mathematical Attractors & Surfaces**: Cycle instantaneously across *Lorenz Attractor*, *Fibonacci Spiral*, *Julia Fractal*, *Lissajous Torus*, *Clifford Chaos*, *Rossler Spiral*, *Hyperbolic Saddle*, and *Klein Manifold* (`< [Formula v] >`), each reshaping both the 3D topology and per-voice harmonic DNA.
+  - **Pre-Canned Until You Grow It**: Every factory preset loads with a curated formula and musical starting timbre—sweep `GROWTH`, `MUTATION`, `ATONALITY`, and `LANDSCAPE` or switch between `PER-NOTE DNA` (unique harmonic genome per pitch class) and `UNIFIED SPINE`.
+  - **1-Click `[PLANT SEED]`, `[MUTATE DNA]` & `[RESET SPINE]`**: Lock any branch's evolved sound permanently into the underlying 4-engine synth core with `[PLANT SEED]`, or jump back to the pure spine line anytime.
+  - **100% Backwards-Compatible & Steinberg VST 3.8.1 Certified**: Appends 7 DAW-automatable parameters (`95..101`, `102` total) with full `CHROMADEEP_V1` legacy session recall, lock-free real-time audio DSP, `-121.8 dBFS` idle silence floor, and **47/47** official Steinberg validator pass.
+
+  **⌨️ Hotkeys & Gestures Quick Reference:**
+
+  | Key / Gesture | Action | Description |
+  |---|---|---|
+  | `Drag Any Branch Tip (C..B)` | **Sculpt Branch DNA Reach** | Pull any of the 12 recursive fractal branch tips outward or inward along the 3D manifold to tailor that pitch class's timbral intensity. |
+  | `Drag 3D Stage (or Shift+Drag)` | **Orbit Camera / Sweep Landscape** | Drag the 3D wireframe terrain to orbit the camera; hold Shift+Drag to sweep the mathematical LANDSCAPE phase live. |
+  | `Scroll Wheel on 3D Stage` | **Smooth Fractal Growth** | Grow or retract all 12 branches symmetrically off the defined spine line without leaving the viewport. |
+  | `[ PLANT SEED ] / [ MUTATE DNA ]` | **Generational Sound Evolution** | Bake the selected branch's 8-gene DNA into the 4-engine synth spine and sprout a new fractal generation, or mutate a fresh seed instantly. |
+
 
 - **[`v3.0.0` (2026-11-21) — Astral Slate & Glacier Mist (P3) Redesign, Collapsible 4+4 Macros & Real SEH HostShield](./v3.0.0_2026-11-21.md)**
   - **Clean 2-Tier Astral Slate Console**: Retired legacy neon bars and stale 2026 header text in favor of calm midnight obsidian cards, 4x SSAA machined titanium dials, and clean `VOICING` / `GLIDE` readouts.
@@ -42,7 +60,7 @@ Low bass waves are huge and slow. If a synth starts a bass note at a random poin
 
 ## 🛠️ Known Issues & Bug Reporting
 
-- None currently open in v2.9.0.
+- None currently open in v4.0.0.
 
 **Found a bug or weird preset behavior?**  
 Click the **`[ FEEDBACK ]`** button in the top-right header of the plugin! It automatically snapshots your patch, EQ curve, and screenshot, copies a diagnostic summary to your Clipboard (`Ctrl+V` ready for Discord), or opens a pre-filled [GitHub Bug Report](https://github.com/haidood/chroma-release/issues/new).
