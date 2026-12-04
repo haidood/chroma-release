@@ -1,9 +1,9 @@
-# ChromaDeep (`v4.0.0`)
+# ChromaDeep (`v4.1.0`)
 
-> **3D Fractal Geometry Lattice & 4-Engine Hybrid Synth**  
-> Generative 3D fractal geometry lattice & mathematical formula cycler synthesizer built atop a 4-engine hybrid core (HD Wavetable, 1024-Partial Additive, 2-Op FM, Physical Resonator) with dual ZDF filters, studio reverb, and modular delay.
+> **Basalt Origami Fractal Lattice & 4-Engine Hybrid Synth**  
+> Dead-matte volcanic basalt & dark greyscale metal synthesizer driven by an edge-to-edge 3D fractal origami lattice & 8-formula mathematical cycler atop 4 synthesis engines, dual ZDF filters, and 32 curated presets with built-in producer guides.
 
-### 🎛️ Plugin Interface (`v4.0.0`)
+### 🎛️ Plugin Interface (`v4.1.0`)
 
 ![ChromaDeep Live Interface](../../assets/ChromaDeep_Screen.png)
 
@@ -11,18 +11,34 @@
 
 ## 📚 Tech-to-Music Translator (How It Actually Works in Plain English)
 
-### 🔹 3D Fractal Geometry Lattice & Defined Spine
-Every preset starts musical and pre-sculpted along the luminous central spine line. Turn GROWTH up (or grab any of the 12 pitch-class branch tips C..B directly in 3D) to grow recursive fractal branches across an interactive 3D mathematical manifold—each branch mutating wavetable morph, additive partials, FM index/ratio, physical resonator feedback, filter sweeps, and stereo orbit in real time.
+### 🔹 Basalt Origami Fractal Lattice & Defined Spine
+Every preset starts musical and pre-sculpted along the razor-white horizontal spine line. Sweep GROWTH up (or drag any of the 12 faceted origami crystal tips C..B directly) to grow multi-order fractal shards over a monochrome 3D mathematical terrain—each crystal mutating wavetable morph, additive partials, FM index/ratio, physical resonator feedback, filter sweeps, and stereo orbit in real time.
 
-### 🔹 8-Formula Mathematical Cycler & [PLANT SEED]
-Cycle between 8 iconic mathematical surfaces—Lorenz Attractor, Fibonacci Spiral, Julia Fractal, Lissajous Torus, Clifford Chaos, Rossler Spiral, Hyperbolic Saddle, and Klein Manifold—to re-map how harmonics branch out. Find a branch timbre you love? Click [PLANT SEED] to bake its 8-gene DNA permanently into the synth spine and grow a brand-new generation from it.
+### 🔹 8-Formula Mathematical Cycler & [PLANT]
+Cycle between 8 iconic mathematical surfaces—Lorenz Attractor, Fibonacci Spiral, Julia Fractal, Lissajous Torus, Clifford Chaos, Rossler Spiral, Hyperbolic Saddle, and Klein Manifold—to reshape how harmonics unfold. Find a branch timbre you love? Click [PLANT] to bake its 8-gene DNA permanently into the synth spine and sprout a new generation.
 
-### 🔹 Zero-Delay Feedback (ZDF) 4-Pole Ladder with Inter-Stage Tube Warmth
-Standard digital filters have a 1-sample delay in their resonance loop that makes high resonance sound pinched and plastic. Zero-Delay Feedback solves the analog circuit instantaneously with per-stage tube saturation and automatic resonance damping when notes stop.
+### 🔹 32 Curated Presets with Built-In Producer Guides
+Features 8 brand-new Signature Basalt Origami formula showcases alongside all 24 classic ChromaDeep presets. Each patch displays an instant producer tip right inside the viewport telling you exactly what to twist to unlock expressive drops and textures.
 
 ---
 
 ## 🗂️ Version & Patch History
+
+- **[`v4.1.0` (2026-12-03) — Concept J Basalt Origami Matte-Black Metal Architecture + 32 Curated Presets with Producer Guide Tips](./v4.1.0_2026-12-03.md)**
+  - **Concept J (`BASALT ORIGAMI`) Matte-Black Metal Architecture**: Rebuilds the entire interface in bead-blasted volcanic basalt grain, anodized gunmetal metal, a monumental edge-to-edge 3D wireframe terrain & pure-white horizontal spine, floating sculpted double-rimmed Formula Pill, 8 heavy cylindrical matte-black trench knobs, and a stealth dark-gunmetal keybed.
+  - **12 Faceted Dark-Glass Origami Crystal Formations (`C..B`)**: Symmetric multi-order origami blades unfold off the spine line as `GROWTH` rises, with live monochrome pitch-class indicators and a compact 8-gene DNA activity bar.
+  - **32 Curated Presets (`8 Basalt Showcases + 24 Classics`) with Built-In Producer Guides**: Added 8 signature formula-matched presets (*Basalt Origami*, *Lorenz Abyss Pad*, *Julia Glass Arp*, *Lissajous Brass*, *Clifford Sub Melt*, *Rossler Acid Spine*, *Hyperbolic Monolith*, *Klein Mercury Bell*), each displaying an actionable on-screen `TIP:` in the viewport footer.
+  - **100% Backwards-Compatible & Steinberg VST 3.8.1 Certified**: Keeps all 8 engine tabs and 102 DAW-automatable parameters intact, preserves `CHROMADEEP_V1` session recall, `< -110 dBFS` idle silence floor, and passes **47/47** official Steinberg validator checks.
+
+  **⌨️ Hotkeys & Gestures Quick Reference:**
+
+  | Key / Gesture | Action | Description |
+  |---|---|---|
+  | `Drag Any Origami Tip (C..B)` | **Sculpt Branch DNA Reach** | Pull any of the 12 faceted dark-glass origami tips outward or inward from the white spine to shape that note's timbral intensity. |
+  | `Drag 3D Terrain (or Shift+Drag)` | **Orbit Camera / Sweep Landscape** | Drag the undulating monochrome terrain to orbit the 3D view; hold Shift+Drag to sweep the LANDSCAPE phase live. |
+  | `Scroll Wheel on 3D Stage` | **Smooth Fractal Growth** | Grow or retract all 12 origami crystal formations symmetrically off the central spine without leaving the viewport. |
+  | `[ PLANT ] / [ MUTATE ] / [ RESET ]` | **Generational Sound Evolution** | Bake the selected branch's 8-gene DNA into the 4-engine synth spine, roll a new mutation seed, or reset cleanly to the spine. |
+
 
 - **[`v4.0.0` (2026-12-03) — 3D Fractal Geometry Lattice, 8-Formula Mathematical Cycler & Per-Note 12-Branch DNA Morphogenesis](./v4.0.0_2026-12-03.md)**
   - **New `LATTICE` Hero Stage (8-Tab Architecture)**: Opens directly into an interactive 3D wireframe mathematical landscape with a luminous defined central spine and 12 recursive fractal geometry branches (`C..B`), while keeping all 7 deep-edit engine tabs (`SYNTH`, `OSC EDIT`, `MSEG`, `MOD MATRIX`, `REVERB`, `DELAY`, `MASTER FX`) 1 click away.
@@ -60,7 +76,7 @@ Standard digital filters have a 1-sample delay in their resonance loop that make
 
 ## 🛠️ Known Issues & Bug Reporting
 
-- None currently open in v4.0.0.
+- None currently open in v4.1.0.
 
 **Found a bug or weird preset behavior?**  
 Click the **`[ FEEDBACK ]`** button in the top-right header of the plugin! It automatically snapshots your patch, EQ curve, and screenshot, copies a diagnostic summary to your Clipboard (`Ctrl+V` ready for Discord), or opens a pre-filled [GitHub Bug Report](https://github.com/haidood/chroma-release/issues/new).
