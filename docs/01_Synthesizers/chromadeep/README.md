@@ -1,9 +1,9 @@
-# ChromaDeep (`v4.2.2`)
+# ChromaDeep (`v4.3.0`)
 
-> **Basalt Origami / Monolith Harp Fractal Lattice & 4-Engine Hybrid Synth**  
-> Dead-matte volcanic basalt & dark greyscale metal synthesizer featuring a live-switchable 60 FPS 3D Harp/Chladni Plate/Origami stage & 8-formula mathematical cycler atop 4 synthesis engines, 3-mode Stereo Acoustic Body Resonator, dual ZDF filters, and 32 curated presets with built-in producer guides.
+> **Monolith Harp & 12 Organic Shapes Fractal Lattice Synth**  
+> Dead-matte volcanic basalt & brushed-gunmetal synthesizer shipping Concept L (Monolith Harp) by default, featuring 12 selectable Organic Geometric Shapes coupled to a 3-mode Stereo Acoustic Body resonator, 12 Tuning Standards (440 Hz, 432 Hz & full Solfeggio 174–963 Hz), 9 true-stereo Binaural Beat Entrainment modes, an 8-formula mathematical cycler, 4 synthesis engines, dual ZDF filters, 56 zero-leak presets, and 105 DAW-automatable parameters.
 
-### 🎛️ Plugin Interface (`v4.2.2`)
+### 🎛️ Plugin Interface (`v4.3.0`)
 
 ![ChromaDeep Live Interface](../../assets/ChromaDeep_Screen.png)
 
@@ -11,18 +11,32 @@
 
 ## 📚 Tech-to-Music Translator (How It Actually Works in Plain English)
 
-### 🔹 Basalt Origami Fractal Lattice & Defined Spine
-Every preset starts musical and pre-sculpted along the razor-white horizontal spine line. Sweep GROWTH up (or drag any of the 12 faceted origami crystal tips C..B directly) to grow multi-order fractal shards over a monochrome 3D mathematical terrain—each crystal mutating wavetable morph, additive partials, FM index/ratio, physical resonator feedback, filter sweeps, and stereo orbit in real time.
+### 🔹 12 Selectable Organic Geometric Shapes (DSP + 3D Scene)
+Choose from 12 geometric cores in Tier 2 (`Obsidian Prism`, `Chladni Plate`, `Basalt Origami`, `Nautilus Spiral`, `Ferrofluid Spikes`, `Voronoi Cells`, `Architectural Vault`, `Torsion Helix`, `Radiolaria Shell`, `Geodesic Dome`, `Coral Branch`, `Tectonic Monolith`). Each shape acts like an organic acoustic body—shifting resonant modal ratios, stereo dispersion, and harmonic drive while completely transforming the 60 FPS monochrome 3D stage.
 
 ### 🔹 8-Formula Mathematical Cycler & [PLANT]
 Cycle between 8 iconic mathematical surfaces—Lorenz Attractor, Fibonacci Spiral, Julia Fractal, Lissajous Torus, Clifford Chaos, Rossler Spiral, Hyperbolic Saddle, and Klein Manifold—to reshape how harmonics unfold. Find a branch timbre you love? Click [PLANT] to bake its 8-gene DNA permanently into the synth spine and sprout a new generation.
 
-### 🔹 32 Curated Presets with Built-In Producer Guides
-Features 8 brand-new Signature Basalt Origami formula showcases alongside all 24 classic ChromaDeep presets. Each patch displays an instant producer tip right inside the viewport telling you exactly what to twist to unlock expressive drops and textures.
+### 🔹 48 Genre & Basalt Showcase Presets
+Features 8 signature Basalt showcase patches, 24 classic ChromaDeep sounds, and 16 brand-new organic style patches spanning Afro Marimba, Bowed Glass, Techno Ferrofluid Stabs, Vault Dub, Hollow Organ, Sacred Bells, Neuro Growls, and Choir Drones.
 
 ---
 
 ## 🗂️ Version & Patch History
+
+- **[`v4.3.0` (2026-12-04) — 12 Organic Geometric Shapes, 432 Hz/Solfeggio Tunings, Binaural Entrainment & 56 Zero-Leak Presets](./v4.3.0_2026-12-04.md)**
+  - **12 DAW-Automatable Organic Geometric Shapes (`Shape` Param #102)**: Replaced static stage tabs with 12 sculptural geometric cores (`Obsidian Prism`, `Chladni Plate`, `Basalt Origami`, `Nautilus Spiral`, `Ferrofluid Spikes`, `Voronoi Cells`, `Architectural Vault`, `Torsion Helix`, `Radiolaria Shell`, `Geodesic Dome`, `Coral Branch`, `Tectonic Monolith`) wired directly into `AcousticBodyCore` modal ratios, dispersion stereo boost, and drive bias.
+  - **432 Hz, Full Solfeggio Healing Tunings (`Tuning` #103) & True-Stereo Binaural Entrainment (`BinHz` #104)**: Added 12 exact-ratio tuning standards (`440 Hz`, `432 Hz`, `174 Hz Grounding`, `285 Hz Renewal`, `396 Hz Liberation`, `417 Hz Transform`, `528 Hz Solar Harmony`, `639 Hz Emotional Connection`, `741 Hz Awakening`, `852 Hz Clarity`, `963 Hz Crown`, `444 Hz Crystal`) and 9 phase-continuous L/R frequency-split binaural beat modes (`Delta 2 Hz` through `Gamma 40 Hz`, including `Schumann 7.83 Hz`).
+  - **56 Presets (`0..55`) & 100% Zero-Leak State Isolation**: Added 16 genre/organic patches (`32..47`) + 8 themed Healing/Binaural presets (`48..55`: `432 Hz Basalt Sanctuary`, `528 Hz Solar Heart Pad`, `174 Hz Earth Sub Ground`, `639 Hz Emotional Bond`, `741 Hz Lucid Awakening`, `396 Hz Release Drift`, `852 Hz Obsidian Clarity`, `963 Hz Crown Stillness`), and enforced a full engine/voice/LFO/filter/Reverb/Delay/Distortion/Macro/ModMatrix reset on every preset load so unsaved user edits never leak across presets.
+
+  **⌨️ Hotkeys & Gestures Quick Reference:**
+
+  | Key / Gesture | Action | Description |
+  |---|---|---|
+  | `Tier 1 `[ 440 Hz ]` + `[ BIN OFF ]`` | **12 Healing Tunings & 9 Binaural Modes** | Switch between 440 Hz Concert, 432 Hz Natural Resonance, all 9 Solfeggio healing frequencies (`174..963 Hz`), and `444 Hz`, paired with Delta/Theta/Schumann 7.83 Hz/Alpha/Beta/Gamma true-stereo binaural entrainment. |
+  | `Tier 2 `< 01 // OBSIDIAN PRISM >`` | **12 Organic Geometric Shapes** | Switch or DAW-automate (`Shape` #102) across 12 organic geometric forms—changing both the 3-mode Stereo Acoustic Body resonator and the monochrome 3D stage live. |
+  | `[ PRESETS v ] (3-Column Bank)` | **56 Curated Zero-Leak Presets** | Audition 8 Basalt showcases, 24 classics, 16 organic genre patches, and 8 Healing/Binaural presets with 100% full-engine & FX state isolation on every load. |
+
 
 - **[`v4.2.2` (2026-12-03) — Authentic Concept L Minimalist Stage, Machined Brushed-Metal 3D Knobs & Solid Obsidian Prisms](./v4.2.2_2026-12-03.md)**
   - **Authentic Concept L Minimalist Rebuild**: Relocated the Formula Pill, `[HARP | PLATE | ORIGAMI]` switcher, `[PER-NOTE DNA] [PLANT] [MUTATE] [RESET]`, and `[ENGINE v]` cleanly into Tier 2, opening a completely unobstructed `1144×410` sculptural 3D stage.
@@ -115,7 +129,7 @@ Features 8 brand-new Signature Basalt Origami formula showcases alongside all 24
 
 ## 🛠️ Known Issues & Bug Reporting
 
-- None currently open in v4.2.2.
+- None currently open in v4.3.0.
 
 **Found a bug or weird preset behavior?**  
 Click the **`[ FEEDBACK ]`** button in the top-right header of the plugin! It automatically snapshots your patch, EQ curve, and screenshot, copies a diagnostic summary to your Clipboard (`Ctrl+V` ready for Discord), or opens a pre-filled [GitHub Bug Report](https://github.com/haidood/chroma-release/issues/new).

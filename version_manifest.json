@@ -24,10 +24,10 @@
       "notes": "ChromaPulse v3.4.0 (2026.11.21): Full 2027 Astral Slate & Glacier Mist (P3) workstation overhaul; relocated Master Stage knobs (MAGIC/SWING/MASTER) cleanly out of the top header into a dedicated docked card; unified 4x SSAA machined titanium dials, P3 acoustic mixing zones EQ with zero text clipping, Click-to-Type numeric knob entry, CrashVault [RECOVER], FeedbackShield, safe SW_HIDE close, and smart 16-pad WAV auto-slicer."
     },
     "ChromaDeep": {
-      "version": "4.1.0",
-      "build": 20261203,
+      "version": "4.3.0",
+      "build": 20261204,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaDeep.dll",
-      "notes": "ChromaDeep v4.1.0 (2026.12.03): Concept J Basalt Origami Matte-Black Metal Architecture + 32 Curated Presets with Built-In Producer Guides! Rebuilds the entire instrument in dead-matte volcanic basalt, bead-blasted greyscale metal, and stealth dark-gunmetal anodized keys, with a monumental edge-to-edge 3D wireframe terrain & pure-white horizontal spine, 12 faceted dark-glass origami fractal crystal formations (C..B), floating double-rimmed Formula Pill, 8 heavy cylindrical matte-black trench knobs, and 8 new Basalt Origami showcase presets (32 total) with live on-screen guide tips."
+      "notes": "ChromaDeep v4.3.0 (2026.12.04): Organic Geometric Shapes, 432 Hz/Solfeggio Healing Tunings, Binaural Entrainment & Zero-Leak Presets! Ships Concept L Minimalist Obsidian Prism (`Monolith Harp`) by default, adds 12 DAW-automatable Organic Geometric Shapes (`Shape` #102) coupled to both the 60 FPS monochrome 3D scene and 3-mode Stereo Acoustic Body DSP, adds 12 Tuning Standards (`440 Hz`, `432 Hz`, Solfeggio `174/285/396/417/528/639/741/852/963 Hz`, `444 Hz` — param #103) + 9 Stereo Binaural Beat Entrainment modes (`Delta 2 Hz`, `Theta 4.5/6 Hz`, `Schumann 7.83 Hz`, `Alpha 10/12 Hz`, `Beta 18 Hz`, `Gamma 40 Hz` — param #104), expands factory presets to 56 (including 16 genre/organic + 8 healing/binaural presets), and enforces 100% zero-leak full-engine & FX state isolation on every preset load."
     },
     "ChromaX": {
       "version": "3.0.0",
