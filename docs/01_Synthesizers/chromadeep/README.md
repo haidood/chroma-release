@@ -1,9 +1,9 @@
-# ChromaDeep (`v4.2.1`)
+# ChromaDeep (`v4.2.2`)
 
 > **Basalt Origami / Monolith Harp Fractal Lattice & 4-Engine Hybrid Synth**  
 > Dead-matte volcanic basalt & dark greyscale metal synthesizer featuring a live-switchable 60 FPS 3D Harp/Chladni Plate/Origami stage & 8-formula mathematical cycler atop 4 synthesis engines, 3-mode Stereo Acoustic Body Resonator, dual ZDF filters, and 32 curated presets with built-in producer guides.
 
-### 🎛️ Plugin Interface (`v4.2.1`)
+### 🎛️ Plugin Interface (`v4.2.2`)
 
 ![ChromaDeep Live Interface](../../assets/ChromaDeep_Screen.png)
 
@@ -23,6 +23,19 @@ Features 8 brand-new Signature Basalt Origami formula showcases alongside all 24
 ---
 
 ## 🗂️ Version & Patch History
+
+- **[`v4.2.2` (2026-12-03) — Authentic Concept L Minimalist Stage, Machined Brushed-Metal 3D Knobs & Solid Obsidian Prisms](./v4.2.2_2026-12-03.md)**
+  - **Authentic Concept L Minimalist Rebuild**: Relocated the Formula Pill, `[HARP | PLATE | ORIGAMI]` switcher, `[PER-NOTE DNA] [PLANT] [MUTATE] [RESET]`, and `[ENGINE v]` cleanly into Tier 2, opening a completely unobstructed `1144×410` sculptural 3D stage.
+  - **Machined Brushed-Gunmetal Trench & True 3D Cylindrical Knobs**: Rebuilt all 8 performance dials with lower fluted black barrels, shifted brushed-anodized metal top caps with conical sheen, 32 hairline perimeter ticks, and minimalist bottom-only labels.
+  - **Solid 3-Facet Obsidian Prisms & 9-Strand Silver Harp Ribbon**: Replaced dense spiderweb crystal triangles with beveled 3-facet dark-obsidian monolith prisms flanking a 9-strand luminous silver harp ribbon over a calm, high-density `48×20` source-fading wireframe.
+
+  **⌨️ Hotkeys & Gestures Quick Reference:**
+
+  | Key / Gesture | Action | Description |
+  |---|---|---|
+  | `[ ENGINE v ] + [ HARP | PLATE | ORIGAMI ]` | **Clean Tier 2 Control Bar** | Leaves the entire 3D sculptural viewport 100% unobstructed while giving 1-click access to stage styles and all 7 inner engine tabs. |
+  | `Hover / Drag Machined Knobs` | **Minimalist Brushed-Gunmetal Trench** | Knobs display only uppercase labels below the hardware dial at rest; hover, drag, or click-to-type reveals exact precision readouts above. |
+
 
 - **[`v4.2.1` (2026-12-03) — Concept L Monolith Harp Default, Live [HARP]/[PLATE]/[ORIGAMI] A/B Switcher & 29-Tick Hardware Knobs](./v4.2.1_2026-12-03.md)**
   - **Concept L (`HARP`) Default + 1-Click `[HARP] [PLATE] [ORIGAMI]` Live Switcher**: Renders a 7-strand horizontal luminous silver monochord harp string bundle over a calm 3D wireframe soundboard by default, with instant A/B comparison against Concept M's tilted Chladni Resonance Plate & silver horizon bar and Concept J's Basalt Origami stage.
@@ -102,7 +115,7 @@ Features 8 brand-new Signature Basalt Origami formula showcases alongside all 24
 
 ## 🛠️ Known Issues & Bug Reporting
 
-- None currently open in v4.2.1.
+- None currently open in v4.2.2.
 
 **Found a bug or weird preset behavior?**  
 Click the **`[ FEEDBACK ]`** button in the top-right header of the plugin! It automatically snapshots your patch, EQ curve, and screenshot, copies a diagnostic summary to your Clipboard (`Ctrl+V` ready for Discord), or opens a pre-filled [GitHub Bug Report](https://github.com/haidood/chroma-release/issues/new).
