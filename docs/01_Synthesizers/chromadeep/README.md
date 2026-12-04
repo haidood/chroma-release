@@ -1,9 +1,9 @@
-# ChromaDeep (`v4.1.0`)
+# ChromaDeep (`v4.2.0`)
 
 > **Basalt Origami Fractal Lattice & 4-Engine Hybrid Synth**  
-> Dead-matte volcanic basalt & dark greyscale metal synthesizer driven by an edge-to-edge 3D fractal origami lattice & 8-formula mathematical cycler atop 4 synthesis engines, dual ZDF filters, and 32 curated presets with built-in producer guides.
+> Dead-matte volcanic basalt & dark greyscale metal synthesizer driven by an edge-to-edge sound-reactive 3D fractal origami lattice & 8-formula mathematical cycler atop 4 synthesis engines, 3-mode Stereo Acoustic Body Resonator, dual ZDF filters, and 32 curated presets with built-in producer guides.
 
-### 🎛️ Plugin Interface (`v4.1.0`)
+### 🎛️ Plugin Interface (`v4.2.0`)
 
 ![ChromaDeep Live Interface](../../assets/ChromaDeep_Screen.png)
 
@@ -23,6 +23,19 @@ Features 8 brand-new Signature Basalt Origami formula showcases alongside all 24
 ---
 
 ## 🗂️ Version & Patch History
+
+- **[`v4.2.0` (2026-12-03) — Acoustic Ringing 3D Wireframe, 3-Mode Stereo Acoustic Body & Dramatic Knob Authority](./v4.2.0_2026-12-03.md)**
+  - **Sound-Reactive Acoustic Ringing 3D Wireframe**: Upgraded the monochrome basalt mesh (`36x16`) with lock-free note-strike wave propagation, concentric projected ground-plane ripple rings, `SPACE`/reverb tail luminescence, live blooming origami crystals, and a vibrating monochord spine string.
+  - **3-Mode Stereo Acoustic Body Resonator (`AcousticBodyCore`)**: Added a lock-free per-voice/bus 3-mode ZDF modal chamber tuned directly by the active 3D mathematical surface (`LANDSCAPE` sweeping resonant formants across 2+ octaves and `ATONALITY` morphing acoustic wood/stone ratios into stiff metallic Chladni eigenmodes).
+  - **Dramatic Knob Authority & Sculpted Preset Silhouettes**: Expanded `GROWTH`, `MUTATION`, `ATONALITY`, `LANDSCAPE`, `DRIVE`, and `SPACE` modulation depth and tailored unique 12-branch origami crystal skylines across all 32 presets while maintaining `-120.0 dBFS` idle silence and `47/47` Steinberg VST3 compliance.
+
+  **⌨️ Hotkeys & Gestures Quick Reference:**
+
+  | Key / Gesture | Action | Description |
+  |---|---|---|
+  | `Play Notes / Chords` | **Acoustic Ringing 3D Wireframe** | Every played note launches concentric monochrome ripples outward from that note's origami crystal, sustains gently through SPACE tails, and vibrates the central white spine like a monochord string. |
+  | `Sweep All 8 Trench Knobs` | **Full Morphogenesis & Live 3D Coupling** | GROWTH blooms the 3-mode Acoustic Body + multi-engine harmonics; MUTATION, ATONALITY, LANDSCAPE, CUTOFF, RESONANCE, DRIVE, and SPACE physically reshape both sound and 3D terrain. |
+
 
 - **[`v4.1.0` (2026-12-03) — Concept J Basalt Origami Matte-Black Metal Architecture + 32 Curated Presets with Producer Guide Tips](./v4.1.0_2026-12-03.md)**
   - **Concept J (`BASALT ORIGAMI`) Matte-Black Metal Architecture**: Rebuilds the entire interface in bead-blasted volcanic basalt grain, anodized gunmetal metal, a monumental edge-to-edge 3D wireframe terrain & pure-white horizontal spine, floating sculpted double-rimmed Formula Pill, 8 heavy cylindrical matte-black trench knobs, and a stealth dark-gunmetal keybed.
@@ -76,7 +89,7 @@ Features 8 brand-new Signature Basalt Origami formula showcases alongside all 24
 
 ## 🛠️ Known Issues & Bug Reporting
 
-- None currently open in v4.1.0.
+- None currently open in v4.2.0.
 
 **Found a bug or weird preset behavior?**  
 Click the **`[ FEEDBACK ]`** button in the top-right header of the plugin! It automatically snapshots your patch, EQ curve, and screenshot, copies a diagnostic summary to your Clipboard (`Ctrl+V` ready for Discord), or opens a pre-filled [GitHub Bug Report](https://github.com/haidood/chroma-release/issues/new).
