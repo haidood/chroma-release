@@ -1,9 +1,9 @@
-# ChromaDeep (`v4.2.0`)
+# ChromaDeep (`v4.2.1`)
 
-> **Basalt Origami Fractal Lattice & 4-Engine Hybrid Synth**  
-> Dead-matte volcanic basalt & dark greyscale metal synthesizer driven by an edge-to-edge sound-reactive 3D fractal origami lattice & 8-formula mathematical cycler atop 4 synthesis engines, 3-mode Stereo Acoustic Body Resonator, dual ZDF filters, and 32 curated presets with built-in producer guides.
+> **Basalt Origami / Monolith Harp Fractal Lattice & 4-Engine Hybrid Synth**  
+> Dead-matte volcanic basalt & dark greyscale metal synthesizer featuring a live-switchable 60 FPS 3D Harp/Chladni Plate/Origami stage & 8-formula mathematical cycler atop 4 synthesis engines, 3-mode Stereo Acoustic Body Resonator, dual ZDF filters, and 32 curated presets with built-in producer guides.
 
-### 🎛️ Plugin Interface (`v4.2.0`)
+### 🎛️ Plugin Interface (`v4.2.1`)
 
 ![ChromaDeep Live Interface](../../assets/ChromaDeep_Screen.png)
 
@@ -23,6 +23,19 @@ Features 8 brand-new Signature Basalt Origami formula showcases alongside all 24
 ---
 
 ## 🗂️ Version & Patch History
+
+- **[`v4.2.1` (2026-12-03) — Concept L Monolith Harp Default, Live [HARP]/[PLATE]/[ORIGAMI] A/B Switcher & 29-Tick Hardware Knobs](./v4.2.1_2026-12-03.md)**
+  - **Concept L (`HARP`) Default + 1-Click `[HARP] [PLATE] [ORIGAMI]` Live Switcher**: Renders a 7-strand horizontal luminous silver monochord harp string bundle over a calm 3D wireframe soundboard by default, with instant A/B comparison against Concept M's tilted Chladni Resonance Plate & silver horizon bar and Concept J's Basalt Origami stage.
+  - **Calm, Source-Fading 60 FPS Wireframe Wavelengths**: Upgraded GUI timer to 60 FPS with exponentially eased note envelopes (`smoothNoteGlow`) and restrained `exp(-dist * 2.15)` radial falloff so active wavelengths glow softly near struck notes and fade gracefully into dark graphite.
+  - **Concept K / L Machined Hardware Knobs**: Replaced thick flat outer rings with recessed dark-anodized sockets, 29 laser-etched radial perimeter ticks, brushed specular chamfer bevels, and razor-white engraved indicator notches.
+
+  **⌨️ Hotkeys & Gestures Quick Reference:**
+
+  | Key / Gesture | Action | Description |
+  |---|---|---|
+  | `[ HARP ] [ PLATE ] [ ORIGAMI ]` | **Live 3D Stage A/B Switcher** | Switch instantaneously between the 7-strand luminous silver Monolith Harp (default), Concept M tilted 3D Chladni Acoustic Plate, and Concept J Basalt Origami without stopping playback. |
+  | `Play Notes / Sweep All 8 Knobs` | **60 FPS Calm Source-Fading Ripples** | Wavelengths softly brighten near struck note crystals and fade smoothly into dark matte obsidian with 60 FPS organic easing and Concept K/L 29-tick machined cylindrical dials. |
+
 
 - **[`v4.2.0` (2026-12-03) — Acoustic Ringing 3D Wireframe, 3-Mode Stereo Acoustic Body & Dramatic Knob Authority](./v4.2.0_2026-12-03.md)**
   - **Sound-Reactive Acoustic Ringing 3D Wireframe**: Upgraded the monochrome basalt mesh (`36x16`) with lock-free note-strike wave propagation, concentric projected ground-plane ripple rings, `SPACE`/reverb tail luminescence, live blooming origami crystals, and a vibrating monochord spine string.
@@ -89,7 +102,7 @@ Features 8 brand-new Signature Basalt Origami formula showcases alongside all 24
 
 ## 🛠️ Known Issues & Bug Reporting
 
-- None currently open in v4.2.0.
+- None currently open in v4.2.1.
 
 **Found a bug or weird preset behavior?**  
 Click the **`[ FEEDBACK ]`** button in the top-right header of the plugin! It automatically snapshots your patch, EQ curve, and screenshot, copies a diagnostic summary to your Clipboard (`Ctrl+V` ready for Discord), or opens a pre-filled [GitHub Bug Report](https://github.com/haidood/chroma-release/issues/new).
