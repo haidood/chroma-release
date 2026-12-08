@@ -24,10 +24,10 @@
       "notes": "ChromaPulse v3.4.0 (2026.11.21): Full 2027 Astral Slate & Glacier Mist (P3) workstation overhaul; relocated Master Stage knobs (MAGIC/SWING/MASTER) cleanly out of the top header into a dedicated docked card; unified 4x SSAA machined titanium dials, P3 acoustic mixing zones EQ with zero text clipping, Click-to-Type numeric knob entry, CrashVault [RECOVER], FeedbackShield, safe SW_HIDE close, and smart 16-pad WAV auto-slicer."
     },
     "ChromaDeep": {
-      "version": "4.9.0",
-      "build": 20261212,
+      "version": "5.0.0",
+      "build": 20261213,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaDeep.dll",
-      "notes": "ChromaDeep v4.9.0 (2026.12.12 — GRAMMY EDITION): Complete studio re-engineering of all 385 presets across 10 Grammy expressive production archetypes (16-slot velocity/ModWheel/keytrack/LFO2/MSEG1+2 matrices, constant-power Parallel Air Prisms, stereo counter-panning, space-matched delays & reverbs), upgraded to a true 8x8 Fast Walsh-Hadamard Unitary Modulated FDN Reverb w/ click-free +12 st octave shimmer & 6 space geometries, true independent octave phases on Additive (Gen 2) & 2-Op FM (Gen 3), enhanced Formant Vowel+Body filter, Concept K/L/M/N architectural UI, Delay BIBO loop guard, and 0/385 mono retrigger fix."
+      "notes": "ChromaDeep v5.0.0 (2026.12.13 — MONOLITH FLAGSHIP EDITION): True 2x oversampled ZDF 4-pole inter-stage tube Ladder filter & 2x oversampled 2-Op FM core, sub-protected (>140 Hz) quadrature BBD Analog Stereo Ensemble Chorus, 8x8 Fast Walsh-Hadamard Modulated Shimmer Reverb (+12 st click-free Hann shimmer & 6 space geometries), true independent octave phases, 400 Grammy-architected presets (adding 15 handcrafted Crown Jewels #386-#400 pinned right behind #385 Aether Monolith), live 60 FPS animated knob modulation arcs, instant [A/B] patch compare, 24-step Ctrl+Z/Ctrl+Y undo/redo, Concept K/L/M/N architectural UI, Delay BIBO guard, and 0/400 mono retrigger fix."
     },
     "ChromaX": {
       "version": "3.0.0",

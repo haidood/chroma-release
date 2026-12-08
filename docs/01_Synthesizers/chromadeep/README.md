@@ -1,9 +1,9 @@
-# ChromaDeep (`v4.9.0`)
+# ChromaDeep (`v5.0.0`)
 
-> **Concept K–N Grammy-Edition Fractal Lattice Synth (385 Presets)**  
-> Flagship monochrome obsidian & brushed-titanium synthesizer featuring a true 8×8 Fast Walsh-Hadamard Unitary Modulated FDN Reverb with click-free +12 st octave shimmer, true independent octave phases on Additive & FM cores, Concept K/L/M/N architectural 3D worlds, 3D knurled hardware dials, and 385 Grammy-architected zero-leak presets inside the in-canvas DEEP VAULT (led by #385 'Aether Monolith', 17/17 DSP tests, 47/47 Steinberg VST 3.8.1).
+> **Monolith Flagship Edition — 2× Analog/FM Fractal Lattice Synth (400 Presets)**  
+> Flagship monochrome obsidian & brushed-titanium synthesizer featuring true 2× oversampled 4-pole inter-stage tube Ladder filtering, 2× oversampled 2-Op FM, sub-protected (>140 Hz) quadrature BBD Analog Stereo Ensemble Chorus, 8×8 Fast Walsh-Hadamard Unitary Modulated Shimmer Reverb (+12 st), live 60 FPS animated knob modulation arcs, instant [A/B] compare, 24-step Ctrl+Z/Ctrl+Y undo/redo, Concept K/L/M/N architectural 3D worlds, and 400 Grammy-architected zero-leak presets inside the in-canvas DEEP VAULT (82.1/100 mean, 242/400 >=80, 30.4% max 8v CPU, 18/18 DSP tests, 47/47 Steinberg VST 3.8.1).
 
-### 🎛️ Plugin Interface (`v4.9.0`)
+### 🎛️ Plugin Interface (`v5.0.0`)
 
 ![ChromaDeep Live Interface](../../assets/ChromaDeep_Screen.png)
 
@@ -11,18 +11,33 @@
 
 ## 📚 Tech-to-Music Translator (How It Actually Works in Plain English)
 
-### 🔹 8×8 Unitary Hadamard Modulated Shimmer Reverb & Parallel Air Prism
-Every preset routes through a decorrelated 8×8 Fast Walsh-Hadamard FDN reverb with dual-quadrature chorus modulation, 6 real architectural space geometries, tone-shaping Lo/Hi-Cut, click-free +12 st Hann-windowed octave shimmer, and constant-power Parallel Moog Ladder || SVF High-Pass Air Prism filtering.
+### 🔹 2× Oversampled ZDF Tube Ladder, 2× FM, BBD Chorus & 8×8 Hadamard Shimmer
+True 2× oversampled 4-pole inter-stage tube Ladder filtering and 2× oversampled 2-Op FM eliminate high-octave aliasing and Nyquist cramping, backed by a sub-protected (>140 Hz) quadrature BBD Analog Stereo Ensemble Chorus, constant-power Parallel Air Prism, and an 8×8 Fast Walsh-Hadamard FDN reverb with click-free +12 st Hann-windowed octave shimmer.
 
-### 🔹 385 Grammy-Architected Zero-Leak Presets & #385 Aether Monolith
-Every factory preset is wired across 10 expressive studio archetypes with bespoke 16-slot velocity-bloom, Mod Wheel, keytrack, dual irrational LFO, and dual non-looping MSEG modulation matrices—jumping the 385-preset studio audit mean to 81.3/100 (223 presets >= 80).
+### 🔹 400 Grammy-Architected Presets, #385 APEX & 15 Crown Jewels (#386–#400)
+Every preset is wired across 10 expressive studio archetypes with bespoke 16-slot velocity-bloom, Mod Wheel, keytrack, dual irrational LFO, and dual non-looping MSEG matrices—led by #385 Aether Monolith [APEX] and 15 handcrafted [CROWN] flagships (#386–#400), achieving an 82.1/100 studio audit mean (242/400 >= 80, peak 30.4% 8-voice CPU).
 
-### 🔹 Concept K / L / M / N Architectural 3D Stages & DEEP VAULT
-Switch or automate (`Shape` #102) across 12 geometric cores including `Monolith Harp`, `Chladni Plate`, `Seismic Topography`, `Ferrofluid Spike`, and `Architectural Vault`, and browse all 385 presets in the non-modal in-canvas DEEP VAULT while playing live.
+### 🔹 Live 60 FPS Knob Mod Rings, [A/B] Compare, Ctrl+Z & DEEP VAULT
+Real-time animated outer modulation sweep arcs and comet pips ride on the 3D knurled obsidian dials while playing; compare tweaks instantly with [A/B] or step back/forward with 24-step Ctrl+Z/Ctrl+Y, and audition all 400 presets inside the non-modal in-canvas DEEP VAULT.
 
 ---
 
 ## 🗂️ Version & Patch History
+
+- **[`v5.0.0` (2026-12-13) — Monolith Flagship Edition: 2× Oversampled Ladder & FM, BBD Stereo Chorus, 400 Presets (15 Crown Jewels), Live Mod Rings, [A/B] & Ctrl+Z](./v5.0.0_2026-12-13.md)**
+  - **True `2×` Oversampled ZDF 4-Pole Tube Ladder & `2×` Oversampled 2-Op FM**: Upgraded `AnalogFilter` with midpoint-interpolated `2×` oversampling (`tan(π·fc/(2·sr))` + inter-stage tube saturation) to eliminate Nyquist cramping and glassy high-register resonance, and upgraded `FM2OpCore` to `2×` oversampled modulation for alias-free high-octave FM bells, brass, and basses.
+  - **Sub-Protected (`> 140 Hz`) Quadrature BBD Analog Stereo Ensemble Chorus**: Zero-allocation dual-tap 90° quadrature analog BBD ensemble with a `140 Hz` high-pass sub-protection filter—giving pads, strings, choirs, keys, and leads wide vintage stereo silk while keeping mono basses and 808s laser-focused.
+  - **400 Presets (+15 Handcrafted Grammy Crown Jewels `#386–#400`) & 82.1/100 Audit**: Added 15 album-anchor Crown Jewels pinned directly beneath `#385 Aether Monolith [APEX]` inside `DEEP VAULT` (`#386 Sovereign Brass Monolith`, `#387 Velvet Midnight Tines`, `#388 Platinum 808 Earthquake`, `#389 Cathedral Choir Eternal`, `#390 Obsidian Piano Noir`, `#400 Omega Supernova Finale` & more), pushing the 400-preset studio audit to **`82.06 / 100`** (`242/400 >= 80`, `360/400 >= 70`, peak `30.4%` 8-voice CPU under the `45%` ceiling).
+  - **Live 60 FPS Animated Knob Modulation Rings + `[A/B]` Compare + `24-Step Ctrl+Z/Ctrl+Y`**: Added lock-free post-modulation telemetry driving glowing outer sweep arcs and comet pips on `CUTOFF`, `RESONANCE`, `DRIVE`, `SPACE`, and `GROWTH`, a Rule-11 mutually exclusive `[A/B]` pill in Tier 1, and a 24-step undo/redo stack — verified `18/18` lattice tests, `18/18` suite VST2 smoke, and `47/47` Steinberg VST 3.8.1 validation.
+
+  **⌨️ Hotkeys & Gestures Quick Reference:**
+
+  | Key / Gesture | Action | Description |
+  |---|---|---|
+  | `Tier 1 `[ A/B ]` Pill` | **Instant A/B Patch Compare** | Snapshots all 109 parameters so you can A/B sound-design edits against your baseline in one click without losing your spot. |
+  | ``Ctrl+Z` / `Ctrl+Y`` | **24-Step Undo / Redo History** | Step cleanly backward or forward through knob tweaks, preset switches, and mutations with automatic DAW automation sync. |
+  | `DEEP VAULT -> `[APEX]` & `[CROWN]`` | **400 Record-Ready Presets (15 New Flagships)** | Audition `#385 Aether Monolith [APEX]` and 15 new Grammy Crown Jewels (`#386 Sovereign Brass Monolith` through `#400 Omega Supernova Finale`) with live 60 FPS modulation rings on the obsidian dials. |
+
 
 - **[`v4.9.0` (2026-12-12) — Grammy Edition: 385 Re-Engineered Expressive Presets, 8×8 Hadamard Shimmer Reverb & True Octave Phases](./v4.9.0_2026-12-12.md)**
   - **True 8×8 Fast Walsh-Hadamard Modulated FDN Reverb + Click-Free `+12 st` Shimmer**: Upgraded `ChromaStudioReverb` to a unitary orthogonal 8×8 Hadamard matrix with dual-quadrature modulation (zero metallic ringing), 6 real acoustic space geometries (`Room`, `Chamber`, `Hall`, `Cathedral`, `Plate`, `Ambient`), real `LowCut`/`HighCut` tone shaping, and dual-Hann crossfaded `+12 st` octave shimmer.
@@ -157,7 +172,7 @@ Switch or automate (`Shape` #102) across 12 geometric cores including `Monolith 
 
 ## 🛠️ Known Issues & Bug Reporting
 
-- None currently open in v4.9.0.
+- None currently open in v5.0.0.
 
 **Found a bug or weird preset behavior?**  
 Click the **`[ FEEDBACK ]`** button in the top-right header of the plugin! It automatically snapshots your patch, EQ curve, and screenshot, copies a diagnostic summary to your Clipboard (`Ctrl+V` ready for Discord), or opens a pre-filled [GitHub Bug Report](https://github.com/haidood/chroma-release/issues/new).
