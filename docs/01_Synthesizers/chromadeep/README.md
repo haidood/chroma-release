@@ -1,9 +1,9 @@
-# ChromaDeep (`v4.3.0`)
+# ChromaDeep (`v4.8.0`)
 
-> **Monolith Harp & 12 Organic Shapes Fractal Lattice Synth**  
-> Dead-matte volcanic basalt & brushed-gunmetal synthesizer shipping Concept L (Monolith Harp) by default, featuring 12 selectable Organic Geometric Shapes coupled to a 3-mode Stereo Acoustic Body resonator, 12 Tuning Standards (440 Hz, 432 Hz & full Solfeggio 174–963 Hz), 9 true-stereo Binaural Beat Entrainment modes, an 8-formula mathematical cycler, 4 synthesis engines, dual ZDF filters, 56 zero-leak presets, and 105 DAW-automatable parameters.
+> **Concept K–N Architectural Fractal Lattice Synth (385 Presets)**  
+> Flagship monochrome obsidian & brushed-titanium synthesizer featuring Concept K/L/M/N architectural 3D worlds, a custom geometric vector wordmark, 3D knurled hardware dials, in-canvas DEEP VAULT browser with 385 zero-leak presets (led by #385 'Aether Monolith', deep-learned via 5-model neural surrogate + CMA-ES), 57 Crystal Morph Arps, 12 Organic Shapes, 12 Healing/Solfeggio Tunings, 9 Stereo Binaural Modes, BIBO-guarded Delay Feedback EQ, and 109 DAW-automatable parameters.
 
-### 🎛️ Plugin Interface (`v4.3.0`)
+### 🎛️ Plugin Interface (`v4.8.0`)
 
 ![ChromaDeep Live Interface](../../assets/ChromaDeep_Screen.png)
 
@@ -11,18 +11,32 @@
 
 ## 📚 Tech-to-Music Translator (How It Actually Works in Plain English)
 
-### 🔹 12 Selectable Organic Geometric Shapes (DSP + 3D Scene)
-Choose from 12 geometric cores in Tier 2 (`Obsidian Prism`, `Chladni Plate`, `Basalt Origami`, `Nautilus Spiral`, `Ferrofluid Spikes`, `Voronoi Cells`, `Architectural Vault`, `Torsion Helix`, `Radiolaria Shell`, `Geodesic Dome`, `Coral Branch`, `Tectonic Monolith`). Each shape acts like an organic acoustic body—shifting resonant modal ratios, stereo dispersion, and harmonic drive while completely transforming the 60 FPS monochrome 3D stage.
+### 🔹 #385 Aether Monolith (APEX Deep-Learned Flagship Preset)
+Pinned #1 in the DEEP VAULT and loaded by default: combines a true -12 st Prism Spectral sub-oscillator, 26-partial additive choir, 5.0 FM glass core, and Inharmonic physical resonator routed through Parallel Moog Ladder || SVF High-Pass Air Prism filters, 16-slot velocity-bloom Mod Matrix, Cathedral reverb, and 15 IPS Tape ping-pong delay at just 24.1% 8-voice CPU.
 
-### 🔹 8-Formula Mathematical Cycler & [PLANT]
-Cycle between 8 iconic mathematical surfaces—Lorenz Attractor, Fibonacci Spiral, Julia Fractal, Lissajous Torus, Clifford Chaos, Rossler Spiral, Hyperbolic Saddle, and Klein Manifold—to reshape how harmonics unfold. Find a branch timbre you love? Click [PLANT] to bake its 8-gene DNA permanently into the synth spine and sprout a new generation.
+### 🔹 Concept K / L / M / N Architectural 3D Stages & 12 Organic Shapes
+Switch or automate (`Shape` #102) across 12 geometric cores including `Monolith Harp` (9-string harp + topographic contours), `Chladni Plate` (floating 32×32 acoustic bullseye plate), `Seismic Topography` (42×18 sculpted 3D canyon + mirror crystals), `Ferrofluid Spike`, and `Architectural Vault` (18-rib dome + laser floor aisle).
 
-### 🔹 48 Genre & Basalt Showcase Presets
-Features 8 signature Basalt showcase patches, 24 classic ChromaDeep sounds, and 16 brand-new organic style patches spanning Afro Marimba, Bowed Glass, Techno Ferrofluid Stabs, Vault Dub, Hollow Organ, Sacred Bells, Neuro Growls, and Choir Drones.
+### 🔹 In-Canvas DEEP VAULT Browser & 385 Zero-Leak Presets
+Open the theme-matched in-canvas preset vault with 14 depth categories and 5 instant filters (`ALL`, `CRYSTAL ARP`, `HEALING`, `PULSE 26`, `ABYSSAL`) while keeping the playable keyboard deck live underneath.
 
 ---
 
 ## 🗂️ Version & Patch History
+
+- **[`v4.8.0` (2026-12-11) — Concept K/L/M/N Overhaul, #385 Aether Monolith (APEX), DEEP VAULT (385 Presets) & DSP Stability](./v4.8.0_2026-12-11.md)**
+  - **Full Concept K / L / M / N Architectural Visual Overhaul**: Custom wide geometric vector `CHROMADEEP` wordmark, dark brushed-aluminum header, top-lit brushed-titanium 8-knob console, 3D 19-flute knurled obsidian knobs with platinum collars, sculpted gunmetal keyboard & cylindrical Pitch/Mod rollers (0% per-frame cached deck), plus upgraded 3D stages (`42×18` U-canyon Seismic Topography w/ mirror reflections, razor 9-string Monolith Harp w/ 9-ring contours, unobstructed floating 32×32 Chladni Plate, and 18-rib double-truss Architectural Vault w/ 6-layer Gaussian laser aisle).
+  - **#385 `Aether Monolith` (APEX Deep-Learned Flagship) & 385-Preset `DEEP VAULT`**: Expanded from 56 to 385 zero-leak presets inside a non-modal, double-buffered in-canvas browser (57 Crystal Morph Arps, 41 Healing/Solfeggio sanctuaries, 19 Humanity Pulse 2026, 128 Abyssal Deep Vault), led by `#385 Aether Monolith` discovered via a 5-Model Deep Residual Neural Surrogate + 20-Dim CMA-ES over 1,400+ live renders (`24.1%` 8-voice CPU).
+  - **BIBO Delay Feedback Stability Guard & 0/385 Mono Retrigger Fix**: Normalized `DELAY_TAPE` (`×0.80`) & `DELAY_BBD` (`×0.87`) small-signal saturation to exact unity with an automatic BIBO loop-gain ceiling for positive Delay EQ boosts (0/385 runaway tails), and fixed mono release-tail envelope retriggering across all 385 presets (`17/17` lattice tests + `47/47` Steinberg VST3 validator pass).
+
+  **⌨️ Hotkeys & Gestures Quick Reference:**
+
+  | Key / Gesture | Action | Description |
+  |---|---|---|
+  | `Click Preset Pill -> DEEP VAULT` | **In-Canvas 385-Preset Browser** | Browse 14 categories and 5 instant filters (`ALL`, `CRYSTAL ARP`, `HEALING`, `PULSE 26`, `ABYSSAL`) with #385 `Aether Monolith` pinned at the top while playing the live keyboard deck underneath. |
+  | `Tier 2 `< SHAPE >` & `[ ARP ]`` | **Concept K–N Worlds & 57 Crystal Arps** | Switch across 12 acoustic shapes (including Seismic Topography, Monolith Harp, Chladni Plate, Ferrofluid Spike & Architectural Vault) and 6 Crystal Morph Arp engines (`#105–#108`). |
+  | `Click Any 3D Knob -> Type Value` | **Machined Knobs + Click-to-Type** | 3D jet-obsidian knurled dials with brushed platinum bevel collars; type exact values (`Enter` commits, `Esc` cancels, DAW Spacebar passes through cleanly). |
+
 
 - **[`v4.3.0` (2026-12-04) — 12 Organic Geometric Shapes, 432 Hz/Solfeggio Tunings, Binaural Entrainment & 56 Zero-Leak Presets](./v4.3.0_2026-12-04.md)**
   - **12 DAW-Automatable Organic Geometric Shapes (`Shape` Param #102)**: Replaced static stage tabs with 12 sculptural geometric cores (`Obsidian Prism`, `Chladni Plate`, `Basalt Origami`, `Nautilus Spiral`, `Ferrofluid Spikes`, `Voronoi Cells`, `Architectural Vault`, `Torsion Helix`, `Radiolaria Shell`, `Geodesic Dome`, `Coral Branch`, `Tectonic Monolith`) wired directly into `AcousticBodyCore` modal ratios, dispersion stereo boost, and drive bias.
@@ -129,7 +143,7 @@ Features 8 signature Basalt showcase patches, 24 classic ChromaDeep sounds, and 
 
 ## 🛠️ Known Issues & Bug Reporting
 
-- None currently open in v4.3.0.
+- None currently open in v4.8.0.
 
 **Found a bug or weird preset behavior?**  
 Click the **`[ FEEDBACK ]`** button in the top-right header of the plugin! It automatically snapshots your patch, EQ curve, and screenshot, copies a diagnostic summary to your Clipboard (`Ctrl+V` ready for Discord), or opens a pre-filled [GitHub Bug Report](https://github.com/haidood/chroma-release/issues/new).
