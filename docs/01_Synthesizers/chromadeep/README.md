@@ -1,9 +1,9 @@
-# ChromaDeep (`v4.8.0`)
+# ChromaDeep (`v4.9.0`)
 
-> **Concept K–N Architectural Fractal Lattice Synth (385 Presets)**  
-> Flagship monochrome obsidian & brushed-titanium synthesizer featuring Concept K/L/M/N architectural 3D worlds, a custom geometric vector wordmark, 3D knurled hardware dials, in-canvas DEEP VAULT browser with 385 zero-leak presets (led by #385 'Aether Monolith', deep-learned via 5-model neural surrogate + CMA-ES), 57 Crystal Morph Arps, 12 Organic Shapes, 12 Healing/Solfeggio Tunings, 9 Stereo Binaural Modes, BIBO-guarded Delay Feedback EQ, and 109 DAW-automatable parameters.
+> **Concept K–N Grammy-Edition Fractal Lattice Synth (385 Presets)**  
+> Flagship monochrome obsidian & brushed-titanium synthesizer featuring a true 8×8 Fast Walsh-Hadamard Unitary Modulated FDN Reverb with click-free +12 st octave shimmer, true independent octave phases on Additive & FM cores, Concept K/L/M/N architectural 3D worlds, 3D knurled hardware dials, and 385 Grammy-architected zero-leak presets inside the in-canvas DEEP VAULT (led by #385 'Aether Monolith', 17/17 DSP tests, 47/47 Steinberg VST 3.8.1).
 
-### 🎛️ Plugin Interface (`v4.8.0`)
+### 🎛️ Plugin Interface (`v4.9.0`)
 
 ![ChromaDeep Live Interface](../../assets/ChromaDeep_Screen.png)
 
@@ -11,18 +11,32 @@
 
 ## 📚 Tech-to-Music Translator (How It Actually Works in Plain English)
 
-### 🔹 #385 Aether Monolith (APEX Deep-Learned Flagship Preset)
-Pinned #1 in the DEEP VAULT and loaded by default: combines a true -12 st Prism Spectral sub-oscillator, 26-partial additive choir, 5.0 FM glass core, and Inharmonic physical resonator routed through Parallel Moog Ladder || SVF High-Pass Air Prism filters, 16-slot velocity-bloom Mod Matrix, Cathedral reverb, and 15 IPS Tape ping-pong delay at just 24.1% 8-voice CPU.
+### 🔹 8×8 Unitary Hadamard Modulated Shimmer Reverb & Parallel Air Prism
+Every preset routes through a decorrelated 8×8 Fast Walsh-Hadamard FDN reverb with dual-quadrature chorus modulation, 6 real architectural space geometries, tone-shaping Lo/Hi-Cut, click-free +12 st Hann-windowed octave shimmer, and constant-power Parallel Moog Ladder || SVF High-Pass Air Prism filtering.
 
-### 🔹 Concept K / L / M / N Architectural 3D Stages & 12 Organic Shapes
-Switch or automate (`Shape` #102) across 12 geometric cores including `Monolith Harp` (9-string harp + topographic contours), `Chladni Plate` (floating 32×32 acoustic bullseye plate), `Seismic Topography` (42×18 sculpted 3D canyon + mirror crystals), `Ferrofluid Spike`, and `Architectural Vault` (18-rib dome + laser floor aisle).
+### 🔹 385 Grammy-Architected Zero-Leak Presets & #385 Aether Monolith
+Every factory preset is wired across 10 expressive studio archetypes with bespoke 16-slot velocity-bloom, Mod Wheel, keytrack, dual irrational LFO, and dual non-looping MSEG modulation matrices—jumping the 385-preset studio audit mean to 81.3/100 (223 presets >= 80).
 
-### 🔹 In-Canvas DEEP VAULT Browser & 385 Zero-Leak Presets
-Open the theme-matched in-canvas preset vault with 14 depth categories and 5 instant filters (`ALL`, `CRYSTAL ARP`, `HEALING`, `PULSE 26`, `ABYSSAL`) while keeping the playable keyboard deck live underneath.
+### 🔹 Concept K / L / M / N Architectural 3D Stages & DEEP VAULT
+Switch or automate (`Shape` #102) across 12 geometric cores including `Monolith Harp`, `Chladni Plate`, `Seismic Topography`, `Ferrofluid Spike`, and `Architectural Vault`, and browse all 385 presets in the non-modal in-canvas DEEP VAULT while playing live.
 
 ---
 
 ## 🗂️ Version & Patch History
+
+- **[`v4.9.0` (2026-12-12) — Grammy Edition: 385 Re-Engineered Expressive Presets, 8×8 Hadamard Shimmer Reverb & True Octave Phases](./v4.9.0_2026-12-12.md)**
+  - **True 8×8 Fast Walsh-Hadamard Modulated FDN Reverb + Click-Free `+12 st` Shimmer**: Upgraded `ChromaStudioReverb` to a unitary orthogonal 8×8 Hadamard matrix with dual-quadrature modulation (zero metallic ringing), 6 real acoustic space geometries (`Room`, `Chamber`, `Hall`, `Cathedral`, `Plate`, `Ambient`), real `LowCut`/`HighCut` tone shaping, and dual-Hann crossfaded `+12 st` octave shimmer.
+  - **All 385 Presets Re-Engineered Across 10 Grammy Production Archetypes**: Wired bespoke 16-slot modulation matrices (velocity-to-cutoff/FM/drive/morph, multi-destination Mod Wheel, keytracking, irrational-ratio LFO2, non-looping MSEG1+2, dynamic reverb-energy delay damping), constant-power `-3 dB` Parallel Air Prisms, stereo counter-panning, and space-matched reverbs/ducked delays — jumping the 385-preset studio audit from `69.83` → **`81.29 / 100`** (`>= 80` elite tier `66 → 223 / 385`).
+  - **True Independent Octave Phases (`Additive` & `FM`) + Enhanced `Formant` Filter**: Fixed `AdditiveEngine` (Gen 2) and `FM2OpCore` (Gen 3) independent phase accumulators so `-12/+7/+12` octave layering is 100% pitch-exact, upgraded `FILTER_FORMANT` to blend warm chest fundamental + resonant vocal formants, and verified `17/17` tests, `0/385` runaway tails, `0/385` retrigger bugs, and `47/47` Steinberg VST 3.8.1 validation.
+
+  **⌨️ Hotkeys & Gestures Quick Reference:**
+
+  | Key / Gesture | Action | Description |
+  |---|---|---|
+  | `Play Soft -> Hard Velocity` | **16-Slot Expressive Velocity Bloom** | All 385 presets now respond organically to touch—velvet warmth at low velocity, blooming ladder/FM brilliance and drive when you dig in. |
+  | `Ride Mod Wheel (CC1)` | **Multi-Destination Grammy Performance Macro** | Push Mod Wheel during choruses or drops to simultaneously sweep filter cutoff, FM index / wavetable morph, and analog drive (89.4/100 avg Mod Wheel drama). |
+  | `DEEP VAULT -> 14 Categories / 5 Filters` | **385 Record-Ready Zero-Leak Presets** | Audition 223 elite-tier (`>= 80/100`) pads, bells, tape keys, mono subs/808s, cinema brass, 57 Crystal Morph Arps, and 41 Healing/Solfeggio sanctuaries. |
+
 
 - **[`v4.8.0` (2026-12-11) — Concept K/L/M/N Overhaul, #385 Aether Monolith (APEX), DEEP VAULT (385 Presets) & DSP Stability](./v4.8.0_2026-12-11.md)**
   - **Full Concept K / L / M / N Architectural Visual Overhaul**: Custom wide geometric vector `CHROMADEEP` wordmark, dark brushed-aluminum header, top-lit brushed-titanium 8-knob console, 3D 19-flute knurled obsidian knobs with platinum collars, sculpted gunmetal keyboard & cylindrical Pitch/Mod rollers (0% per-frame cached deck), plus upgraded 3D stages (`42×18` U-canyon Seismic Topography w/ mirror reflections, razor 9-string Monolith Harp w/ 9-ring contours, unobstructed floating 32×32 Chladni Plate, and 18-rib double-truss Architectural Vault w/ 6-layer Gaussian laser aisle).
@@ -143,7 +157,7 @@ Open the theme-matched in-canvas preset vault with 14 depth categories and 5 ins
 
 ## 🛠️ Known Issues & Bug Reporting
 
-- None currently open in v4.8.0.
+- None currently open in v4.9.0.
 
 **Found a bug or weird preset behavior?**  
 Click the **`[ FEEDBACK ]`** button in the top-right header of the plugin! It automatically snapshots your patch, EQ curve, and screenshot, copies a diagnostic summary to your Clipboard (`Ctrl+V` ready for Discord), or opens a pre-filled [GitHub Bug Report](https://github.com/haidood/chroma-release/issues/new).

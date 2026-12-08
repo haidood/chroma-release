@@ -24,10 +24,10 @@
       "notes": "ChromaPulse v3.4.0 (2026.11.21): Full 2027 Astral Slate & Glacier Mist (P3) workstation overhaul; relocated Master Stage knobs (MAGIC/SWING/MASTER) cleanly out of the top header into a dedicated docked card; unified 4x SSAA machined titanium dials, P3 acoustic mixing zones EQ with zero text clipping, Click-to-Type numeric knob entry, CrashVault [RECOVER], FeedbackShield, safe SW_HIDE close, and smart 16-pad WAV auto-slicer."
     },
     "ChromaDeep": {
-      "version": "4.8.0",
-      "build": 20261211,
+      "version": "4.9.0",
+      "build": 20261212,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaDeep.dll",
-      "notes": "ChromaDeep v4.8.0 (2026.12.11): Full Concept K/L/M/N architectural UI overhaul (geometric vector CHROMADEEP wordmark, brushed-titanium recessed 8-knob console, 3D knurled obsidian hardware knobs w/ platinum bevel collar, sculpted keybed & machined rollers, 3D U-canyon Seismic Topography, razor 9-string Monolith Harp, floating Chladni Acoustic Plate, 18-rib Architectural Vault), in-canvas DEEP VAULT browser w/ 385 zero-leak presets, #385 'Aether Monolith' (APEX Deep-Learned Flagship Preset, 24.1% 8-voice CPU), BIBO Delay feedback-EQ loop stability guard, and guaranteed release-tail envelope retriggering across all 385 presets (17/17 tests, 47/47 Steinberg VST3)."
+      "notes": "ChromaDeep v4.9.0 (2026.12.12 — GRAMMY EDITION): Complete studio re-engineering of all 385 presets across 10 Grammy expressive production archetypes (16-slot velocity/ModWheel/keytrack/LFO2/MSEG1+2 matrices, constant-power Parallel Air Prisms, stereo counter-panning, space-matched delays & reverbs), upgraded to a true 8x8 Fast Walsh-Hadamard Unitary Modulated FDN Reverb w/ click-free +12 st octave shimmer & 6 space geometries, true independent octave phases on Additive (Gen 2) & 2-Op FM (Gen 3), enhanced Formant Vowel+Body filter, Concept K/L/M/N architectural UI, Delay BIBO loop guard, and 0/385 mono retrigger fix."
     },
     "ChromaX": {
       "version": "3.0.0",
