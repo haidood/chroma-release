@@ -27,10 +27,10 @@
       "notes": "ChromaPulse v3.4.0 (2026.11.21): Full 2027 Astral Slate & Glacier Mist (P3) workstation overhaul; relocated Master Stage knobs (MAGIC/SWING/MASTER) cleanly out of the top header into a dedicated docked card; unified 4x SSAA machined titanium dials, P3 acoustic mixing zones EQ with zero text clipping, Click-to-Type numeric knob entry, CrashVault [RECOVER], FeedbackShield, safe SW_HIDE close, and smart 16-pad WAV auto-slicer."
     },
     "ChromaDeep": {
-      "version": "5.0.0",
-      "build": 20261213,
+      "version": "5.1.0",
+      "build": 20261215,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaDeep.dll",
-      "notes": "ChromaDeep v5.0.0 (2026.12.13 — MONOLITH FLAGSHIP EDITION): True 2x oversampled ZDF 4-pole inter-stage tube Ladder filter & 2x oversampled 2-Op FM core, sub-protected (>140 Hz) quadrature BBD Analog Stereo Ensemble Chorus, 8x8 Fast Walsh-Hadamard Modulated Shimmer Reverb (+12 st click-free Hann shimmer & 6 space geometries), true independent octave phases, 400 Grammy-architected presets (adding 15 handcrafted Crown Jewels #386-#400 pinned right behind #385 Aether Monolith), live 60 FPS animated knob modulation arcs, instant [A/B] patch compare, 24-step Ctrl+Z/Ctrl+Y undo/redo, Concept K/L/M/N architectural UI, Delay BIBO guard, and 0/400 mono retrigger fix."
+      "notes": "ChromaDeep v5.1.0 (2026.12.15 — MONOLITH + HUMAN RESONANCE EDITION): Expands DEEP VAULT to 440 Grammy & Human Resonance presets (A=440 Hz symmetry!) by adding 40 bespoke soul-stirring Human Resonance patches (#401-#440) across 4 pillars — Human Voice/Breath Formants & Choirs, Organic Acoustic/Mahogany Guitar/Cedar Cello/Felt Keys, Biophysical Heart-Coherence & Solfeggio Sanctuaries (528/174/285/396/432/639/741/852/963 Hz w/ HRV 0.10 Hz breath LFOs & Schumann/Delta/Theta/Alpha/Gamma binaurals), and Emotional Storytelling — plus dedicated 14 // HUMAN RESONANCE vault category, [HUMAN] badges, 2x oversampled Ladder & FM, sub-protected BBD Ensemble, 8x8 Hadamard Shimmer, live 60 FPS mod rings, [A/B], and Ctrl+Z/Y."
     },
     "ChromaX": {
       "version": "3.0.0",

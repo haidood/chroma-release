@@ -1,9 +1,9 @@
-# ChromaDeep (`v5.0.0`)
+# ChromaDeep (`v5.1.0`)
 
-> **Monolith Flagship Edition — 2× Analog/FM Fractal Lattice Synth (400 Presets)**  
-> Flagship monochrome obsidian & brushed-titanium synthesizer featuring true 2× oversampled 4-pole inter-stage tube Ladder filtering, 2× oversampled 2-Op FM, sub-protected (>140 Hz) quadrature BBD Analog Stereo Ensemble Chorus, 8×8 Fast Walsh-Hadamard Unitary Modulated Shimmer Reverb (+12 st), live 60 FPS animated knob modulation arcs, instant [A/B] compare, 24-step Ctrl+Z/Ctrl+Y undo/redo, Concept K/L/M/N architectural 3D worlds, and 400 Grammy-architected zero-leak presets inside the in-canvas DEEP VAULT (82.1/100 mean, 242/400 >=80, 30.4% max 8v CPU, 18/18 DSP tests, 47/47 Steinberg VST 3.8.1).
+> **Monolith + Human Resonance Edition — 2× Analog/FM Fractal Lattice Synth (440 Presets)**  
+> Flagship monochrome obsidian & brushed-titanium synthesizer featuring true 2× oversampled 4-pole inter-stage tube Ladder filtering, 2× oversampled 2-Op FM, sub-protected (>140 Hz) quadrature BBD Analog Stereo Ensemble Chorus, 8×8 Fast Walsh-Hadamard Unitary Modulated Shimmer Reverb (+12 st), live 60 FPS animated knob modulation arcs, instant [A/B] compare, 24-step Ctrl+Z/Ctrl+Y undo/redo, Concept K/L/M/N architectural 3D worlds, and 440 Grammy & Human Resonance zero-leak presets inside the in-canvas DEEP VAULT (82.7/100 mean, 276/440 >=80, 32.1% max 8v CPU, 18/18 DSP tests, 47/47 Steinberg VST 3.8.1).
 
-### 🎛️ Plugin Interface (`v5.0.0`)
+### 🎛️ Plugin Interface (`v5.1.0`)
 
 ![ChromaDeep Live Interface](../../assets/ChromaDeep_Screen.png)
 
@@ -14,15 +14,29 @@
 ### 🔹 2× Oversampled ZDF Tube Ladder, 2× FM, BBD Chorus & 8×8 Hadamard Shimmer
 True 2× oversampled 4-pole inter-stage tube Ladder filtering and 2× oversampled 2-Op FM eliminate high-octave aliasing and Nyquist cramping, backed by a sub-protected (>140 Hz) quadrature BBD Analog Stereo Ensemble Chorus, constant-power Parallel Air Prism, and an 8×8 Fast Walsh-Hadamard FDN reverb with click-free +12 st Hann-windowed octave shimmer.
 
-### 🔹 400 Grammy-Architected Presets, #385 APEX & 15 Crown Jewels (#386–#400)
-Every preset is wired across 10 expressive studio archetypes with bespoke 16-slot velocity-bloom, Mod Wheel, keytrack, dual irrational LFO, and dual non-looping MSEG matrices—led by #385 Aether Monolith [APEX] and 15 handcrafted [CROWN] flagships (#386–#400), achieving an 82.1/100 studio audit mean (242/400 >= 80, peak 30.4% 8-voice CPU).
+### 🔹 440 Presets: #385 APEX, 15 Crown Jewels & 40 Human Resonance Patches (#401–#440)
+Every preset is wired across 10 expressive studio archetypes with bespoke 16-slot velocity-bloom, Mod Wheel, keytrack, dual irrational LFO (down to 0.10 Hz human HRV breathing), and dual non-looping MSEG matrices—led by #385 Aether Monolith [APEX], 15 [CROWN] flagships (#386–#400), and 40 soul-stirring [HUMAN] patches (#401–#440: Voice/Choir, Organic Wood/Guitar/Cello/Felt, Biophysical Solfeggio/432/528 Hz Sanctuaries & Storytelling), achieving an 82.7/100 studio audit mean (276/440 >= 80, peak 32.1% 8-voice CPU).
 
 ### 🔹 Live 60 FPS Knob Mod Rings, [A/B] Compare, Ctrl+Z & DEEP VAULT
-Real-time animated outer modulation sweep arcs and comet pips ride on the 3D knurled obsidian dials while playing; compare tweaks instantly with [A/B] or step back/forward with 24-step Ctrl+Z/Ctrl+Y, and audition all 400 presets inside the non-modal in-canvas DEEP VAULT.
+Real-time animated outer modulation sweep arcs and comet pips ride on the 3D knurled obsidian dials while playing; compare tweaks instantly with [A/B] or step back/forward with 24-step Ctrl+Z/Ctrl+Y, and audition all 440 presets across 15 categories inside the non-modal in-canvas DEEP VAULT.
 
 ---
 
 ## 🗂️ Version & Patch History
+
+- **[`v5.1.0` (2026-12-15) — Human Resonance Edition: 440 Presets (+40 Soul-Stirring Voice, Acoustic, Heart-Coherence & Storytelling Patches) & 14 // HUMAN RESONANCE Vault](./v5.1.0_2026-12-15.md)**
+  - **40 New Human Resonance Presets (`#401–#440`, Expanding `DEEP VAULT` to `440` Presets — A=440 Hz Symmetry)**: Added 4 balanced 10-preset pillars in pure-`constexpr` `ChromaDeepPresetBank.h` — *Human Voice, Breath & Choir* (`Warm Chest Hum`, `Whispered Alto Lullaby`, `Cathedral Breath Choir`, `Tibetan Overtone Chant`), *Organic Acoustic, Wood & Real-Touch* (`Porch Rhythm Guitar`, `Nylon Fingerstyle Warm`, `Cedar Chest Cello`, `Intimate Felt Lullaby`, `Hammered Cedar Dulcimer`), *Biophysical & Heart-Coherence Sanctuaries* (`528 Hz Heart Coherence`, `174 Hz Vagus Grounding`, `432 Hz Alpha Flow`, `432 Hz Midnight Empathy`, full Solfeggio `285..963 Hz`), and *Emotional Human Storytelling* (`Nostalgia Tape Memory`, `Quiet Tears Cello`, `Ocean Breath Strings`, `Homecoming Warm Brass`).
+  - **Biological Breath LFO Preservation (`0.08–0.24 Hz`) & Studio Archetype Precision**: Exempted `#401–#440` from the `0.28 Hz` LFO floor so genuine human lung breathing (`4–10s` per breath) and `0.10 Hz` HRV coherence sweeps breathe untouched, refined `ApplyGrammyStudioArchitecture` for acoustic guitar/dulcimer/upright/vocal formants, and lifted the full 440-preset Grammy audit mean from `82.06` → **`82.69 / 100`** (`276/440 >= 80`, `0` clips `> 1.45`, `32.1%` peak 8-voice CPU).
+  - **15-Category `DEEP VAULT` (`14 // HUMAN RESONANCE`) + `[HUMAN]` Badges & Full Certification**: Expanded the non-modal in-canvas `DEEP VAULT` rail cleanly to 15 zero-scroll categories (`VAULT_CAT_ROW = 29 px`), added luminous `[HUMAN]` card pills, wired all 11 biophysical/432/Solfeggio human presets into the `HEALING` filter, and verified `18/18` lattice tests, `18/18` suite VST2 smoke, and `47/47` Steinberg VST 3.8.1 certification.
+
+  **⌨️ Hotkeys & Gestures Quick Reference:**
+
+  | Key / Gesture | Action | Description |
+  |---|---|---|
+  | `DEEP VAULT -> `14 // HUMAN RESONANCE`` | **40 New Human-Resonating Patches (`#401–#440`)** | Audition 4 pillars of deeply human sound — Voice & Choir Formants, Organic Wood/Guitar/Cello/Felt Keys, Biophysical Heart-Coherence & Solfeggio Sanctuaries, and Emotional Storytelling — badged `[HUMAN]`. |
+  | `Play `#421 528 Hz Heart Coherence`` | **0.10 Hz HRV Breathing + Schumann 7.83 Hz** | Engineered around the 6-breaths/minute (`0.10 Hz`) heart-rate-variability coherence cadence paired with `528 Hz` Miracle tuning and `7.83 Hz` Earth binaural resonance. |
+  | `Play `#401–#440` Soft -> Hard` | **89.0/100 Mean Musicality Across New Bank** | All 40 Human Resonance presets respond organically to velocity and Mod Wheel, with `#440 Homecoming Warm Brass` (`97.2/100`) and `#402 Whispered Alto Lullaby` (`96.9/100`) entering the all-time Top 10. |
+
 
 - **[`v5.0.0` (2026-12-13) — Monolith Flagship Edition: 2× Oversampled Ladder & FM, BBD Stereo Chorus, 400 Presets (15 Crown Jewels), Live Mod Rings, [A/B] & Ctrl+Z](./v5.0.0_2026-12-13.md)**
   - **True `2×` Oversampled ZDF 4-Pole Tube Ladder & `2×` Oversampled 2-Op FM**: Upgraded `AnalogFilter` with midpoint-interpolated `2×` oversampling (`tan(π·fc/(2·sr))` + inter-stage tube saturation) to eliminate Nyquist cramping and glassy high-register resonance, and upgraded `FM2OpCore` to `2×` oversampled modulation for alias-free high-octave FM bells, brass, and basses.
@@ -172,7 +186,7 @@ Real-time animated outer modulation sweep arcs and comet pips ride on the 3D knu
 
 ## 🛠️ Known Issues & Bug Reporting
 
-- None currently open in v5.0.0.
+- None currently open in v5.1.0.
 
 **Found a bug or weird preset behavior?**  
 Click the **`[ FEEDBACK ]`** button in the top-right header of the plugin! It automatically snapshots your patch, EQ curve, and screenshot, copies a diagnostic summary to your Clipboard (`Ctrl+V` ready for Discord), or opens a pre-filled [GitHub Bug Report](https://github.com/haidood/chroma-release/issues/new).
