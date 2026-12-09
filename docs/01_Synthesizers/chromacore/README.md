@@ -1,13 +1,11 @@
-# ChromaCore (`v2.9.8`)
+# ChromaCore (`v3.0.0`)
 
-> **32-Voice Hybrid Analog / Wavetable / Resampling Workstation Synth**  
-> Our unified flagship 4-oscillator synthesizer combining Osc 1-3 cubic wavetables, Osc 4 Internal Live Resampler & Time-Stretch engine, a 14-source Right-Click Modulation Matrix, 4-Mode Real Synthesis Visualizer, 2027 4x supersampled dials with Click-to-Type numeric entry, Collapsible 4/8 Macro Deck + Live ADSR Curve, Obsidian Circle-of-5ths Polyphonic HARM SEQ, dual 4-pole ladder and state-variable filters, 8-style FM/Mod oscillator, 3-band multiband distortion, 12-band studio EQ, Upward/Downward Multiband Dynamics, and Magic Fattener.
+> **Hyper-Kinetic Wavetable, FM, Resampler & Performer Workstation (256 Presets)**  
+> Our high-voltage 10-tab modern workstation synthesizer built to stand completely apart from ChromaDeep: 3× 81-wavetable oscillators, Osc 4 Internal Live Resampler, audio-rate Mod Osc (RM/Phase-FM/PosMod/Filter-FM/Wavefold), true 2× oversampled Ladder/Scream/Acid filters, 16-step PERFORM curve sequencer, 16-step HARM SEQ 1-finger riff engine, 3-band Multiband Distortion, Upward/Downward MB DYN (OTT), 12-band EQ, BIBO-safe BBD Delay, per-preset named M1–M4 macros, live 60 FPS knob mod-ring comet pips, [A/B] compare, Ctrl+Z/Y undo, and 256 zero-leak presets inside the in-canvas CORE VAULT (led by #256 'Hypernova Apex Engine', 28.6% max 8v CPU, 47/47 Steinberg VST 3.8.1).
 
-### 🎛️ Plugin Interface (`v2.9.8`)
+### 🎛️ Plugin Interface (`v3.0.0`)
 
 ![ChromaCore Live Interface](../../assets/ChromaCore_Screen.png)
-
-![ChromaCore v2.9.8 Release Card](../../assets/ChromaCore_v2.9.8_Release_Card.png)
 
 ---
 
@@ -46,6 +44,21 @@ A classic 24dB 4-pole filter is built like a ladder with 4 rungs (stages). Inste
 ---
 
 ## 🗂️ Version & Patch History
+
+- **[`v3.0.0` (2026-12-14) — Hyper-Kinetic Workstation Edition: 256 Presets (164 Kinetic Flagships), 2× Ladder/Acid/Scream, Named Macros, CORE VAULT, Mod Rings, [A/B] & Ctrl+Z](./v3.0.0_2026-12-14.md)**
+  - **Unmistakable Dual-Flagship Purpose (ChromaCore vs. ChromaDeep)**: Positioned ChromaCore squarely as the high-voltage modern wavetable, FM, resampling, Performer, HARM SEQ, and multiband-hyper-compression workstation—preserving all `92` legacy DAW preset slots (`0..91`) while adding **`164` pure-`constexpr` Kinetic Flagships (`#93–#256`)** across 8 kinetic categories (`APEX & Chart Hooks`, `Neuro & Tearout`, `Performer Kinetic`, `HARM SEQ Riffs`, `Formant & Comb Lab`, `Club/House/808`, `Synthwave & Cyber`, `Resample & Grain`), led by default launch patch `#256 Hypernova Apex Engine [APEX]`.
+  - **Live Signature Engine Wiring + Per-Preset Named `M1–M4` Macros**: Presets now actively drive ChromaCore's exclusive 16-step `PERFORM` curve patterns (`24` patches), 16-step 1-finger `HARM SEQ` riffs (`20` patches), 3-band `MB DYN` Up/Down OTT compression, 3-band `DISTORT`, expressive Velocity Bloom, multi-destination Mod Wheel (including automatic downward sweeps on wide-open bright patches), and bespoke named `M1–M4` macros (`NOVA`, `GROWL`, `WOBBL`, `VOWEL`, `COMB+`, `ACID`) rendered directly under the Macro dials.
+  - **True `2×` Oversampled Ladder, Scream & Acid Filters + BIBO Delay & Rule-20 Safety**: Upgraded `FILT_LP24`, `FILT_SCREAM`, and `FILT_ACID` (with anti-whistle release damping) to midpoint-interpolated `2×` oversampling, added warm chest body to `FILT_FORMANT`, enforced exact unity small-signal loop saturation & EQ boost capping in `ChromaBBDDelay` & `ChromaDelayEngine` (`0` runaway tails), fixed `wasHoldingKey` mono/legato release-tail retriggering (`0` stuck mono), and enforced `0.000000` zero-leak preset isolation across all 146 parameters (`28.6%` max 8-voice CPU).
+  - **In-Canvas `CORE VAULT` 256-Preset Browser + Live 60 FPS Mod-Ring Comet Pips + `[A/B]` & `Ctrl+Z/Y`**: Replaced OS gray popup menus with a theme-matched non-modal `CORE VAULT` overlay featuring engine badges (`[APEX]`, `[PERF]`, `[SEQ]`, `[OTT]`, `[NEURO]`, `[COMB]`, `[CLUB]`, `[GRAIN]`) while keeping the Header and 81-key keyboard deck live, plus luminous 60 FPS modulation comet pips on knobs, Rule-11 `[A/B]` compare, 24-step `Ctrl+Z/Y` undo/redo, and `47/47` Steinberg VST 3.8.1 certification.
+
+  **⌨️ Hotkeys & Gestures Quick Reference:**
+
+  | Key / Gesture | Action | Description |
+  |---|---|---|
+  | `Click Header or Tab 0 `PRESET` Pill` | **Open In-Canvas `CORE VAULT` (256 Presets)** | Browse 10 categories and 6 engine filters (`ALL`, `PERFORM`, `HARM SEQ`, `OTT`, `NEURO`, `COMB`) while playing the live 81-key deck underneath (`Esc` or double-click closes; Spacebar passes to DAW). |
+  | `Header `[ A/B ]` Pill & `Ctrl+Z` / `Ctrl+Y`` | **Instant Compare & 24-Step Undo/Redo** | Snapshot and A/B all 146 parameters in one click, or undo/redo knob tweaks, typed values, and preset switches with live DAW automation sync. |
+  | `Sweep Named `M1–M4` Macros & Mod Wheel` | **Multi-Target Kinetic Performance Control** | Every preset names and binds `M1–M4` plus dual-target Mod Wheel sweeps, animating glowing 60 FPS modulation arcs and comet pips directly on target dials. |
+
 
 - **[`v2.9.8` (2026-11-19) — Concert-Pitch A=440.00 Hz Precision, Eliminated 440x Audio-Rate VCO Drift Ringing, Staggered Ladder DSP & 63 Factory Preset Fixes](./v2.9.8_2026-11-19.md)**
   - **Eliminated Critical 440x Audio-Rate VCO Thermal Drift FM Bug**: Fixed `vcoDriftPhase` multiplying by `oscBaseInc` (`440.0 / sampleRate`) instead of `invSampleRate`, which had been vibrating every voice's drift and Osc 1 stereo phase twin at `96.8–250.8 Hz` audio rate stepped every 16 samples. VCO thermal drift now glides smoothly at `0.18–0.46 Hz` (`±0.45 cents`) with zero metallic FM sidebands.

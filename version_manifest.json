@@ -2,20 +2,23 @@
   "suite_name": "Chroma Audio Suite",
   "suite_version": "2026.11.28",
   "release_date": "2026-11-24",
-  "formats": ["VST3 (Steinberg VST 3.8.1 Official Validator Verified)", "VST2 (64-bit Windows)"],
+  "formats": [
+    "VST3 (Steinberg VST 3.8.1 Official Validator Verified)",
+    "VST2 (64-bit Windows)"
+  ],
   "notes": "Chroma Audio Suite 2026.11.28 — 15/15 Native Steinberg VST 3.8.1 Certified (705/705 validator tests) + VST2: ChromaVoice v4.3.1 Zero-Crackle Live DSP & LIVE 5ms Low-Latency Mode (6x faster coarse-to-fine + local-track YIN pitch detector, zero-crackle room-noise ALM protection + -60/-66 dBFS vocal gate, sample-rate-invariant smoothing, dynamic PDC initialDelay/kLatencyChanged reporting), fixed VST3 Steinberg::VirtualKeyCodes keyboard/hotkey forwarding, Polar.sh commercial licensing + offline CHRM-PRO keys + 14-day free trial, and suite-wide Click-to-Type hotkeys.",
   "plugins": {
     "ChromaCore": {
-      "version": "2.9.8",
-      "build": 20261122,
+      "version": "3.0.0",
+      "build": 20261214,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaCoreVST.dll",
-      "notes": "ChromaCoreVST v2.9.8 (2026.11.21): Concert-pitch A=440.00 Hz overhaul, eliminated audio-rate VCO drift FM ringing, staggered 4-pole ladder damping, 63 legacy preset fixes, plus safe SW_HIDE host close parity."
+      "notes": "ChromaCoreVST v3.0.0 (2026.12.14 — HYPER-KINETIC WORKSTATION EDITION): 256 presets (0-91 DAW-compatible + 164 new Kinetic Flagships led by #256 Hypernova Apex Engine), true 2x oversampled Ladder/Scream/Acid filters w/ anti-whistle damping, Rule-20 BIBO delay unity & mono/legato retrigger fix, zero-leak preset isolation, live PERFORM 16-step curves, HARM SEQ 1-finger riffs, MB DYN upward/downward OTT, per-preset named M1-M4 macros, multi-destination Mod Wheel, theme-matched in-canvas CORE VAULT 256-preset browser, live 60 FPS mod-ring comet pips, [A/B] compare, and 24-step Ctrl+Z/Y undo."
     },
     "ChromaCorePro": {
-      "version": "2.9.8",
-      "build": 20261122,
+      "version": "3.0.0",
+      "build": 20261214,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaCoreVST.dll",
-      "notes": "Unified into ChromaCoreVST v2.9.8: Concert-pitch A=440.00 Hz overhaul, eliminated audio-rate VCO drift ringing, staggered 4-pole ladder damping, fixed 25 out-of-tune + 38 hard-panned legacy presets, plus 2027 4x AA UI, 4-mode visualizer & Circle-of-5ths HARM SEQ."
+      "notes": "Unified into ChromaCoreVST v3.0.0 HYPER-KINETIC WORKSTATION: 256 presets (164 new Kinetic/Performer/HarmSeq/Neuro/OTT/Comb/Club/Grain flagships), 2x oversampled Ladder/Scream/Acid filters, named M1-M4 macros, in-canvas CORE VAULT browser, live 60 FPS mod rings, [A/B] compare, and Ctrl+Z/Y undo."
     },
     "ChromaPulse": {
       "version": "3.4.0",
