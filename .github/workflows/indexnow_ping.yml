@@ -1,0 +1,48 @@
+name: Auto-Ping IndexNow on Pages Update
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "sitemap.xml"
+      - "index.html"
+      - "ai-index/**"
+      - "compare/**"
+      - "audio-demos/**"
+      - "free-vst-plugins/**"
+      - "plugins/**"
+      - "pocket/**"
+  workflow_dispatch:
+
+jobs:
+  ping-indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Wait for GitHub Pages CDN settle
+        run: sleep 45
+
+      - name: Submit sitemap URLs to IndexNow
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, xml.etree.ElementTree as ET
+          root = ET.parse("sitemap.xml").getroot()
+          ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          urls = [loc.text.strip() for loc in root.findall("s:url/s:loc", ns) if loc.text and loc.text.strip()]
+          payload = {
+              "host": "haidood.github.io",
+              "key": "9f4c2e8a7b1d40e3a6c5d8f2e1b4a790",
+              "keyLocation": "https://haidood.github.io/chroma-release/9f4c2e8a7b1d40e3a6c5d8f2e1b4a790.txt",
+              "urlList": urls,
+          }
+          req = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=json.dumps(payload).encode("utf-8"),
+              method="POST",
+              headers={"Content-Type": "application/json; charset=utf-8"},
+          )
+          with urllib.request.urlopen(req, timeout=20) as resp:
+              print(f"IndexNow HTTP {resp.status}: {resp.read().decode('utf-8', 'replace')}")
+          PY
