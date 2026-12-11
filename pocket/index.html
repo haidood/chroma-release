@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Chroma Pocket">
+  <meta name="theme-color" content="#040507">
+  <title>Chroma Pocket v0.2.0 // 8-Track Monolith</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <style>
+    :root {
+      --bg-obsidian: #040507;
+      --bg-chassis: #0B0D12;
+      --bg-panel: #11141B;
+      --bg-well: #06080C;
+      --border-steel: #282E3A;
+      --border-bright: #566073;
+      --text-platinum: #EDF2F8;
+      --text-titanium: #8993A4;
+      --text-muted: #4C5463;
+      --ice-cyan: #D6E8FF;
+      --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    html, body {
+      margin: 0; padding: 0;
+      width: 100%; height: 100%;
+      background: var(--bg-obsidian);
+      color: var(--text-platinum);
+      font-family: var(--sans);
+      overflow: hidden;
+    }
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: calc(env(safe-area-inset-top, 0px) + 6px) 8px calc(env(safe-area-inset-bottom, 0px) + 6px);
+      gap: 5px;
+    }
+    .panel {
+      background: var(--bg-chassis);
+      border: 1px solid var(--border-steel);
+      border-radius: 8px;
+    }
+    .pill-btn {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-steel);
+      border-radius: 6px;
+      color: var(--text-platinum);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      height: 30px;
+      padding: 0 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pill-btn.active {
+      background: var(--text-platinum);
+      color: var(--bg-obsidian);
+      border-color: #FFFFFF;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+    }
+    .brand { cursor: pointer; min-width: 112px; }
+    .brand-title { font-size: 12px; letter-spacing: 0.16em; font-weight: 300; }
+    .brand-title span { color: var(--text-titanium); }
+    .brand-sub { font-family: var(--mono); font-size: 8.5px; color: var(--text-muted); letter-spacing: 0.08em; }
+    #scopeCanvas { flex: 1; height: 30px; background: var(--bg-well); border: 1px solid var(--border-steel); border-radius: 5px; min-width: 60px; }
+    .transport {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .bpm-val { font-family: var(--mono); font-size: 10.5px; min-width: 48px; text-align: center; font-weight: 700; }
+    .track-strip {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 1px 0;
+    }
+    .track-strip::-webkit-scrollbar { display: none; }
+    .track-btn { height: 28px; flex-shrink: 0; font-size: 10px; padding: 0 9px; }
+    .track-btn.muted { color: var(--text-muted); text-decoration: line-through; }
+
+    .workspace {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .tab-view {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      flex-direction: column;
+      padding: 7px;
+      gap: 6px;
+    }
+    .tab-view.active { display: flex; }
+
+    #crystalCanvas {
+      width: 100%;
+      height: 170px;
+      border-radius: 8px;
+      border: 1px solid var(--border-steel);
+      background: var(--bg-obsidian);
+      touch-action: none;
+    }
+    .knob-deck {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-steel);
+      border-radius: 8px;
+      padding: 4px 2px;
+    }
+    .knob-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      touch-action: none;
+      cursor: ns-resize;
+    }
+    .knob-slot canvas { width: 100%; height: 68px; }
+
+    .pad-grid {
+      flex: 1;
+      min-height: 120px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      gap: 5px;
+    }
+    .pad-btn {
+      background: linear-gradient(180deg, #161B25, #0B0E14);
+      border: 1px solid var(--border-steel);
+      border-radius: 6px;
+      color: var(--text-platinum);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .pad-btn span { font-size: 8px; color: var(--text-titanium); margin-top: 2px; }
+    .pad-btn.lit {
+      background: #273246;
+      border-color: var(--ice-cyan);
+      box-shadow: 0 0 12px rgba(214,232,255,0.28) inset;
+    }
+
+    .seq-wrap { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+    .seq-row { display: flex; align-items: center; gap: 3px; }
+    .seq-lbl {
+      width: 58px; font-family: var(--mono); font-size: 9px; font-weight: 700;
+      color: var(--text-titanium); cursor: pointer; flex-shrink: 0;
+    }
+    .seq-lbl.sel { color: var(--ice-cyan); }
+    .seq-cells { flex: 1; display: grid; grid-template-columns: repeat(16, 1fr); gap: 2px; }
+    .seq-cell {
+      height: 26px; background: var(--bg-panel); border: 1px solid #1C212C;
+      border-radius: 3px; cursor: pointer;
+    }
+    .seq-cell.bar { border-color: #2E3647; }
+    .seq-cell.on { background: var(--text-platinum); border-color: #FFFFFF; }
+    .seq-cell.playhead { box-shadow: 0 0 0 1.5px var(--ice-cyan) inset; }
+
+    .scroll-pane { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 2px; }
+    .mix-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-steel);
+      border-radius: 7px;
+      padding: 8px;
+    }
+    .card-hdr {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--text-platinum);
+      margin-bottom: 6px;
+    }
+    .fx-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .slider-row { display: flex; flex-direction: column; gap: 3px; font-family: var(--mono); font-size: 9px; color: var(--text-titanium); }
+    input[type=range] { width: 100%; accent-color: var(--ice-cyan); }
+
+    .nav-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+    .nav-btn { height: 34px; font-size: 10px; }
+
+    /* Modal Backdrop */
+    .modal-back {
+      position: fixed; inset: 0; background: rgba(4, 5, 7, 0.86);
+      display: none; align-items: center; justify-content: center; z-index: 99; padding: 14px;
+    }
+    .modal-back.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 460px; max-height: 82dvh;
+      background: var(--bg-chassis); border: 1px solid var(--border-bright);
+      border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .modal-hdr { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 12px; font-weight: 700; }
+    .chip-row { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+    .chip-row::-webkit-scrollbar { display: none; }
+    .modal-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
+    .preset-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 10px; background: var(--bg-panel); border: 1px solid var(--border-steel);
+      border-radius: 6px; cursor: pointer; text-align: left;
+    }
+    .preset-item.cur { border-color: var(--ice-cyan); background: #1A2230; }
+    .muted-copy { font-size: 11px; color: var(--text-titanium); line-height: 1.45; }
+    .suite-link {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      text-decoration: none; width: 100%; height: 34px;
+      background: var(--bg-well); border: 1px solid var(--border-steel);
+      border-radius: 6px; color: var(--ice-cyan); font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- HEADER -->
+  <div class="header panel">
+    <div class="brand" id="brandBtn" title="Share & App Info">
+      <div class="brand-title">CHROMA <span>POCKET</span></div>
+      <div class="brand-sub">v0.2.0 // 8-TRACK ⓘ</div>
+    </div>
+    <canvas id="scopeCanvas"></canvas>
+    <button class="pill-btn" id="playBtn" style="min-width:62px;">▶ PLAY</button>
+    <button class="pill-btn" id="rndBtn" style="min-width:40px;">RND</button>
+    <button class="pill-btn" id="shareBtn" style="min-width:44px;">SHARE</button>
+  </div>
+
+  <!-- TRANSPORT -->
+  <div class="transport">
+    <button class="pill-btn" id="bpmMinus" style="width:24px;">−</button>
+    <div class="bpm-val" id="bpmVal">124 BPM</div>
+    <button class="pill-btn" id="bpmPlus" style="width:24px;">+</button>
+    <button class="pill-btn" id="prevGroove" style="width:22px;">‹</button>
+    <button class="pill-btn" id="grooveBtn" style="flex:1.25;">01 // ASTRAL HOUSE</button>
+    <button class="pill-btn" id="nextGroove" style="width:22px;">›</button>
+    <button class="pill-btn" id="soundBtn" style="flex:0.95;color:var(--ice-cyan);">KIT: 808 CLUB</button>
+    <button class="pill-btn" id="scaleBtn" style="flex:0.70;">C Minor</button>
+  </div>
+
+  <!-- TRACK STRIP -->
+  <div class="track-strip" id="trackStrip"></div>
+
+  <!-- WORKSPACE -->
+  <div class="workspace panel">
+    <!-- TAB 0: CRYSTAL -->
+    <div class="tab-view active" id="tab0">
+      <canvas id="crystalCanvas"></canvas>
+      <div class="knob-deck" id="knobDeck"></div>
+      <div class="pad-grid" id="padGrid"></div>
+    </div>
+
+    <!-- TAB 1: SEQ -->
+    <div class="tab-view" id="tab1">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-family:var(--mono);font-size:9.5px;color:var(--text-titanium);">TAP STEPS • CLICK TRACK LABEL TO FOCUS</span>
+        <button class="pill-btn" id="clrTrkBtn">CLR TRK</button>
+      </div>
+      <div class="seq-wrap" id="seqWrap"></div>
+    </div>
+
+    <!-- TAB 2: MIX -->
+    <div class="tab-view" id="tab2">
+      <div class="scroll-pane">
+        <div class="mix-grid" id="mixGrid"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: TOP / SHARE -->
+    <div class="tab-view" id="tab3">
+      <div style="display:flex;gap:5px;">
+        <button class="pill-btn active" id="saveLocalBtn" style="flex:1;">+ SAVE TO BEAT HUB</button>
+        <button class="pill-btn" id="copyBeatLinkBtn" style="flex:1;color:var(--ice-cyan);">🔗 COPY BEAT LINK</button>
+      </div>
+      <div class="scroll-pane" id="beatHubList"></div>
+    </div>
+
+    <!-- TAB 4: FX + INSTALL + DESKTOP LINEAGE -->
+    <div class="tab-view" id="tab4">
+      <div class="scroll-pane" id="fxPane"></div>
+    </div>
+  </div>
+
+  <!-- BOTTOM TABS -->
+  <div class="nav-bar" id="navBar">
+    <button class="pill-btn nav-btn active" data-tab="0">CRYSTAL</button>
+    <button class="pill-btn nav-btn" data-tab="1">SEQ</button>
+    <button class="pill-btn nav-btn" data-tab="2">MIX</button>
+    <button class="pill-btn nav-btn" data-tab="3">BEATS</button>
+    <button class="pill-btn nav-btn" data-tab="4">FX</button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-back" id="modalBack">
+  <div class="modal-box" id="modalBox">
+    <div class="modal-hdr">
+      <span id="modalTitle">PRESET VAULT</span>
+      <button class="pill-btn" id="modalClose" style="height:26px;">✕</button>
+    </div>
+    <div class="chip-row" id="modalChips"></div>
+    <div class="modal-list" id="modalBody"></div>
+  </div>
+</div>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>

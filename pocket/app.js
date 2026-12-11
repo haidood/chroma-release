@@ -1,0 +1,888 @@
+// Chroma Pocket v0.2.0 — Web & iOS Installable PWA UI Controller
+
+import {
+  CHROMA_TRACK_META,
+  MUSICAL_SCALES,
+  DRUM_KIT_NAMES,
+  SYNTH_PATCH_NAMES,
+  PRESET_CATEGORIES,
+  FACTORY_PRESETS
+} from './presets.js';
+import { ChromaWebEngine } from './engine.js';
+
+const SUITE_URL = 'https://haidood.github.io/chroma-release/';
+const POCKET_WEB_URL = 'https://haidood.github.io/chroma-release/pocket/';
+const APK_URL = 'https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.2.0_Android.apk';
+const NOTE_NAMES = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+
+const engine = new ChromaWebEngine();
+let masterKnobMode = true;
+let activeTab = 0;
+let grooveIdx = 0;
+let animPhase = 0;
+let animCounter = 0;
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+// Unlock iOS Safari AudioContext on first user gesture anywhere
+['touchstart', 'pointerdown', 'mousedown'].forEach((ev) => {
+  window.addEventListener(ev, () => engine.ensureAudio(), { once: true, passive: true });
+});
+
+// Check URL #beat=... share payload
+function tryLoadBeatFromHash() {
+  try {
+    const h = window.location.hash || '';
+    if (h.startsWith('#beat=')) {
+      const json = decodeURIComponent(escape(atob(h.slice(6))));
+      const obj = JSON.parse(json);
+      engine.importBeatJson(obj);
+      return true;
+    }
+  } catch (_) {}
+  return false;
+}
+const loadedFromHash = tryLoadBeatFromHash();
+
+// ==================== DOM REFS ====================
+const scopeCanvas = document.getElementById('scopeCanvas');
+const crystalCanvas = document.getElementById('crystalCanvas');
+const playBtn = document.getElementById('playBtn');
+const rndBtn = document.getElementById('rndBtn');
+const shareBtn = document.getElementById('shareBtn');
+const brandBtn = document.getElementById('brandBtn');
+const bpmVal = document.getElementById('bpmVal');
+const grooveBtn = document.getElementById('grooveBtn');
+const soundBtn = document.getElementById('soundBtn');
+const scaleBtn = document.getElementById('scaleBtn');
+const trackStrip = document.getElementById('trackStrip');
+const knobDeck = document.getElementById('knobDeck');
+const padGrid = document.getElementById('padGrid');
+const seqWrap = document.getElementById('seqWrap');
+const mixGrid = document.getElementById('mixGrid');
+const fxPane = document.getElementById('fxPane');
+const beatHubList = document.getElementById('beatHubList');
+
+const modalBack = document.getElementById('modalBack');
+const modalTitle = document.getElementById('modalTitle');
+const modalChips = document.getElementById('modalChips');
+const modalBody = document.getElementById('modalBody');
+document.getElementById('modalClose').onclick = () => modalBack.classList.remove('open');
+modalBack.onclick = (e) => { if (e.target === modalBack) modalBack.classList.remove('open'); };
+
+// ==================== ROTARY KNOBS ====================
+function createKnob(label, defVal, accent, formatter, onChange) {
+  const slot = document.createElement('div');
+  slot.className = 'knob-slot';
+  const cv = document.createElement('canvas');
+  slot.appendChild(cv);
+
+  const state = { label, value: defVal, accent, formatter, onChange, dragging: false };
+
+  function draw() {
+    const dpr = window.devicePixelRatio || 1;
+    const w = cv.clientWidth || 64;
+    const h = cv.clientHeight || 68;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+      cv.width = Math.round(w * dpr);
+      cv.height = Math.round(h * dpr);
+    }
+    const ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    const cx = w * 0.5;
+    const cy = 25;
+    const r = Math.min(w * 0.30, 17);
+    const arcR = r + 4;
+    const startA = 0.75 * Math.PI;
+    const fullSweep = 1.5 * Math.PI;
+
+    ctx.lineWidth = 2.2;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = '#1F242E';
+    ctx.beginPath();
+    ctx.arc(cx, cy, arcR, startA, startA + fullSweep);
+    ctx.stroke();
+
+    if (state.value > 0.002) {
+      ctx.strokeStyle = state.accent;
+      ctx.beginPath();
+      ctx.arc(cx, cy, arcR, startA, startA + fullSweep * state.value);
+      ctx.stroke();
+    }
+
+    const grad = ctx.createRadialGradient(cx - r * 0.25, cy - r * 0.25, 1, cx, cy, r * 1.2);
+    grad.addColorStop(0, '#232833');
+    grad.addColorStop(0.6, '#12151C');
+    grad.addColorStop(1, '#07090D');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = state.dragging ? '#FFFFFF' : '#566073';
+    ctx.lineWidth = 1.1;
+    ctx.stroke();
+
+    const ang = startA + fullSweep * state.value;
+    ctx.strokeStyle = '#EDF2F8';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.cos(ang) * r * 0.28, cy + Math.sin(ang) * r * 0.28);
+    ctx.lineTo(cx + Math.cos(ang) * r * 0.85, cy + Math.sin(ang) * r * 0.85);
+    ctx.stroke();
+
+    const px = cx + Math.cos(ang) * arcR;
+    const py = cy + Math.sin(ang) * arcR;
+    ctx.fillStyle = 'rgba(214,232,255,0.32)';
+    ctx.beginPath();
+    ctx.arc(px, py, state.dragging ? 6 : 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath();
+    ctx.arc(px, py, state.dragging ? 2.6 : 1.9, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 8.5px ui-monospace, Menlo, monospace';
+    ctx.fillStyle = '#8993A4';
+    ctx.fillText(state.label, cx, h - 12);
+    ctx.fillStyle = '#EDF2F8';
+    ctx.fillText(state.formatter(state.value), cx, h - 2);
+  }
+
+  let startY = 0;
+  let startVal = 0;
+  let lastTap = 0;
+  let moved = false;
+
+  slot.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    slot.setPointerCapture(e.pointerId);
+    state.dragging = true;
+    moved = false;
+    startY = e.clientY;
+    startVal = state.value;
+    draw();
+  });
+  slot.addEventListener('pointermove', (e) => {
+    if (!state.dragging) return;
+    const dy = startY - e.clientY;
+    if (Math.abs(dy) > 4) moved = true;
+    state.value = Math.max(0, Math.min(1, startVal + dy / 100));
+    state.onChange(state.value);
+    draw();
+  });
+  const endDrag = () => {
+    if (!state.dragging) return;
+    state.dragging = false;
+    const now = Date.now();
+    if (!moved) {
+      if (now - lastTap < 280) {
+        state.value = defVal;
+        state.onChange(state.value);
+        lastTap = 0;
+      } else {
+        lastTap = now;
+      }
+    }
+    draw();
+  };
+  slot.addEventListener('pointerup', endDrag);
+  slot.addEventListener('pointercancel', endDrag);
+
+  state.el = slot;
+  state.draw = draw;
+  return state;
+}
+
+const kCutoff = createKnob('CUTOFF', 0.92, '#EDF2F8', (v) => `${Math.round(110 + v * v * 16500)}Hz`, (v) => {
+  if (masterKnobMode) engine.masterCutoff = v;
+  else engine.tracks[engine.activeTrackIdx].cutoff = v;
+  engine.syncAudioParams();
+});
+const kFold = createKnob('FOLD', 0.08, '#EDF2F8', (v) => `${Math.round(v * 100)}%`, (v) => {
+  if (masterKnobMode) engine.masterFold = v;
+  else engine.tracks[engine.activeTrackIdx].toneOrFold = v;
+  engine.syncAudioParams();
+});
+const kAtonal = createKnob('ATONAL', 0.0, '#D6E8FF', (v) => `${Math.round(v * 100)}%`, (v) => {
+  engine.atonality = v;
+});
+const kDelay = createKnob('DELAY', 0.25, '#EDF2F8', (v) => `${Math.round(v * 100)}%`, (v) => {
+  if (masterKnobMode) engine.delayMix = v;
+  else engine.tracks[engine.activeTrackIdx].decay = v;
+  engine.syncAudioParams();
+});
+const kSpace = createKnob('SPACE', 0.34, '#EDF2F8', (v) => `${Math.round(v * 100)}%`, (v) => {
+  if (masterKnobMode) engine.verbMix = v;
+  else engine.tracks[engine.activeTrackIdx].reverbSend = v;
+  engine.syncAudioParams();
+});
+[kCutoff, kFold, kAtonal, kDelay, kSpace].forEach((k) => knobDeck.appendChild(k.el));
+
+function syncKnobs() {
+  kAtonal.value = engine.atonality;
+  if (masterKnobMode) {
+    kCutoff.accent = '#EDF2F8';
+    kFold.accent = '#EDF2F8';
+    kDelay.accent = '#EDF2F8';
+    kDelay.label = 'DELAY';
+    kCutoff.value = engine.masterCutoff;
+    kFold.value = engine.masterFold;
+    kDelay.value = engine.delayMix;
+    kSpace.value = engine.verbMix;
+  } else {
+    const tr = engine.tracks[engine.activeTrackIdx];
+    const acc = tr.meta.accent;
+    kCutoff.accent = acc;
+    kFold.accent = acc;
+    kDelay.accent = acc;
+    kDelay.label = 'DECAY';
+    kCutoff.value = tr.cutoff;
+    kFold.value = tr.toneOrFold;
+    kDelay.value = tr.decay;
+    kSpace.value = tr.reverbSend;
+  }
+  [kCutoff, kFold, kAtonal, kDelay, kSpace].forEach((k) => k.draw());
+}
+
+// ==================== CRYSTALLINE STAGE ====================
+crystalCanvas.addEventListener('pointerdown', handleCrystalTouch);
+crystalCanvas.addEventListener('pointermove', (e) => { if (e.buttons || e.pointerType === 'touch') handleCrystalTouch(e); });
+function handleCrystalTouch(e) {
+  const rect = crystalCanvas.getBoundingClientRect();
+  const x = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+  const y = Math.max(0, Math.min(1, 1 - (e.clientY - rect.top) / rect.height));
+  if (masterKnobMode) {
+    engine.masterCutoff = x;
+    engine.masterFold = y;
+  } else {
+    engine.tracks[engine.activeTrackIdx].cutoff = x;
+    engine.tracks[engine.activeTrackIdx].toneOrFold = y;
+  }
+  engine.syncAudioParams();
+  syncKnobs();
+}
+
+function drawCrystalAndScope() {
+  engine.sampleScope();
+  const energy = Math.min(1, engine.peakL);
+  animPhase += engine.isPlaying || energy > 0.01 ? (0.032 + energy * 0.04) : 0.008;
+
+  // Scope
+  {
+    const dpr = window.devicePixelRatio || 1;
+    const w = scopeCanvas.clientWidth || 100;
+    const h = scopeCanvas.clientHeight || 30;
+    if (scopeCanvas.width !== Math.round(w * dpr) || scopeCanvas.height !== Math.round(h * dpr)) {
+      scopeCanvas.width = Math.round(w * dpr);
+      scopeCanvas.height = Math.round(h * dpr);
+    }
+    const ctx = scopeCanvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = '#D6E8FF';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    const step = Math.max(1, Math.floor(engine.scopeData.length / Math.max(32, w)));
+    let px = 0;
+    for (let i = 0; i < engine.scopeData.length; i += step) {
+      const x = (i / (engine.scopeData.length - 1)) * w;
+      const y = h * 0.5 - Math.max(-0.95, Math.min(0.95, engine.scopeData[i])) * (h * 0.42);
+      if (px === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      px++;
+    }
+    ctx.stroke();
+  }
+
+  // Crystal Stage
+  if (activeTab === 0) {
+    const dpr = window.devicePixelRatio || 1;
+    const w = crystalCanvas.clientWidth || 320;
+    const h = crystalCanvas.clientHeight || 170;
+    if (crystalCanvas.width !== Math.round(w * dpr) || crystalCanvas.height !== Math.round(h * dpr)) {
+      crystalCanvas.width = Math.round(w * dpr);
+      crystalCanvas.height = Math.round(h * dpr);
+    }
+    const ctx = crystalCanvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    const xNorm = masterKnobMode ? engine.masterCutoff : engine.tracks[engine.activeTrackIdx].cutoff;
+    const yNorm = masterKnobMode ? engine.masterFold : engine.tracks[engine.activeTrackIdx].toneOrFold;
+    const atonal = engine.atonality;
+    const cx = w * 0.5 + (xNorm - 0.5) * 14;
+    const cy = h * 0.5 + (0.5 - yNorm) * 10;
+
+    // 3D Terrain horizon
+    const rows = 8;
+    const cols = 14;
+    const pts = [];
+    for (let r = 0; r < rows; r++) {
+      const depth = r / (rows - 1);
+      const persp = 0.42 + depth * 0.9;
+      const baseY = h * 0.34 + depth * depth * (h * 0.62);
+      const rowPts = [];
+      for (let c = 0; c < cols; c++) {
+        const u = (c / (cols - 1)) - 0.5;
+        const sSample = engine.scopeData[(c * 16) & 255] || 0;
+        const hill = Math.sin(u * 6.2 + animPhase * 0.7 + r * 0.65) * Math.cos(r * 0.5 - animPhase * 0.35);
+        const disp = (hill * (0.45 + yNorm * 0.8) + sSample * 0.9) * (10 + depth * 18);
+        rowPts.push([cx + u * w * 1.18 * persp, baseY - disp]);
+      }
+      pts.push(rowPts);
+    }
+    ctx.lineWidth = 0.85;
+    for (let r = 0; r < rows; r++) {
+      ctx.strokeStyle = `rgba(170,184,208,${(22 + r * 6) / 255})`;
+      ctx.beginPath();
+      for (let c = 0; c < cols; c++) {
+        if (c === 0) ctx.moveTo(pts[r][c][0], pts[r][c][1]);
+        else ctx.lineTo(pts[r][c][0], pts[r][c][1]);
+      }
+      ctx.stroke();
+    }
+
+    const baseR = Math.min(w, h) * 0.215;
+    ctx.strokeStyle = 'rgba(200,212,230,0.28)';
+    ctx.beginPath(); ctx.ellipse(cx, cy, baseR * 0.56, baseR * 0.38, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(cx, cy, baseR * 0.92, baseR * 0.66, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, baseR * 1.24, 0, Math.PI * 2); ctx.stroke();
+
+    const activeSpoke = engine.isPlaying ? (engine.currentStep % 12) : -1;
+    const rotOffset = (xNorm - 0.5) * 0.35 + Math.sin(animPhase * 0.45) * atonal * 0.14;
+    for (let i = 0; i < 12; i++) {
+      const twist = atonal > 0.01 ? atonal * 0.24 * ((i & 1) ? -1.25 : 1) * Math.sin(i * 1.7 + animPhase * 0.3) : 0;
+      const ang = -Math.PI * 0.5 + i * ((2 * Math.PI) / 12) + rotOffset + twist;
+      const ca = Math.cos(ang), sa = Math.sin(ang);
+      const px = -sa, py = ca;
+      const isKey = (i === 0 || i === 2 || i === 4 || i === 7);
+      const isBeat = (i === activeSpoke);
+      const pulse = isBeat ? (0.28 + energy * 0.35) : (energy * 0.16);
+      const innerR = baseR * (0.72 - atonal * 0.08);
+      const outerWarp = atonal > 0.01 ? (1 + Math.sin(i * 2.3) * atonal * 0.18) : 1;
+      const outerR = baseR * (isKey ? 1.62 : 1.22) * (1 + yNorm * 0.24 + pulse) * outerWarp;
+      const halfW = baseR * (isKey ? 0.18 : 0.12);
+      const midR = innerR + (outerR - innerR) * 0.42;
+      const ridgeR = innerR + (outerR - innerR) * 0.56;
+
+      const xB = cx + ca * innerR, yB = cy + sa * innerR;
+      const xT = cx + ca * outerR, yT = cy + sa * outerR;
+      const xG = cx + ca * ridgeR, yG = cy + sa * ridgeR;
+      const xL = cx + ca * midR + px * halfW, yL = cy + sa * midR + py * halfW;
+      const xR = cx + ca * midR - px * halfW, yR = cy + sa * midR - py * halfW;
+
+      ctx.fillStyle = (atonal > 0.35 && i % 3 === 0) ? '#D4ECFF' : (isKey || isBeat ? '#EAF2FC' : '#9AA8BC');
+      ctx.beginPath(); ctx.moveTo(xT, yT); ctx.lineTo(xL, yL); ctx.lineTo(xG, yG); ctx.closePath(); ctx.fill();
+
+      ctx.fillStyle = (isKey || isBeat) ? '#596475' : '#313946';
+      ctx.beginPath(); ctx.moveTo(xB, yB); ctx.lineTo(xL, yL); ctx.lineTo(xG, yG); ctx.closePath(); ctx.fill();
+
+      ctx.fillStyle = '#0A0D13';
+      ctx.beginPath(); ctx.moveTo(xT, yT); ctx.lineTo(xR, yR); ctx.lineTo(xB, yB); ctx.lineTo(xG, yG); ctx.closePath(); ctx.fill();
+
+      ctx.strokeStyle = isKey || isBeat ? 'rgba(244,248,255,0.9)' : 'rgba(244,248,255,0.5)';
+      ctx.lineWidth = 0.9;
+      ctx.beginPath(); ctx.moveTo(xT, yT); ctx.lineTo(xL, yL); ctx.lineTo(xB, yB); ctx.lineTo(xR, yR); ctx.closePath(); ctx.stroke();
+
+      if (isKey || isBeat) {
+        ctx.fillStyle = 'rgba(234,242,255,0.24)';
+        ctx.beginPath(); ctx.arc(xT, yT, 7 + energy * 4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.arc(xT, yT, 2.5, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    const rx = xNorm * w;
+    const ry = (1 - yNorm) * h;
+    ctx.strokeStyle = 'rgba(237,242,248,0.45)';
+    ctx.beginPath(); ctx.arc(rx, ry, 7, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath(); ctx.arc(rx, ry, 2, 0, Math.PI * 2); ctx.fill();
+
+    ctx.font = 'bold 9px ui-monospace, Menlo, monospace';
+    ctx.fillStyle = '#8993A4';
+    ctx.textAlign = 'left';
+    ctx.fillText('09 // CRYSTAL LATTICE', 10, 14);
+    ctx.textAlign = 'right';
+    const atTxt = atonal > 0.02 ? `ATONAL ${Math.round(atonal * 100)}%  ` : '';
+    ctx.fillText(`${atTxt}CUT ${Math.round(xNorm * 100)}%  FOLD ${Math.round(yNorm * 100)}%`, w - 10, 14);
+  }
+
+  if (activeTab === 1 && (animCounter++ % 3 === 0)) {
+    updateSeqPlayhead();
+  }
+  requestAnimationFrame(drawCrystalAndScope);
+}
+
+// ==================== TRACK STRIP + PADS + SEQ + MIX + FX ====================
+function buildTrackStrip() {
+  trackStrip.innerHTML = '';
+  const mBtn = document.createElement('button');
+  mBtn.className = `pill-btn track-btn ${masterKnobMode ? 'active' : ''}`;
+  mBtn.textContent = '★ MASTER';
+  mBtn.onclick = () => { masterKnobMode = true; buildTrackStrip(); syncKnobs(); refreshUi(); };
+  trackStrip.appendChild(mBtn);
+
+  CHROMA_TRACK_META.forEach((m) => {
+    const tr = engine.tracks[m.index];
+    const b = document.createElement('button');
+    const sel = !masterKnobMode && engine.activeTrackIdx === m.index;
+    b.className = `pill-btn track-btn ${sel ? 'active' : ''} ${tr.muted ? 'muted' : ''}`;
+    b.textContent = `${m.index + 1} ${m.name}`;
+    b.onclick = () => { masterKnobMode = false; engine.activeTrackIdx = m.index; buildTrackStrip(); buildPads(); syncKnobs(); refreshUi(); };
+    b.oncontextmenu = (e) => { e.preventDefault(); tr.muted = !tr.muted; engine.syncAudioParams(); buildTrackStrip(); };
+    trackStrip.appendChild(b);
+  });
+}
+
+function buildPads() {
+  padGrid.innerHTML = '';
+  const trIdx = engine.activeTrackIdx;
+  const isDrum = CHROMA_TRACK_META[trIdx].isDrum;
+  for (let i = 0; i < 16; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'pad-btn';
+    const note = isDrum ? (36 + i) : engine.scaleNoteForPad(i);
+    const nName = `${NOTE_NAMES[note % 12]}${Math.floor(note / 12) - 1}`;
+    btn.innerHTML = `${isDrum ? `HIT ${i + 1}` : nName}<span>${CHROMA_TRACK_META[trIdx].name}</span>`;
+    btn.onpointerdown = (e) => {
+      e.preventDefault();
+      btn.classList.add('lit');
+      engine.triggerLivePad(trIdx, i, 0.94);
+      setTimeout(() => btn.classList.remove('lit'), 130);
+    };
+    padGrid.appendChild(btn);
+  }
+}
+
+let seqCells = [];
+function buildSeq() {
+  seqWrap.innerHTML = '';
+  seqCells = [];
+  for (let t = 0; t < 8; t++) {
+    const row = document.createElement('div');
+    row.className = 'seq-row';
+    const lbl = document.createElement('div');
+    lbl.className = `seq-lbl ${engine.activeTrackIdx === t ? 'sel' : ''}`;
+    lbl.textContent = `${t + 1} ${CHROMA_TRACK_META[t].name}`;
+    lbl.onclick = () => { masterKnobMode = false; engine.activeTrackIdx = t; buildTrackStrip(); buildSeq(); syncKnobs(); };
+    row.appendChild(lbl);
+
+    const cellsWrap = document.createElement('div');
+    cellsWrap.className = 'seq-cells';
+    const rowArr = [];
+    for (let s = 0; s < 16; s++) {
+      const c = document.createElement('div');
+      c.className = `seq-cell ${s % 4 === 0 ? 'bar' : ''} ${engine.patternNotes[t][s] > 0 ? 'on' : ''}`;
+      c.onclick = () => {
+        engine.toggleStep(t, s);
+        c.classList.toggle('on', engine.patternNotes[t][s] > 0);
+      };
+      rowArr.push(c);
+      cellsWrap.appendChild(c);
+    }
+    seqCells.push(rowArr);
+    row.appendChild(cellsWrap);
+    seqWrap.appendChild(row);
+  }
+}
+
+function updateSeqPlayhead() {
+  const cur = engine.isPlaying ? engine.currentStep : -1;
+  for (let t = 0; t < 8; t++) {
+    for (let s = 0; s < 16; s++) {
+      const el = seqCells[t]?.[s];
+      if (!el) continue;
+      el.classList.toggle('on', engine.patternNotes[t][s] > 0);
+      el.classList.toggle('playhead', s === cur);
+    }
+  }
+}
+
+function buildMix() {
+  mixGrid.innerHTML = '';
+  engine.tracks.forEach((tr) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    const hdr = document.createElement('div');
+    hdr.className = 'card-hdr';
+    const title = document.createElement('span');
+    title.textContent = `${tr.meta.index + 1} ${tr.meta.name}`;
+    const muteBtn = document.createElement('button');
+    muteBtn.className = 'pill-btn';
+    muteBtn.style.height = '22px';
+    muteBtn.textContent = tr.muted ? 'MUTE' : 'ON';
+    muteBtn.onclick = () => {
+      tr.muted = !tr.muted;
+      muteBtn.textContent = tr.muted ? 'MUTE' : 'ON';
+      engine.syncAudioParams();
+      buildTrackStrip();
+    };
+    hdr.append(title, muteBtn);
+
+    const s1 = document.createElement('div');
+    s1.className = 'slider-row';
+    s1.innerHTML = `<span>LEVEL ${Math.round(tr.volume * 100)}%</span>`;
+    const r1 = document.createElement('input');
+    r1.type = 'range'; r1.min = 0; r1.max = 100; r1.value = Math.round(tr.volume * 100);
+    r1.oninput = () => {
+      tr.volume = r1.value / 100;
+      s1.querySelector('span').textContent = `LEVEL ${r1.value}%`;
+      engine.syncAudioParams();
+    };
+    s1.appendChild(r1);
+
+    const s2 = document.createElement('div');
+    s2.className = 'slider-row';
+    s2.innerHTML = `<span>DELAY ${Math.round(tr.delaySend * 100)}%</span>`;
+    const r2 = document.createElement('input');
+    r2.type = 'range'; r2.min = 0; r2.max = 100; r2.value = Math.round(tr.delaySend * 100);
+    r2.oninput = () => {
+      tr.delaySend = r2.value / 100;
+      s2.querySelector('span').textContent = `DELAY ${r2.value}%`;
+      engine.syncAudioParams();
+    };
+    s2.appendChild(r2);
+
+    card.append(hdr, s1, s2);
+    mixGrid.appendChild(card);
+  });
+}
+
+function buildFxPane() {
+  fxPane.innerHTML = '';
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+  const makeSliderCard = (title, items) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `<div class="card-hdr"><span>${title}</span></div>`;
+    const row = document.createElement('div');
+    row.className = 'fx-row';
+    items.forEach(([lbl, val, onSet]) => {
+      const box = document.createElement('div');
+      box.className = 'slider-row';
+      const txt = document.createElement('span');
+      txt.textContent = `${lbl} ${Math.round(val * 100)}%`;
+      const inp = document.createElement('input');
+      inp.type = 'range'; inp.min = 0; inp.max = 100; inp.value = Math.round(val * 100);
+      inp.oninput = () => {
+        const nv = inp.value / 100;
+        onSet(nv);
+        txt.textContent = `${lbl} ${inp.value}%`;
+        engine.syncAudioParams();
+      };
+      box.append(txt, inp);
+      row.appendChild(box);
+    });
+    card.appendChild(row);
+    return card;
+  };
+
+  fxPane.appendChild(makeSliderCard('CHROMAVERB LITE // STEREO DIFFUSION', [
+    ['MIX', engine.verbMix, (v) => { engine.verbMix = v; syncKnobs(); }],
+    ['SIZE', engine.verbSize, (v) => { engine.verbSize = v; }],
+    ['DAMP', engine.verbDamp, (v) => { engine.verbDamp = v; }]
+  ]));
+
+  fxPane.appendChild(makeSliderCard('CHROMADELAY LITE // PING-PONG TAPE', [
+    ['MIX', engine.delayMix, (v) => { engine.delayMix = v; syncKnobs(); }],
+    ['FDBK', engine.delayFb, (v) => { engine.delayFb = v; }],
+    ['TONE', engine.delayTone, (v) => { engine.delayTone = v; }]
+  ]));
+
+  fxPane.appendChild(makeSliderCard('CHROMAMASTER LITE // BUS LIMITER', [
+    ['DRIVE', engine.masterDrive, (v) => { engine.masterDrive = v; }],
+    ['SWING', engine.swing, (v) => { engine.swing = v; }],
+    ['ATONAL', engine.atonality, (v) => { engine.atonality = v; syncKnobs(); }]
+  ]));
+
+  // Zero-Fee Friend Distribution Card
+  const distCard = document.createElement('div');
+  distCard.className = 'card';
+  distCard.innerHTML = `
+    <div class="card-hdr"><span>INSTALL & SHARE WITH FRIENDS (ZERO APP STORE FEE)</span></div>
+    <div class="muted-copy" style="margin-bottom:8px;">
+      ${isIOS
+        ? (isStandalone
+          ? '✅ Running as an offline iPhone Home-Screen app! Tap <b>SHARE</b> in the header anytime to invite friends.'
+          : '<b>iPhone / iPad Install:</b> In Safari tap <b>Share ⎙</b> → <b>Add to Home Screen</b> for a full-screen offline Chroma Pocket icon.')
+        : '<b>Android & iPhone Free Beta:</b> Send friends this URL for instant iPhone/browser play, or grab the native signed Android APK directly.'}
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <a class="suite-link" style="flex:1;min-width:160px;color:#EDF2F8;border-color:#566073;" href="${APK_URL}">⬇ Android APK v0.2.0</a>
+      <button class="pill-btn" id="copyPocketUrlBtn" style="flex:1;min-width:140px;height:34px;">📋 Copy App Link</button>
+    </div>
+  `;
+  fxPane.appendChild(distCard);
+  distCard.querySelector('#copyPocketUrlBtn').onclick = () => copyShareLink(POCKET_WEB_URL, 'Copied Chroma Pocket link!');
+
+  // Subtle non-ad Desktop VST Lineage hardware plate
+  const suiteCard = document.createElement('div');
+  suiteCard.className = 'card';
+  suiteCard.innerHTML = `
+    <div class="card-hdr"><span>CHROMA AUDIO // DESKTOP LINEAGE</span></div>
+    <div class="muted-copy" style="margin-bottom:8px;">
+      Engine lineage from ChromaDeep, ChromaCore, ChromaX, ChromaPulse, ChromaVerb &amp; ChromaDelay for Windows x64 DAWs.
+    </div>
+    <a class="suite-link" href="${SUITE_URL}" target="_blank" rel="noopener">Desktop Suite (19 VST3 Plugins) ↗</a>
+  `;
+  fxPane.appendChild(suiteCard);
+}
+
+// ==================== BEAT HUB (LOCAL + SHAREABLE URL HASH) ====================
+const HUB_KEY = 'chroma_pocket_web_beats_v2';
+function loadHubBeats() {
+  try {
+    const raw = localStorage.getItem(HUB_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (_) {}
+  const seeds = [
+    { id: 's0', title: 'Astral Lattice House', author: 'CHROMA_DEV', votes: 42, idx: 0 },
+    { id: 's1', title: 'Microtonal Glitch', author: 'ATONAL_LAB', votes: 34, idx: 36 },
+    { id: 's2', title: 'Amapiano Log Drift', author: 'KAI_DSP', votes: 27, idx: 42 },
+    { id: 's3', title: 'Acid 303 Monolith', author: 'ANON', votes: 19, idx: 18 }
+  ];
+  const engTmp = new ChromaWebEngine();
+  const out = seeds.map((s) => {
+    engTmp.loadFactoryGroove(s.idx);
+    return {
+      id: s.id, title: s.title, author: s.author, votes: s.votes, upvoted: false,
+      bpm: Math.round(engTmp.bpm),
+      scaleLabel: `${NOTE_NAMES[engTmp.rootMidi % 12]} ${MUSICAL_SCALES[engTmp.scaleIdx].label}`,
+      kitLabel: DRUM_KIT_NAMES[engTmp.tracks[0].soundVariant],
+      beatJson: engTmp.exportBeatJson()
+    };
+  });
+  localStorage.setItem(HUB_KEY, JSON.stringify(out));
+  return out;
+}
+
+function renderBeatHub() {
+  const list = loadHubBeats().sort((a, b) => b.votes - a.votes);
+  beatHubList.innerHTML = '';
+  list.forEach((b, idx) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.display = 'flex';
+    card.style.alignItems = 'center';
+    card.style.gap = '6px';
+    card.innerHTML = `
+      <div style="font-family:var(--mono);font-size:11px;min-width:24px;color:var(--text-titanium);">#${idx + 1}</div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-family:var(--mono);font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${b.title}</div>
+        <div style="font-family:var(--mono);font-size:9px;color:var(--text-titanium);">by ${b.author} • ${b.bpm} BPM • ${b.scaleLabel}</div>
+      </div>
+      <button class="pill-btn play-b">▶</button>
+      <button class="pill-btn vote-b ${b.upvoted ? 'active' : ''}">▲ ${b.votes}</button>
+    `;
+    card.querySelector('.play-b').onclick = () => {
+      engine.importBeatJson(b.beatJson);
+      engine.setPlaying(true);
+      grooveBtn.textContent = b.title.toUpperCase().slice(0, 16);
+      syncKnobs(); buildSeq(); buildPads(); refreshUi();
+    };
+    card.querySelector('.vote-b').onclick = () => {
+      const cur = loadHubBeats();
+      const target = cur.find((x) => x.id === b.id);
+      if (target) {
+        target.upvoted = !target.upvoted;
+        target.votes += target.upvoted ? 1 : -1;
+        localStorage.setItem(HUB_KEY, JSON.stringify(cur));
+        renderBeatHub();
+      }
+    };
+    beatHubList.appendChild(card);
+  });
+}
+
+document.getElementById('saveLocalBtn').onclick = () => {
+  const title = prompt('Beat Title:', 'Obsidian Sketch') || 'Untitled Crystal';
+  const author = prompt('Producer Name (blank for ANON):', 'ANON') || 'ANON';
+  const list = loadHubBeats();
+  list.unshift({
+    id: `u_${Date.now()}`,
+    title: title.slice(0, 32),
+    author: author.slice(0, 20),
+    votes: 1, upvoted: true,
+    bpm: Math.round(engine.bpm),
+    scaleLabel: `${NOTE_NAMES[engine.rootMidi % 12]} ${MUSICAL_SCALES[engine.scaleIdx].label}`,
+    kitLabel: DRUM_KIT_NAMES[engine.tracks[0].soundVariant],
+    beatJson: engine.exportBeatJson()
+  });
+  localStorage.setItem(HUB_KEY, JSON.stringify(list.slice(0, 50)));
+  renderBeatHub();
+};
+
+document.getElementById('copyBeatLinkBtn').onclick = () => {
+  const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(engine.exportBeatJson()))));
+  const url = `${POCKET_WEB_URL}#beat=${encoded}`;
+  copyShareLink(url, 'Copied playable beat link! Paste it in a text to friends.');
+};
+
+function copyShareLink(url, fallbackAlert) {
+  if (navigator.share) {
+    navigator.share({ title: 'Chroma Pocket Beat', url }).catch(() => {});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(url).then(() => alert(fallbackAlert)).catch(() => prompt('Copy link:', url));
+  } else {
+    prompt('Copy link:', url);
+  }
+}
+
+// ==================== MODALS: PRESET VAULT, KIT/PATCH PICKER, SHARE ====================
+function openPresetVault() {
+  modalTitle.textContent = 'PRESET VAULT // 48 GROOVES';
+  let selCat = 'ALL';
+
+  function render() {
+    modalChips.innerHTML = '';
+    ['ALL', ...PRESET_CATEGORIES].forEach((c) => {
+      const ch = document.createElement('button');
+      ch.className = `pill-btn ${selCat === c ? 'active' : ''}`;
+      ch.style.flexShrink = '0';
+      ch.textContent = c === 'ALL' ? 'ALL (48)' : c;
+      ch.onclick = () => { selCat = c; render(); };
+      modalChips.appendChild(ch);
+    });
+    modalBody.innerHTML = '';
+    const items = selCat === 'ALL' ? FACTORY_PRESETS : FACTORY_PRESETS.filter((p) => p.category === selCat);
+    items.forEach((p) => {
+      const btn = document.createElement('button');
+      const cur = p.index === grooveIdx;
+      btn.className = `preset-item ${cur ? 'cur' : ''}`;
+      const atTag = p.atonality > 0.02 ? ` • ATONAL ${Math.round(p.atonality * 100)}%` : '';
+      btn.innerHTML = `
+        <div>
+          <div style="font-family:var(--mono);font-size:11px;font-weight:700;color:${cur ? '#D6E8FF' : '#EDF2F8'};">${p.name}</div>
+          <div style="font-family:var(--mono);font-size:9px;color:#8993A4;">${p.category} • ${p.bpm} BPM • ${MUSICAL_SCALES[p.scale].label}${atTag}</div>
+        </div>
+        <span style="font-family:var(--mono);font-size:10px;color:${cur ? '#D6E8FF' : '#4C5463'};">${cur ? 'LIVE' : '▶'}</span>
+      `;
+      btn.onclick = () => {
+        grooveIdx = p.index;
+        engine.loadFactoryGroove(grooveIdx);
+        engine.setPlaying(true);
+        syncKnobs(); buildSeq(); buildPads(); buildMix(); refreshUi(); render();
+      };
+      modalBody.appendChild(btn);
+    });
+  }
+  render();
+  modalBack.classList.add('open');
+}
+
+function openSoundPicker() {
+  const isDrum = masterKnobMode || CHROMA_TRACK_META[engine.activeTrackIdx].isDrum;
+  const labels = isDrum ? DRUM_KIT_NAMES : SYNTH_PATCH_NAMES[Math.max(0, engine.activeTrackIdx - 4)];
+  const curVar = isDrum ? engine.tracks[0].soundVariant : engine.tracks[engine.activeTrackIdx].soundVariant;
+  modalTitle.textContent = isDrum ? 'SELECT DRUM KIT (12)' : `${CHROMA_TRACK_META[engine.activeTrackIdx].name} PATCHES (12)`;
+  modalChips.innerHTML = '';
+  modalBody.innerHTML = '';
+  labels.forEach((name, idx) => {
+    const b = document.createElement('button');
+    b.className = `preset-item ${idx === curVar ? 'cur' : ''}`;
+    b.innerHTML = `<span style="font-family:var(--mono);font-size:11px;font-weight:700;color:#EDF2F8;">${idx + 1}. ${name}</span>`;
+    b.onclick = () => {
+      engine.selectSoundVariant(masterKnobMode, idx);
+      refreshUi();
+      modalBack.classList.remove('open');
+    };
+    modalBody.appendChild(b);
+  });
+  modalBack.classList.add('open');
+}
+
+function openShareSheet() {
+  modalTitle.textContent = 'CHROMA POCKET // FRIENDS & INSTALL';
+  modalChips.innerHTML = '';
+  modalBody.innerHTML = `
+    <div class="card">
+      <div class="muted-copy" style="margin-bottom:10px;">
+        <b>1. iPhone / iPad (Zero App Store Fee):</b><br>
+        Open <code>${POCKET_WEB_URL}</code> in Safari → Tap <b>Share ⎙</b> → <b>Add to Home Screen</b>.<br><br>
+        <b>2. Android Phone (Direct APK):</b><br>
+        Download and install the signed native APK v0.2.0 directly with all 12 kits &amp; 48 presets.<br><br>
+        <b>3. Sideload Native iOS (.ipa):</b><br>
+        Unsigned iOS builds are compiled automatically via AltStore / SideStore / GitHub Actions.
+      </div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <button class="pill-btn active" id="mShareBtn" style="height:36px;">SHARE LINK WITH FRIENDS ↗</button>
+        <a class="suite-link" href="${APK_URL}">⬇ Download Android APK v0.2.0</a>
+        <a class="suite-link" style="color:#8993A4;" href="${SUITE_URL}" target="_blank" rel="noopener">Explore Desktop VST3 Suite (19 Plugins) ↗</a>
+      </div>
+    </div>
+  `;
+  modalBody.querySelector('#mShareBtn').onclick = () => copyShareLink(POCKET_WEB_URL, 'Copied Chroma Pocket URL!');
+  modalBack.classList.add('open');
+}
+
+// ==================== TRANSPORT + TABS ====================
+function refreshUi() {
+  playBtn.textContent = engine.isPlaying ? '■ STOP' : '▶ PLAY';
+  playBtn.classList.toggle('active', engine.isPlaying);
+  bpmVal.textContent = `${Math.round(engine.bpm)} BPM`;
+  grooveBtn.textContent = loadedFromHash ? 'SHARED BEAT' : FACTORY_PRESETS[grooveIdx].name;
+  soundBtn.textContent = engine.currentPatchLabel(masterKnobMode);
+  const rootLbl = NOTE_NAMES[((engine.rootMidi % 12) + 12) % 12];
+  scaleBtn.textContent = `${rootLbl} ${MUSICAL_SCALES[engine.scaleIdx].label}`;
+}
+
+playBtn.onclick = () => { engine.setPlaying(!engine.isPlaying); refreshUi(); };
+rndBtn.onclick = () => {
+  engine.randomizeAll();
+  grooveBtn.textContent = 'RND // CUSTOM';
+  syncKnobs(); buildSeq(); buildPads(); refreshUi();
+  grooveBtn.textContent = 'RND // CUSTOM';
+};
+shareBtn.onclick = openShareSheet;
+brandBtn.onclick = openShareSheet;
+
+document.getElementById('bpmMinus').onclick = () => { engine.bpm = Math.max(70, engine.bpm - 2); engine.syncAudioParams(); refreshUi(); };
+document.getElementById('bpmPlus').onclick = () => { engine.bpm = Math.min(180, engine.bpm + 2); engine.syncAudioParams(); refreshUi(); };
+document.getElementById('prevGroove').onclick = () => {
+  grooveIdx = (grooveIdx - 1 + FACTORY_PRESETS.length) % FACTORY_PRESETS.length;
+  engine.loadFactoryGroove(grooveIdx); syncKnobs(); buildSeq(); buildPads(); refreshUi();
+};
+document.getElementById('nextGroove').onclick = () => {
+  grooveIdx = (grooveIdx + 1) % FACTORY_PRESETS.length;
+  engine.loadFactoryGroove(grooveIdx); syncKnobs(); buildSeq(); buildPads(); refreshUi();
+};
+grooveBtn.onclick = openPresetVault;
+soundBtn.onclick = openSoundPicker;
+scaleBtn.onclick = () => {
+  engine.scaleIdx = (engine.scaleIdx + 1) % MUSICAL_SCALES.length;
+  buildPads(); refreshUi();
+};
+document.getElementById('clrTrkBtn').onclick = () => {
+  engine.clearPattern(engine.activeTrackIdx);
+  buildSeq();
+};
+
+document.querySelectorAll('#navBar .nav-btn').forEach((btn) => {
+  btn.onclick = () => {
+    activeTab = +btn.dataset.tab;
+    document.querySelectorAll('#navBar .nav-btn').forEach((b, i) => b.classList.toggle('active', i === activeTab));
+    document.querySelectorAll('.tab-view').forEach((v, i) => v.classList.toggle('active', i === activeTab));
+    if (activeTab === 3) renderBeatHub();
+    if (activeTab === 4) buildFxPane();
+  };
+});
+
+// ==================== INIT ====================
+buildTrackStrip();
+buildPads();
+buildSeq();
+buildMix();
+buildFxPane();
+renderBeatHub();
+syncKnobs();
+refreshUi();
+requestAnimationFrame(drawCrystalAndScope);
