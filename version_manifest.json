@@ -99,10 +99,10 @@
       "notes": "ChromaScramble v3.1.0: Expanded to 96 rhythmic presets across 8 categories, 8 new MSEG curves (Half-Speed, Triplets, Vinyl Spinback, Syncopated Chop, Swell, Offbeat Pump, Bounce, Stair), and a non-modal 2-pane SCRAMBLE VAULT browser."
     },
     "ChromaMaster": {
-      "version": "1.3.0",
-      "build": 20261119,
+      "version": "1.3.1",
+      "build": 20261220,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaMaster.dll",
-      "notes": "ChromaMaster v1.3.0 (2026.11.21): Overhauled maximizer limiter (-24.9 dB IM reduction, -20% CPU), ADSR envelope, 5-band moveable parametric EQ + mono-safe space delay, Direct2D GPU spectrum & 3D waterfall, plus Click-to-Type numeric knob entry and safe SW_HIDE close parity."
+      "notes": "ChromaMaster v1.3.1: Smooth 4-band mastering limiter and true-peak guard for cleaner, distortion-free loud masters, focused sub punch without mid-range bleed, natural multiband bus glue, and recalibrated loudness presets with healthier headroom."
     },
     "ChromaDarkHeart": {
       "version": "1.2.1",
@@ -127,6 +127,18 @@
       "build": 20261217,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaEQ.dll",
       "notes": "ChromaEQ v1.0.0 (2026.12.10): 8-band 64-bit studio parametric M/S & dynamic EQ featuring Nyquist-true highs, 12-48 dB/oct cuts, analog console & tube warmth, BS.1770 [MATCH], live FFT spectrum, and a 64-preset vault for Mix, Master, Drum, Synth, Vocal, and Bass buses."
+    },
+    "ChromaMirror": {
+      "version": "1.0.0",
+      "build": 20261221,
+      "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaMirror.dll",
+      "notes": "ChromaMirror v1.0.0: Real-time polyphonic Negative Harmony and modal audio mirror with transient protection, formant lock, live Circle-of-Fifths reflection axis, recessed hardware chassis dials, auto-key detection, M/S counterpoint routing, and 96 studio presets in MIRROR VAULT."
+    },
+    "ChromaPolygonal": {
+      "version": "1.0.0",
+      "build": 20261220,
+      "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPolygonal.dll",
+      "notes": "ChromaPolygonal v1.0.0: Real-time audio-to-polygon morphing resonator and 8-edge acoustic waveguide chamber with fractional star geometry (3 to 12 sides), dynamic envelope morphing, interactive live polar visualizer, recessed hardware chassis dials, Sub Lock, BS.1770 auto-gain, and 96 presets in POLYGON VAULT."
     }
   }
 }
