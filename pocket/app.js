@@ -659,17 +659,23 @@ function buildFxPane() {
   distCard.querySelector('#copyPocketUrlBtn').onclick = () => copyShareLink(POCKET_WEB_URL, 'Copied Chroma Pocket link!');
   distCard.querySelector('#checkWebUpdBtn').onclick = () => checkForPocketUpdates(true);
 
-  // Subtle non-ad Desktop VST Lineage hardware plate
+  // Subtle non-ad Desktop VST Lineage + 1-Tap DAW MIDI Handoff
   const suiteCard = document.createElement('div');
   suiteCard.className = 'card';
   suiteCard.innerHTML = `
-    <div class="card-hdr"><span>CHROMA AUDIO // DESKTOP LINEAGE</span></div>
+    <div class="card-hdr"><span>FINISH THIS BEAT IN YOUR DAW // 1-TAP .MID + VST3 SUITE</span></div>
     <div class="muted-copy" style="margin-bottom:8px;">
-      Engine lineage from ChromaDeep, ChromaCore, ChromaX, ChromaPulse, ChromaVerb &amp; ChromaDelay for Windows x64 DAWs.
+      Export all 8 tracks as a multi-track <code>.mid</code> file and load our full desktop VST3 engines in Ableton, FL Studio, or Reaper (<b>2 plugins free forever</b> + <b>14-day trials</b>).
     </div>
-    <a class="suite-link" href="${SUITE_URL}" target="_blank" rel="noopener">Desktop Suite (19 VST3 Plugins) ↗</a>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <button class="pill-btn active" id="fxExportMidBtn" style="flex:1;min-width:140px;height:34px;">⬇ EXPORT .MID TO DAW</button>
+      <button class="pill-btn" id="fxEnginesBtn" style="flex:1;min-width:130px;height:34px;">See Desktop Engines ↗</button>
+      <a class="suite-link" style="flex:1;min-width:150px;" href="${SUITE_URL}#store?from=pocket" target="_blank" rel="noopener">Desktop Suite (19 VST3) ↗</a>
+    </div>
   `;
   fxPane.appendChild(suiteCard);
+  suiteCard.querySelector('#fxExportMidBtn').onclick = () => downloadBeatMidi();
+  suiteCard.querySelector('#fxEnginesBtn').onclick = () => openDawHandoffModal('');
 }
 
 // ==================== GLOBAL SOCIAL BEAT HUB + SHAREABLE URL HASH ====================
@@ -1020,6 +1026,122 @@ function openBpmModal() {
   modalBack.classList.add('open');
 }
 
+function exportBeatToMidiBytes() {
+  const PPQ = 480;
+  const STEP_TICKS = 120; // 16th note
+  const pushVarLen = (arr, v) => {
+    let val = v >>> 0;
+    const bytes = [val & 0x7f];
+    while ((val >>= 7) > 0) bytes.unshift((val & 0x7f) | 0x80);
+    bytes.forEach((b) => arr.push(b));
+  };
+  const makeTrackChunk = (evList) => {
+    evList.sort((a, b) => a.tick - b.tick || a.order - b.order);
+    const body = [];
+    let last = 0;
+    for (const ev of evList) {
+      const delta = Math.max(0, ev.tick - last);
+      last = ev.tick;
+      pushVarLen(body, delta);
+      ev.bytes.forEach((b) => body.push(b));
+    }
+    body.push(0x00, 0xff, 0x2f, 0x00); // End of Track
+    const len = body.length;
+    return [0x4d, 0x54, 0x72, 0x6b, (len >> 24) & 255, (len >> 16) & 255, (len >> 8) & 255, len & 255, ...body];
+  };
+
+  const chunks = [];
+  // Track 0: Tempo Meta
+  const usPerQuarter = Math.max(200000, Math.min(1500000, Math.round(60000000 / Math.max(60, engine.bpm))));
+  chunks.push(makeTrackChunk([{
+    tick: 0, order: 0,
+    bytes: [0xff, 0x51, 0x03, (usPerQuarter >> 16) & 255, (usPerQuarter >> 8) & 255, usPerQuarter & 255]
+  }]));
+
+  const gmDrumNotes = [36, 38, 42, 39];
+  for (let t = 0; t < 8; t++) {
+    const tr = engine.tracks[t];
+    const ch = t < 4 ? 9 : (t - 4); // GM Ch10 for drums, Ch1-4 for synths
+    const evs = [];
+    const nameBytes = Array.from(tr.meta.name).map((c) => c.charCodeAt(0) & 0x7f);
+    evs.push({ tick: 0, order: 0, bytes: [0xff, 0x03, nameBytes.length, ...nameBytes] });
+    for (let s = 0; s < 16; s++) {
+      const rawNote = engine.patternNotes[t][s];
+      if (!rawNote) continue;
+      const tickOn = s * STEP_TICKS;
+      const lenTicks = t === 7 ? STEP_TICKS * 4 : (t === 5 ? STEP_TICKS * 2 : STEP_TICKS - 10);
+      const vel = Math.max(32, Math.min(127, Math.round((engine.patternVels[t][s] || 0.85) * 115)));
+      const notesOut = [];
+      if (t < 4) {
+        notesOut.push(gmDrumNotes[t]);
+      } else if (t === 5) {
+        const root = rawNote < 52 ? Math.min(84, rawNote + 12) : rawNote;
+        notesOut.push(root, engine._diatonicNoteAbove(root, 2), engine._diatonicNoteAbove(root, 4));
+      } else {
+        notesOut.push(Math.max(24, Math.min(96, rawNote)));
+      }
+      notesOut.forEach((n) => {
+        evs.push({ tick: tickOn, order: 1, bytes: [0x90 | ch, n & 0x7f, vel] });
+        evs.push({ tick: tickOn + lenTicks, order: 0, bytes: [0x80 | ch, n & 0x7f, 0] });
+      });
+    }
+    chunks.push(makeTrackChunk(evs));
+  }
+
+  const header = [
+    0x4d, 0x54, 0x68, 0x64, 0x00, 0x00, 0x00, 0x06,
+    0x00, 0x01, 0x00, chunks.length, (PPQ >> 8) & 255, PPQ & 255
+  ];
+  return new Uint8Array([...header, ...chunks.flat()]);
+}
+
+function downloadBeatMidi() {
+  const bytes = exportBeatToMidiBytes();
+  const base = (FACTORY_PRESETS[grooveIdx]?.name || 'chroma_pocket_beat')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+  const fname = `${base || 'chroma_pocket'}_${Math.round(engine.bpm)}bpm.mid`;
+  const blob = new Blob([bytes], { type: 'audio/midi' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = fname;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  openDawHandoffModal(fname);
+}
+
+function openDawHandoffModal(exportedFilename) {
+  modalTitle.textContent = 'FINISH THIS BEAT IN YOUR DAW';
+  modalChips.innerHTML = '';
+  const hasDrums = [0, 1, 2, 3].some((t) => engine.patternNotes[t].some((n) => n > 0));
+  const hasSub = engine.patternNotes[4].some((n) => n > 0);
+  const hasChords = engine.patternNotes[5].some((n) => n > 0);
+  const hasFold = engine.patternNotes[6].some((n) => n > 0);
+  modalBody.innerHTML = `
+    <div class="card">
+      ${exportedFilename ? `<div style="font-family:var(--mono);font-size:11px;color:#3ce0a8;margin-bottom:8px;">✓ Saved <b>${escHtml(exportedFilename)}</b> (8 tracks, ${Math.round(engine.bpm)} BPM)</div>` : ''}
+      <div class="muted-copy" style="margin-bottom:10px;">
+        Drop the MIDI into Ableton, FL Studio, Reaper, or Studio One and load the exact full desktop VST3 engines behind this Pocket groove:
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px;">
+        ${hasDrums ? `<div class="preset-item" style="cursor:default;"><span><b>ChromaPulse</b> · Tracks 1–4 Drums</span><span style="color:#8993A4;font-family:var(--mono);font-size:10px;">14-Day Trial</span></div>` : ''}
+        ${hasSub ? `<div class="preset-item" style="cursor:default;"><span><b>ChromaDeep</b> · Track 5 Deep Sub</span><span style="color:#8993A4;font-family:var(--mono);font-size:10px;">14-Day Trial</span></div>` : ''}
+        ${hasChords ? `<div class="preset-item" style="cursor:default;"><span><b>ChromaCore</b> · Track 6 Chords</span><span style="color:#8993A4;font-family:var(--mono);font-size:10px;">14-Day Trial</span></div>` : ''}
+        ${hasFold ? `<div class="preset-item" style="cursor:default;"><span><b>ChromaX</b> · Track 7 Fold X</span><span style="color:#8993A4;font-family:var(--mono);font-size:10px;">14-Day Trial</span></div>` : ''}
+        <div class="preset-item" style="cursor:default;"><span><b>ChromaWidener &amp; TransientShaper</b></span><span style="color:#3ce0a8;font-family:var(--mono);font-size:10px;">FREE ($0)</span></div>
+        <div class="preset-item" style="cursor:default;"><span><b>ChromaEQ · Verb · Delay · Master</b></span><span style="color:#8993A4;font-family:var(--mono);font-size:10px;">Mix &amp; Master</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <a class="suite-link" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe">⬇ Download Suite (2 Free + 14-Day Trials)</a>
+        <a class="suite-link" style="color:#D6E8FF;border-color:#566073;" href="${SUITE_URL}#store?from=pocket" target="_blank" rel="noopener">★ Open Chroma Store &amp; Bundles ($9.99 – $99) ↗</a>
+        <button class="pill-btn" id="mKeepJammingBtn" style="height:34px;">Keep Jamming in Pocket</button>
+      </div>
+    </div>
+  `;
+  modalBody.querySelector('#mKeepJammingBtn').onclick = () => modalBack.classList.remove('open');
+  modalBack.classList.add('open');
+}
+
 function openShareSheet() {
   modalTitle.textContent = 'CHROMA POCKET // FRIENDS & INSTALL';
   modalChips.innerHTML = '';
@@ -1035,15 +1157,17 @@ function openShareSheet() {
       </div>
       <div style="display:flex;flex-direction:column;gap:7px;">
         <button class="pill-btn active" id="mShareBtn" style="height:36px;">SHARE LINK WITH FRIENDS ↗</button>
+        <button class="pill-btn" id="mExportMidBtn" style="height:34px;border-color:#3ce0a8;color:#3ce0a8;">⬇ EXPORT .MID BEAT TO DAW</button>
         <a class="suite-link" href="${APK_URL}">⬇ Download Android APK v0.2.5</a>
         <a class="suite-link" href="${IPA_URL}">⬇ Download iOS Unsigned .ipa v0.2.5</a>
         <a class="suite-link" href="${ALTSTORE_URL}">★ Add AltStore Auto-Update Source</a>
         <button class="pill-btn" id="mCheckUpdBtn" style="height:34px;">↻ Check for Updates (v${POCKET_VERSION})</button>
-        <a class="suite-link" style="color:#8993A4;" href="${SUITE_URL}" target="_blank" rel="noopener">Explore Desktop VST3 Suite (19 Plugins) ↗</a>
+        <a class="suite-link" style="color:#D6E8FF;" href="${SUITE_URL}#store?from=pocket" target="_blank" rel="noopener">Explore Desktop VST3 Suite (2 Free + Trials) ↗</a>
       </div>
     </div>
   `;
   modalBody.querySelector('#mShareBtn').onclick = () => copyShareLink(POCKET_WEB_URL, 'Copied Chroma Pocket URL!');
+  modalBody.querySelector('#mExportMidBtn').onclick = () => downloadBeatMidi();
   modalBody.querySelector('#mCheckUpdBtn').onclick = () => checkForPocketUpdates(true);
   modalBack.classList.add('open');
 }
@@ -1184,11 +1308,23 @@ setInterval(() => {
   if (next >= 1200) {
     coffeeShown = true;
     localStorage.setItem('chroma_pocket_coffee_shown', '1');
-    showModal(
-      'Enjoying Chroma Pocket? ☕',
-      `<div class="muted-copy">You've been jamming for 20 minutes — thanks for making beats with Chroma Pocket!<br><br>Chroma Pocket stays free forever. If you ever want to buy me a coffee or explore the 19 full desktop VST2/VST3 instruments &amp; effects, swing by the store anytime.</div>`,
-      `<a class="pill-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;" href="${SUITE_URL}#store" target="_blank" rel="noopener">Check Out the Store ↗</a><button class="pill-btn" id="mDismissCoffee">Keep Jamming</button>`
-    );
-    document.getElementById('mDismissCoffee').onclick = closeModal;
+    modalTitle.textContent = 'Enjoying Chroma Pocket? ☕';
+    modalChips.innerHTML = '';
+    modalBody.innerHTML = `
+      <div class="card">
+        <div class="muted-copy" style="margin-bottom:12px;">
+          You've been jamming for 20 minutes — thanks for making beats with Chroma Pocket!<br><br>
+          Chroma Pocket stays free forever. If you want to finish beats in your DAW, unlock <b>2 free desktop VST3 plugins forever</b>, or check out the <b>$99 All-19 Suite</b>, swing by the store anytime.
+        </div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <a class="suite-link" style="background:linear-gradient(180deg,#d9a338,#9c6f19);border-color:#f6d379;color:#0b0d12;" href="${SUITE_URL}#store?from=pocket" target="_blank" rel="noopener">Check Out the Store (Free Plugins &amp; Bundles) ↗</a>
+          <button class="pill-btn" id="mExportMid20" style="height:34px;border-color:#3ce0a8;color:#3ce0a8;">⬇ Export Current Beat (.mid) First</button>
+          <button class="pill-btn" id="mDismissCoffee" style="height:34px;">Keep Jamming</button>
+        </div>
+      </div>
+    `;
+    modalBody.querySelector('#mExportMid20').onclick = () => downloadBeatMidi();
+    modalBody.querySelector('#mDismissCoffee').onclick = () => modalBack.classList.remove('open');
+    modalBack.classList.add('open');
   }
 }, 10000);
