@@ -1,0 +1,50 @@
+# Chroma Audio Suite
+
+> 19 native 64-bit Windows VST3 (Steinberg VST 3.8.1 certified) and VST2 audio plugins for music production, mixing, sound design, and mastering — plus Chroma Pocket, a free 8-track mobile synth and groovebox for iPhone, Android, and Web.
+
+- **License Model**: Perpetual one-time purchase ($9.99–$39.99 singles, $99 All-19 Suite). Covers up to 3 workstations, activates online once via Polar.sh, then runs 100% offline forever. No subscriptions, no iLok/USB dongles.
+- **Free Plugins ($0 Forever)**: ChromaWidener, ChromaTransientShaper, and Chroma Pocket (mobile synth).
+- **Built-In Trial**: Every paid plugin includes an unrestricted 14-day built-in trial with zero credit card or account signup required (`ChromaUpdater.exe`).
+- **Supported DAWs**: Ableton Live, FL Studio, Reaper, Cubase, Studio One, Bitwig Studio (Windows 10/11 64-bit).
+
+## Key Links
+
+- [Chroma Audio Store & Interactive Portal](https://haidood.github.io/chroma-release/): Main hub, audio demos, bundles, and docs
+- [Free VST3 Plugins Hub ($0 Forever)](https://haidood.github.io/chroma-release/free-vst-plugins/): Download ChromaWidener, ChromaTransientShaper, and 14-day trials
+- [Chroma Pocket (Free Mobile Synth & Groovebox)](https://haidood.github.io/chroma-release/pocket/): iPhone Safari PWA, signed Android APK, AltStore iOS IPA, and 1-tap DAW MIDI export
+- [Download Suite Installer (`ChromaUpdater.exe`)](https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe): All 19 VST3/VST2 plugins (2 free + 14-day trials)
+- [Polar.sh Customer Portal](https://polar.sh/chromaaudio/portal): Manage perpetual keys and workstation activations
+- [Complete Full Reference (`llms-full.txt`)](https://haidood.github.io/chroma-release/llms-full.txt): Detailed specs, prices, and plain-English capabilities for every plugin and bundle
+
+## All 19 Windows VST3 & VST2 Plugins
+
+### Synthesizers
+- [ChromaCore (v3.0.0, $39.99)](https://haidood.github.io/chroma-release/plugins/chromacore/): Hyper-Kinetic Wavetable, FM, Resampler & Performer Workstation (256 Presets)
+- [ChromaX (v3.1.0, $24.99)](https://haidood.github.io/chroma-release/plugins/chromax/): Flagship Synthesizer with 3D Keycaps & LED Jewels
+- [ChromaPulse (v3.5.1, $24.99)](https://haidood.github.io/chroma-release/plugins/chromapulse/): 16-Pad Drum & Step-Sequenced Ratchet Rhythm Workstation
+- [ChromaDeep (v5.1.0, $19.99)](https://haidood.github.io/chroma-release/plugins/chromadeep/): Analog, Acoustic & Human Resonance Synthesizer (440 Presets)
+
+### Reverb & Delay
+- [ChromaVerb (v3.6.0, $24.99)](https://haidood.github.io/chroma-release/plugins/chromaverb/): Architectural Multi-Room FDN Reverb, Grand Halls, Cathedrals & Shimmer
+- [ChromaDelay (v3.1.0, $9.99)](https://haidood.github.io/chroma-release/plugins/chromadelay/): Bouncing Stereo Ping-Pong Tape & BBD Delay
+
+### Dynamics & Saturation
+- [ChromaDrive (v1.2.0, $19.99)](https://haidood.github.io/chroma-release/plugins/chromadrive/): Phase-Coherent 4-Band Multiband Distortion & Filter-Drive Reactor
+- [ChromaDarkHeart (v1.2.1, $19.99)](https://haidood.github.io/chroma-release/plugins/chromadarkheart/): Living Organ Bio-Analog & Human-Engine Mandelbrot Bitcrusher / Dive
+- [ChromaCrush (v1.0.0, $9.99)](https://haidood.github.io/chroma-release/plugins/chromacrush/): Dual-Stage Spectral & Analog Bitcrusher + ADAA Waveshaper
+- [ChromaComp (v3.1.0, $9.99)](https://haidood.github.io/chroma-release/plugins/chromacomp/): Analog VCA / Opto Bus & Mastering Compressor with 24-Band EQ
+- [ChromaTransientShaper (v3.0.0, FREE ($0))](https://haidood.github.io/chroma-release/plugins/chromatransientshaper/): Differential Envelope Transient Designer
+- [ChromaDesigner (v3.0.0, $9.99)](https://haidood.github.io/chroma-release/plugins/chromadesigner/): Dual 500-Series Modular Analog Saturation & Tone Rack
+
+### Modulation & Rhythm
+- [ChromaFhaser (v3.1.0, $9.99)](https://haidood.github.io/chroma-release/plugins/chromafhaser/): 40-Stage Harmonic Phaser, Dual BBD Chorus & Tri-Ensemble Processor
+- [ChromaScramble (v3.1.0, $9.99)](https://haidood.github.io/chroma-release/plugins/chromascramble/): 10-Module MSEG Rhythmic Glitch & Multi-FX Sequencer
+- [ChromaSlice (v3.0.0, $9.99)](https://haidood.github.io/chroma-release/plugins/chromaslice/): Rhythmic Chopper, Transient Gate & Noise Suppressor
+
+### Vocal & Stereo Field
+- [ChromaVoice (v4.3.1, $29.99)](https://haidood.github.io/chroma-release/plugins/chromavoice/): Astral Slate Zero-Crackle Live DSP, 5ms Live Tracking, Zero-Lag Hard-Tune & Harmonies
+- [ChromaWidener (v3.1.0, FREE ($0))](https://haidood.github.io/chroma-release/plugins/chromawidener/): Phase-Safe Multiband Spatializer & Stereo Widener
+
+### Mastering
+- [ChromaEQ (v1.0.0, $19.99)](https://haidood.github.io/chroma-release/plugins/chromaeq/): 8-Band Parametric Mid/Side & Dynamic Studio Equalizer
+- [ChromaMaster (v1.3.0, $39.99)](https://haidood.github.io/chroma-release/plugins/chromamaster/): Whole-Song Mastering Workstation (64 Categorized Presets, Reorderable 6-Slot Chain, Custom Ref Match, Lin-Phase EQ, Bark Tamer & 4x TP)
