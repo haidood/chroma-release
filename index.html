@@ -3609,7 +3609,7 @@ const STORE = {
       "msrp_cents": 3900,
       "free": false,
       "bundle": "MIX",
-      "checkout_url": "https://polar.sh/chromaaudio/portal",
+      "checkout_url": "https://buy.polar.sh/polar_cl_I9yM4uC4iAp4hjkAmBcVhpoXfqWUACrD8XvnJ0S5W9b",
       "screen_image": "assets/ChromaEQ_Screen.png"
     }
   ],
@@ -3630,7 +3630,7 @@ const STORE = {
       "price_cents": 4999,
       "msrp_cents": 14900,
       "count": 7,
-      "checkout_url": "https://buy.polar.sh/polar_cl_pmNY5jMfqGDHRn2eKUOFBTpbWga1XE4KbD1xQ2usI9K"
+      "checkout_url": "https://buy.polar.sh/polar_cl_X0VlW1hNA95CRD8857OaeSsEvFAlDO51VFASw32n03c"
     },
     {
       "sku": "CHRM-BUNDLE-SYNTH",
@@ -3648,7 +3648,7 @@ const STORE = {
       "price_cents": 9900,
       "msrp_cents": 16900,
       "count": 19,
-      "checkout_url": "https://buy.polar.sh/polar_cl_s3fzAIR75o9R3uGODsMqNi4cmwHjQvWu2OWPm0sJydH"
+      "checkout_url": "https://buy.polar.sh/polar_cl_g5lhCNLlTgF4VlAiJJZhjdQFIBDXCUeLsaL0w0XEYkR"
     }
   ]
 };
@@ -4231,6 +4231,14 @@ function showFeedbackPortal() {
 
 const AUDIO_DEMOS = [
   {
+    "pluginId": "chromamaster",
+    "badge": "CHROMA AUDIO SUITE // 48s ULTIMATE 8-PLUGIN HERO SHOWCASE",
+    "title": "48s Warm Multi-Layer Showcase (8 Compiled VST Plugins)",
+    "preset": "0:00 Velvet Pad (ChromaCore #10 + Verb + Widener) & DarkHeart Sub -> 0:08 ChromaDeep Arp + Delay & Pulse Hats -> 0:16 Drop (Pulse/Comp Drums) -> 0:24 ChromaX Lead Hook -> Mastered via ChromaEQ #4 Vinyl Warmth + ChromaMaster #4",
+    "file": "assets/audio/ChromaAudio_Suite_Hero_Showcase.mp3",
+    "accent": "#6ec3e4"
+  },
+  {
     "pluginId": "chromadeep",
     "badge": "CHROMADEEP v4.3.0 // 12 ORGANIC SHAPES & MONOLITH HARP",
     "title": "Organic Shapes & Fractal Lattice Morphogenesis",
@@ -4529,7 +4537,7 @@ function showSuiteOverview() {
         <a class="hw-btn" style="border-color:#d8b35a;color:#f4d482;padding:9px 14px;font-size:12.5px;" href="${STORE.portal_url}" target="_blank" rel="noopener">🔑 Customer Portal</a>
       </div>
     </div>
-    ${renderAudioDemoDeck(AUDIO_DEMOS, "🎧 Listen Live — 6 Real Compiled Plugin Audio Demos (Bit-Exact DLL Audio)")}
+    ${renderAudioDemoDeck(AUDIO_DEMOS, "🎧 Listen Live — 8 Compiled Plugin Audio Demos (Direct DLL Audio)")}
     <div class="section-hdr" style="justify-content:space-between;">
       <span>⌨️ Suite-Wide Pro Workflow &amp; Hotkeys</span>
       <button class="hw-btn" style="padding:4px 10px;font-size:11.5px;border-color:var(--ice-cyan);color:var(--ice-cyan);" onclick="showHotkeysPortal()">Open Full 19-Plugin Hotkeys Reference →</button>

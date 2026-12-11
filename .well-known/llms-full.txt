@@ -21,9 +21,9 @@ Updated: 2026-12-11 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 ## Bundles
 
 - **Chroma Creative FX & Distortion Bundle (8 Plugins)** (`CHRM-BUNDLE-FX`): **$39.99** (MSRP $99.00, 8 plugins) — Includes ChromaDrive, ChromaDarkHeart, ChromaCrush, ChromaVerb, ChromaDelay, ChromaFhaser, ChromaSlice, and ChromaScramble. Checkout: https://buy.polar.sh/polar_cl_rN3X6phy7ef1qintmYTUSchnjPhOxxRqHlhze0QVLtr
-- **Chroma Mixing & Mastering Bundle (7 Plugins)** (`CHRM-BUNDLE-MIX`): **$49.99** (MSRP $149.00, 7 plugins) — Includes ChromaMaster, ChromaEQ, ChromaVoice, ChromaComp, ChromaDesigner, plus free ChromaWidener and ChromaTransientShaper. Checkout: https://buy.polar.sh/polar_cl_pmNY5jMfqGDHRn2eKUOFBTpbWga1XE4KbD1xQ2usI9K
+- **Chroma Mixing & Mastering Bundle (7 Plugins)** (`CHRM-BUNDLE-MIX`): **$49.99** (MSRP $149.00, 7 plugins) — Includes ChromaMaster, ChromaEQ, ChromaVoice, ChromaComp, ChromaDesigner, plus free ChromaWidener and ChromaTransientShaper. Checkout: https://buy.polar.sh/polar_cl_X0VlW1hNA95CRD8857OaeSsEvFAlDO51VFASw32n03c
 - **Chroma Instruments & Drums Bundle (4 VSTi Plugins)** (`CHRM-BUNDLE-SYNTH`): **$59.99** (MSRP $149.00, 4 plugins) — Includes ChromaCore, ChromaPulse, ChromaX, and ChromaDeep. Checkout: https://buy.polar.sh/polar_cl_v4VM6buYDMmFX4wfRuFX67XhfwwohFzmKa4Db0YvXPA
-- **Chroma Complete All-Access Suite (All 19 Plugins)** (`CHRM-BUNDLE-ALL`): **$99.00** (MSRP $169.00, 19 plugins) — Lifetime perpetual unlock for all 19 Windows VST3/VST2 plugins (Synths, EQ, Effects, Distortion, Vocals, and Mastering) on up to 3 workstations. Checkout: https://buy.polar.sh/polar_cl_s3fzAIR75o9R3uGODsMqNi4cmwHjQvWu2OWPm0sJydH
+- **Chroma Complete All-Access Suite (All 19 Plugins)** (`CHRM-BUNDLE-ALL`): **$99.00** (MSRP $169.00, 19 plugins) — Lifetime perpetual unlock for all 19 Windows VST3/VST2 plugins (Synths, EQ, Effects, Distortion, Vocals, and Mastering) on up to 3 workstations. Checkout: https://buy.polar.sh/polar_cl_g5lhCNLlTgF4VlAiJJZhjdQFIBDXCUeLsaL0w0XEYkR
 
 ## All 19 Plugins (Detailed Specs)
 
@@ -133,7 +133,7 @@ Updated: 2026-12-11 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Category**: Mastering | **Price**: $19.99 | **SKU**: `CHRM-FX-EQ`
 - **Tagline**: 8-Band Parametric Mid/Side & Dynamic Studio Equalizer
 - **Summary**: A complete mixing and mastering parametric EQ built in monochrome basalt. Includes 8 interactive bands with Stereo/Mid/Side/Left/Right routing, Nyquist-accurate high bands, 12-48 dB/oct filters, per-band dynamics, analog console & tube warmth, loudness-matched [MATCH], live spectrum views, and a 64-preset Vault tailored for Master, Mix, Drum, Synth, Vocal, and Bass buses.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromaeq/ | **Checkout**: https://polar.sh/chromaaudio/portal
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromaeq/ | **Checkout**: https://buy.polar.sh/polar_cl_I9yM4uC4iAp4hjkAmBcVhpoXfqWUACrD8XvnJ0S5W9b
 
 ### ChromaMaster (v1.3.0)
 - **Category**: Mastering | **Price**: $39.99 | **SKU**: `CHRM-MASTER`
@@ -141,7 +141,8 @@ Updated: 2026-12-11 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Summary**: Complete mastering & mix-bus console with a categorized 2-pane browser (64 purpose-built presets across Master, Whole Mix, Drums, Vocals, Synths, Bass, Space & Width, and Mid Scoops), reorderable 6-slot chain, live & .WAV Custom Reference Track Match, 193/385-tap Kaiser Linear-Phase EQ, and 5th-order Psychoacoustic Dither.
 - **Page**: https://haidood.github.io/chroma-release/plugins/chromamaster/ | **Checkout**: https://buy.polar.sh/polar_cl_rN7E1pUvqMuRy3ae1GlihTD5BtjS4sw9cLem20GsThA
 
-## 7 Bit-Exact VST3 & VST2 Audio Demos (With Transcripts)
+## 8 Direct VST3 & VST2 Audio Demos (With Transcripts)
+- **48s Warm Multi-Layer Showcase (8 Compiled VST Plugins)** (`chromamaster`): https://haidood.github.io/chroma-release/docs/assets/audio/ChromaAudio_Suite_Hero_Showcase.mp3 — 0:00 Velvet Pad (ChromaCore #10 + Verb + Widener) & DarkHeart Sub -> 0:08 ChromaDeep Arp + Delay & Pulse Hats -> 0:16 Drop (Pulse/Comp Drums) -> 0:24 ChromaX Lead Hook -> Mastered via ChromaEQ #4 Vinyl Warmth + ChromaMaster #4
 - **Organic Shapes & Fractal Lattice Morphogenesis** (`chromadeep`): https://haidood.github.io/chroma-release/docs/assets/audio/ChromaDeep_Fractal_Lattice.mp3 — 0:00–0:03.2 Preset #01 Basalt Origami Pure Spine (GROWTH 0%) -> 0:03.2+ Live GROWTH 0%->92% across Fibonacci Spiral, Julia Fractal & Klein Manifold (PER-NOTE DNA ON)
 - **Deep Dark C-Minor Pad Sequence** (`chromacore`): https://haidood.github.io/chroma-release/docs/assets/audio/ChromaCore_Dark_Pad_Seq.mp3 — Preset #10: Celestial Dark Matter (A=440.00 Hz Pure Tuning • Cm9 -> Abmaj7 -> Fm9 -> G7sus4)
 - **Neon Dystopia Detuned Reese Bass** (`chromacore`): https://haidood.github.io/chroma-release/docs/assets/audio/ChromaCore_Dark_Reese_Bass.mp3 — Preset #24: Neon Dystopia Reese Bass (Symmetric +/-12c Concert-Pitch Reese + Dual Ladder Sweep)

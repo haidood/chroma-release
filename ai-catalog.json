@@ -31,7 +31,7 @@
       "price_usd": 49.99,
       "msrp_usd": 149.0,
       "count": 7,
-      "checkout_url": "https://buy.polar.sh/polar_cl_pmNY5jMfqGDHRn2eKUOFBTpbWga1XE4KbD1xQ2usI9K"
+      "checkout_url": "https://buy.polar.sh/polar_cl_X0VlW1hNA95CRD8857OaeSsEvFAlDO51VFASw32n03c"
     },
     {
       "sku": "CHRM-BUNDLE-SYNTH",
@@ -49,7 +49,7 @@
       "price_usd": 99.0,
       "msrp_usd": 169.0,
       "count": 19,
-      "checkout_url": "https://buy.polar.sh/polar_cl_s3fzAIR75o9R3uGODsMqNi4cmwHjQvWu2OWPm0sJydH"
+      "checkout_url": "https://buy.polar.sh/polar_cl_g5lhCNLlTgF4VlAiJJZhjdQFIBDXCUeLsaL0w0XEYkR"
     }
   ],
   "plugins": [
@@ -302,7 +302,7 @@
       "price_usd": 19.99,
       "sku": "CHRM-FX-EQ",
       "url": "https://haidood.github.io/chroma-release/plugins/chromaeq/",
-      "checkout_url": "https://polar.sh/chromaaudio/portal",
+      "checkout_url": "https://buy.polar.sh/polar_cl_I9yM4uC4iAp4hjkAmBcVhpoXfqWUACrD8XvnJ0S5W9b",
       "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaEQ_Screen.png"
     },
     {
@@ -321,6 +321,13 @@
     }
   ],
   "audio_demos": [
+    {
+      "mp3_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaAudio_Suite_Hero_Showcase.mp3",
+      "pluginId": "chromamaster",
+      "title": "48s Warm Multi-Layer Showcase (8 Compiled VST Plugins)",
+      "badge": "CHROMA AUDIO SUITE // 48s ULTIMATE 8-PLUGIN HERO SHOWCASE",
+      "transcript": "0:00 Velvet Pad (ChromaCore #10 + Verb + Widener) & DarkHeart Sub -> 0:08 ChromaDeep Arp + Delay & Pulse Hats -> 0:16 Drop (Pulse/Comp Drums) -> 0:24 ChromaX Lead Hook -> Mastered via ChromaEQ #4 Vinyl Warmth + ChromaMaster #4"
+    },
     {
       "mp3_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaDeep_Fractal_Lattice.mp3",
       "pluginId": "chromadeep",
