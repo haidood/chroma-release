@@ -1,0 +1,169 @@
+# Chroma Audio Suite — Complete Reference (`llms-full.txt`)
+
+Updated: 2026-12-11 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2) | Companion App: iOS / Android / Web PWA
+
+## HTML & JSON Entry Points
+- **AI & Crawler HTML Reference Hub**: https://haidood.github.io/chroma-release/ai-index/
+- **Measured CPU Benchmarks & PDC Latency Report (19/19 Plugins)**: https://haidood.github.io/chroma-release/benchmarks/
+- **Structured JSON Catalog**: https://haidood.github.io/chroma-release/ai-catalog.json
+- **Agent Playbook**: https://haidood.github.io/chroma-release/AGENTS.md
+- **Raw Fast-Fetch Text Mirror**: https://raw.githubusercontent.com/haidood/chroma-release/main/llms-full.txt
+
+## Executive Facts, Benchmarks & EULA (Front-Loaded Summary)
+- **Company**: Chroma Audio LLC (https://haidood.github.io/chroma-release/)
+- **3 Free Forever Products ($0)**: ChromaWidener (VST3/VST2), ChromaTransientShaper (VST3/VST2), and Chroma Pocket (8-track iPhone Safari PWA, Android APK & iOS AltStore groovebox).
+- **Pricing & Value**: Single plugins $9.99–$39.99; Bundles $39.99–$59.99; All-Access 19-Plugin Suite $99.00 (MSRP $169, zero subscriptions, zero iLok/USB dongles).
+- **Workstations, Offline Permanence & Dead-PC Deactivation**: 1 license covers 3 Windows 10/11 workstations simultaneously. After 1 online Polar.sh activation, signed local keys run 100% offline forever. Replacing or losing a PC does NOT require access to the old computer—deactivate any old slot anytime in https://polar.sh/chromaaudio/portal. 100% royalty-free commercial release rights; free updates via ChromaUpdater.exe (SHA-256 verified); personal/non-transferable for resale.
+- **Steinberg VST 3.8.1 & DAW Benchmarks (AMD Ryzen 9 3900X 12-Core / Windows 10 x64, 48 kHz / 256-sample)**: 19/19 plugins pass 47/47 checks in Steinberg `validator.exe` and 19/19 DAW smoke tests. 16/19 plugins are `0 samples (0.00 ms)` zero-latency PDC (`ChromaDesigner` 1.50 ms, `ChromaMaster` 4.12 ms, `ChromaVoice` 15.0 ms HQ / 5 ms Live). Representative active DSP CPU: `ChromaEQ` 3.10%, `ChromaComp` 4.20%, `ChromaFhaser` 4.90%, `ChromaVerb` 9.10%, `ChromaMaster` 2.90%, `ChromaDrive` 1.00%, `ChromaX` 21.60%, `ChromaDeep` 32.10% (8 voices). Full 19/19 table: https://haidood.github.io/chroma-release/benchmarks/
+- **Free Trials**: Unrestricted 14-day built-in trial in all 17 paid plugins via https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe.
+
+## Bundles
+
+- **Chroma Creative FX & Distortion Bundle (8 Plugins)** (`CHRM-BUNDLE-FX`): **$39.99** (MSRP $99.00, 8 plugins) — Includes ChromaDrive, ChromaDarkHeart, ChromaCrush, ChromaVerb, ChromaDelay, ChromaFhaser, ChromaSlice, and ChromaScramble. Checkout: https://buy.polar.sh/polar_cl_rN3X6phy7ef1qintmYTUSchnjPhOxxRqHlhze0QVLtr
+- **Chroma Mixing & Mastering Bundle (7 Plugins)** (`CHRM-BUNDLE-MIX`): **$49.99** (MSRP $149.00, 7 plugins) — Includes ChromaMaster, ChromaEQ, ChromaVoice, ChromaComp, ChromaDesigner, plus free ChromaWidener and ChromaTransientShaper. Checkout: https://buy.polar.sh/polar_cl_pmNY5jMfqGDHRn2eKUOFBTpbWga1XE4KbD1xQ2usI9K
+- **Chroma Instruments & Drums Bundle (4 VSTi Plugins)** (`CHRM-BUNDLE-SYNTH`): **$59.99** (MSRP $149.00, 4 plugins) — Includes ChromaCore, ChromaPulse, ChromaX, and ChromaDeep. Checkout: https://buy.polar.sh/polar_cl_v4VM6buYDMmFX4wfRuFX67XhfwwohFzmKa4Db0YvXPA
+- **Chroma Complete All-Access Suite (All 19 Plugins)** (`CHRM-BUNDLE-ALL`): **$99.00** (MSRP $169.00, 19 plugins) — Lifetime perpetual unlock for all 19 Windows VST3/VST2 plugins (Synths, EQ, Effects, Distortion, Vocals, and Mastering) on up to 3 workstations. Checkout: https://buy.polar.sh/polar_cl_s3fzAIR75o9R3uGODsMqNi4cmwHjQvWu2OWPm0sJydH
+
+## All 19 Plugins (Detailed Specs)
+
+### ChromaCore (v3.0.0)
+- **Category**: Synthesizers | **Price**: $39.99 | **SKU**: `CHRM-SYNTH-CORE`
+- **Tagline**: Hyper-Kinetic Wavetable, FM, Resampler & Performer Workstation (256 Presets)
+- **Summary**: Our high-voltage 10-tab modern workstation synthesizer built to stand completely apart from ChromaDeep: 3× 81-wavetable oscillators, Osc 4 Internal Live Resampler, audio-rate Mod Osc (RM/Phase-FM/PosMod/Filter-FM/Wavefold), true 2× oversampled Ladder/Scream/Acid filters, 16-step PERFORM curve sequencer, 16-step HARM SEQ 1-finger riff engine, 3-band Multiband Distortion, Upward/Downward MB DYN (OTT), 12-band EQ, BIBO-safe BBD Delay, per-preset named M1–M4 macros, live 60 FPS knob mod-ring comet pips, [A/B] compare, Ctrl+Z/Y undo, and 256 zero-leak presets inside the in-canvas CORE VAULT (led by #256 'Hypernova Apex Engine', 28.6% max 8v CPU, 47/47 Steinberg VST 3.8.1).
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromacore/ | **Checkout**: https://buy.polar.sh/polar_cl_QkXhaHwXcwG1YH72gcFi3TfE1CyCvA8QC6wdd1vy70F
+
+### ChromaX (v3.1.0)
+- **Category**: Synthesizers | **Price**: $24.99 | **SKU**: `CHRM-SYNTH-X`
+- **Tagline**: Flagship Synthesizer with 3D Keycaps & LED Jewels
+- **Summary**: High-headroom polyphonic synthesizer featuring tactile 3D hardware keycaps, analog stereo voice spread, inter-stage tube ladder filtering, and studio multi-effects.
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromax/ | **Checkout**: https://buy.polar.sh/polar_cl_I3rqpdaiuqTYtAAMaw1FMhk4XV6GLbDR7bCdS3mzUyp
+
+### ChromaPulse (v3.5.1)
+- **Category**: Synthesizers | **Price**: $24.99 | **SKU**: `CHRM-SYNTH-PULSE`
+- **Tagline**: 16-Pad Drum & Step-Sequenced Ratchet Rhythm Workstation
+- **Summary**: 16-pad drum and groove workstation featuring 64 studio kits across 8 genres, 135 cleared CC0 WAV drum and world percussion samples, an in-canvas 2-pane PULSE VAULT, per-pad and master EQ, and 16-step ratchet splits.
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromapulse/ | **Checkout**: https://buy.polar.sh/polar_cl_kDpbMd7vXcNUq4p0qAmKhnKuYttOHTbu5N0JW3fj5el
+
+### ChromaDeep (v5.1.0)
+- **Category**: Synthesizers | **Price**: $19.99 | **SKU**: `CHRM-SYNTH-DEEP`
+- **Tagline**: Analog, Acoustic & Human Resonance Synthesizer (440 Presets)
+- **Summary**: Flagship monochrome synthesizer built for emotional depth, organic warmth, and playable character. Explore 440 inspiring presets inside the distraction-free DEEP VAULT—spanning warm analog brass, velvety keys, expressive voice and choir formants, real-touch acoustic guitar and cello, deep cinema subs, and restorative 432/528 Hz soundscapes.
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromadeep/ | **Checkout**: https://buy.polar.sh/polar_cl_3rubQ6rahE3Z0RqXrXnlU5ncbkKL9khR8A38e3QZ0B1
+
+### ChromaVerb (v3.6.0)
+- **Category**: Reverb & Delay | **Price**: $24.99 | **SKU**: `CHRM-VERB`
+- **Tagline**: Architectural Multi-Room FDN Reverb, Grand Halls, Cathedrals & Shimmer
+- **Summary**: Lush, zero-metallic algorithmic studio reverb featuring 16 SpaceModels across 7 architectural reflection geometries (from Wood Room & Tiled Booth to Symphony Hall, Scoring Stage, Gothic Basilica, Crystal Cathedral, Deep Nebula & Abyssal Void), a 16-line unitary FDN with Jot damping, tempo-synced Pre-Delay & Pre-Reverb Echo, Pre-Tank Tone Lo/Hi-Cut filters, a 2x8 [ADVANCED] GPU cockpit, and a 112-preset 10-category VERB VAULT.
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromaverb/ | **Checkout**: https://buy.polar.sh/polar_cl_tkQ5qWZfR1THtY6jpGA8dGlRi5lugnvDOUEII096YQ6
+
+### ChromaDelay (v3.1.0)
+- **Category**: Reverb & Delay | **Price**: $9.99 | **SKU**: `CHRM-FX-DELAY`
+- **Tagline**: Bouncing Stereo Ping-Pong Tape & BBD Delay
+- **Summary**: Multi-character stereo delay modeling classic analog Bucket-Brigade chips, 15 IPS Studio Tape, Oil-Can Echo, Vintage 12-Bit Digital, and Shimmer Cascade.
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromadelay/ | **Checkout**: https://buy.polar.sh/polar_cl_4wyk0a8OhgNu5yEdMJLrsqGDuGqzWmcJb2Lvw25Icg4
+
+### ChromaDrive (v1.2.0)
+- **Category**: Dynamics & Saturation | **Price**: $19.99 | **SKU**: `CHRM-DRIVE`
+- **Tagline**: Phase-Coherent 4-Band Multiband Distortion & Filter-Drive Reactor
+- **Summary**: 47-parameter 4-band multiband reactor pairing exact double-precision Linkwitz-Riley (LR4) crossovers and phase-aligned parallel Dry/Wet with 16 non-redundant anti-aliased distortion & resonant filter-drive engines, a brushed carbon & scarlet weathered chassis, a categorized 2-pane preset browser (9 categories x 8 presets with Engineer's Notes), ITU-R BS.1770 [MATCH], strict Sub-Bass Mono Anchor, and 72 studio presets.
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromadrive/ | **Checkout**: https://buy.polar.sh/polar_cl_QAUlB1cc3hBc4luGOfn44STfqHyzaMN6Y846x0yRhbc
+
+### ChromaDarkHeart (v1.2.1)
+- **Category**: Dynamics & Saturation | **Price**: $19.99 | **SKU**: `CHRM-DARKHEART`
+- **Tagline**: Living Organ Bio-Analog & Human-Engine Mandelbrot Bitcrusher / Dive
+- **Summary**: 30-parameter wet-analog biological organ & bitcrush/dive processor combining a complementary <110 Hz sub crossover (20–65 Hz pure core + 65–260 Hz saturated growl + 2.5ms/42ms sub slam + oversampled ADAA bus clip) with the [ORGANIC] Living Organ core, 4 ADAA drive stages, 1.0–16.0 bit crushing, +/-24 st octave pitch dive, and BS.1770 [MATCH] across 40 studio presets.
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromadarkheart/ | **Checkout**: https://buy.polar.sh/polar_cl_IB2Hf6fgffk7uI9MappIFFFUNbF4bSokSn4R61iS9hB
+
+### ChromaCrush (v1.0.0)
+- **Category**: Dynamics & Saturation | **Price**: $9.99 | **SKU**: `CHRM-FX-CRUSH`
+- **Tagline**: Dual-Stage Spectral & Analog Bitcrusher + ADAA Waveshaper
+- **Summary**: Precision dual-stage bitcrusher, sample-rate reducer, and oversampled ADAA waveshaper delivering everything from warm 12-bit vintage sampler character to surgical digital destruction with phase-matched parallel blend.
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromacrush/ | **Checkout**: https://buy.polar.sh/polar_cl_AUO1jFDDEx1NlwS45zzYYWHifEAUyYwUxODu74dJYoM
+
+### ChromaComp (v3.1.0)
+- **Category**: Dynamics & Saturation | **Price**: $9.99 | **SKU**: `CHRM-FX-COMP`
+- **Tagline**: Analog VCA / Opto Bus & Mastering Compressor with 24-Band EQ
+- **Summary**: Dual-stage studio compressor and 20-band parametric equalizer modeling Harmonic Knee Compression, Ultra-Fast FET Peak Limiting, Program-Dependent Optical Leveling, and Master Bus VCA Glue with 96 presets in an 8-category COMP VAULT.
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromacomp/ | **Checkout**: https://buy.polar.sh/polar_cl_2ebEjrlWMzljqJUybfoOwiNqtLCJ6ZIpCoixm03khre
+
+### ChromaTransientShaper (v3.0.0)
+- **Category**: Dynamics & Saturation | **Price**: FREE ($0) | **SKU**: `CHRM-FREE-TRANSIENT`
+- **Tagline**: Differential Envelope Transient Designer
+- **Summary**: Level-independent transient shaper that lets you boost or tame drum attack snap and room sustain regardless of how loud or quiet the incoming hit is.
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromatransientshaper/ | **Checkout**: https://buy.polar.sh/polar_cl_7zeEWtnUPGES1wtkFA7BYr3hXOsj0LfLJh2SF10Bze4
+
+### ChromaDesigner (v3.0.0)
+- **Category**: Dynamics & Saturation | **Price**: $9.99 | **SKU**: `CHRM-FX-DESIGNER`
+- **Tagline**: Dual 500-Series Modular Analog Saturation & Tone Rack
+- **Summary**: Dual-slot 500-series hardware saturation processor modeling discrete console transformers, triode tubes, and harmonic exciter circuits.
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromadesigner/ | **Checkout**: https://buy.polar.sh/polar_cl_XfxwYO1hh7JxY9dYhYIlFjolUVeP3gwUWtvdV0DIEvJ
+
+### ChromaFhaser (v3.1.0)
+- **Category**: Modulation & Rhythm | **Price**: $9.99 | **SKU**: `CHRM-FX-FHASER`
+- **Tagline**: 40-Stage Harmonic Phaser, Dual BBD Chorus & Tri-Ensemble Processor
+- **Summary**: Deep analog-modeled phaser with up to 40 all-pass stages, Thru-Zero Flanger, 2-Voice BBD Stereo Chorus, 3-Voice Ensemble, 3D waterfall spectrum, 24-band EQ, and a 108-preset 8-category FHASER VAULT.
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromafhaser/ | **Checkout**: https://buy.polar.sh/polar_cl_fD4DgP9nIVi8RIrLayNmbRdqHfV9yVlTeX8wA1pzLNo
+
+### ChromaScramble (v3.1.0)
+- **Category**: Modulation & Rhythm | **Price**: $9.99 | **SKU**: `CHRM-FX-SCRAMBLE`
+- **Tagline**: 10-Module MSEG Rhythmic Glitch & Multi-FX Sequencer
+- **Summary**: Zero-latency 10-module rhythm and glitch workstation with 96 rhythmic presets across 8 categories, an in-canvas 2-pane SCRAMBLE VAULT, and beat-locked curve editing across time, pitch, tape, filter, drive, space, and panning.
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromascramble/ | **Checkout**: https://buy.polar.sh/polar_cl_N5hkBKcu2Kg79gZ02EG3hj3ODp8ob07lEPSwR2EGkND
+
+### ChromaSlice (v3.0.0)
+- **Category**: Modulation & Rhythm | **Price**: $9.99 | **SKU**: `CHRM-FX-SLICE`
+- **Tagline**: Rhythmic Chopper, Transient Gate & Noise Suppressor
+- **Summary**: Precision rhythmic trance-gate, chopper, and smart transient noise suppressor.
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromaslice/ | **Checkout**: https://buy.polar.sh/polar_cl_Yh0TXb8qDJxfYFI47hA9hyN2nfzThQFNsfNsg1op30w
+
+### ChromaVoice (v4.3.1)
+- **Category**: Vocal & Stereo Field | **Price**: $29.99 | **SKU**: `CHRM-VOICE`
+- **Tagline**: Astral Slate Zero-Crackle Live DSP, 5ms Live Tracking, Zero-Lag Hard-Tune & Harmonies
+- **Summary**: Zero-crackle live vocal & Hard Pitch-Lock engine with 1-click LIVE: 5ms vs STUDIO HQ tracking (4.4-5.4 ms latency with full VST2/VST3 DAW PDC), 6x faster Hybrid Local-Track + Coarse-to-Fine YIN pitch detector, room-noise ALM protection, bidirectional runway PSOLA, toggleable Live MIDI Target & Polyphonic Chord Steering, Smart +-48 st shifting, and 4-channel L/R harmonic doubler console.
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromavoice/ | **Checkout**: https://buy.polar.sh/polar_cl_a80KzPXEconiYFLzcG79nmNyofcl8X1ZAk2HW09u9Qx
+
+### ChromaWidener (v3.1.0)
+- **Category**: Vocal & Stereo Field | **Price**: FREE ($0) | **SKU**: `CHRM-FREE-WIDENER`
+- **Tagline**: Phase-Safe Multiband Spatializer & Stereo Widener
+- **Summary**: Expands stereo width across mid and high frequencies while keeping sub-bass anchored and 100% mono-compatible.
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromawidener/ | **Checkout**: https://buy.polar.sh/polar_cl_8JHXYYnlVRFxjoWnzPAMrQkaW9Ig7ErrIg2P42UYlmF
+
+### ChromaEQ (v1.0.0)
+- **Category**: Mastering | **Price**: $19.99 | **SKU**: `CHRM-FX-EQ`
+- **Tagline**: 8-Band Parametric Mid/Side & Dynamic Studio Equalizer
+- **Summary**: A complete mixing and mastering parametric EQ built in monochrome basalt. Includes 8 interactive bands with Stereo/Mid/Side/Left/Right routing, Nyquist-accurate high bands, 12-48 dB/oct filters, per-band dynamics, analog console & tube warmth, loudness-matched [MATCH], live spectrum views, and a 64-preset Vault tailored for Master, Mix, Drum, Synth, Vocal, and Bass buses.
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromaeq/ | **Checkout**: https://polar.sh/chromaaudio/portal
+
+### ChromaMaster (v1.3.0)
+- **Category**: Mastering | **Price**: $39.99 | **SKU**: `CHRM-MASTER`
+- **Tagline**: Whole-Song Mastering Workstation (64 Categorized Presets, Reorderable 6-Slot Chain, Custom Ref Match, Lin-Phase EQ, Bark Tamer & 4x TP)
+- **Summary**: Complete mastering & mix-bus console with a categorized 2-pane browser (64 purpose-built presets across Master, Whole Mix, Drums, Vocals, Synths, Bass, Space & Width, and Mid Scoops), reorderable 6-slot chain, live & .WAV Custom Reference Track Match, 193/385-tap Kaiser Linear-Phase EQ, and 5th-order Psychoacoustic Dither.
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromamaster/ | **Checkout**: https://buy.polar.sh/polar_cl_rN7E1pUvqMuRy3ae1GlihTD5BtjS4sw9cLem20GsThA
+
+## 7 Bit-Exact VST3 & VST2 Audio Demos (With Transcripts)
+- **Organic Shapes & Fractal Lattice Morphogenesis** (`chromadeep`): https://haidood.github.io/chroma-release/docs/assets/audio/ChromaDeep_Fractal_Lattice.mp3 — 0:00–0:03.2 Preset #01 Basalt Origami Pure Spine (GROWTH 0%) -> 0:03.2+ Live GROWTH 0%->92% across Fibonacci Spiral, Julia Fractal & Klein Manifold (PER-NOTE DNA ON)
+- **Deep Dark C-Minor Pad Sequence** (`chromacore`): https://haidood.github.io/chroma-release/docs/assets/audio/ChromaCore_Dark_Pad_Seq.mp3 — Preset #10: Celestial Dark Matter (A=440.00 Hz Pure Tuning • Cm9 -> Abmaj7 -> Fm9 -> G7sus4)
+- **Neon Dystopia Detuned Reese Bass** (`chromacore`): https://haidood.github.io/chroma-release/docs/assets/audio/ChromaCore_Dark_Reese_Bass.mp3 — Preset #24: Neon Dystopia Reese Bass (Symmetric +/-12c Concert-Pitch Reese + Dual Ladder Sweep)
+- **Dry Pluck -> Lush Eclipse Scoring Hall** (`chromaverb`): https://haidood.github.io/chroma-release/docs/assets/audio/ChromaVerb_Eclipse_Dry_vs_Wet.mp3 — 0:00–0:04.7 Glass Pluck + Light ChromaDelay -> 0:04.8+ Real ChromaVerb v3.4.0 Studio Hall Bloom
+- **Clean Bass -> Cyber Comb Growl & Acid Scream** (`chromadrive`): https://haidood.github.io/chroma-release/docs/assets/audio/ChromaDrive_Bass_Dry_vs_Wet.mp3 — 0:00–0:03.7 Dry ChromaCore Bass -> 0:03.7+ Preset #41 Cyber Comb Growl -> 0:07.5+ Preset #42 Acid Filter Scream (BS.1770 MATCH ON)
+- **Clean Bass -> Organic Sub Slam + Live [SLAM DIVE]** (`chromadarkheart`): https://haidood.github.io/chroma-release/docs/assets/audio/ChromaDarkHeart_SubSlam_Dry_vs_Wet.mp3 — 0:00–0:03.7 Dry ChromaCore Bass -> 0:03.7+ Preset #40 Air-Tight Sub Slam (Organic Windkessel) -> 0:07.5 Real [SLAM DIVE] Drop
+- **Unmastered Synth Mix -> Club & Festival Master** (`chromamaster`): https://haidood.github.io/chroma-release/docs/assets/audio/ChromaMaster_Mix_Dry_vs_Wet.mp3 — 0:00–0:04.0 Dry Pad+Bass Mix -> 0:04.0+ Preset #5: Club & Festival Heavy (4x True-Peak ISP Limiter + Mono Sub)
+
+## Chroma Pocket v0.2.5 (Free Forever Mobile Groovebox)
+- **Platforms**: iPhone/iPad Safari PWA (https://haidood.github.io/chroma-release/pocket/), Android signed APK (https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.2.5_Android.apk), iOS AltStore IPA.
+- **Capabilities**: 8 tracks powered by ChromaPulse/ChromaDeep/ChromaCore/ChromaX/ChromaVerb/ChromaDelay DSP, 96 categorized presets, 20 drum kits, 80 synth patches, separate Sub (<250 Hz) & Beat pitch controls, Resonance, Atonal warp, global beat leaderboard, and 1-tap Type-1 `.mid` DAW export.
+
+## Frequently Asked Questions
+
+- **Q: Which DAWs are supported by Chroma Audio VST3 & VST2 plugins?**
+  A: All 19 Chroma Audio plugins are native 64-bit Windows VST3 (Steinberg VST 3.8.1 certified) and VST2 (.dll) plugins tested in Ableton Live, FL Studio, Reaper, Cubase, Studio One, Bitwig Studio, and Pro Tools (via VST wrapper).
+- **Q: Which Chroma Audio plugins are free forever?**
+  A: ChromaWidener (phase-safe multiband stereo widener & sub-bass mono maker), ChromaTransientShaper (dual-trace attack/sustain transient shaper), and Chroma Pocket (our 8-track mobile synth & groovebox on iPhone, Android & Web) are 100% free forever with no subscriptions.
+- **Q: How does the 14-day free trial work?**
+  A: Download ChromaUpdater.exe once—no credit card or account signup is required. All 17 paid VST3/VST2 plugins include a built-in 14-day unrestricted trial directly inside the plugin window.
+- **Q: Do Chroma Audio plugins require iLok, a USB dongle, or a subscription?**
+  A: Never. Every Chroma Audio license is a perpetual one-time purchase ($9.99–$39.99 single plugins, or $99 for all 19 plugins). Each key covers up to 3 workstations, activates online once via Polar.sh, and then runs 100% offline forever.
+- **Q: How does Chroma Pocket connect to the desktop VST3 plugins?**
+  A: Chroma Pocket shares DSP architecture with ChromaPulse (drums), ChromaDeep (sub 808), ChromaCore (chords), ChromaX (wavefolder), ChromaVerb, and ChromaDelay. Export any Pocket beat as a multi-track .mid file in one tap and drop it straight into your DAW.
+- **Q: Where do I download my purchased installers and manage my license keys?**
+  A: Manage license keys, workstation activations, and downloads anytime in your Polar.sh Customer Portal (polar.sh/chromaaudio/portal) or via ChromaUpdater.exe for automatic one-click updates.
