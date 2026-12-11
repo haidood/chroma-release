@@ -355,7 +355,7 @@ final class ChromaTrackRuntime {
             let lpg = v.env * v.env
             v.phase1 += inc0 * ((patch == 3 || patch == 11 ? 2.73 : 1.5) + inharm); if v.phase1 > kChromaTwoPi { v.phase1 -= kChromaTwoPi }
             let tri = 1.0 - 2.0 * abs((v.phase0 / Float.pi) - 1.0)
-            let src = wavefold2Stage(tri * 0.6 + fastSinPhase(v.phase0 + fastSinPhase(v.phase1) * 0.6 * lpg) * 0.4, smTone * (0.35 + 0.65 * lpg))
+            let src = wavefold2Stage(tri * 0.6 + fastSinPhase(v.phase0 + fastSinPhase(v.phase1) * 0.6 * lpg) * 0.4, foldAmt: smTone * (0.35 + 0.65 * lpg))
             let fc = 220.0 + smCutoff * smCutoff * 8800.0 * (0.14 + 0.86 * lpg)
             let flt = v.filter.process(src, cutoffHz: fc, resonance: 0.30)
             sigL = flt * 0.48; sigR = flt * 0.48
@@ -513,8 +513,8 @@ final class ChromaAudioEngine: ObservableObject {
 
             if smFold > 0.01 {
                 let fw = min(0.72, smFold * 0.65)
-                dryL = dryL * (1.0 - fw) + wavefold2Stage(dryL, smFold * 0.85) * fw
-                dryR = dryR * (1.0 - fw) + wavefold2Stage(dryR, smFold * 0.85) * fw
+                dryL = dryL * (1.0 - fw) + wavefold2Stage(dryL, foldAmt: smFold * 0.85) * fw
+                dryR = dryR * (1.0 - fw) + wavefold2Stage(dryR, foldAmt: smFold * 0.85) * fw
             }
 
             let (dlL, dlR) = delay.processStereo(dSendL, dSendR, bpm: curBpm, feedback: delayFb, tone: delayTone)
