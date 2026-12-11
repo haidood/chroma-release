@@ -324,9 +324,9 @@
     {
       "mp3_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaAudio_Suite_Hero_Showcase.mp3",
       "pluginId": "chromamaster",
-      "title": "48s Warm Multi-Layer Showcase (8 Compiled VST Plugins)",
-      "badge": "CHROMA AUDIO SUITE // 48s ULTIMATE 8-PLUGIN HERO SHOWCASE",
-      "transcript": "0:00 Velvet Pad (ChromaCore #10 + Verb + Widener) & DarkHeart Sub -> 0:08 ChromaDeep Arp + Delay & Pulse Hats -> 0:16 Drop (Pulse/Comp Drums) -> 0:24 ChromaX Lead Hook -> Mastered via ChromaEQ #4 Vinyl Warmth + ChromaMaster #4"
+      "title": "48s Multi-Layer Suite Showcase (11 Compiled VST Plugins)",
+      "badge": "CHROMA AUDIO SUITE // 48s ULTIMATE 11-PLUGIN HERO SHOWCASE",
+      "transcript": "0:00 Velvet Pad (ChromaCore #10 + Verb + Widener + EQ) -> 0:08 ChromaDeep Arp + Delay & Pulse Hats -> 0:16 Full Drop: Split Sub Anchor (Core #18 + Comp #9 + EQ #55) & Saturated Reese Mid-Bass (Core #24 + EQ #38 + ChromaDrive #13) + Pulse/Comp Drums -> 0:24 ChromaX Lead Hook -> Gain-staged Dual-EQ Master Bus: Pre-FX ChromaEQ #8 -> ChromaDrive #1 + ChromaComp #10 Glue -> Post-FX ChromaEQ #10 -> ChromaMaster v1.3.1 #4"
     },
     {
       "mp3_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaDeep_Fractal_Lattice.mp3",
