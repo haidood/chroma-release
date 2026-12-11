@@ -101,7 +101,7 @@ final class ChromaTrackRuntime {
     func trigger(note: Int, vel: Float, atonality: Float = 0) {
         let v = min(1.0, max(0.15, vel))
         let decScale = 0.45 + decay * 1.15
-        let kit = min(11, max(0, soundVariant))
+        let kit = min(19, max(0, soundVariant))
         let at = min(1.0, max(0.0, atonality))
 
         if meta.isDrum {
@@ -116,9 +116,9 @@ final class ChromaTrackRuntime {
 
             switch meta.kind {
             case .pulseKick:
-                let baseHzArr: [Float] = [44,52,64,48,56,42,49,60,50,54,45,46]
-                let tailSecArr: [Float] = [0.22,0.135,0.085,0.135,0.135,0.25,0.22,0.085,0.135,0.11,0.19,0.25]
-                let sweepArr: [Double] = [36,52,65,46,36,36,36,65,52,46,36,36]
+                let baseHzArr: [Float] = [44,52,64,48,56,42,49,60,50,54,45,46,58,53,55,44,51,62,50,57]
+                let tailSecArr: [Float] = [0.22,0.135,0.085,0.135,0.135,0.25,0.22,0.085,0.135,0.11,0.19,0.25,0.17,0.11,0.11,0.22,0.28,0.085,0.135,0.17]
+                let sweepArr: [Double] = [36,52,65,46,36,36,36,65,52,46,36,36,36,52,52,36,56,65,56,36]
                 let baseHz = baseHzArr[kit]
                 let tailSec = tailSecArr[kit]
                 let sweepRate = sweepArr[kit]
@@ -129,8 +129,8 @@ final class ChromaTrackRuntime {
                 drumPitchMul = Float(exp(-sweepRate / Double(kChromaSampleRate)))
                 drumClickMul = Float(exp(-280.0 / Double(kChromaSampleRate)))
             case .pulseSnare:
-                let baseSnArr: [Float] = [185,215,170,240,155,185,225,165,205,270,175,195]
-                let tailSecArr: [Float] = [0.088,0.088,0.070,0.088,0.068,0.105,0.070,0.068,0.088,0.092,0.088,0.105]
+                let baseSnArr: [Float] = [185,215,170,240,155,185,225,165,205,270,175,195,158,230,210,195,265,165,250,160]
+                let tailSecArr: [Float] = [0.088,0.088,0.070,0.088,0.068,0.105,0.070,0.068,0.088,0.092,0.088,0.105,0.072,0.085,0.095,0.105,0.105,0.068,0.085,0.085]
                 let baseSn = baseSnArr[kit]
                 let tailSec = tailSecArr[kit]
                 drumPitch = baseSn * (1.0 + drumAtonalOffset * (at > 0.7 ? at * 0.35 : at * 0.12))
@@ -139,8 +139,8 @@ final class ChromaTrackRuntime {
                 drumPitchMul = Float(exp(-48.0 / Double(kChromaSampleRate)))
                 drumClickMul = Float(exp(-28.0 / Double(kChromaSampleRate)))
             case .pulseHat:
-                let baseHatArr: [Float] = [3500,4200,2800,5200,2200,3500,4600,3100,4900,5800,2600,3900]
-                let tailSecArr: [Float] = [0.034,0.048,0.023,0.034,0.023,0.034,0.023,0.034,0.048,0.040,0.034,0.034]
+                let baseHatArr: [Float] = [3500,4200,2800,5200,2200,3500,4600,3100,4900,5800,2600,3900,2300,4800,4400,3900,5800,2800,5100,3100]
+                let tailSecArr: [Float] = [0.034,0.048,0.023,0.034,0.023,0.034,0.023,0.034,0.048,0.040,0.034,0.034,0.023,0.023,0.048,0.034,0.034,0.023,0.040,0.034]
                 let baseHat = baseHatArr[kit]
                 let tailSec = tailSecArr[kit]
                 drumPitch = baseHat * (1.0 + drumAtonalOffset * (at * 0.32))
@@ -149,8 +149,8 @@ final class ChromaTrackRuntime {
                 drumPitchMul = 1.0
                 drumClickMul = 1.0
             case .pulseClap:
-                let baseClapArr: [Float] = [320,320,440,720,260,320,520,440,320,720,260,320]
-                let tailSecArr: [Float] = [0.085,0.085,0.055,0.11,0.085,0.085,0.085,0.055,0.085,0.11,0.085,0.085]
+                let baseClapArr: [Float] = [320,320,440,720,260,320,520,440,320,720,260,320,260,540,320,540,720,460,660,460]
+                let tailSecArr: [Float] = [0.085,0.085,0.055,0.11,0.085,0.085,0.085,0.055,0.085,0.11,0.085,0.085,0.085,0.085,0.085,0.115,0.115,0.055,0.085,0.115]
                 let baseClap = baseClapArr[kit]
                 let tailSec = tailSecArr[kit]
                 drumPitch = baseClap * (1.0 + drumAtonalOffset * (at * 0.25))
@@ -241,7 +241,7 @@ final class ChromaTrackRuntime {
         if sIdx >= drumMaxSamples {
             drumActive = false; drumLastOut = 0; return 0
         }
-        let kit = min(11, max(0, soundVariant))
+        let kit = min(19, max(0, soundVariant))
         let at = min(1.0, max(0.0, atonality))
         let atk: Float = sIdx < 72 ? Float(sIdx) / 72.0 : 1.0
         let fadeOut: Float = sIdx > drumMaxSamples - 96 ? max(0, Float(drumMaxSamples - sIdx) / 96.0) : 1.0
@@ -250,9 +250,9 @@ final class ChromaTrackRuntime {
         var out: Float = 0
         switch meta.kind {
         case .pulseKick:
-            let sweepArr: [Float] = [185,240,140,290,185,210,195,140,240,290,185,210]
-            let clickBaseArr: [Float] = [0.25,0.42,0.50,0.35,0.18,0.30,0.50,0.40,0.42,0.56,0.18,0.32]
-            let drvBaseArr: [Float] = [1.25,1.4,1.3,2.1,1.5,1.9,1.5,1.45,1.4,2.1,1.5,1.95]
+            let sweepArr: [Float] = [185,240,140,290,185,210,195,140,240,290,185,210,185,240,195,215,310,140,310,185]
+            let clickBaseArr: [Float] = [0.25,0.42,0.50,0.35,0.18,0.30,0.50,0.40,0.42,0.56,0.18,0.32,0.20,0.42,0.35,0.35,0.60,0.50,0.60,0.25]
+            let drvBaseArr: [Float] = [1.25,1.4,1.3,2.1,1.5,1.9,1.5,1.45,1.4,2.1,1.5,1.95,1.55,1.4,1.5,2.05,3.4,1.3,2.5,1.45]
             let sweepHz = sweepArr[kit]
             let f = drumPitch + sweepHz * drumPitchEnv
             drumPhase += kChromaTwoPi * f * dt; if drumPhase > kChromaTwoPi { drumPhase -= kChromaTwoPi }
@@ -286,8 +286,16 @@ final class ChromaTrackRuntime {
             let nz = nextNoise()
             let hp = nz - hpPrevX + 0.84 * hpPrevY; hpPrevX = nz; hpPrevY = hp
             let tSec = Float(sIdx) * dt
-            if kit == 2 || kit == 7 {
-                drumPhase += kChromaTwoPi * (kit == 7 ? 580 : 760) * dt; if drumPhase > kChromaTwoPi { drumPhase -= kChromaTwoPi }
+            if kit == 15 {
+                drumPhase += kChromaTwoPi * (540.0 * (1.0 + at * 0.18)) * dt; if drumPhase > kChromaTwoPi { drumPhase -= kChromaTwoPi }
+                drumPhase2 += kChromaTwoPi * (805.0 * (1.0 + at * 0.25)) * dt; if drumPhase2 > kChromaTwoPi { drumPhase2 -= kChromaTwoPi }
+                let sq1: Float = fastSinPhase(drumPhase) >= 0 ? 0.55 : -0.55
+                let sq2: Float = fastSinPhase(drumPhase2) >= 0 ? 0.45 : -0.45
+                drumAmpEnv *= drumAmpMul
+                out = fastTanh((sq1 + sq2) * drumAmpEnv * 1.35) * drumVel * 0.58
+            } else if kit == 2 || kit == 7 || kit == 17 || kit == 19 {
+                let woodF: Float = kit == 17 ? 920 : (kit == 19 ? 280 : (kit == 7 ? 580 : 760))
+                drumPhase += kChromaTwoPi * woodF * dt; if drumPhase > kChromaTwoPi { drumPhase -= kChromaTwoPi }
                 let wood = (fastSinPhase(drumPhase) + fastSinPhase(drumPhase * (2.3 + at * 0.5)) * 0.42 + hp * 0.22) * drumAmpEnv
                 drumAmpEnv *= drumAmpMul
                 out = fastTanh(wood * 1.4) * drumVel * 0.65
@@ -311,12 +319,12 @@ final class ChromaTrackRuntime {
 
     private func renderSynthVoice(_ v: SynthVoice, atonality: Float) -> (Float, Float) {
         let dt: Float = 1.0 / kChromaSampleRate
-        let patch = min(11, max(0, soundVariant))
+        let patch = min(19, max(0, soundVariant))
         let at = min(1.0, max(0.0, atonality))
 
-        let coreAtkRates: [Float] = [0.0085, 0.012, 0.00032, 0.014, 0.0055, 0.00016, 0.0012, 0.007, 0.018, 0.020, 0.00018, 0.006]
-        let coreBaseDecs: [Float] = [0.18, 0.30, 0.28, 0.40, 0.35, 0.45, 0.32, 0.24, 0.09, 0.12, 0.48, 0.22]
-        let coreScaleDecs: [Float] = [0.62, 1.05, 0.90, 1.25, 1.10, 1.45, 1.15, 0.85, 0.28, 0.36, 1.50, 0.78]
+        let coreAtkRates: [Float] = [0.0085,0.012,0.00032,0.014,0.0055,0.00016,0.0012,0.007,0.018,0.020,0.00018,0.006, 0.011,0.0016,0.011,0.00018,0.014,0.014,0.016,0.00032]
+        let coreBaseDecs: [Float] = [0.18,0.30,0.28,0.40,0.35,0.45,0.32,0.24,0.09,0.12,0.48,0.22, 0.14,0.20,0.12,0.45,0.30,0.16,0.12,0.32]
+        let coreScaleDecs: [Float] = [0.62,1.05,0.90,1.25,1.10,1.45,1.15,0.85,0.28,0.36,1.50,0.78, 0.42,0.70,0.38,1.45,1.00,0.44,0.34,1.05]
 
         let atkRate: Float
         let decRate: Float
@@ -509,7 +517,36 @@ final class ChromaTrackRuntime {
                 let flt = v.filter.process(choir, cutoffHz: fc, resonance: 0.42 + smTone * 0.24)
                 let sp = (f1 - f2) * 0.25
                 sigL = (flt + sp) * 0.52; sigR = (flt - sp) * 0.52
-            } else { // DISSONANT CLUSTER
+            } else if patch == 12 { // HOUSE PIANO STAB
+                v.phase1 += inc0 * 2.0; if v.phase1 > kChromaTwoPi { v.phase1 -= kChromaTwoPi }
+                v.phase2 += inc0 * 3.0; if v.phase2 > kChromaTwoPi { v.phase2 -= kChromaTwoPi }
+                let hammer = fastSinPhase(v.phase0 * 7.0) * expf(-envSec * 42.0) * 0.45
+                let punch = expf(-envSec * 12.0)
+                let body = fastSinPhase(v.phase0) * 0.55 + fastSinPhase(v.phase1) * (0.35 + 0.20 * punch) + fastSinPhase(v.phase2) * 0.16 * punch + hammer
+                let fc = 500.0 + smCutoff * smCutoff * (2400.0 + 6800.0 * punch)
+                let flt = v.filter.process(fastTanh(body * 1.25), cutoffHz: fc, resonance: 0.20)
+                let sp = (fastSinPhase(v.phase1) - fastSinPhase(v.phase0)) * 0.14
+                sigL = (flt + sp) * 0.58; sigR = (flt - sp) * 0.58
+            } else if patch == 13 || patch == 15 || patch == 19 { // SYNTHWAVE / CELLO / CINEMA BRASS
+                v.phase1 += inc0 * (patch == 19 ? 0.5 : 0.994); if v.phase1 > kChromaTwoPi { v.phase1 -= kChromaTwoPi }
+                v.phase2 += inc0 * 1.006; if v.phase2 > kChromaTwoPi { v.phase2 -= kChromaTwoPi }
+                let sw0 = (v.phase0 / Float.pi) - 1.0
+                let sw1 = (v.phase1 / Float.pi) - 1.0
+                let sw2 = (v.phase2 / Float.pi) - 1.0
+                let flt = v.filter.process(sw0 * 0.38 + sw1 * 0.34 + sw2 * 0.34, cutoffHz: 220.0 + smCutoff * smCutoff * 4800.0, resonance: 0.30)
+                let sp = (sw1 - sw2) * 0.24
+                sigL = (flt + sp) * 0.50; sigR = (flt - sp) * 0.50
+            } else if patch == 14 || patch == 18 { // HARPSICHORD / CHIPTUNE ARP
+                let raw: Float = patch == 18 ? (v.phase0 / kChromaTwoPi < 0.25 ? 0.55 : -0.55) : ((v.phase0 / Float.pi) - 1.0)
+                let fc = 450.0 + smCutoff * smCutoff * 7800.0 * expf(-envSec * 7.0)
+                let flt = v.filter.process(raw, cutoffHz: fc, resonance: 0.24)
+                sigL = flt * 0.52; sigR = flt * 0.52
+            } else if patch == 16 || patch == 17 { // REED TINE EP / STEEL PAN
+                v.phase1 += inc0 * (patch == 17 ? 2.0 : 3.0); if v.phase1 > kChromaTwoPi { v.phase1 -= kChromaTwoPi }
+                let src = fastTanh((fastSinPhase(v.phase0) * 0.68 + fastSinPhase(v.phase1) * 0.30) * (patch == 16 ? 1.8 : 1.2))
+                let flt = v.filter.process(src, cutoffHz: 420.0 + smCutoff * smCutoff * 5600.0, resonance: 0.20)
+                sigL = flt * 0.58; sigR = flt * 0.58
+            } else { // DISSONANT CLUSTER (11)
                 v.phase1 += inc0 * (1.4142 + inharm); if v.phase1 > kChromaTwoPi { v.phase1 -= kChromaTwoPi }
                 v.phase2 += inc0 * (2.7183 + inharm * 1.2); if v.phase2 > kChromaTwoPi { v.phase2 -= kChromaTwoPi }
                 let folded = wavefold2Stage(fastSinPhase(v.phase0) * 0.7 + fastSinPhase(v.phase1) * 0.4, foldAmt: 0.45 + smTone * 0.45)
@@ -521,15 +558,24 @@ final class ChromaTrackRuntime {
             }
         case .xWavefold:
             let lpg = v.env * v.env
-            v.phase1 += inc0 * ((patch == 3 || patch == 11 ? 2.73 : 1.5) + inharm); if v.phase1 > kChromaTwoPi { v.phase1 -= kChromaTwoPi }
+            let modR: Float = (patch == 3 || patch == 11 || patch == 13 ? 2.73 : (patch == 14 ? 3.81 : 1.5)) + inharm
+            v.phase1 += inc0 * modR; if v.phase1 > kChromaTwoPi { v.phase1 -= kChromaTwoPi }
             let tri = 1.0 - 2.0 * abs((v.phase0 / Float.pi) - 1.0)
-            let src = wavefold2Stage(tri * 0.6 + fastSinPhase(v.phase0 + fastSinPhase(v.phase1) * 0.6 * lpg) * 0.4, foldAmt: smTone * (0.35 + 0.65 * lpg))
+            let src: Float
+            if patch == 17 {
+                src = v.phase0 < Float.pi ? 0.60 : -0.60
+            } else if patch == 12 || patch == 15 {
+                src = fastSinPhase(v.phase0) * 0.80 + tri * 0.22
+            } else {
+                src = wavefold2Stage(tri * 0.6 + fastSinPhase(v.phase0 + fastSinPhase(v.phase1) * 0.6 * lpg) * 0.4, foldAmt: smTone * (0.35 + 0.65 * lpg))
+            }
             let fc = 220.0 + smCutoff * smCutoff * 8800.0 * (0.14 + 0.86 * lpg)
             let flt = v.filter.process(src, cutoffHz: fc, resonance: 0.30)
             sigL = flt * 0.48; sigR = flt * 0.48
         case .deepPad:
+            let ratio2: Float = (patch == 19 ? 1.50 : (patch == 13 ? 2.0 : 1.009)) + inharm * 0.5
             v.phase1 += inc0 * (0.992 + inharm * 0.35); if v.phase1 > kChromaTwoPi { v.phase1 -= kChromaTwoPi }
-            v.phase2 += inc0 * (1.009 + inharm * 0.5); if v.phase2 > kChromaTwoPi { v.phase2 -= kChromaTwoPi }
+            v.phase2 += inc0 * ratio2; if v.phase2 > kChromaTwoPi { v.phase2 -= kChromaTwoPi }
             let raw = fastSinPhase(v.phase0) * 0.50 + fastSinPhase(v.phase1) * 0.28 + fastSinPhase(v.phase2) * 0.25
             let fc = 160.0 + smCutoff * smCutoff * 5200.0
             let flt = v.filter.process(raw, cutoffHz: fc, resonance: 0.20 + smTone * 0.28)
@@ -655,7 +701,7 @@ final class ChromaAudioEngine: ObservableObject {
 
         for f in 0..<frames {
             if isPlaying {
-                let swingMul: Float = (schedStep & 1) == 0 ? (1.0 + swing * 0.35) : (1.0 - swing * 0.35)
+                let swingMul: Float = (schedStep & 1) == 0 ? (1.0 + swing * 0.44) : (1.0 - swing * 0.44)
                 let stepLen = baseStepSamples * swingMul
                 stepSampleCounter += 1.0
                 if stepSampleCounter >= stepLen {
@@ -816,7 +862,8 @@ final class ChromaAudioEngine: ObservableObject {
         atonality = Float.random(in: 0...1) < 0.32 ? Float.random(in: 0.18...0.76) : 0.0
         let kit = Int.random(in: 0..<kDrumKitNames.count)
         for t in 0..<4 { tracks[t].soundVariant = kit }
-        for t in 4..<8 { tracks[t].soundVariant = Int.random(in: 0..<12) }
+        for t in 4..<8 { tracks[t].soundVariant = Int.random(in: 0..<20) }
+        swing = Float.random(in: 0...1) < 0.45 ? Float.random(in: 0.14...0.60) : 0.08
         for s in [0, 4, 8, 12] { patternNotes[0][s] = 36 }
         for s in [4, 12] { patternNotes[1][s] = 36 }
         for s in 0..<16 where (s % 2 == 1 || Float.random(in: 0...1) < 0.35) {
@@ -878,7 +925,7 @@ final class ChromaAudioEngine: ObservableObject {
 
         for t in 0..<8 {
             let tr = tracks[t]
-            if t < data.variants.count { tr.soundVariant = min(11, max(0, data.variants[t])) }
+            if t < data.variants.count { tr.soundVariant = min(19, max(0, data.variants[t])) }
             if t < data.volumes.count { tr.volume = Float(min(1.0, max(0.0, data.volumes[t]))) }
             if t < data.cutoffs.count { tr.cutoff = Float(min(1.0, max(0.0, data.cutoffs[t]))) }
             if t < data.tones.count { tr.toneOrFold = Float(min(1.0, max(0.0, data.tones[t]))) }

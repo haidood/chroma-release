@@ -86,9 +86,19 @@
     .transport {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 4px;
     }
-    .bpm-val { font-family: var(--mono); font-size: 10.5px; min-width: 48px; text-align: center; font-weight: 700; }
+    .bpm-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      min-width: 68px;
+      height: 32px;
+      font-weight: 700;
+      border-color: var(--border-bright);
+      touch-action: none;
+    }
+    .bpm-step { min-width: 34px; height: 32px; font-size: 14px; }
     .track-strip {
       display: flex;
       gap: 5px;
@@ -126,12 +136,27 @@
     }
     .knob-deck {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 2px;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1px;
       background: var(--bg-panel);
       border: 1px solid var(--border-steel);
       border-radius: 8px;
       padding: 4px 2px;
+    }
+    @media (orientation: landscape) and (max-height: 560px) {
+      .app-shell { padding: 4px 8px; gap: 3px; max-width: 100%; }
+      .header { padding: 3px 7px; }
+      #scopeCanvas { height: 24px; }
+      .nav-bar .nav-btn { height: 28px; }
+      #tab0.active {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        grid-template-rows: 1fr auto;
+        gap: 6px;
+      }
+      #tab0 #crystalCanvas { grid-column: 1; grid-row: 1; height: 100%; min-height: 85px; }
+      #tab0 .knob-deck { grid-column: 1; grid-row: 2; }
+      #tab0 .pad-grid { grid-column: 2; grid-row: 1 / span 2; height: 100%; min-height: 0; }
     }
     .knob-slot {
       display: flex;
@@ -244,7 +269,7 @@
   <div class="header panel">
     <div class="brand" id="brandBtn" title="Share & App Info">
       <div class="brand-title">CHROMA <span>POCKET</span></div>
-      <div class="brand-sub">v0.2.3 // 8-TRACK ⓘ</div>
+      <div class="brand-sub">v0.2.4 // 8-TRACK ⓘ</div>
     </div>
     <canvas id="scopeCanvas"></canvas>
     <button class="pill-btn" id="playBtn" style="min-width:62px;">▶ PLAY</button>
@@ -255,14 +280,14 @@
 
   <!-- TRANSPORT -->
   <div class="transport">
-    <button class="pill-btn" id="bpmMinus" style="width:24px;">−</button>
-    <div class="bpm-val" id="bpmVal">124 BPM</div>
-    <button class="pill-btn" id="bpmPlus" style="width:24px;">+</button>
-    <button class="pill-btn" id="prevGroove" style="width:22px;">‹</button>
-    <button class="pill-btn" id="grooveBtn" style="flex:1.25;">01 // ASTRAL HOUSE</button>
-    <button class="pill-btn" id="nextGroove" style="width:22px;">›</button>
-    <button class="pill-btn" id="soundBtn" style="flex:0.95;color:var(--ice-cyan);">KIT: 808 CLUB</button>
-    <button class="pill-btn" id="scaleBtn" style="flex:0.70;">C Minor</button>
+    <button class="pill-btn bpm-step" id="bpmMinus">−</button>
+    <button class="pill-btn bpm-pill" id="bpmVal" title="Tap for Tempo & Slider or Drag Vertically">124 BPM ▾</button>
+    <button class="pill-btn bpm-step" id="bpmPlus">+</button>
+    <button class="pill-btn" id="prevGroove" style="width:26px;height:32px;">‹</button>
+    <button class="pill-btn" id="grooveBtn" style="flex:1.25;height:32px;min-width:110px;">01 // ASTRAL HOUSE</button>
+    <button class="pill-btn" id="nextGroove" style="width:26px;height:32px;">›</button>
+    <button class="pill-btn" id="soundBtn" style="flex:0.95;height:32px;color:var(--ice-cyan);min-width:96px;">KIT: 808 CLUB</button>
+    <button class="pill-btn" id="scaleBtn" style="flex:0.70;height:32px;min-width:68px;">C Minor</button>
   </div>
 
   <!-- TRACK STRIP -->

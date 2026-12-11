@@ -1,11 +1,11 @@
 {
   "name": "Chroma Pocket — 8-Track Monolith",
   "short_name": "Chroma Pocket",
-  "description": "Free 8-track portable synth, 48-preset groovebox & atonality sketchpad by Chroma Audio.",
+  "description": "Free 8-track portable synth, 96-preset groovebox, 100 sounds & global beat board by Chroma Audio.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#040507",
   "theme_color": "#040507",
   "icons": [

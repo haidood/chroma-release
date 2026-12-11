@@ -102,7 +102,7 @@ final class ChromaBeatHub: ObservableObject {
 
         var req = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalAndRemoteCacheData, timeoutInterval: 8.0)
         req.setValue("no-cache", forHTTPHeaderField: "Cache-Control")
-        req.setValue("ChromaPocket/0.2.3 iOS", forHTTPHeaderField: "User-Agent")
+        req.setValue("ChromaPocket/0.2.4 iOS", forHTTPHeaderField: "User-Agent")
 
         do {
             let (data, resp) = try await URLSession.shared.data(for: req)
@@ -150,7 +150,7 @@ final class ChromaBeatHub: ObservableObject {
         var req = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalAndRemoteCacheData, timeoutInterval: 10.0)
         req.httpMethod = "POST"
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        req.setValue("ChromaPocket/0.2.3 iOS", forHTTPHeaderField: "User-Agent")
+        req.setValue("ChromaPocket/0.2.4 iOS", forHTTPHeaderField: "User-Agent")
 
         do {
             req.httpBody = try JSONEncoder().encode(payload)
@@ -178,7 +178,7 @@ final class ChromaBeatHub: ObservableObject {
         var req = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalAndRemoteCacheData, timeoutInterval: 7.0)
         req.httpMethod = "POST"
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        req.setValue("ChromaPocket/0.2.3 iOS", forHTTPHeaderField: "User-Agent")
+        req.setValue("ChromaPocket/0.2.4 iOS", forHTTPHeaderField: "User-Agent")
         req.httpBody = try? JSONEncoder().encode(VoteRequest(deviceId: deviceId))
 
         do {
@@ -207,7 +207,7 @@ final class ChromaBeatHub: ObservableObject {
         var req = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalAndRemoteCacheData, timeoutInterval: 5.0)
         req.httpMethod = "POST"
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        req.setValue("ChromaPocket/0.2.3 iOS", forHTTPHeaderField: "User-Agent")
+        req.setValue("ChromaPocket/0.2.4 iOS", forHTTPHeaderField: "User-Agent")
         req.httpBody = Data("{}".utf8)
         if let (data, _) = try? await URLSession.shared.data(for: req),
            let res = try? JSONDecoder().decode(PlayResponse.self, from: data),

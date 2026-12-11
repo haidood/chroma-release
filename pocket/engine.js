@@ -292,7 +292,7 @@ export class ChromaWebEngine {
       this.currentStep = this._schedStep;
       this._fireStepAt(this._schedStep, this._nextStepTime);
       const baseStep = (60 / Math.max(60, Math.min(185, this.bpm))) * 0.25;
-      const swingMul = (this._schedStep & 1) === 0 ? (1 + this.swing * 0.35) : (1 - this.swing * 0.35);
+      const swingMul = (this._schedStep & 1) === 0 ? (1 + this.swing * 0.44) : (1 - this.swing * 0.44);
       this._nextStepTime += baseStep * swingMul;
       this._schedStep = (this._schedStep + 1) & 15;
     }
@@ -401,17 +401,17 @@ export class ChromaWebEngine {
     const hash = noteHashFloat(note, tIdx, this._salt);
 
     if (tr.meta.isDrum) {
-      if (tIdx === 0) { // KICK
-        const baseHz = [44, 52, 64, 48, 56, 42, 49, 60, 50, 54, 45, 46][kit] || 44;
+      if (tIdx === 0) { // KICK (kits 0..19)
+        const baseHz = [44, 52, 64, 48, 56, 42, 49, 60, 50, 54, 45, 46, 58, 53, 55, 44, 51, 62, 50, 57][kit] || 48;
         const startHz = baseHz * Math.pow(2, (note - 36) / 24) * this._atonalFreqMul(note, 0, true);
-        const tail = ([0.26, 0.18, 0.12, 0.19, 0.16, 0.30, 0.26, 0.14, 0.18, 0.15, 0.24, 0.28][kit] || 0.22) * decScale;
+        const tail = ([0.26, 0.18, 0.12, 0.19, 0.16, 0.30, 0.26, 0.14, 0.18, 0.15, 0.24, 0.28, 0.20, 0.14, 0.15, 0.25, 0.30, 0.12, 0.18, 0.19][kit] || 0.22) * decScale;
         const osc = c.createOscillator();
         const g = c.createGain();
-        osc.type = kit === 3 || kit === 9 ? 'triangle' : 'sine';
+        osc.type = (kit === 3 || kit === 9 || kit === 16) ? 'sawtooth' : (kit === 18 ? 'triangle' : 'sine');
         osc.frequency.setValueAtTime(startHz + 185 + tr.toneOrFold * 80, when);
         osc.frequency.exponentialRampToValueAtTime(Math.max(28, startHz), when + 0.065);
         g.gain.setValueAtTime(0.001, when);
-        g.gain.linearRampToValueAtTime(vel * 0.95, when + 0.004);
+        g.gain.linearRampToValueAtTime(vel * (kit === 16 ? 1.1 : 0.95), when + 0.004);
         g.gain.exponentialRampToValueAtTime(0.001, when + tail);
         osc.connect(g);
         g.connect(tr.gainNode);
@@ -419,7 +419,7 @@ export class ChromaWebEngine {
         osc.stop(when + tail + 0.03);
       } else if (tIdx === 1) { // SNARE
         const tail = 0.16 * decScale;
-        const baseF = (185 + (kit % 4) * 18) * (1 + hash * (at > 0.7 ? at * 0.32 : at * 0.12));
+        const baseF = (185 + (kit % 5) * 18) * (1 + hash * (at > 0.7 ? at * 0.32 : at * 0.12));
         const osc = c.createOscillator();
         const og = c.createGain();
         osc.type = 'triangle';
@@ -441,7 +441,7 @@ export class ChromaWebEngine {
         nz.connect(hp); hp.connect(ng); ng.connect(tr.gainNode);
         nz.start(when); nz.stop(when + tail + 0.02);
       } else if (tIdx === 2) { // HIHAT
-        const tail = (0.045 + tr.decay * 0.07) * (kit === 1 || kit === 8 ? 1.3 : 1.0);
+        const tail = (0.045 + tr.decay * 0.07) * (kit === 1 || kit === 8 || kit === 14 ? 1.3 : 1.0);
         const nz = c.createBufferSource();
         nz.buffer = this.noiseBuffer;
         const bp = c.createBiquadFilter();
@@ -452,13 +452,36 @@ export class ChromaWebEngine {
         ng.gain.exponentialRampToValueAtTime(0.001, when + tail);
         nz.connect(bp); bp.connect(ng); ng.connect(tr.gainNode);
         nz.start(when); nz.stop(when + tail + 0.02);
-      } else { // CLAP / PERC
+      } else if (kit === 15) { // MEMPHIS COWBELL
+        const tail = 0.18 * decScale;
+        const o1 = c.createOscillator();
+        const o2 = c.createOscillator();
+        const g = c.createGain();
+        o1.type = 'square'; o2.type = 'square';
+        o1.frequency.setValueAtTime(540 * (1 + at * 0.18), when);
+        o2.frequency.setValueAtTime(805 * (1 + at * 0.25), when);
+        g.gain.setValueAtTime(vel * 0.28, when);
+        g.gain.exponentialRampToValueAtTime(0.001, when + tail);
+        o1.connect(g); o2.connect(g); g.connect(tr.gainNode);
+        o1.start(when); o2.start(when); o1.stop(when + tail + 0.02); o2.stop(when + tail + 0.02);
+      } else { // CLAP / PERC / BOSSA CLAVE / TRIBAL CONGA
         const tail = 0.14 * decScale;
+        if (kit === 17 || kit === 19) {
+          const po = c.createOscillator();
+          const pg = c.createGain();
+          po.type = kit === 17 ? 'triangle' : 'sine';
+          po.frequency.setValueAtTime(kit === 17 ? 920 : 320, when);
+          po.frequency.exponentialRampToValueAtTime(kit === 17 ? 880 : 190, when + 0.06);
+          pg.gain.setValueAtTime(vel * 0.55, when);
+          pg.gain.exponentialRampToValueAtTime(0.001, when + tail);
+          po.connect(pg); pg.connect(tr.gainNode);
+          po.start(when); po.stop(when + tail + 0.02);
+        }
         const nz = c.createBufferSource();
         nz.buffer = this.noiseBuffer;
         const bp = c.createBiquadFilter();
         bp.type = 'bandpass';
-        bp.frequency.setValueAtTime((1250 + kit * 90) * (1 + hash * at * 0.25), when);
+        bp.frequency.setValueAtTime((1250 + kit * 75) * (1 + hash * at * 0.25), when);
         bp.Q.setValueAtTime(1.4, when);
         const ng = c.createGain();
         ng.gain.setValueAtTime(0.001, when);
@@ -601,7 +624,53 @@ export class ChromaWebEngine {
         flt.type = 'bandpass';
         flt.frequency.setValueAtTime(420 + cut * 1800, when);
         flt.Q.setValueAtTime(1.8 + tone * 2.2, when);
-      } else { // DISSONANT CLUSTER
+      } else if (kit === 12) { // HOUSE PIANO STAB
+        atk = 0.002; dur = 0.20 + tr.decay * 0.48;
+        const { og: hg } = addOsc('sine', freq * 7, 0.28, 0, 0);
+        hg.gain.exponentialRampToValueAtTime(0.001, when + 0.028);
+        addOsc('triangle', freq, 0.56, 0, -0.15);
+        addOsc('sawtooth', freq * 2, 0.26, 4, 0.15);
+        flt.frequency.setValueAtTime(500 + cut * cut * 7600, when);
+        flt.frequency.exponentialRampToValueAtTime(Math.max(240, 420 + cut * 1800), when + dur * 0.7);
+      } else if (kit === 13) { // SYNTHWAVE POLY
+        atk = 0.014; dur = 0.32 + tr.decay * 1.0;
+        addOsc('sawtooth', freq, 0.34, -10, -0.35);
+        addOsc('sawtooth', freq, 0.34, 10, 0.35);
+        flt.frequency.setValueAtTime(280 + cut * cut * 5600, when);
+      } else if (kit === 14) { // HARPSICHORD PLUCK
+        atk = 0.002; dur = 0.18 + tr.decay * 0.42;
+        addOsc('sawtooth', freq, 0.38, 0, -0.12);
+        addOsc('sawtooth', freq * 2, 0.28, 3, 0.12);
+        flt.frequency.setValueAtTime(600 + cut * cut * 8200, when);
+        flt.frequency.exponentialRampToValueAtTime(260, when + dur * 0.65);
+      } else if (kit === 15) { // CELLO ENSEMBLE
+        atk = 0.12; dur = 0.48 + tr.decay * 1.4;
+        addOsc('sawtooth', freq, 0.28, -9, -0.3);
+        addOsc('sawtooth', freq, 0.28, 9, 0.3);
+        flt.frequency.setValueAtTime(220 + cut * cut * 3200, when);
+      } else if (kit === 16) { // REED TINE EP
+        dur = 0.28 + tr.decay * 0.9;
+        addOsc('sine', freq, 0.58, 0, -0.18);
+        addOsc('square', freq * 3, 0.12 + tone * 0.14, 4, 0.18);
+        flt.frequency.setValueAtTime(360 + cut * cut * 4600, when);
+      } else if (kit === 17) { // STEEL PAN CHORD
+        atk = 0.002; dur = 0.22 + tr.decay * 0.55;
+        addOsc('sine', freq, 0.60, 0, -0.1);
+        addOsc('sine', freq * 2, 0.30, 3, 0.1);
+        addOsc('triangle', freq * 4, 0.16, 0, 0);
+        flt.frequency.setValueAtTime(520 + cut * cut * 6400, when);
+      } else if (kit === 18) { // CHIPTUNE ARP CHORD
+        atk = 0.002; dur = 0.14 + tr.decay * 0.34;
+        addOsc('square', freq, 0.34, 0, 0);
+        addOsc('square', freq * 2, 0.16, 0, 0);
+        flt.frequency.setValueAtTime(480 + cut * cut * 7200, when);
+      } else if (kit === 19) { // DARK CINEMA BRASS
+        atk = 0.09; dur = 0.42 + tr.decay * 1.25;
+        addOsc('sawtooth', freq * 0.5, 0.36, 0, 0);
+        addOsc('sawtooth', freq, 0.32, -8, -0.3);
+        addOsc('sawtooth', freq, 0.32, 8, 0.3);
+        flt.frequency.setValueAtTime(180 + cut * cut * 4200, when);
+      } else { // DISSONANT CLUSTER (11)
         dur = 0.24 + tr.decay * 0.78;
         addOsc('sawtooth', freq, 0.34, 0, -0.35);
         addOsc('triangle', freq * (1.4142 + at * 0.4), 0.34, 0, 0.35);
@@ -689,7 +758,7 @@ export class ChromaWebEngine {
   }
 
   selectSoundVariant(masterMode, idx) {
-    const c = Math.max(0, Math.min(11, idx));
+    const c = Math.max(0, Math.min(19, idx));
     if (masterMode || this.tracks[this.activeTrackIdx].meta.isDrum) {
       for (let d = 0; d < 4; d++) this.tracks[d].soundVariant = c;
       this.triggerLivePad(masterMode ? 0 : this.activeTrackIdx, 0, 0.92);
@@ -768,7 +837,8 @@ export class ChromaWebEngine {
 
     const kit = Math.floor(Math.random() * DRUM_KIT_NAMES.length);
     for (let t = 0; t < 4; t++) this.tracks[t].soundVariant = kit;
-    for (let t = 4; t < 8; t++) this.tracks[t].soundVariant = Math.floor(Math.random() * 12);
+    for (let t = 4; t < 8; t++) this.tracks[t].soundVariant = Math.floor(Math.random() * 20);
+    this.swing = Math.random() < 0.45 ? (0.14 + Math.random() * 0.46) : 0.08;
 
     if (Math.random() < 0.5) {
       [0, 4, 8, 12].forEach((s) => { this.patternNotes[0][s] = 36; });
@@ -841,7 +911,7 @@ export class ChromaWebEngine {
     this.atonality = Math.max(0, Math.min(1, +(obj.atonality ?? 0.0)));
 
     this.tracks.forEach((tr, t) => {
-      if (Array.isArray(obj.variants) && t < obj.variants.length) tr.soundVariant = Math.max(0, Math.min(11, obj.variants[t] | 0));
+      if (Array.isArray(obj.variants) && t < obj.variants.length) tr.soundVariant = Math.max(0, Math.min(19, obj.variants[t] | 0));
       if (Array.isArray(obj.volumes) && t < obj.volumes.length) tr.volume = Math.max(0, Math.min(1, +obj.volumes[t]));
       if (Array.isArray(obj.cutoffs) && t < obj.cutoffs.length) tr.cutoff = Math.max(0, Math.min(1, +obj.cutoffs[t]));
       if (Array.isArray(obj.tones) && t < obj.tones.length) tr.toneOrFold = Math.max(0, Math.min(1, +obj.tones[t]));

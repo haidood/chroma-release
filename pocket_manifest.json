@@ -1,9 +1,9 @@
 {
-  "version": "0.2.3",
-  "build": 5,
-  "notes": "Live cross-platform Global Beat Leaderboard across iOS, Android & Web: publish your grooves under your producer handle or ANON, play anyone's beat in one tap, like favorites, and watch play counts climb.",
-  "android_apk_url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.2.3_Android.apk",
-  "ios_ipa_url": "https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.3/ChromaPocket_v0.2.3_iOS_unsigned.ipa",
+  "version": "0.2.4",
+  "build": 6,
+  "notes": "Expanded to 96 factory presets across 12 categories and 100 playable sounds (20 drum kits + 80 synth patches), added a main SWING knob, full portrait & landscape mode, and an effortless Tap Tempo & BPM slider sheet across Android, iOS & Web.",
+  "android_apk_url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.2.4_Android.apk",
+  "ios_ipa_url": "https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.4/ChromaPocket_v0.2.4_iOS_unsigned.ipa",
   "altstore_source_url": "https://haidood.github.io/chroma-release/altstore_source.json",
   "pwa_url": "https://haidood.github.io/chroma-release/pocket/"
 }

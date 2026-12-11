@@ -15,7 +15,7 @@ struct PresetVaultSheet: View {
             VStack(spacing: 8) {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 6) {
-                        Button("ALL (48)") { selectedCat = nil }
+                        Button("ALL (\(kFactoryPresets.count))") { selectedCat = nil }
                             .buttonStyle(ChromaPillStyle(active: selectedCat == nil))
                         ForEach(PresetCategory.allCases, id: \.self) { cat in
                             Button(cat.rawValue) { selectedCat = cat }
@@ -53,7 +53,7 @@ struct PresetVaultSheet: View {
             }
             .padding(.top, 8)
             .background(ChromaThemeIOS.bgObsidian.ignoresSafeArea())
-            .navigationTitle("PRESET VAULT // 48")
+            .navigationTitle("PRESET VAULT // \(kFactoryPresets.count)")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {

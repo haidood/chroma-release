@@ -6,6 +6,7 @@ private let kNoteNames = ["C","C#","D","Eb","E","F","F#","G","Ab","A","Bb","B"]
 
 struct ContentView: View {
     @EnvironmentObject var engine: ChromaAudioEngine
+    @Environment(\.verticalSizeClass) private var vSizeClass
     @StateObject private var updater = ChromaPocketUpdater()
     @StateObject private var beatHub = ChromaBeatHub()
     @State private var activeTab = 0
@@ -14,10 +15,15 @@ struct ContentView: View {
     @State private var showShareSheet = false
     @State private var showUpdateSheet = false
     @State private var showUploadSheet = false
+    @State private var showBpmSheet = false
+    @State private var tapTimes: [Date] = []
+    @State private var bpmDragStart: Float? = nil
     @State private var uploadTitle = ""
     @State private var uploadAuthor = ""
     @State private var uploadStatus = ""
     @State private var isUploading = false
+
+    private var isLandscape: Bool { vSizeClass == .compact }
 
     private var rootLabel: String {
         kNoteNames[((engine.rootMidi % 12) + 12) % 12]
@@ -72,29 +78,8 @@ struct ContentView: View {
             .cornerRadius(8)
             .overlay(RoundedRectangle(cornerRadius: 8).stroke(ChromaThemeIOS.borderSteel, lineWidth: 1))
 
-            // 2. TRANSPORT
-            HStack(spacing: 4) {
-                Button("−") { engine.bpm = max(70, engine.bpm - 2) }.buttonStyle(ChromaPillStyle())
-                Text("\(Int(engine.bpm)) BPM")
-                    .font(.system(size: 10, weight: .bold, design: .monospaced))
-                    .foregroundColor(ChromaThemeIOS.platinum)
-                    .frame(width: 50)
-                Button("+") { engine.bpm = min(180, engine.bpm + 2) }.buttonStyle(ChromaPillStyle())
-                Button("‹") { engine.loadFactoryGroove(engine.currentGrooveIdx - 1) }.buttonStyle(ChromaPillStyle())
-                Button(engine.activeBeatTitle ?? kFactoryPresets[engine.currentGrooveIdx].name) { showVault = true }
-                    .buttonStyle(ChromaPillStyle())
-                    .lineLimit(1)
-                Button("›") { engine.loadFactoryGroove(engine.currentGrooveIdx + 1) }.buttonStyle(ChromaPillStyle())
-                Button(currentSoundLabel) { showSoundPicker = true }
-                    .buttonStyle(ChromaPillStyle())
-                    .lineLimit(1)
-                Button("\(rootLabel) \(engine.currentScale.label)") {
-                    let cases = MusicalScale.allCases
-                    let next = (engine.currentScale.rawValue + 1) % cases.count
-                    engine.currentScale = cases[next]
-                }
-                .buttonStyle(ChromaPillStyle())
-            }
+            // 2. TRANSPORT (Landscape single-bar or Portrait 2-row chunky BPM & Preset controls)
+            transportBarView
 
             // 3. TRACK STRIP
             ScrollView(.horizontal, showsIndicators: false) {
@@ -163,54 +148,166 @@ struct ContentView: View {
         .sheet(isPresented: $showUploadSheet) {
             uploadBeatSheet
         }
+        .sheet(isPresented: $showBpmSheet) {
+            bpmSheet
+        }
         .task {
             await updater.checkForUpdates(manual: false)
         }
     }
 
-    private var crystalTab: some View {
-        VStack(spacing: 6) {
-            CrystalStageView(xNorm: $engine.masterCutoff, yNorm: $engine.masterFold)
-                .frame(height: 168)
+    private var bpmControlGroup: some View {
+        HStack(spacing: 3) {
+            Button("−") { engine.bpm = max(60, engine.bpm - 2) }
+                .font(.system(size: 14, weight: .bold, design: .monospaced))
+                .frame(width: 34, height: 32)
+                .background(ChromaThemeIOS.bgPanel)
+                .foregroundColor(ChromaThemeIOS.platinum)
+                .cornerRadius(6)
+                .overlay(RoundedRectangle(cornerRadius: 6).stroke(ChromaThemeIOS.borderSteel, lineWidth: 1))
 
-            HStack(spacing: 2) {
-                RotaryKnobView(label: "CUTOFF", value: $engine.masterCutoff, defaultVal: 0.92,
-                               formatter: { "\(Int(110 + $0 * $0 * 16500))Hz" })
-                RotaryKnobView(label: "FOLD", value: $engine.masterFold, defaultVal: 0.08)
-                RotaryKnobView(label: "ATONAL", value: $engine.atonality, defaultVal: 0.0, accent: ChromaThemeIOS.iceCyan)
-                RotaryKnobView(label: "DELAY", value: $engine.delayMix, defaultVal: 0.25)
-                RotaryKnobView(label: "SPACE", value: $engine.verbMix, defaultVal: 0.34)
-            }
-            .padding(.vertical, 4)
-            .background(ChromaThemeIOS.bgPanel)
-            .cornerRadius(8)
-            .overlay(RoundedRectangle(cornerRadius: 8).stroke(ChromaThemeIOS.borderSteel, lineWidth: 1))
-
-            let cols = Array(repeating: GridItem(.flexible(), spacing: 5), count: 4)
-            LazyVGrid(columns: cols, spacing: 5) {
-                ForEach(0..<16, id: \.self) { p in
-                    let isDrum = kChromaTrackMeta[engine.activeTrackIdx].isDrum
-                    let note = isDrum ? (36 + p) : engine.scaleNoteForPad(p)
-                    let lbl = isDrum ? "HIT \(p + 1)" : "\(kNoteNames[note % 12])\(note / 12 - 1)"
-                    Button {
-                        engine.triggerLivePad(trackIdx: engine.activeTrackIdx, padIdx: p, vel: 0.94)
-                    } label: {
-                        VStack(spacing: 2) {
-                            Text(lbl)
-                                .font(.system(size: 11, weight: .bold, design: .monospaced))
-                                .foregroundColor(ChromaThemeIOS.platinum)
-                            Text(kChromaTrackMeta[engine.activeTrackIdx].name)
-                                .font(.system(size: 8, design: .monospaced))
-                                .foregroundColor(ChromaThemeIOS.titanium)
+            Text("\(Int(engine.bpm)) BPM ▾")
+                .font(.system(size: 10.5, weight: .bold, design: .monospaced))
+                .foregroundColor(ChromaThemeIOS.iceCyan)
+                .frame(minWidth: 74, minHeight: 32)
+                .padding(.horizontal, 6)
+                .background(ChromaThemeIOS.bgPanel)
+                .cornerRadius(6)
+                .overlay(RoundedRectangle(cornerRadius: 6).stroke(ChromaThemeIOS.borderLight, lineWidth: 1))
+                .contentShape(Rectangle())
+                .onTapGesture { showBpmSheet = true }
+                .gesture(
+                    DragGesture(minimumDistance: 6)
+                        .onChanged { g in
+                            if bpmDragStart == nil { bpmDragStart = engine.bpm }
+                            let base = bpmDragStart ?? engine.bpm
+                            let next = min(185, max(60, roundf(base + Float(-g.translation.height * 0.4))))
+                            engine.bpm = next
                         }
-                        .frame(maxWidth: .infinity, minHeight: 46)
-                        .background(ChromaThemeIOS.bgPanel)
-                        .cornerRadius(6)
-                        .overlay(RoundedRectangle(cornerRadius: 6).stroke(ChromaThemeIOS.borderSteel, lineWidth: 1))
+                        .onEnded { _ in bpmDragStart = nil }
+                )
+
+            Button("+") { engine.bpm = min(185, engine.bpm + 2) }
+                .font(.system(size: 14, weight: .bold, design: .monospaced))
+                .frame(width: 34, height: 32)
+                .background(ChromaThemeIOS.bgPanel)
+                .foregroundColor(ChromaThemeIOS.platinum)
+                .cornerRadius(6)
+                .overlay(RoundedRectangle(cornerRadius: 6).stroke(ChromaThemeIOS.borderSteel, lineWidth: 1))
+        }
+    }
+
+    private var transportBarView: some View {
+        Group {
+            if isLandscape {
+                HStack(spacing: 5) {
+                    bpmControlGroup
+                    Button("‹") { engine.loadFactoryGroove(engine.currentGrooveIdx - 1) }.buttonStyle(ChromaPillStyle())
+                    Button(engine.activeBeatTitle ?? kFactoryPresets[engine.currentGrooveIdx].name) { showVault = true }
+                        .buttonStyle(ChromaPillStyle()).lineLimit(1)
+                    Button("›") { engine.loadFactoryGroove(engine.currentGrooveIdx + 1) }.buttonStyle(ChromaPillStyle())
+                    Button(currentSoundLabel) { showSoundPicker = true }
+                        .buttonStyle(ChromaPillStyle()).lineLimit(1)
+                    Button("\(rootLabel) \(engine.currentScale.label)") {
+                        let cases = MusicalScale.allCases
+                        engine.currentScale = cases[(engine.currentScale.rawValue + 1) % cases.count]
+                    }
+                    .buttonStyle(ChromaPillStyle())
+                }
+            } else {
+                VStack(spacing: 4) {
+                    HStack(spacing: 4) {
+                        bpmControlGroup
+                        Button("‹") { engine.loadFactoryGroove(engine.currentGrooveIdx - 1) }.buttonStyle(ChromaPillStyle())
+                        Button(engine.activeBeatTitle ?? kFactoryPresets[engine.currentGrooveIdx].name) { showVault = true }
+                            .buttonStyle(ChromaPillStyle())
+                            .lineLimit(1)
+                            .frame(maxWidth: .infinity)
+                        Button("›") { engine.loadFactoryGroove(engine.currentGrooveIdx + 1) }.buttonStyle(ChromaPillStyle())
+                    }
+                    HStack(spacing: 5) {
+                        Button(currentSoundLabel) { showSoundPicker = true }
+                            .buttonStyle(ChromaPillStyle())
+                            .lineLimit(1)
+                            .frame(maxWidth: .infinity)
+                        Button("\(rootLabel) \(engine.currentScale.label)") {
+                            let cases = MusicalScale.allCases
+                            engine.currentScale = cases[(engine.currentScale.rawValue + 1) % cases.count]
+                        }
+                        .buttonStyle(ChromaPillStyle())
                     }
                 }
             }
-            Spacer(minLength: 0)
+        }
+    }
+
+    private var knobDeckView: some View {
+        HStack(spacing: 1) {
+            RotaryKnobView(label: "CUTOFF", value: $engine.masterCutoff, defaultVal: 0.92,
+                           formatter: { "\(Int(110 + $0 * $0 * 16500))Hz" })
+            RotaryKnobView(label: "FOLD", value: $engine.masterFold, defaultVal: 0.08)
+            RotaryKnobView(label: "ATONAL", value: $engine.atonality, defaultVal: 0.0, accent: ChromaThemeIOS.iceCyan)
+            RotaryKnobView(label: "SWING", value: $engine.swing, defaultVal: 0.08, accent: ChromaThemeIOS.iceCyan,
+                           formatter: { "\(Int(50 + $0 * 25))%" })
+            RotaryKnobView(label: "DELAY", value: $engine.delayMix, defaultVal: 0.25)
+            RotaryKnobView(label: "SPACE", value: $engine.verbMix, defaultVal: 0.34)
+        }
+        .padding(.vertical, 4)
+        .background(ChromaThemeIOS.bgPanel)
+        .cornerRadius(8)
+        .overlay(RoundedRectangle(cornerRadius: 8).stroke(ChromaThemeIOS.borderSteel, lineWidth: 1))
+    }
+
+    private var crystalPadGrid: some View {
+        let cols = Array(repeating: GridItem(.flexible(), spacing: 5), count: 4)
+        return LazyVGrid(columns: cols, spacing: 5) {
+            ForEach(0..<16, id: \.self) { p in
+                let isDrum = kChromaTrackMeta[engine.activeTrackIdx].isDrum
+                let note = isDrum ? (36 + p) : engine.scaleNoteForPad(p)
+                let lbl = isDrum ? "HIT \(p + 1)" : "\(kNoteNames[note % 12])\(note / 12 - 1)"
+                Button {
+                    engine.triggerLivePad(trackIdx: engine.activeTrackIdx, padIdx: p, vel: 0.94)
+                } label: {
+                    VStack(spacing: 2) {
+                        Text(lbl)
+                            .font(.system(size: 11, weight: .bold, design: .monospaced))
+                            .foregroundColor(ChromaThemeIOS.platinum)
+                        Text(kChromaTrackMeta[engine.activeTrackIdx].name)
+                            .font(.system(size: 8, design: .monospaced))
+                            .foregroundColor(ChromaThemeIOS.titanium)
+                    }
+                    .frame(maxWidth: .infinity, minHeight: isLandscape ? 34 : 44)
+                    .background(ChromaThemeIOS.bgPanel)
+                    .cornerRadius(6)
+                    .overlay(RoundedRectangle(cornerRadius: 6).stroke(ChromaThemeIOS.borderSteel, lineWidth: 1))
+                }
+            }
+        }
+    }
+
+    private var crystalTab: some View {
+        Group {
+            if isLandscape {
+                HStack(spacing: 6) {
+                    VStack(spacing: 5) {
+                        CrystalStageView(xNorm: $engine.masterCutoff, yNorm: $engine.masterFold)
+                            .frame(maxHeight: .infinity)
+                        knobDeckView
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+
+                    crystalPadGrid
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
+            } else {
+                VStack(spacing: 6) {
+                    CrystalStageView(xNorm: $engine.masterCutoff, yNorm: $engine.masterFold)
+                        .frame(height: 158)
+                    knobDeckView
+                    crystalPadGrid
+                    Spacer(minLength: 0)
+                }
+            }
         }
     }
 
@@ -543,8 +640,85 @@ struct ContentView: View {
             }
             .listStyle(.plain)
             .background(ChromaThemeIOS.bgObsidian.ignoresSafeArea())
-            .navigationTitle(isDrum ? "DRUM KITS (12)" : "SYNTH PATCHES (12)")
+            .navigationTitle(isDrum ? "DRUM KITS (\(kDrumKitNames.count))" : "SYNTH PATCHES (\(items.count))")
             .navigationBarTitleDisplayMode(.inline)
+        }
+    }
+
+    private var bpmSheet: some View {
+        NavigationView {
+            VStack(spacing: 16) {
+                Text("\(Int(engine.bpm)) BPM")
+                    .font(.system(size: 32, weight: .bold, design: .monospaced))
+                    .foregroundColor(ChromaThemeIOS.iceCyan)
+
+                Slider(
+                    value: Binding(get: { Double(engine.bpm) }, set: { engine.bpm = Float(round($0)) }),
+                    in: 60...185,
+                    step: 1
+                )
+                .tint(ChromaThemeIOS.iceCyan)
+
+                HStack(spacing: 8) {
+                    ForEach([-5, -1, 1, 5], id: \.self) { delta in
+                        Button(delta > 0 ? "+\(delta)" : "\(delta)") {
+                            engine.bpm = min(185, max(60, engine.bpm + Float(delta)))
+                        }
+                        .font(.system(size: 13, weight: .bold, design: .monospaced))
+                        .frame(maxWidth: .infinity, minHeight: 42)
+                        .background(ChromaThemeIOS.bgPanel)
+                        .foregroundColor(ChromaThemeIOS.platinum)
+                        .cornerRadius(7)
+                        .overlay(RoundedRectangle(cornerRadius: 7).stroke(ChromaThemeIOS.borderSteel, lineWidth: 1))
+                    }
+                }
+
+                Button {
+                    let now = Date()
+                    if let last = tapTimes.last, now.timeIntervalSince(last) > 2.2 {
+                        tapTimes.removeAll()
+                    }
+                    tapTimes.append(now)
+                    if tapTimes.count > 5 { tapTimes.removeFirst() }
+                    if tapTimes.count >= 2 {
+                        var sum: Double = 0
+                        for i in 1..<tapTimes.count {
+                            sum += tapTimes[i].timeIntervalSince(tapTimes[i - 1])
+                        }
+                        let avg = sum / Double(tapTimes.count - 1)
+                        if avg > 0.25 {
+                            engine.bpm = min(185, max(60, Float(round(60.0 / avg))))
+                        }
+                    }
+                } label: {
+                    Text("TAP TEMPO (TAP 3-4 TIMES)")
+                        .font(.system(size: 13, weight: .bold, design: .monospaced))
+                        .frame(maxWidth: .infinity, minHeight: 56)
+                        .background(ChromaThemeIOS.iceCyan)
+                        .foregroundColor(ChromaThemeIOS.bgObsidian)
+                        .cornerRadius(9)
+                }
+
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 3), spacing: 6) {
+                    ForEach([90, 112, 124, 132, 140, 172], id: \.self) { tVal in
+                        Button("\(tVal) BPM") { engine.bpm = Float(tVal) }
+                            .font(.system(size: 11, weight: .bold, design: .monospaced))
+                            .frame(maxWidth: .infinity, minHeight: 36)
+                            .background(ChromaThemeIOS.bgPanel)
+                            .foregroundColor(ChromaThemeIOS.titanium)
+                            .cornerRadius(6)
+                            .overlay(RoundedRectangle(cornerRadius: 6).stroke(ChromaThemeIOS.borderSteel, lineWidth: 1))
+                    }
+                }
+                Spacer()
+            }
+            .padding(16)
+            .background(ChromaThemeIOS.bgObsidian.ignoresSafeArea())
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { showBpmSheet = false }
+                }
+            }
         }
     }
 
@@ -554,7 +728,7 @@ struct ContentView: View {
                 Text("CHROMA POCKET v\(updater.currentVersion)")
                     .font(.system(size: 14, weight: .bold, design: .monospaced))
                     .foregroundColor(ChromaThemeIOS.platinum)
-                Text("48 Factory Presets · 12 Drum Kits · 48 Synth Patches · Real-Time Atonal Morph.\n\nShare the zero-fee iPhone & Android companion with friends:")
+                Text("96 Factory Presets · 20 Drum Kits · 80 Synth Patches · Swing, Landscape & Global Board.\n\nShare the zero-fee iPhone & Android companion with friends:")
                     .font(.system(size: 12))
                     .foregroundColor(ChromaThemeIOS.titanium)
                 ShareLink(item: kPocketWebURL) {

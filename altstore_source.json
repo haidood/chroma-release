@@ -18,6 +18,14 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.2.4",
+          "buildVersion": "6",
+          "date": "2026-12-11T08:00:00Z",
+          "localizedDescription": "96 factory presets (12 categories), 100 sounds (20 drum kits + 80 synth patches), live SWING knob, full landscape mode, and Tap Tempo + BPM slider.",
+          "downloadURL": "https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.4/ChromaPocket_v0.2.4_iOS_unsigned.ipa",
+          "size": 655000
+        },
+        {
           "version": "0.2.3",
           "buildVersion": "5",
           "date": "2026-12-11T07:30:00Z",

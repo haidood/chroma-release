@@ -15,29 +15,29 @@ struct RotaryKnobView: View {
             ZStack {
                 Circle()
                     .trim(from: 0.125, to: 0.875)
-                    .stroke(Color(red: 31/255, green: 36/255, blue: 46/255), style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
+                    .stroke(Color(red: 31/255, green: 36/255, blue: 46/255), style: StrokeStyle(lineWidth: 2.3, lineCap: .round))
                     .rotationEffect(.degrees(90))
-                    .frame(width: 42, height: 42)
+                    .frame(width: 38, height: 38)
 
                 Circle()
                     .trim(from: 0.125, to: 0.125 + CGFloat(value) * 0.75)
-                    .stroke(accent, style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
+                    .stroke(accent, style: StrokeStyle(lineWidth: 2.3, lineCap: .round))
                     .rotationEffect(.degrees(90))
-                    .frame(width: 42, height: 42)
+                    .frame(width: 38, height: 38)
 
                 Circle()
                     .fill(RadialGradient(colors: [Color(red: 35/255, green: 40/255, blue: 51/255), ChromaThemeIOS.bgObsidian],
-                                         center: .topLeading, startRadius: 2, endRadius: 22))
-                    .frame(width: 32, height: 32)
+                                         center: .topLeading, startRadius: 2, endRadius: 20))
+                    .frame(width: 29, height: 29)
                     .overlay(Circle().stroke(isDragging ? Color.white : ChromaThemeIOS.borderLight, lineWidth: 1))
 
                 Rectangle()
                     .fill(ChromaThemeIOS.platinum)
-                    .frame(width: 2, height: 11)
-                    .offset(y: -8)
+                    .frame(width: 2, height: 10)
+                    .offset(y: -7)
                     .rotationEffect(.degrees(-135 + Double(value) * 270))
             }
-            .frame(height: 46)
+            .frame(height: 41)
             .contentShape(Rectangle())
             .gesture(
                 DragGesture(minimumDistance: 0)
@@ -56,11 +56,11 @@ struct RotaryKnobView: View {
             }
 
             Text(label)
-                .font(.system(size: 8.5, weight: .bold, design: .monospaced))
+                .font(.system(size: 8.0, weight: .bold, design: .monospaced))
                 .foregroundColor(ChromaThemeIOS.titanium)
                 .lineLimit(1)
             Text(formatter(value))
-                .font(.system(size: 8.5, weight: .bold, design: .monospaced))
+                .font(.system(size: 8.0, weight: .bold, design: .monospaced))
                 .foregroundColor(ChromaThemeIOS.platinum)
                 .lineLimit(1)
         }

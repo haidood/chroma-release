@@ -10,14 +10,14 @@ import {
 } from './presets.js';
 import { ChromaWebEngine } from './engine.js';
 
-const POCKET_VERSION = '0.2.3';
-const POCKET_BUILD = 5;
+const POCKET_VERSION = '0.2.4';
+const POCKET_BUILD = 6;
 const CLOUD_API_BASE = 'https://chroma-pocket-beats.chromaaudio.workers.dev';
 const CLIENT_PLATFORM = /iPad|iPhone|iPod/i.test(navigator.userAgent) ? 'IOS' : 'WEB';
 const SUITE_URL = 'https://haidood.github.io/chroma-release/';
 const POCKET_WEB_URL = 'https://haidood.github.io/chroma-release/pocket/';
-const APK_URL = 'https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.2.3_Android.apk';
-const IPA_URL = 'https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.3/ChromaPocket_v0.2.3_iOS_unsigned.ipa';
+const APK_URL = 'https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.2.4_Android.apk';
+const IPA_URL = 'https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.4/ChromaPocket_v0.2.4_iOS_unsigned.ipa';
 const ALTSTORE_URL = 'altstore://source?url=https://haidood.github.io/chroma-release/altstore_source.json';
 const MANIFEST_URLS = [
   '../pocket_manifest.json',
@@ -225,6 +225,9 @@ const kFold = createKnob('FOLD', 0.08, '#EDF2F8', (v) => `${Math.round(v * 100)}
 const kAtonal = createKnob('ATONAL', 0.0, '#D6E8FF', (v) => `${Math.round(v * 100)}%`, (v) => {
   engine.atonality = v;
 });
+const kSwing = createKnob('SWING', 0.08, '#D6E8FF', (v) => `${Math.round(50 + v * 25)}%`, (v) => {
+  engine.swing = v;
+});
 const kDelay = createKnob('DELAY', 0.25, '#EDF2F8', (v) => `${Math.round(v * 100)}%`, (v) => {
   if (masterKnobMode) engine.delayMix = v;
   else engine.tracks[engine.activeTrackIdx].decay = v;
@@ -235,10 +238,11 @@ const kSpace = createKnob('SPACE', 0.34, '#EDF2F8', (v) => `${Math.round(v * 100
   else engine.tracks[engine.activeTrackIdx].reverbSend = v;
   engine.syncAudioParams();
 });
-[kCutoff, kFold, kAtonal, kDelay, kSpace].forEach((k) => knobDeck.appendChild(k.el));
+[kCutoff, kFold, kAtonal, kSwing, kDelay, kSpace].forEach((k) => knobDeck.appendChild(k.el));
 
 function syncKnobs() {
   kAtonal.value = engine.atonality;
+  kSwing.value = engine.swing;
   if (masterKnobMode) {
     kCutoff.accent = '#EDF2F8';
     kFold.accent = '#EDF2F8';
@@ -260,7 +264,7 @@ function syncKnobs() {
     kDelay.value = tr.decay;
     kSpace.value = tr.reverbSend;
   }
-  [kCutoff, kFold, kAtonal, kDelay, kSpace].forEach((k) => k.draw());
+  [kCutoff, kFold, kAtonal, kSwing, kDelay, kSpace].forEach((k) => k.draw());
 }
 
 // ==================== CRYSTALLINE STAGE ====================
@@ -629,8 +633,8 @@ function buildFxPane() {
         : '<b>Android & iPhone Free Beta:</b> Send friends this URL for instant iPhone/browser play, or grab the native signed Android APK directly.'}
     </div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;">
-      <a class="suite-link" style="flex:1;min-width:140px;color:#EDF2F8;border-color:#566073;" href="${APK_URL}">⬇ Android APK v0.2.2</a>
-      <a class="suite-link" style="flex:1;min-width:140px;color:#D6E8FF;border-color:#566073;" href="${IPA_URL}">⬇ iOS .ipa v0.2.2</a>
+      <a class="suite-link" style="flex:1;min-width:140px;color:#EDF2F8;border-color:#566073;" href="${APK_URL}">⬇ Android APK v0.2.4</a>
+      <a class="suite-link" style="flex:1;min-width:140px;color:#D6E8FF;border-color:#566073;" href="${IPA_URL}">⬇ iOS .ipa v0.2.4</a>
       <a class="suite-link" style="flex:1;min-width:160px;color:#D6E8FF;" href="${ALTSTORE_URL}">★ Add AltStore Source</a>
       <button class="pill-btn" id="copyPocketUrlBtn" style="flex:1;min-width:120px;height:34px;">📋 Copy App Link</button>
       <button class="pill-btn" id="checkWebUpdBtn" style="flex:1;min-width:120px;height:34px;">↻ Check Updates</button>
@@ -893,7 +897,7 @@ function copyShareLink(url, fallbackAlert) {
 
 // ==================== MODALS: PRESET VAULT, KIT/PATCH PICKER, SHARE ====================
 function openPresetVault() {
-  modalTitle.textContent = 'PRESET VAULT // 48 GROOVES';
+  modalTitle.textContent = `PRESET VAULT // ${FACTORY_PRESETS.length} GROOVES`;
   let selCat = 'ALL';
 
   function render() {
@@ -902,7 +906,7 @@ function openPresetVault() {
       const ch = document.createElement('button');
       ch.className = `pill-btn ${selCat === c ? 'active' : ''}`;
       ch.style.flexShrink = '0';
-      ch.textContent = c === 'ALL' ? 'ALL (48)' : c;
+      ch.textContent = c === 'ALL' ? `ALL (${FACTORY_PRESETS.length})` : c;
       ch.onclick = () => { selCat = c; render(); };
       modalChips.appendChild(ch);
     });
@@ -937,7 +941,7 @@ function openSoundPicker() {
   const isDrum = masterKnobMode || CHROMA_TRACK_META[engine.activeTrackIdx].isDrum;
   const labels = isDrum ? DRUM_KIT_NAMES : SYNTH_PATCH_NAMES[Math.max(0, engine.activeTrackIdx - 4)];
   const curVar = isDrum ? engine.tracks[0].soundVariant : engine.tracks[engine.activeTrackIdx].soundVariant;
-  modalTitle.textContent = isDrum ? 'SELECT DRUM KIT (12)' : `${CHROMA_TRACK_META[engine.activeTrackIdx].name} PATCHES (12)`;
+  modalTitle.textContent = isDrum ? `SELECT DRUM KIT (${DRUM_KIT_NAMES.length})` : `${CHROMA_TRACK_META[engine.activeTrackIdx].name} PATCHES (${labels.length})`;
   modalChips.innerHTML = '';
   modalBody.innerHTML = '';
   labels.forEach((name, idx) => {
@@ -954,6 +958,53 @@ function openSoundPicker() {
   modalBack.classList.add('open');
 }
 
+function openBpmModal() {
+  modalTitle.textContent = 'TEMPO // TAP & SLIDER';
+  modalChips.innerHTML = '';
+  const tapTimes = [];
+  modalBody.innerHTML = `
+    <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+      <div id="bpmReadout" style="font-family:var(--mono);font-size:28px;font-weight:700;text-align:center;color:var(--ice-cyan);">${Math.round(engine.bpm)} BPM</div>
+      <input id="bpmRange" type="range" min="60" max="185" value="${Math.round(engine.bpm)}" style="width:100%;accent-color:var(--ice-cyan);height:28px;" />
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
+        <button class="pill-btn bpm-d" data-d="-5" style="height:38px;">−5</button>
+        <button class="pill-btn bpm-d" data-d="-1" style="height:38px;">−1</button>
+        <button class="pill-btn bpm-d" data-d="1" style="height:38px;">+1</button>
+        <button class="pill-btn bpm-d" data-d="5" style="height:38px;">+5</button>
+      </div>
+      <button class="pill-btn active" id="tapTempoBtn" style="height:52px;font-size:13px;">TAP TEMPO (TAP 3-4 TIMES)</button>
+      <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px;">
+        ${[90, 112, 124, 132, 140, 172].map((v) => `<button class="pill-btn bpm-p" data-v="${v}" style="height:34px;">${v}</button>`).join('')}
+      </div>
+    </div>
+  `;
+  const readout = document.getElementById('bpmReadout');
+  const rng = document.getElementById('bpmRange');
+  const applyBpm = (nv) => {
+    engine.bpm = Math.max(60, Math.min(185, Math.round(nv)));
+    engine.syncAudioParams();
+    rng.value = engine.bpm;
+    readout.textContent = `${engine.bpm} BPM`;
+    refreshUi();
+  };
+  rng.oninput = () => applyBpm(+rng.value);
+  modalBody.querySelectorAll('.bpm-d').forEach((b) => { b.onclick = () => applyBpm(engine.bpm + (+b.dataset.d)); });
+  modalBody.querySelectorAll('.bpm-p').forEach((b) => { b.onclick = () => applyBpm(+b.dataset.v); });
+  document.getElementById('tapTempoBtn').onclick = () => {
+    const now = performance.now();
+    if (tapTimes.length && now - tapTimes[tapTimes.length - 1] > 2200) tapTimes.length = 0;
+    tapTimes.push(now);
+    if (tapTimes.length > 5) tapTimes.shift();
+    if (tapTimes.length >= 2) {
+      let sum = 0;
+      for (let i = 1; i < tapTimes.length; i++) sum += tapTimes[i] - tapTimes[i - 1];
+      const avg = sum / (tapTimes.length - 1);
+      if (avg > 250) applyBpm(60000 / avg);
+    }
+  };
+  modalBack.classList.add('open');
+}
+
 function openShareSheet() {
   modalTitle.textContent = 'CHROMA POCKET // FRIENDS & INSTALL';
   modalChips.innerHTML = '';
@@ -963,14 +1014,14 @@ function openShareSheet() {
         <b>1. iPhone / iPad (Zero App Store Fee):</b><br>
         Open <code>${POCKET_WEB_URL}</code> in Safari → Tap <b>Share ⎙</b> → <b>Add to Home Screen</b>.<br><br>
         <b>2. Android Phone (Direct APK):</b><br>
-        Download and install the signed native APK v0.2.0 directly with all 12 kits &amp; 48 presets.<br><br>
+        Download and install the signed native APK v${POCKET_VERSION} with 20 kits, 80 synth patches &amp; 96 presets.<br><br>
         <b>3. Sideload Native iOS (.ipa):</b><br>
         Unsigned iOS builds are compiled automatically via AltStore / SideStore / GitHub Actions.
       </div>
       <div style="display:flex;flex-direction:column;gap:7px;">
         <button class="pill-btn active" id="mShareBtn" style="height:36px;">SHARE LINK WITH FRIENDS ↗</button>
-        <a class="suite-link" href="${APK_URL}">⬇ Download Android APK v0.2.3</a>
-        <a class="suite-link" href="${IPA_URL}">⬇ Download iOS Unsigned .ipa v0.2.3</a>
+        <a class="suite-link" href="${APK_URL}">⬇ Download Android APK v0.2.4</a>
+        <a class="suite-link" href="${IPA_URL}">⬇ Download iOS Unsigned .ipa v0.2.4</a>
         <a class="suite-link" href="${ALTSTORE_URL}">★ Add AltStore Auto-Update Source</a>
         <button class="pill-btn" id="mCheckUpdBtn" style="height:34px;">↻ Check for Updates (v${POCKET_VERSION})</button>
         <a class="suite-link" style="color:#8993A4;" href="${SUITE_URL}" target="_blank" rel="noopener">Explore Desktop VST3 Suite (19 Plugins) ↗</a>
@@ -1016,11 +1067,42 @@ if (updBtn) updBtn.onclick = () => checkForPocketUpdates(true);
 function refreshUi() {
   playBtn.textContent = engine.isPlaying ? '■ STOP' : '▶ PLAY';
   playBtn.classList.toggle('active', engine.isPlaying);
-  bpmVal.textContent = `${Math.round(engine.bpm)} BPM`;
+  bpmVal.textContent = `${Math.round(engine.bpm)} BPM ▾`;
   grooveBtn.textContent = loadedFromHash ? 'SHARED BEAT' : FACTORY_PRESETS[grooveIdx].name;
   soundBtn.textContent = engine.currentPatchLabel(masterKnobMode);
   const rootLbl = NOTE_NAMES[((engine.rootMidi % 12) + 12) % 12];
   scaleBtn.textContent = `${rootLbl} ${MUSICAL_SCALES[engine.scaleIdx].label}`;
+}
+
+// Vertical drag to scrub BPM smoothly OR tap for Tap Tempo + Slider modal
+{
+  let bStartY = 0;
+  let bStartBpm = 124;
+  let bMoved = false;
+  let bDown = false;
+  bpmVal.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    bpmVal.setPointerCapture(e.pointerId);
+    bDown = true; bMoved = false;
+    bStartY = e.clientY; bStartBpm = engine.bpm;
+  });
+  bpmVal.addEventListener('pointermove', (e) => {
+    if (!bDown) return;
+    const dy = bStartY - e.clientY;
+    if (Math.abs(dy) > 5) bMoved = true;
+    if (bMoved) {
+      engine.bpm = Math.max(60, Math.min(185, Math.round(bStartBpm + dy * 0.45)));
+      engine.syncAudioParams();
+      refreshUi();
+    }
+  });
+  const endBpm = () => {
+    if (!bDown) return;
+    bDown = false;
+    if (!bMoved) openBpmModal();
+  };
+  bpmVal.addEventListener('pointerup', endBpm);
+  bpmVal.addEventListener('pointercancel', endBpm);
 }
 
 playBtn.onclick = () => { engine.setPlaying(!engine.isPlaying); refreshUi(); };
@@ -1033,8 +1115,8 @@ rndBtn.onclick = () => {
 shareBtn.onclick = openShareSheet;
 brandBtn.onclick = openShareSheet;
 
-document.getElementById('bpmMinus').onclick = () => { engine.bpm = Math.max(70, engine.bpm - 2); engine.syncAudioParams(); refreshUi(); };
-document.getElementById('bpmPlus').onclick = () => { engine.bpm = Math.min(180, engine.bpm + 2); engine.syncAudioParams(); refreshUi(); };
+document.getElementById('bpmMinus').onclick = () => { engine.bpm = Math.max(60, engine.bpm - 2); engine.syncAudioParams(); refreshUi(); };
+document.getElementById('bpmPlus').onclick = () => { engine.bpm = Math.min(185, engine.bpm + 2); engine.syncAudioParams(); refreshUi(); };
 document.getElementById('prevGroove').onclick = () => {
   grooveIdx = (grooveIdx - 1 + FACTORY_PRESETS.length) % FACTORY_PRESETS.length;
   engine.loadFactoryGroove(grooveIdx); syncKnobs(); buildSeq(); buildPads(); refreshUi();
