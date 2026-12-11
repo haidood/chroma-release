@@ -115,6 +115,12 @@
       "build": 20261202,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaDrive.dll",
       "notes": "ChromaDrive v1.2.0 (2026.12.02): Scarlet & Crimson Ride Weathered Chassis + Categorized 2-Pane Preset Browser + DSP Recon! Replaces the dark blood palette with brushed carbon-graphite panels, anodized hardware wear & rack screws framed in vivid scarlet/crimson, introduces a floating 2-pane categorized preset drawer (9 categories x 8 presets with per-band badges & Engineer's Notes), expands presets 52 -> 72 (+20 new Winding Grind, Extreme FX & Scarlet Studio patches), adds mode-switch resonator clearing, smoothed Bias control & DYN-modulated Sub Slam punch/glue, verified < -110 dBFS silence floor, V2/V1 chunk recall, Click-to-Type, CrashVault [RECOVER], HostShield, and safe SW_HIDE close."
+    },
+    "ChromaCrush": {
+      "version": "1.0.0",
+      "build": 20261125,
+      "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaCrush.dll",
+      "notes": "ChromaCrush v1.0.0 (2026.11.25): Dual-stage spectral & analog bitcrusher + ADAA waveshaper with 30 studio presets, group-delay matched Dry/Wet, Click-to-Type numeric entry, CrashVault [RECOVER], SEH HostShield, FeedbackShield, and safe SW_HIDE close."
     }
   }
 }
