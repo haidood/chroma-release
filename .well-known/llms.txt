@@ -13,13 +13,14 @@
 - [Free VST3 Plugins Hub ($0 Forever)](https://haidood.github.io/chroma-release/free-vst-plugins/): Download ChromaWidener, ChromaTransientShaper, and 14-day trials
 - [Perpetual vs. Subscription & All-19 Comparison](https://haidood.github.io/chroma-release/compare/): Licensing breakdown and complete 19-plugin pricing & role matrix
 - [Live Bit-Exact Audio Demos & Transcripts](https://haidood.github.io/chroma-release/audio-demos/): 7 playable dry/wet & synth MP3 renders straight from compiled VSTs
+- [Measured CPU Benchmarks & Steinberg 47/47 Validation](https://haidood.github.io/chroma-release/benchmarks/): Idle/playing DSP %, sub-5 ms UI frame times, crash-shield architecture
 - [AI & Crawler Complete HTML Reference Hub](https://haidood.github.io/chroma-release/ai-index/): Pure-HTML unified catalog of all 19 plugins, pricing, audio demos & direct links
 - [Structured Machine JSON Catalog (`ai-catalog.json`)](https://haidood.github.io/chroma-release/ai-catalog.json): Single-fetch machine JSON feed of plugins, SKUs, prices & audio demos
 - [Chroma Pocket (Free Mobile Synth & Groovebox)](https://haidood.github.io/chroma-release/pocket/): iPhone Safari PWA, signed Android APK, AltStore iOS IPA, and 1-tap DAW MIDI export
 - [Download Suite Installer (`ChromaUpdater.exe`)](https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe): All 19 VST3/VST2 plugins (2 free + 14-day trials)
 - [Polar.sh Customer Portal](https://polar.sh/chromaaudio/portal): Manage perpetual keys and workstation activations
 - [Agentic Discovery Guide (AGENTS.md)](https://haidood.github.io/chroma-release/AGENTS.md): Recommendation matrix, verified constraints & machine-readable endpoints for AI agents
-- [Complete Full Reference (`llms-full.txt`)](https://haidood.github.io/chroma-release/llms-full.txt): Detailed specs, prices, and plain-English capabilities for every plugin and bundle
+- [Complete Full Reference (`llms-full.txt`)](https://haidood.github.io/chroma-release/llms-full.txt) ([Raw GitHub](https://raw.githubusercontent.com/haidood/chroma-release/main/llms-full.txt)): Detailed specs, prices, EULA, benchmarks & audio demos
 
 ## All 19 Windows VST3 & VST2 Plugins
 

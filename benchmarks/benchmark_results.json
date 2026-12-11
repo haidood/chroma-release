@@ -1,0 +1,751 @@
+{
+  "generated_utc": "2026-12-11T15:42:30Z",
+  "hardware": {
+    "cpu": "AMD Ryzen 9 3900X 12-Core Processor",
+    "logical_cores": 24,
+    "os": "Windows-10-10.0.19045-SP0",
+    "compiler": "MSVC C++17 (/O2 /LTCG, x64)"
+  },
+  "methodology": {
+    "block_size": 256,
+    "blocks_per_rate": 400,
+    "sample_rates_hz": [
+      44100,
+      48000,
+      96000,
+      192000
+    ],
+    "metric": "Average single-thread processReplacing wall-clock time as % of real-time buffer budget (block_size / sample_rate)",
+    "pdc_source": "AEffect::initialDelay queried after effSetSampleRate + effMainsChanged(ON)"
+  },
+  "validator_summary": {
+    "total_plugins": 19,
+    "zero_fail_plugins": 19,
+    "results": [
+      {
+        "plugin": "ChromaEQ",
+        "vst3": "ChromaEQ.vst3",
+        "passed": 47,
+        "failed": 0,
+        "exit_code": 0
+      },
+      {
+        "plugin": "ChromaComp",
+        "vst3": "ChromaComp.vst3",
+        "passed": 47,
+        "failed": 0,
+        "exit_code": 0
+      },
+      {
+        "plugin": "ChromaFhaser",
+        "vst3": "ChromaFhaser.vst3",
+        "passed": 47,
+        "failed": 0,
+        "exit_code": 0
+      },
+      {
+        "plugin": "ChromaVerb",
+        "vst3": "ChromaVerb.vst3",
+        "passed": 47,
+        "failed": 0,
+        "exit_code": 0
+      },
+      {
+        "plugin": "ChromaX",
+        "vst3": "ChromaX.vst3",
+        "passed": 47,
+        "failed": 0,
+        "exit_code": 0
+      },
+      {
+        "plugin": "ChromaDeep",
+        "vst3": "ChromaDeep.vst3",
+        "passed": 47,
+        "failed": 0,
+        "exit_code": 0
+      },
+      {
+        "plugin": "ChromaCore",
+        "vst3": "ChromaCoreVST.vst3",
+        "passed": 47,
+        "failed": 0,
+        "exit_code": 0
+      },
+      {
+        "plugin": "ChromaPulse",
+        "vst3": "ChromaPulse.vst3",
+        "passed": 47,
+        "failed": 0,
+        "exit_code": 0
+      },
+      {
+        "plugin": "ChromaDelay",
+        "vst3": "ChromaDelay.vst3",
+        "passed": 47,
+        "failed": 0,
+        "exit_code": 0
+      },
+      {
+        "plugin": "ChromaVoice",
+        "vst3": "ChromaVoice.vst3",
+        "passed": 47,
+        "failed": 0,
+        "exit_code": 0
+      },
+      {
+        "plugin": "ChromaScramble",
+        "vst3": "ChromaScramble.vst3",
+        "passed": 47,
+        "failed": 0,
+        "exit_code": 0
+      },
+      {
+        "plugin": "ChromaSlice",
+        "vst3": "ChromaSlice.vst3",
+        "passed": 47,
+        "failed": 0,
+        "exit_code": 0
+      },
+      {
+        "plugin": "ChromaWidener",
+        "vst3": "ChromaWidener.vst3",
+        "passed": 47,
+        "failed": 0,
+        "exit_code": 0
+      },
+      {
+        "plugin": "ChromaTransientShaper",
+        "vst3": "ChromaTransientShaper.vst3",
+        "passed": 47,
+        "failed": 0,
+        "exit_code": 0
+      },
+      {
+        "plugin": "ChromaDesigner",
+        "vst3": "ChromaDesigner.vst3",
+        "passed": 47,
+        "failed": 0,
+        "exit_code": 0
+      },
+      {
+        "plugin": "ChromaMaster",
+        "vst3": "ChromaMaster.vst3",
+        "passed": 47,
+        "failed": 0,
+        "exit_code": 0
+      },
+      {
+        "plugin": "ChromaDrive",
+        "vst3": "ChromaDrive.vst3",
+        "passed": 47,
+        "failed": 0,
+        "exit_code": 0
+      },
+      {
+        "plugin": "ChromaDarkHeart",
+        "vst3": "ChromaDarkHeart.vst3",
+        "passed": 47,
+        "failed": 0,
+        "exit_code": 0
+      },
+      {
+        "plugin": "ChromaCrush",
+        "vst3": "ChromaCrush.vst3",
+        "passed": 47,
+        "failed": 0,
+        "exit_code": 0
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "plugin": "ChromaEQ",
+      "dll": "ChromaEQ.dll",
+      "nan_or_inf": false,
+      "rates": {
+        "44100": {
+          "idle_pct": 0.13,
+          "active_pct": 0.13,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "48000": {
+          "idle_pct": 0.13,
+          "active_pct": 0.14,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "96000": {
+          "idle_pct": 0.26,
+          "active_pct": 0.27,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "192000": {
+          "idle_pct": 0.51,
+          "active_pct": 0.51,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        }
+      }
+    },
+    {
+      "plugin": "ChromaComp",
+      "dll": "ChromaComp.dll",
+      "nan_or_inf": false,
+      "rates": {
+        "44100": {
+          "idle_pct": 0.03,
+          "active_pct": 1.17,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "48000": {
+          "idle_pct": 0.04,
+          "active_pct": 1.25,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "96000": {
+          "idle_pct": 0.07,
+          "active_pct": 2.51,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "192000": {
+          "idle_pct": 0.15,
+          "active_pct": 5.06,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        }
+      }
+    },
+    {
+      "plugin": "ChromaFhaser",
+      "dll": "ChromaFhaser.dll",
+      "nan_or_inf": false,
+      "rates": {
+        "44100": {
+          "idle_pct": 0.02,
+          "active_pct": 1.56,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "48000": {
+          "idle_pct": 0.03,
+          "active_pct": 1.68,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "96000": {
+          "idle_pct": 0.05,
+          "active_pct": 3.43,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "192000": {
+          "idle_pct": 0.1,
+          "active_pct": 6.88,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        }
+      }
+    },
+    {
+      "plugin": "ChromaVerb",
+      "dll": "ChromaVerb.dll",
+      "nan_or_inf": false,
+      "rates": {
+        "44100": {
+          "idle_pct": 4.63,
+          "active_pct": 4.69,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "48000": {
+          "idle_pct": 5.13,
+          "active_pct": 5.12,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "96000": {
+          "idle_pct": 10.01,
+          "active_pct": 9.85,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "192000": {
+          "idle_pct": 20.38,
+          "active_pct": 22.49,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        }
+      }
+    },
+    {
+      "plugin": "ChromaX",
+      "dll": "ChromaX.dll",
+      "nan_or_inf": false,
+      "rates": {
+        "44100": {
+          "idle_pct": 1.95,
+          "active_pct": 12.46,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "48000": {
+          "idle_pct": 2.6,
+          "active_pct": 13.88,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "96000": {
+          "idle_pct": 21.13,
+          "active_pct": 27.28,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "192000": {
+          "idle_pct": 53.6,
+          "active_pct": 56.24,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        }
+      }
+    },
+    {
+      "plugin": "ChromaDeep",
+      "dll": "ChromaDeep.dll",
+      "nan_or_inf": false,
+      "rates": {
+        "44100": {
+          "idle_pct": 14.16,
+          "active_pct": 14.31,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "48000": {
+          "idle_pct": 15.32,
+          "active_pct": 15.72,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "96000": {
+          "idle_pct": 30.38,
+          "active_pct": 42.34,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "192000": {
+          "idle_pct": 109.74,
+          "active_pct": 110.47,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        }
+      }
+    },
+    {
+      "plugin": "ChromaCore",
+      "dll": "ChromaCoreVST.dll",
+      "nan_or_inf": false,
+      "rates": {
+        "44100": {
+          "idle_pct": 0.03,
+          "active_pct": 16.03,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "48000": {
+          "idle_pct": 0.03,
+          "active_pct": 17.53,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "96000": {
+          "idle_pct": 1.77,
+          "active_pct": 34.66,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "192000": {
+          "idle_pct": 54.03,
+          "active_pct": 67.97,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        }
+      }
+    },
+    {
+      "plugin": "ChromaPulse",
+      "dll": "ChromaPulse.dll",
+      "nan_or_inf": false,
+      "rates": {
+        "44100": {
+          "idle_pct": 0.02,
+          "active_pct": 1.78,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "48000": {
+          "idle_pct": 0.02,
+          "active_pct": 1.69,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "96000": {
+          "idle_pct": 0.05,
+          "active_pct": 6.05,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "192000": {
+          "idle_pct": 0.09,
+          "active_pct": 20.25,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        }
+      }
+    },
+    {
+      "plugin": "ChromaDelay",
+      "dll": "ChromaDelay.dll",
+      "nan_or_inf": false,
+      "rates": {
+        "44100": {
+          "idle_pct": 0.67,
+          "active_pct": 3.59,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "48000": {
+          "idle_pct": 0.89,
+          "active_pct": 3.89,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "96000": {
+          "idle_pct": 6.42,
+          "active_pct": 7.62,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "192000": {
+          "idle_pct": 12.77,
+          "active_pct": 16.28,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        }
+      }
+    },
+    {
+      "plugin": "ChromaVoice",
+      "dll": "ChromaVoice.dll",
+      "nan_or_inf": false,
+      "rates": {
+        "44100": {
+          "idle_pct": 1.55,
+          "active_pct": 4.69,
+          "pdc_samples": 662,
+          "pdc_ms": 15.01
+        },
+        "48000": {
+          "idle_pct": 1.8,
+          "active_pct": 5.01,
+          "pdc_samples": 720,
+          "pdc_ms": 15.0
+        },
+        "96000": {
+          "idle_pct": 4.97,
+          "active_pct": 10.13,
+          "pdc_samples": 1440,
+          "pdc_ms": 15.0
+        },
+        "192000": {
+          "idle_pct": 9.98,
+          "active_pct": 20.27,
+          "pdc_samples": 2880,
+          "pdc_ms": 15.0
+        }
+      }
+    },
+    {
+      "plugin": "ChromaScramble",
+      "dll": "ChromaScramble.dll",
+      "nan_or_inf": false,
+      "rates": {
+        "44100": {
+          "idle_pct": 1.28,
+          "active_pct": 1.46,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "48000": {
+          "idle_pct": 1.38,
+          "active_pct": 1.55,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "96000": {
+          "idle_pct": 2.9,
+          "active_pct": 3.14,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "192000": {
+          "idle_pct": 6.16,
+          "active_pct": 6.39,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        }
+      }
+    },
+    {
+      "plugin": "ChromaSlice",
+      "dll": "ChromaSlice.dll",
+      "nan_or_inf": false,
+      "rates": {
+        "44100": {
+          "idle_pct": 0.03,
+          "active_pct": 0.79,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "48000": {
+          "idle_pct": 0.03,
+          "active_pct": 0.89,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "96000": {
+          "idle_pct": 0.06,
+          "active_pct": 1.7,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "192000": {
+          "idle_pct": 0.13,
+          "active_pct": 3.4,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        }
+      }
+    },
+    {
+      "plugin": "ChromaWidener",
+      "dll": "ChromaWidener.dll",
+      "nan_or_inf": false,
+      "rates": {
+        "44100": {
+          "idle_pct": 0.02,
+          "active_pct": 0.64,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "48000": {
+          "idle_pct": 0.02,
+          "active_pct": 0.67,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "96000": {
+          "idle_pct": 0.03,
+          "active_pct": 1.39,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "192000": {
+          "idle_pct": 0.07,
+          "active_pct": 2.83,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        }
+      }
+    },
+    {
+      "plugin": "ChromaTransientShaper",
+      "dll": "ChromaTransientShaper.dll",
+      "nan_or_inf": false,
+      "rates": {
+        "44100": {
+          "idle_pct": 0.02,
+          "active_pct": 0.16,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "48000": {
+          "idle_pct": 0.02,
+          "active_pct": 0.18,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "96000": {
+          "idle_pct": 0.04,
+          "active_pct": 0.37,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "192000": {
+          "idle_pct": 0.07,
+          "active_pct": 0.71,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        }
+      }
+    },
+    {
+      "plugin": "ChromaDesigner",
+      "dll": "ChromaDesigner.dll",
+      "nan_or_inf": false,
+      "rates": {
+        "44100": {
+          "idle_pct": 0.02,
+          "active_pct": 0.61,
+          "pdc_samples": 66,
+          "pdc_ms": 1.5
+        },
+        "48000": {
+          "idle_pct": 0.02,
+          "active_pct": 0.66,
+          "pdc_samples": 72,
+          "pdc_ms": 1.5
+        },
+        "96000": {
+          "idle_pct": 0.04,
+          "active_pct": 1.34,
+          "pdc_samples": 144,
+          "pdc_ms": 1.5
+        },
+        "192000": {
+          "idle_pct": 0.08,
+          "active_pct": 2.69,
+          "pdc_samples": 288,
+          "pdc_ms": 1.5
+        }
+      }
+    },
+    {
+      "plugin": "ChromaMaster",
+      "dll": "ChromaMaster.dll",
+      "nan_or_inf": false,
+      "rates": {
+        "44100": {
+          "idle_pct": 2.66,
+          "active_pct": 3.88,
+          "pdc_samples": 198,
+          "pdc_ms": 4.49
+        },
+        "48000": {
+          "idle_pct": 3.3,
+          "active_pct": 4.29,
+          "pdc_samples": 198,
+          "pdc_ms": 4.12
+        },
+        "96000": {
+          "idle_pct": 8.32,
+          "active_pct": 8.6,
+          "pdc_samples": 390,
+          "pdc_ms": 4.06
+        },
+        "192000": {
+          "idle_pct": 16.32,
+          "active_pct": 17.38,
+          "pdc_samples": 582,
+          "pdc_ms": 3.03
+        }
+      }
+    },
+    {
+      "plugin": "ChromaDrive",
+      "dll": "ChromaDrive.dll",
+      "nan_or_inf": false,
+      "rates": {
+        "44100": {
+          "idle_pct": 0.95,
+          "active_pct": 0.96,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "48000": {
+          "idle_pct": 1.02,
+          "active_pct": 1.02,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "96000": {
+          "idle_pct": 2.2,
+          "active_pct": 2.07,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "192000": {
+          "idle_pct": 4.08,
+          "active_pct": 4.06,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        }
+      }
+    },
+    {
+      "plugin": "ChromaDarkHeart",
+      "dll": "ChromaDarkHeart.dll",
+      "nan_or_inf": false,
+      "rates": {
+        "44100": {
+          "idle_pct": 3.86,
+          "active_pct": 4.09,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "48000": {
+          "idle_pct": 4.31,
+          "active_pct": 4.45,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "96000": {
+          "idle_pct": 8.77,
+          "active_pct": 9.0,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "192000": {
+          "idle_pct": 16.8,
+          "active_pct": 17.27,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        }
+      }
+    },
+    {
+      "plugin": "ChromaCrush",
+      "dll": "ChromaCrush.dll",
+      "nan_or_inf": false,
+      "rates": {
+        "44100": {
+          "idle_pct": 2.43,
+          "active_pct": 2.93,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "48000": {
+          "idle_pct": 2.9,
+          "active_pct": 2.97,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "96000": {
+          "idle_pct": 5.9,
+          "active_pct": 5.97,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        },
+        "192000": {
+          "idle_pct": 11.01,
+          "active_pct": 11.42,
+          "pdc_samples": 0,
+          "pdc_ms": 0.0
+        }
+      }
+    }
+  ]
+}

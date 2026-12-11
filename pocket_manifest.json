@@ -1,9 +1,9 @@
 {
-  "version": "0.2.5",
-  "build": 7,
-  "notes": "Added dedicated filter Resonance (RESO), separate Sub (<250 Hz) & Beat semitone pitch controls, tamed per-sample Atonal detuning, upgraded studio Chord sound engine, and a chill 20-minute store prompt across Android, iOS & Web.",
-  "android_apk_url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.2.5_Android.apk",
-  "ios_ipa_url": "https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.5/ChromaPocket_v0.2.5_iOS_unsigned.ipa",
+  "version": "0.2.6",
+  "build": 8,
+  "notes": "Added DarkHeart/Drive Sub-Slam (<220 Hz triode sub-pass saturation) knob and upgraded crimson Sub-Reactor + harmonic waveform visuals across Android, iOS & Web.",
+  "android_apk_url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.2.6_Android.apk",
+  "ios_ipa_url": "https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.6/ChromaPocket_v0.2.6_iOS_unsigned.ipa",
   "altstore_source_url": "https://haidood.github.io/chroma-release/altstore_source.json",
   "pwa_url": "https://haidood.github.io/chroma-release/pocket/"
 }

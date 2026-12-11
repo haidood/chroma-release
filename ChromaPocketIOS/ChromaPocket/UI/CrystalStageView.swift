@@ -39,6 +39,32 @@ struct CrystalStageView: View {
                     ctx.stroke(path, with: .color(Color.white.opacity(0.08 + Double(r) * 0.025)), lineWidth: 0.8)
                 }
 
+                // Harmonic Waveform Horizon Ribbon
+                var waveRibbon = Path()
+                let waveCols = 64
+                for c in 0..<waveCols {
+                    let u = CGFloat(c) / CGFloat(waveCols - 1)
+                    let wx = 8 + u * (w - 16)
+                    let sVal = CGFloat(engine.scopeBuffer[(c * 4) & 255])
+                    let wy = h * 0.34 - sVal * (14 + CGFloat(energy) * 18)
+                    if c == 0 { waveRibbon.move(to: CGPoint(x: wx, y: wy)) }
+                    else { waveRibbon.addLine(to: CGPoint(x: wx, y: wy)) }
+                }
+                ctx.stroke(waveRibbon, with: .color(ChromaThemeIOS.iceCyan.opacity(0.60)), lineWidth: 1.5)
+
+                // DarkHeart Sub-Reactor Shockwaves
+                let slam = CGFloat(min(1, max(0, engine.masterSubSlam)))
+                let subPulse = CGFloat(min(1, max(engine.subEnergy, energy * 0.45)))
+                let subGlow = min(1.0, subPulse * (0.45 + slam * 1.15))
+                if slam > 0.03 || subPulse > 0.03 {
+                    let reactorR = baseR * (0.62 + subGlow * 0.85 + slam * 0.22)
+                    let crimson = Color(red: 0.91, green: 0.24, blue: 0.42)
+                    let rRect1 = CGRect(x: cx - reactorR * 0.88, y: cy - reactorR * 0.88, width: reactorR * 1.76, height: reactorR * 1.76)
+                    ctx.fill(Path(ellipseIn: rRect1), with: .color(crimson.opacity(0.08 + Double(subGlow) * 0.26)))
+                    let rRect2 = CGRect(x: cx - reactorR, y: cy - reactorR, width: reactorR * 2, height: reactorR * 2)
+                    ctx.stroke(Path(ellipseIn: rRect2), with: .color(crimson.opacity(0.25 + Double(subGlow) * 0.68)), lineWidth: 1.6)
+                }
+
                 // 12-Spoke crystalline mandala
                 let rotOffset = CGFloat(xNorm - 0.5) * 0.35 + sin(CGFloat(localPhase) * 0.45) * atonal * 0.14
                 let activeSpoke = engine.isPlaying ? (engine.currentStep % 12) : -1
@@ -77,9 +103,10 @@ struct CrystalStageView: View {
 
                 // HUD text
                 let atPct = Int(engine.atonality * 100)
+                let slamPct = Int(engine.masterSubSlam * 100)
                 let hud = atPct > 2
-                    ? "ATONAL \(atPct)%  CUT \(Int(xNorm * 100))%  FOLD \(Int(yNorm * 100))%"
-                    : "CUT \(Int(xNorm * 100))%  FOLD \(Int(yNorm * 100))%"
+                    ? "ATONAL \(atPct)%  SLAM \(slamPct)%  CUT \(Int(xNorm * 100))%  FOLD \(Int(yNorm * 100))%"
+                    : "SLAM \(slamPct)%  CUT \(Int(xNorm * 100))%  FOLD \(Int(yNorm * 100))%"
                 ctx.draw(Text("09 // CRYSTAL LATTICE").font(.system(size: 9, weight: .bold, design: .monospaced)).foregroundColor(ChromaThemeIOS.titanium),
                          at: CGPoint(x: 78, y: 12))
                 ctx.draw(Text(hud).font(.system(size: 9, weight: .bold, design: .monospaced)).foregroundColor(ChromaThemeIOS.titanium),

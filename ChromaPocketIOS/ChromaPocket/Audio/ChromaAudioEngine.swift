@@ -647,9 +647,11 @@ final class ChromaAudioEngine: ObservableObject {
     @Published var delayFb: Float = 0.45
     @Published var delayTone: Float = 0.58
     @Published var masterDrive: Float = 0.30
+    @Published var masterSubSlam: Float = 0.35
     @Published var masterWidth: Float = 1.05
 
     @Published var peakL: Float = 0
+    @Published var subEnergy: Float = 0
     @Published var scopeVersion: UInt64 = 0
     let scopeBuffer = UnsafeMutablePointer<Float>.allocate(capacity: 256)
 
@@ -775,7 +777,7 @@ final class ChromaAudioEngine: ObservableObject {
                                                 size: effVerbSize, damping: verbDamp)
             let (outL, outR) = master.processSample(dryL * dryGain + dlL * dMix + vbL * verbWetGain,
                                                     dryR * dryGain + dlR * dMix + vbR * verbWetGain,
-                                                    drive: masterDrive, width: masterWidth, masterCutoff: masterCutoff, masterResonance: masterResonance)
+                                                    drive: masterDrive, width: masterWidth, masterCutoff: masterCutoff, masterResonance: masterResonance, subSlam: masterSubSlam)
             bufL[f] = outL
             bufR[f] = outR
             localPeak = max(localPeak, max(abs(outL), abs(outR)))
@@ -784,8 +786,10 @@ final class ChromaAudioEngine: ObservableObject {
                 scopeIdx = (scopeIdx + 1) & 255
             }
         }
+        let localSub = master.lastSubEnergy
         DispatchQueue.main.async {
             self.peakL = localPeak
+            self.subEnergy = localSub
             self.scopeVersion &+= 1
         }
     }
@@ -962,6 +966,7 @@ final class ChromaAudioEngine: ObservableObject {
             delayMix: Double(delayMix),
             masterCutoff: Double(masterCutoff),
             masterResonance: Double(masterResonance),
+            masterSubSlam: Double(masterSubSlam),
             masterFold: Double(masterFold),
             atonality: Double(atonality),
             subPitchSemi: subPitchSemi,
@@ -989,6 +994,7 @@ final class ChromaAudioEngine: ObservableObject {
         delayMix = Float(min(1.0, max(0.0, data.delayMix)))
         masterCutoff = Float(min(1.0, max(0.0, data.masterCutoff)))
         masterResonance = Float(min(1.0, max(0.0, data.masterResonance ?? 0.24)))
+        masterSubSlam = Float(min(1.0, max(0.0, data.masterSubSlam ?? 0.35)))
         masterFold = Float(min(1.0, max(0.0, data.masterFold)))
         atonality = Float(min(1.0, max(0.0, data.atonality)))
         subPitchSemi = min(12, max(-12, data.subPitchSemi ?? 0))
@@ -1029,6 +1035,7 @@ struct PocketBeatData: Codable {
     var delayMix: Double
     var masterCutoff: Double
     var masterResonance: Double?
+    var masterSubSlam: Double?
     var masterFold: Double
     var atonality: Double
     var subPitchSemi: Int?
@@ -1052,6 +1059,7 @@ struct PocketBeatData: Codable {
         delayMix: Double = 0.25,
         masterCutoff: Double = 0.92,
         masterResonance: Double? = 0.24,
+        masterSubSlam: Double? = 0.35,
         masterFold: Double = 0.08,
         atonality: Double = 0.0,
         subPitchSemi: Int? = 0,
@@ -1074,6 +1082,7 @@ struct PocketBeatData: Codable {
         self.delayMix = delayMix
         self.masterCutoff = masterCutoff
         self.masterResonance = masterResonance
+        self.masterSubSlam = masterSubSlam
         self.masterFold = masterFold
         self.atonality = atonality
         self.subPitchSemi = subPitchSemi
@@ -1099,6 +1108,7 @@ struct PocketBeatData: Codable {
         delayMix = try c.decodeIfPresent(Double.self, forKey: .delayMix) ?? 0.25
         masterCutoff = try c.decodeIfPresent(Double.self, forKey: .masterCutoff) ?? 0.92
         masterResonance = try c.decodeIfPresent(Double.self, forKey: .masterResonance) ?? 0.24
+        masterSubSlam = try c.decodeIfPresent(Double.self, forKey: .masterSubSlam) ?? 0.35
         masterFold = try c.decodeIfPresent(Double.self, forKey: .masterFold) ?? 0.08
         atonality = try c.decodeIfPresent(Double.self, forKey: .atonality) ?? 0.0
         subPitchSemi = try c.decodeIfPresent(Int.self, forKey: .subPitchSemi) ?? 0

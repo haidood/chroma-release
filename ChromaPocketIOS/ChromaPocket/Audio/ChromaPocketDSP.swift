@@ -256,10 +256,17 @@ final class ChromaMasterLite {
     private let filterR = AnalogFilter()
     private var smCutoff: Float = 0.92
     private var smReso: Float = 0.24
+    private var smSubSlam: Float = 0.35
+    private var subLp1: Float = 0
+    private var subLp2: Float = 0
+    private var subDcIn: Float = 0
+    private var subDcOut: Float = 0
+    var lastSubEnergy: Float = 0
 
-    func processSample(_ inL: Float, _ inR: Float, drive: Float, width: Float, masterCutoff: Float, masterResonance: Float = 0.24) -> (Float, Float) {
+    func processSample(_ inL: Float, _ inR: Float, drive: Float, width: Float, masterCutoff: Float, masterResonance: Float = 0.24, subSlam: Float = 0.35) -> (Float, Float) {
         smCutoff += 0.004 * (min(1.0, max(0.0, masterCutoff)) - smCutoff)
         smReso += 0.004 * (min(1.0, max(0.0, masterResonance)) - smReso)
+        smSubSlam += 0.004 * (min(1.0, max(0.0, subSlam)) - smSubSlam)
 
         let cleanL = inL - dcPrevInL + 0.9990 * dcPrevOutL; dcPrevInL = inL; dcPrevOutL = cleanL
         let cleanR = inR - dcPrevInR + 0.9990 * dcPrevOutR; dcPrevInR = inR; dcPrevOutR = cleanR
@@ -275,6 +282,22 @@ final class ChromaMasterLite {
             let res = min(0.88, max(0.10, 0.08 + smReso * 0.78 + (1.0 - smCutoff) * 0.14))
             l = filterL.process(l, cutoffHz: fc, resonance: res)
             r = filterR.process(r, cutoffHz: fc, resonance: res)
+        }
+
+        // DarkHeart + Drive Sub-Pass Saturation (<220 Hz mono sub isolator)
+        let mono = 0.5 * (l + r)
+        subLp1 += 0.030 * (mono - subLp1)
+        subLp2 += 0.030 * (subLp1 - subLp2)
+        lastSubEnergy = min(1.0, max(abs(subLp2) * 1.8, lastSubEnergy * 0.9993))
+        if smSubSlam > 0.01 {
+            let sDrv = 1.0 + smSubSlam * 5.2
+            let bias = smSubSlam * 0.22
+            let sat = fastTanh(subLp2 * sDrv + bias) - fastTanh(bias)
+            let rawAdd = (sat * 0.78 - subLp2 * 0.42) * (smSubSlam * 1.15)
+            let cleanAdd = rawAdd - subDcIn + 0.9963 * subDcOut
+            subDcIn = rawAdd; subDcOut = cleanAdd
+            l += cleanAdd
+            r += cleanAdd
         }
 
         let pk = max(abs(l), abs(r))

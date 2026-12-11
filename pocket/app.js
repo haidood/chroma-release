@@ -10,14 +10,14 @@ import {
 } from './presets.js';
 import { ChromaWebEngine } from './engine.js';
 
-const POCKET_VERSION = '0.2.5';
-const POCKET_BUILD = 7;
+const POCKET_VERSION = '0.2.6';
+const POCKET_BUILD = 8;
 const CLOUD_API_BASE = 'https://chroma-pocket-beats.chromaaudio.workers.dev';
 const CLIENT_PLATFORM = /iPad|iPhone|iPod/i.test(navigator.userAgent) ? 'IOS' : 'WEB';
 const SUITE_URL = 'https://haidood.github.io/chroma-release/';
 const POCKET_WEB_URL = 'https://haidood.github.io/chroma-release/pocket/';
-const APK_URL = 'https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.2.5_Android.apk';
-const IPA_URL = 'https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.5/ChromaPocket_v0.2.5_iOS_unsigned.ipa';
+const APK_URL = 'https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.2.6_Android.apk';
+const IPA_URL = 'https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.6/ChromaPocket_v0.2.6_iOS_unsigned.ipa';
 const ALTSTORE_URL = 'altstore://source?url=https://haidood.github.io/chroma-release/altstore_source.json';
 const MANIFEST_URLS = [
   '../pocket_manifest.json',
@@ -368,7 +368,37 @@ function drawCrystalAndScope() {
       ctx.stroke();
     }
 
+    // 1b. Harmonic Waveform Horizon Ribbon
+    ctx.strokeStyle = 'rgba(123,224,255,0.58)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    const waveCols = 64;
+    for (let c = 0; c < waveCols; c++) {
+      const u = c / (waveCols - 1);
+      const wx = 8 + u * (w - 16);
+      const sVal = engine.scopeData[(c * 4) & 255] || 0;
+      const wy = h * 0.34 - sVal * (14 + energy * 18);
+      if (c === 0) ctx.moveTo(wx, wy);
+      else ctx.lineTo(wx, wy);
+    }
+    ctx.stroke();
+
+    // 2. DarkHeart Sub-Reactor Shockwave + Orbital Rings
     const baseR = Math.min(w, h) * 0.215;
+    const slam = Math.max(0, Math.min(1, engine.masterSubSlam ?? 0.35));
+    const subPulse = Math.max(engine.subEnergy || 0, energy * 0.45);
+    const subGlow = Math.min(1, subPulse * (0.45 + slam * 1.15));
+    if (slam > 0.03 || subPulse > 0.03) {
+      const reactorR = baseR * (0.62 + subGlow * 0.85 + slam * 0.22);
+      ctx.fillStyle = `rgba(232,62,107,${(0.08 + subGlow * 0.26).toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(cx, cy, reactorR * 0.88, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = `rgba(232,62,107,${(0.25 + subGlow * 0.68).toFixed(3)})`;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(cx, cy, reactorR, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = `rgba(255,122,162,${(0.14 + subGlow * 0.46).toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(cx, cy, reactorR * 1.28, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.lineWidth = 0.85;
     ctx.strokeStyle = 'rgba(200,212,230,0.28)';
     ctx.beginPath(); ctx.ellipse(cx, cy, baseR * 0.56, baseR * 0.38, 0, 0, Math.PI * 2); ctx.stroke();
     ctx.beginPath(); ctx.ellipse(cx, cy, baseR * 0.92, baseR * 0.66, 0, 0, Math.PI * 2); ctx.stroke();
@@ -431,7 +461,8 @@ function drawCrystalAndScope() {
     ctx.fillText('09 // CRYSTAL LATTICE', 10, 14);
     ctx.textAlign = 'right';
     const atTxt = atonal > 0.02 ? `ATONAL ${Math.round(atonal * 100)}%  ` : '';
-    ctx.fillText(`${atTxt}CUT ${Math.round(xNorm * 100)}%  FOLD ${Math.round(yNorm * 100)}%`, w - 10, 14);
+    const slamTxt = `SLAM ${Math.round((engine.masterSubSlam ?? 0.35) * 100)}%  `;
+    ctx.fillText(`${atTxt}${slamTxt}CUT ${Math.round(xNorm * 100)}%  FOLD ${Math.round(yNorm * 100)}%`, w - 10, 14);
   }
 
   if (activeTab === 1 && (animCounter++ % 3 === 0)) {
@@ -629,7 +660,8 @@ function buildFxPane() {
     ['TONE', engine.delayTone, (v) => { engine.delayTone = v; }]
   ]));
 
-  fxPane.appendChild(makeSliderCard('CHROMAMASTER LITE // BUS LIMITER', [
+  fxPane.appendChild(makeSliderCard('CHROMAMASTER + DARKHEART // SUB <220Hz SLAM', [
+    ['SUB SLAM', engine.masterSubSlam, (v) => { engine.masterSubSlam = v; engine.syncAudioParams(); }],
     ['DRIVE', engine.masterDrive, (v) => { engine.masterDrive = v; }],
     ['SWING', engine.swing, (v) => { engine.swing = v; syncKnobs(); }],
     ['ATONAL', engine.atonality, (v) => { engine.atonality = v; syncKnobs(); }]
@@ -648,8 +680,8 @@ function buildFxPane() {
         : '<b>Android & iPhone Free Beta:</b> Send friends this URL for instant iPhone/browser play, or grab the native signed Android APK directly.'}
     </div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;">
-      <a class="suite-link" style="flex:1;min-width:140px;color:#EDF2F8;border-color:#566073;" href="${APK_URL}">⬇ Android APK v0.2.5</a>
-      <a class="suite-link" style="flex:1;min-width:140px;color:#D6E8FF;border-color:#566073;" href="${IPA_URL}">⬇ iOS .ipa v0.2.5</a>
+      <a class="suite-link" style="flex:1;min-width:140px;color:#EDF2F8;border-color:#566073;" href="${APK_URL}">⬇ Android APK v0.2.6</a>
+      <a class="suite-link" style="flex:1;min-width:140px;color:#D6E8FF;border-color:#566073;" href="${IPA_URL}">⬇ iOS .ipa v0.2.6</a>
       <a class="suite-link" style="flex:1;min-width:160px;color:#D6E8FF;" href="${ALTSTORE_URL}">★ Add AltStore Source</a>
       <button class="pill-btn" id="copyPocketUrlBtn" style="flex:1;min-width:120px;height:34px;">📋 Copy App Link</button>
       <button class="pill-btn" id="checkWebUpdBtn" style="flex:1;min-width:120px;height:34px;">↻ Check Updates</button>

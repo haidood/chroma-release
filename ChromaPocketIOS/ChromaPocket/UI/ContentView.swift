@@ -490,12 +490,13 @@ struct ContentView: View {
                 .padding(10).background(ChromaThemeIOS.bgPanel).cornerRadius(8)
 
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("CHROMADELAY + MASTER // BUS")
+                    Text("CHROMAMASTER + DARKHEART // SUB <220Hz SLAM")
                         .font(.system(size: 10, weight: .bold, design: .monospaced))
-                        .foregroundColor(ChromaThemeIOS.platinum)
+                        .foregroundColor(Color(red: 0.91, green: 0.24, blue: 0.42))
                     HStack {
-                        RotaryKnobView(label: "DLY MIX", value: $engine.delayMix, defaultVal: 0.25)
+                        RotaryKnobView(label: "SUB SLAM", value: $engine.masterSubSlam, defaultVal: 0.35, accent: Color(red: 0.91, green: 0.24, blue: 0.42))
                         RotaryKnobView(label: "DRIVE", value: $engine.masterDrive, defaultVal: 0.30)
+                        RotaryKnobView(label: "DLY MIX", value: $engine.delayMix, defaultVal: 0.25)
                         RotaryKnobView(label: "SWING", value: $engine.swing, defaultVal: 0.08)
                     }
                 }

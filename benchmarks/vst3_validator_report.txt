@@ -1,0 +1,157 @@
+CHROMA AUDIO SUITE — OFFICIAL STEINBERG VST 3.8.1 VALIDATOR REPORT
+Generated: 2026-12-11 15:42:07 UTC
+Validator: Steinberg VST3 SDK validator.exe
+Host OS:   Windows-10-10.0.19045-SP0
+==============================================================================
+
+[ChromaEQ] (ChromaEQ.vst3) -> exit=0, passed=47, failed=0
+  Info:  ===Accuracy: Sample, 1 Parameters, Change every100 Samples ====================================
+  Info:  64bit Audio Processing not supported.
+  [Succeeded]
+  -------------------------------------------------------------
+  Result: 47 tests passed, 0 tests failed
+  -------------------------------------------------------------
+
+[ChromaComp] (ChromaComp.vst3) -> exit=0, passed=47, failed=0
+  Info:  ===Accuracy: Sample, 1 Parameters, Change every100 Samples ====================================
+  Info:  64bit Audio Processing not supported.
+  [Succeeded]
+  -------------------------------------------------------------
+  Result: 47 tests passed, 0 tests failed
+  -------------------------------------------------------------
+
+[ChromaFhaser] (ChromaFhaser.vst3) -> exit=0, passed=47, failed=0
+  Info:  ===Accuracy: Sample, 1 Parameters, Change every100 Samples ====================================
+  Info:  64bit Audio Processing not supported.
+  [Succeeded]
+  -------------------------------------------------------------
+  Result: 47 tests passed, 0 tests failed
+  -------------------------------------------------------------
+
+[ChromaVerb] (ChromaVerb.vst3) -> exit=0, passed=47, failed=0
+  Info:  ===Accuracy: Sample, 1 Parameters, Change every100 Samples ====================================
+  Info:  64bit Audio Processing not supported.
+  [Succeeded]
+  -------------------------------------------------------------
+  Result: 47 tests passed, 0 tests failed
+  -------------------------------------------------------------
+
+[ChromaX] (ChromaX.vst3) -> exit=0, passed=47, failed=0
+  Info:  ===Accuracy: Sample, 1 Parameters, Change every100 Samples ====================================
+  Info:  64bit Audio Processing not supported.
+  [Succeeded]
+  -------------------------------------------------------------
+  Result: 47 tests passed, 0 tests failed
+  -------------------------------------------------------------
+
+[ChromaDeep] (ChromaDeep.vst3) -> exit=0, passed=47, failed=0
+  Info:  ===Accuracy: Sample, 1 Parameters, Change every100 Samples ====================================
+  Info:  64bit Audio Processing not supported.
+  [Succeeded]
+  -------------------------------------------------------------
+  Result: 47 tests passed, 0 tests failed
+  -------------------------------------------------------------
+
+[ChromaCore] (ChromaCoreVST.vst3) -> exit=0, passed=47, failed=0
+  Info:  ===Accuracy: Sample, 1 Parameters, Change every100 Samples ====================================
+  Info:  64bit Audio Processing not supported.
+  [Succeeded]
+  -------------------------------------------------------------
+  Result: 47 tests passed, 0 tests failed
+  -------------------------------------------------------------
+
+[ChromaPulse] (ChromaPulse.vst3) -> exit=0, passed=47, failed=0
+  Info:  ===Accuracy: Sample, 1 Parameters, Change every100 Samples ====================================
+  Info:  64bit Audio Processing not supported.
+  [Succeeded]
+  -------------------------------------------------------------
+  Result: 47 tests passed, 0 tests failed
+  -------------------------------------------------------------
+
+[ChromaDelay] (ChromaDelay.vst3) -> exit=0, passed=47, failed=0
+  Info:  ===Accuracy: Sample, 1 Parameters, Change every100 Samples ====================================
+  Info:  64bit Audio Processing not supported.
+  [Succeeded]
+  -------------------------------------------------------------
+  Result: 47 tests passed, 0 tests failed
+  -------------------------------------------------------------
+
+[ChromaVoice] (ChromaVoice.vst3) -> exit=0, passed=47, failed=0
+  Info:  ===Accuracy: Sample, 1 Parameters, Change every100 Samples ====================================
+  Info:  64bit Audio Processing not supported.
+  [Succeeded]
+  -------------------------------------------------------------
+  Result: 47 tests passed, 0 tests failed
+  -------------------------------------------------------------
+
+[ChromaScramble] (ChromaScramble.vst3) -> exit=0, passed=47, failed=0
+  Info:  ===Accuracy: Sample, 1 Parameters, Change every100 Samples ====================================
+  Info:  64bit Audio Processing not supported.
+  [Succeeded]
+  -------------------------------------------------------------
+  Result: 47 tests passed, 0 tests failed
+  -------------------------------------------------------------
+
+[ChromaSlice] (ChromaSlice.vst3) -> exit=0, passed=47, failed=0
+  Info:  ===Accuracy: Sample, 1 Parameters, Change every100 Samples ====================================
+  Info:  64bit Audio Processing not supported.
+  [Succeeded]
+  -------------------------------------------------------------
+  Result: 47 tests passed, 0 tests failed
+  -------------------------------------------------------------
+
+[ChromaWidener] (ChromaWidener.vst3) -> exit=0, passed=47, failed=0
+  Info:  ===Accuracy: Sample, 1 Parameters, Change every100 Samples ====================================
+  Info:  64bit Audio Processing not supported.
+  [Succeeded]
+  -------------------------------------------------------------
+  Result: 47 tests passed, 0 tests failed
+  -------------------------------------------------------------
+
+[ChromaTransientShaper] (ChromaTransientShaper.vst3) -> exit=0, passed=47, failed=0
+  Info:  ===Accuracy: Sample, 1 Parameters, Change every100 Samples ====================================
+  Info:  64bit Audio Processing not supported.
+  [Succeeded]
+  -------------------------------------------------------------
+  Result: 47 tests passed, 0 tests failed
+  -------------------------------------------------------------
+
+[ChromaDesigner] (ChromaDesigner.vst3) -> exit=0, passed=47, failed=0
+  Info:  ===Accuracy: Sample, 1 Parameters, Change every100 Samples ====================================
+  Info:  64bit Audio Processing not supported.
+  [Succeeded]
+  -------------------------------------------------------------
+  Result: 47 tests passed, 0 tests failed
+  -------------------------------------------------------------
+
+[ChromaMaster] (ChromaMaster.vst3) -> exit=0, passed=47, failed=0
+  Info:  ===Accuracy: Sample, 1 Parameters, Change every100 Samples ====================================
+  Info:  64bit Audio Processing not supported.
+  [Succeeded]
+  -------------------------------------------------------------
+  Result: 47 tests passed, 0 tests failed
+  -------------------------------------------------------------
+
+[ChromaDrive] (ChromaDrive.vst3) -> exit=0, passed=47, failed=0
+  Info:  ===Accuracy: Sample, 1 Parameters, Change every100 Samples ====================================
+  Info:  64bit Audio Processing not supported.
+  [Succeeded]
+  -------------------------------------------------------------
+  Result: 47 tests passed, 0 tests failed
+  -------------------------------------------------------------
+
+[ChromaDarkHeart] (ChromaDarkHeart.vst3) -> exit=0, passed=47, failed=0
+  Info:  ===Accuracy: Sample, 1 Parameters, Change every100 Samples ====================================
+  Info:  64bit Audio Processing not supported.
+  [Succeeded]
+  -------------------------------------------------------------
+  Result: 47 tests passed, 0 tests failed
+  -------------------------------------------------------------
+
+[ChromaCrush] (ChromaCrush.vst3) -> exit=0, passed=47, failed=0
+  Info:  ===Accuracy: Sample, 1 Parameters, Change every100 Samples ====================================
+  Info:  64bit Audio Processing not supported.
+  [Succeeded]
+  -------------------------------------------------------------
+  Result: 47 tests passed, 0 tests failed
+  -------------------------------------------------------------

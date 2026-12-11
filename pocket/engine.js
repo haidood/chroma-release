@@ -58,6 +58,7 @@ export class ChromaWebEngine {
     this.delayFb = 0.45;
     this.delayTone = 0.58;
     this.masterDrive = 0.30;
+    this.masterSubSlam = 0.35;
     this.masterWidth = 1.05;
     this.masterCutoff = 0.92;
     this.masterResonance = 0.24;
@@ -68,6 +69,8 @@ export class ChromaWebEngine {
 
     this.peakL = 0;
     this.peakR = 0;
+    this.subEnergy = 0;
+    this._subLP = 0;
 
     this.tracks = CHROMA_TRACK_META.map((m) => ({
       meta: m,
@@ -132,13 +135,34 @@ export class ChromaWebEngine {
     this.analyser = c.createAnalyser();
     this.analyser.fftSize = 512;
 
-    // Master chain: masterIn -> dry/fold -> masterFilter -> comp -> analyser -> destination
+    // Master chain: masterIn -> dry/fold -> masterFilter -> (+ Sub-Slam parallel <220Hz triode) -> comp -> analyser -> destination
+    this.subSplitterLP = c.createBiquadFilter();
+    this.subSplitterLP.type = 'lowpass';
+    this.subSplitterLP.frequency.value = 220;
+    this.subSplitterLP.Q.value = 0.707;
+
+    this.subSlamShaper = c.createWaveShaper();
+    this.subSlamShaper.oversample = '2x';
+    this._updateSubSlamCurve();
+
+    this.subSlamDC = c.createBiquadFilter();
+    this.subSlamDC.type = 'highpass';
+    this.subSlamDC.frequency.value = 28;
+    this.subSlamDC.Q.value = 0.707;
+
+    this.subSlamGain = c.createGain();
+
     this.masterIn.connect(this.masterDryGain);
     this.masterIn.connect(this.masterShaper);
     this.masterShaper.connect(this.masterFoldWet);
     this.masterDryGain.connect(this.masterFilter);
     this.masterFoldWet.connect(this.masterFilter);
     this.masterFilter.connect(this.comp);
+    this.masterFilter.connect(this.subSplitterLP);
+    this.subSplitterLP.connect(this.subSlamShaper);
+    this.subSlamShaper.connect(this.subSlamDC);
+    this.subSlamDC.connect(this.subSlamGain);
+    this.subSlamGain.connect(this.comp);
     this.comp.connect(this.analyser);
     this.analyser.connect(c.destination);
 
@@ -196,6 +220,21 @@ export class ChromaWebEngine {
     this.syncAudioParams();
   }
 
+  _updateSubSlamCurve() {
+    if (!this.subSlamShaper) return;
+    const n = 512;
+    const curve = new Float32Array(n);
+    const slam = Math.max(0, Math.min(1, this.masterSubSlam));
+    const sDrv = 1.0 + slam * 5.2;
+    const bias = slam * 0.22;
+    const dcBias = Math.tanh(bias);
+    for (let i = 0; i < n; i++) {
+      const x = (i / (n - 1)) * 2 - 1;
+      curve[i] = (Math.tanh(x * sDrv + bias) - dcBias) * 0.78 - x * 0.42;
+    }
+    this.subSlamShaper.curve = curve;
+  }
+
   _updateFoldCurve() {
     if (!this.masterShaper) return;
     const n = 512;
@@ -236,6 +275,12 @@ export class ChromaWebEngine {
     this.masterFoldWet.gain.setTargetAtTime(fw, t, 0.02);
     this._updateFoldCurve();
 
+    if (this.subSlamGain) {
+      const slam = Math.max(0, Math.min(1, this.masterSubSlam));
+      this.subSlamGain.gain.setTargetAtTime(slam * 1.15, t, 0.02);
+      this._updateSubSlamCurve();
+    }
+
     const vMix = Math.max(0, Math.min(1, this.verbMix));
     this.verbWet.gain.setTargetAtTime(vMix * 0.72, t, 0.02);
 
@@ -264,12 +309,20 @@ export class ChromaWebEngine {
     }
     this.analyser.getFloatTimeDomainData(this.scopeData);
     let maxV = 0;
+    let maxSub = 0;
+    let lp = this._subLP || 0;
     for (let i = 0; i < this.scopeData.length; i++) {
-      const a = Math.abs(this.scopeData[i]);
+      const x = this.scopeData[i];
+      const a = Math.abs(x);
       if (a > maxV) maxV = a;
+      lp += 0.032 * (x - lp);
+      const sa = Math.abs(lp);
+      if (sa > maxSub) maxSub = sa;
     }
+    this._subLP = lp;
     this.peakL = this.peakL * 0.65 + maxV * 0.35;
     this.peakR = this.peakL;
+    this.subEnergy = Math.min(1, this.subEnergy * 0.60 + maxSub * 1.65 * 0.40);
   }
 
   setPlaying(play) {
@@ -915,6 +968,7 @@ export class ChromaWebEngine {
       delayMix: this.delayMix,
       masterCutoff: this.masterCutoff,
       masterResonance: this.masterResonance,
+      masterSubSlam: this.masterSubSlam,
       masterFold: this.masterFold,
       atonality: this.atonality,
       subPitchSemi: this.subPitchSemi,
@@ -941,6 +995,7 @@ export class ChromaWebEngine {
     this.delayMix = Math.max(0, Math.min(1, +(obj.delayMix ?? 0.25)));
     this.masterCutoff = Math.max(0, Math.min(1, +(obj.masterCutoff ?? 0.92)));
     this.masterResonance = Math.max(0, Math.min(1, +(obj.masterResonance ?? 0.24)));
+    this.masterSubSlam = Math.max(0, Math.min(1, +(obj.masterSubSlam ?? 0.35)));
     this.masterFold = Math.max(0, Math.min(1, +(obj.masterFold ?? 0.08)));
     this.atonality = Math.max(0, Math.min(1, +(obj.atonality ?? 0.0)));
     this.subPitchSemi = Math.max(-12, Math.min(12, Math.round(+(obj.subPitchSemi ?? 0))));

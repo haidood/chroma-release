@@ -14,13 +14,13 @@ final class ChromaPocketUpdater: ObservableObject {
     @Published var latestVersion = ""
     @Published var latestBuild = 0
     @Published var releaseNotes = ""
-    @Published var ipaUrl: URL? = URL(string: "https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.5/ChromaPocket_v0.2.5_iOS_unsigned.ipa")
+    @Published var ipaUrl: URL? = URL(string: "https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.6/ChromaPocket_v0.2.6_iOS_unsigned.ipa")
     @Published var altStoreAddUrl: URL? = URL(string: "altstore://source?url=https://haidood.github.io/chroma-release/altstore_source.json")
     @Published var statusText = ""
     @Published var isChecking = false
 
     var currentVersion: String {
-        (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "0.2.5"
+        (Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String) ?? "0.2.6"
     }
 
     var currentBuild: Int {
