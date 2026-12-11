@@ -7,11 +7,17 @@ private let kNoteNames = ["C","C#","D","Eb","E","F","F#","G","Ab","A","Bb","B"]
 struct ContentView: View {
     @EnvironmentObject var engine: ChromaAudioEngine
     @StateObject private var updater = ChromaPocketUpdater()
+    @StateObject private var beatHub = ChromaBeatHub()
     @State private var activeTab = 0
     @State private var showVault = false
     @State private var showSoundPicker = false
     @State private var showShareSheet = false
     @State private var showUpdateSheet = false
+    @State private var showUploadSheet = false
+    @State private var uploadTitle = ""
+    @State private var uploadAuthor = ""
+    @State private var uploadStatus = ""
+    @State private var isUploading = false
 
     private var rootLabel: String {
         kNoteNames[((engine.rootMidi % 12) + 12) % 12]
@@ -75,7 +81,7 @@ struct ContentView: View {
                     .frame(width: 50)
                 Button("+") { engine.bpm = min(180, engine.bpm + 2) }.buttonStyle(ChromaPillStyle())
                 Button("‹") { engine.loadFactoryGroove(engine.currentGrooveIdx - 1) }.buttonStyle(ChromaPillStyle())
-                Button(kFactoryPresets[engine.currentGrooveIdx].name) { showVault = true }
+                Button(engine.activeBeatTitle ?? kFactoryPresets[engine.currentGrooveIdx].name) { showVault = true }
                     .buttonStyle(ChromaPillStyle())
                     .lineLimit(1)
                 Button("›") { engine.loadFactoryGroove(engine.currentGrooveIdx + 1) }.buttonStyle(ChromaPillStyle())
@@ -114,6 +120,8 @@ struct ContentView: View {
                     sequencerTab
                 } else if activeTab == 2 {
                     mixerTab
+                } else if activeTab == 3 {
+                    leaderboardTab
                 } else {
                     fxTab
                 }
@@ -126,10 +134,15 @@ struct ContentView: View {
 
             // 5. TABS
             HStack(spacing: 4) {
-                ForEach(Array(["CRYSTAL","SEQ","MIX","FX"].enumerated()), id: \.offset) { idx, title in
-                    Button(title) { activeTab = idx }
-                        .buttonStyle(ChromaPillStyle(active: activeTab == idx))
-                        .frame(maxWidth: .infinity)
+                ForEach(Array(["CRYSTAL","SEQ","MIX","TOP","FX"].enumerated()), id: \.offset) { idx, title in
+                    Button(title) {
+                        activeTab = idx
+                        if idx == 3 {
+                            Task { await beatHub.fetchBeats() }
+                        }
+                    }
+                    .buttonStyle(ChromaPillStyle(active: activeTab == idx))
+                    .frame(maxWidth: .infinity)
                 }
             }
         }
@@ -146,6 +159,9 @@ struct ContentView: View {
         }
         .sheet(isPresented: $showUpdateSheet) {
             updateSheet
+        }
+        .sheet(isPresented: $showUploadSheet) {
+            uploadBeatSheet
         }
         .task {
             await updater.checkForUpdates(manual: false)
@@ -337,6 +353,170 @@ struct ContentView: View {
                 .background(ChromaThemeIOS.bgPanel)
                 .cornerRadius(8)
                 .overlay(RoundedRectangle(cornerRadius: 8).stroke(ChromaThemeIOS.borderSteel, lineWidth: 1))
+            }
+        }
+    }
+
+    private var leaderboardTab: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 5) {
+                Button("♥ TOP") {
+                    beatHub.sortMode = "top"
+                    Task { await beatHub.fetchBeats() }
+                }
+                .buttonStyle(ChromaPillStyle(active: beatHub.sortMode == "top"))
+
+                Button("NEW") {
+                    beatHub.sortMode = "new"
+                    Task { await beatHub.fetchBeats() }
+                }
+                .buttonStyle(ChromaPillStyle(active: beatHub.sortMode == "new"))
+
+                Button("↑ UPLOAD") {
+                    uploadAuthor = beatHub.savedHandle
+                    uploadStatus = ""
+                    showUploadSheet = true
+                }
+                .buttonStyle(ChromaPillStyle(active: true))
+
+                Spacer()
+
+                Button("↻") {
+                    Task { await beatHub.fetchBeats() }
+                }
+                .buttonStyle(ChromaPillStyle())
+            }
+
+            Text(beatHub.statusText)
+                .font(.system(size: 9, weight: .bold, design: .monospaced))
+                .foregroundColor(ChromaThemeIOS.titanium)
+
+            ScrollView {
+                LazyVStack(spacing: 6) {
+                    ForEach(Array(beatHub.beats.enumerated()), id: \.element.id) { idx, beat in
+                        beatCardRow(idx: idx, beat: beat)
+                    }
+                }
+            }
+        }
+        .task {
+            if beatHub.beats.isEmpty {
+                await beatHub.fetchBeats()
+            }
+        }
+    }
+
+    private func beatCardRow(idx: Int, beat: CommunityBeat) -> some View {
+        let plat = (beat.platform ?? "WEB").uppercased()
+        let playsCount = beat.plays ?? 0
+        let liked = beat.upvoted ?? false
+
+        return HStack(spacing: 7) {
+            Text("#\(idx + 1)")
+                .font(.system(size: 11, weight: .bold, design: .monospaced))
+                .foregroundColor(idx == 0 ? ChromaThemeIOS.iceCyan : ChromaThemeIOS.titanium)
+                .frame(width: 26, alignment: .center)
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(beat.title)
+                    .font(.system(size: 11.5, weight: .bold, design: .monospaced))
+                    .foregroundColor(ChromaThemeIOS.platinum)
+                    .lineLimit(1)
+                Text("by \(beat.author) [\(plat)] • \(beat.bpm) BPM • \(beat.scale) • ▶ \(playsCount)")
+                    .font(.system(size: 9, design: .monospaced))
+                    .foregroundColor(ChromaThemeIOS.titanium)
+                    .lineLimit(1)
+            }
+            Spacer(minLength: 4)
+
+            Button("▶") {
+                engine.importBeatData(beat.beatData, title: beat.title.uppercased())
+                engine.isPlaying = true
+                Task { await beatHub.recordPlay(beatId: beat.id) }
+            }
+            .buttonStyle(ChromaPillStyle())
+
+            Button("♥ \(beat.votes)") {
+                Task { await beatHub.toggleLike(beatId: beat.id) }
+            }
+            .buttonStyle(ChromaPillStyle(active: liked))
+        }
+        .padding(8)
+        .background(ChromaThemeIOS.bgPanel)
+        .cornerRadius(7)
+        .overlay(RoundedRectangle(cornerRadius: 7).stroke(ChromaThemeIOS.borderSteel, lineWidth: 1))
+    }
+
+    private var uploadBeatSheet: some View {
+        NavigationView {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("UPLOAD TO GLOBAL BEAT BOARD")
+                    .font(.system(size: 13, weight: .bold, design: .monospaced))
+                    .foregroundColor(ChromaThemeIOS.platinum)
+                Text("Share your live 8-track beat across iOS, Android & Web. Leave producer name blank to post as ANON.")
+                    .font(.system(size: 11.5))
+                    .foregroundColor(ChromaThemeIOS.titanium)
+
+                TextField("Beat Title (e.g. Obsidian Pulse)", text: $uploadTitle)
+                    .padding(10)
+                    .background(ChromaThemeIOS.bgPanel)
+                    .foregroundColor(ChromaThemeIOS.platinum)
+                    .cornerRadius(7)
+                    .overlay(RoundedRectangle(cornerRadius: 7).stroke(ChromaThemeIOS.borderSteel, lineWidth: 1))
+
+                TextField("Producer Name (blank = ANON)", text: $uploadAuthor)
+                    .padding(10)
+                    .background(ChromaThemeIOS.bgPanel)
+                    .foregroundColor(ChromaThemeIOS.platinum)
+                    .cornerRadius(7)
+                    .overlay(RoundedRectangle(cornerRadius: 7).stroke(ChromaThemeIOS.borderSteel, lineWidth: 1))
+
+                if !uploadStatus.isEmpty {
+                    Text(uploadStatus)
+                        .font(.system(size: 11, design: .monospaced))
+                        .foregroundColor(ChromaThemeIOS.iceCyan)
+                }
+
+                Button(isUploading ? "PUBLISHING..." : "↑ PUBLISH TO GLOBAL BOARD") {
+                    guard !isUploading else { return }
+                    isUploading = true
+                    Task {
+                        let (ok, msg) = await beatHub.uploadBeat(titleRaw: uploadTitle, authorRaw: uploadAuthor, engine: engine)
+                        isUploading = false
+                        uploadStatus = msg
+                        if ok {
+                            uploadTitle = ""
+                            showUploadSheet = false
+                        }
+                    }
+                }
+                .disabled(isUploading)
+                .buttonStyle(ChromaPillStyle(active: true))
+
+                Button("POST AS ANON") {
+                    guard !isUploading else { return }
+                    isUploading = true
+                    Task {
+                        let (ok, msg) = await beatHub.uploadBeat(titleRaw: uploadTitle, authorRaw: "ANON", engine: engine)
+                        isUploading = false
+                        uploadStatus = msg
+                        if ok {
+                            uploadTitle = ""
+                            showUploadSheet = false
+                        }
+                    }
+                }
+                .disabled(isUploading)
+                .buttonStyle(ChromaPillStyle())
+
+                Spacer()
+            }
+            .padding(16)
+            .background(ChromaThemeIOS.bgObsidian.ignoresSafeArea())
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Close") { showUploadSheet = false }
+                }
             }
         }
     }

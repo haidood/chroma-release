@@ -18,6 +18,14 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.2.3",
+          "buildVersion": "5",
+          "date": "2026-12-11T07:30:00Z",
+          "localizedDescription": "Live cross-platform Global Beat Leaderboard across iOS, Android & Web: publish grooves as your handle or ANON, play community beats in one tap, and like favorites.",
+          "downloadURL": "https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.3/ChromaPocket_v0.2.3_iOS_unsigned.ipa",
+          "size": 635000
+        },
+        {
           "version": "0.2.2",
           "buildVersion": "4",
           "date": "2026-12-11T07:00:00Z",

@@ -244,7 +244,7 @@
   <div class="header panel">
     <div class="brand" id="brandBtn" title="Share & App Info">
       <div class="brand-title">CHROMA <span>POCKET</span></div>
-      <div class="brand-sub">v0.2.2 // 8-TRACK ⓘ</div>
+      <div class="brand-sub">v0.2.3 // 8-TRACK ⓘ</div>
     </div>
     <canvas id="scopeCanvas"></canvas>
     <button class="pill-btn" id="playBtn" style="min-width:62px;">▶ PLAY</button>
@@ -293,12 +293,16 @@
       </div>
     </div>
 
-    <!-- TAB 3: TOP / SHARE -->
+    <!-- TAB 3: TOP / GLOBAL SOCIAL LEADERBOARD -->
     <div class="tab-view" id="tab3">
-      <div style="display:flex;gap:5px;">
-        <button class="pill-btn active" id="saveLocalBtn" style="flex:1;">+ SAVE TO BEAT HUB</button>
-        <button class="pill-btn" id="copyBeatLinkBtn" style="flex:1;color:var(--ice-cyan);">🔗 COPY BEAT LINK</button>
+      <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">
+        <button class="pill-btn active" id="hubSortTopBtn" style="flex:0.85;">♥ TOP</button>
+        <button class="pill-btn" id="hubSortNewBtn" style="flex:0.75;">NEW</button>
+        <button class="pill-btn" id="saveLocalBtn" style="flex:1.15;color:var(--ice-cyan);border-color:var(--border-bright);">↑ UPLOAD</button>
+        <button class="pill-btn" id="copyBeatLinkBtn" style="flex:0.9;">🔗 LINK</button>
+        <button class="pill-btn" id="hubRefreshBtn" style="width:32px;color:var(--ice-cyan);">↻</button>
       </div>
+      <div id="beatHubStatus" style="font-family:var(--mono);font-size:9px;color:var(--text-titanium);padding:0 2px;">GLOBAL LEADERBOARD // SYNCING...</div>
       <div class="scroll-pane" id="beatHubList"></div>
     </div>
 

@@ -1,9 +1,9 @@
 {
-  "version": "0.2.2",
-  "build": 4,
-  "notes": "Overhauled Track 6 (CHORDS) engine with 12 completely distinct synth topologies (Supersaw, Tine EP, Brass Swell, FM Bell, Drawbar Organ, Silk Strings, PWM Chorus, LoFi Tape Keys, Resonant Dub Stab, Glass Marimba, Formant Choir, Wavefold Cluster) plus scale-aware diatonic chord voicings.",
-  "android_apk_url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.2.2_Android.apk",
-  "ios_ipa_url": "https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.2/ChromaPocket_v0.2.2_iOS_unsigned.ipa",
+  "version": "0.2.3",
+  "build": 5,
+  "notes": "Live cross-platform Global Beat Leaderboard across iOS, Android & Web: publish your grooves under your producer handle or ANON, play anyone's beat in one tap, like favorites, and watch play counts climb.",
+  "android_apk_url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.2.3_Android.apk",
+  "ios_ipa_url": "https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.3/ChromaPocket_v0.2.3_iOS_unsigned.ipa",
   "altstore_source_url": "https://haidood.github.io/chroma-release/altstore_source.json",
   "pwa_url": "https://haidood.github.io/chroma-release/pocket/"
 }

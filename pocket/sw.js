@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chroma-pocket-v0.2.2';
+const CACHE_NAME = 'chroma-pocket-v0.2.3';
 const ASSETS = [
   './',
   './index.html',
@@ -27,6 +27,7 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  if (event.request.url.includes('workers.dev')) return;
   const url = event.request.url;
   const isCodeOrManifest = /\.(html|js|json)(\?|$)/i.test(url) || url.endsWith('/');
 

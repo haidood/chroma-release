@@ -551,6 +551,7 @@ final class ChromaAudioEngine: ObservableObject {
     @Published var activeTrackIdx = 0
     @Published var masterKnobMode = true
     @Published var currentGrooveIdx = 0
+    @Published var activeBeatTitle: String? = nil
     @Published var currentStep = 0
 
     @Published var masterCutoff: Float = 0.92
@@ -777,8 +778,9 @@ final class ChromaAudioEngine: ObservableObject {
 
     func loadFactoryGroove(_ idxRaw: Int) {
         let idx = ((idxRaw % kFactoryPresets.count) + kFactoryPresets.count) % kFactoryPresets.count
-        let p = kFactoryPresets[idx]
         currentGrooveIdx = idx
+        activeBeatTitle = nil
+        let p = kFactoryPresets[idx]
         for t in 0..<8 {
             patternNotes[t] = Array(repeating: 0, count: 16)
             patternVels[t] = Array(repeating: 0.90, count: 16)
@@ -805,6 +807,7 @@ final class ChromaAudioEngine: ObservableObject {
     }
 
     func randomizeAll() {
+        activeBeatTitle = "RND // CUSTOM"
         for t in 0..<8 { patternNotes[t] = Array(repeating: 0, count: 16) }
         let bpmChoices: [Float] = [92, 108, 120, 124, 128, 134, 140, 150, 168]
         bpm = bpmChoices.randomElement() ?? 124
@@ -837,5 +840,136 @@ final class ChromaAudioEngine: ObservableObject {
             patternVels[track][step] = 0.90
         }
         objectWillChange.send()
+    }
+
+    func exportBeatData() -> PocketBeatData {
+        PocketBeatData(
+            bpm: Double(bpm),
+            swing: Double(swing),
+            rootMidi: rootMidi,
+            scale: currentScale.rawValue,
+            verbMix: Double(verbMix),
+            delayMix: Double(delayMix),
+            masterCutoff: Double(masterCutoff),
+            masterFold: Double(masterFold),
+            atonality: Double(atonality),
+            variants: tracks.map { $0.soundVariant },
+            volumes: tracks.map { Double($0.volume) },
+            cutoffs: tracks.map { Double($0.cutoff) },
+            tones: tracks.map { Double($0.toneOrFold) },
+            decays: tracks.map { Double($0.decay) },
+            mutes: tracks.map { $0.muted },
+            notes: patternNotes.map { Array($0) }
+        )
+    }
+
+    func importBeatData(_ data: PocketBeatData, title: String? = nil) {
+        bpm = Float(min(185.0, max(60.0, data.bpm)))
+        swing = Float(min(1.0, max(0.0, data.swing)))
+        rootMidi = min(64, max(36, data.rootMidi))
+        let scCount = MusicalScale.allCases.count
+        let scIdx = min(scCount - 1, max(0, data.scale))
+        currentScale = MusicalScale.allCases[scIdx]
+        verbMix = Float(min(1.0, max(0.0, data.verbMix)))
+        delayMix = Float(min(1.0, max(0.0, data.delayMix)))
+        masterCutoff = Float(min(1.0, max(0.0, data.masterCutoff)))
+        masterFold = Float(min(1.0, max(0.0, data.masterFold)))
+        atonality = Float(min(1.0, max(0.0, data.atonality)))
+
+        for t in 0..<8 {
+            let tr = tracks[t]
+            if t < data.variants.count { tr.soundVariant = min(11, max(0, data.variants[t])) }
+            if t < data.volumes.count { tr.volume = Float(min(1.0, max(0.0, data.volumes[t]))) }
+            if t < data.cutoffs.count { tr.cutoff = Float(min(1.0, max(0.0, data.cutoffs[t]))) }
+            if t < data.tones.count { tr.toneOrFold = Float(min(1.0, max(0.0, data.tones[t]))) }
+            if t < data.decays.count { tr.decay = Float(min(1.0, max(0.0, data.decays[t]))) }
+            if t < data.mutes.count { tr.muted = data.mutes[t] }
+
+            patternNotes[t] = Array(repeating: 0, count: 16)
+            if t < data.notes.count {
+                let row = data.notes[t]
+                for s in 0..<min(16, row.count) {
+                    patternNotes[t][s] = min(96, max(0, row[s]))
+                    patternVels[t][s] = (t == 2 && s % 2 == 0) ? 0.45 : 0.90
+                }
+            }
+        }
+        activeBeatTitle = title
+        objectWillChange.send()
+    }
+}
+
+struct PocketBeatData: Codable {
+    var bpm: Double
+    var swing: Double
+    var rootMidi: Int
+    var scale: Int
+    var verbMix: Double
+    var delayMix: Double
+    var masterCutoff: Double
+    var masterFold: Double
+    var atonality: Double
+    var variants: [Int]
+    var volumes: [Double]
+    var cutoffs: [Double]
+    var tones: [Double]
+    var decays: [Double]
+    var mutes: [Bool]
+    var notes: [[Int]]
+
+    init(
+        bpm: Double = 124,
+        swing: Double = 0.08,
+        rootMidi: Int = 48,
+        scale: Int = 0,
+        verbMix: Double = 0.30,
+        delayMix: Double = 0.25,
+        masterCutoff: Double = 0.92,
+        masterFold: Double = 0.08,
+        atonality: Double = 0.0,
+        variants: [Int] = Array(repeating: 0, count: 8),
+        volumes: [Double] = Array(repeating: 0.75, count: 8),
+        cutoffs: [Double] = Array(repeating: 0.75, count: 8),
+        tones: [Double] = Array(repeating: 0.35, count: 8),
+        decays: [Double] = Array(repeating: 0.50, count: 8),
+        mutes: [Bool] = Array(repeating: false, count: 8),
+        notes: [[Int]] = Array(repeating: Array(repeating: 0, count: 16), count: 8)
+    ) {
+        self.bpm = bpm
+        self.swing = swing
+        self.rootMidi = rootMidi
+        self.scale = scale
+        self.verbMix = verbMix
+        self.delayMix = delayMix
+        self.masterCutoff = masterCutoff
+        self.masterFold = masterFold
+        self.atonality = atonality
+        self.variants = variants
+        self.volumes = volumes
+        self.cutoffs = cutoffs
+        self.tones = tones
+        self.decays = decays
+        self.mutes = mutes
+        self.notes = notes
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        bpm = try c.decodeIfPresent(Double.self, forKey: .bpm) ?? 124
+        swing = try c.decodeIfPresent(Double.self, forKey: .swing) ?? 0.08
+        rootMidi = try c.decodeIfPresent(Int.self, forKey: .rootMidi) ?? 48
+        scale = try c.decodeIfPresent(Int.self, forKey: .scale) ?? 0
+        verbMix = try c.decodeIfPresent(Double.self, forKey: .verbMix) ?? 0.30
+        delayMix = try c.decodeIfPresent(Double.self, forKey: .delayMix) ?? 0.25
+        masterCutoff = try c.decodeIfPresent(Double.self, forKey: .masterCutoff) ?? 0.92
+        masterFold = try c.decodeIfPresent(Double.self, forKey: .masterFold) ?? 0.08
+        atonality = try c.decodeIfPresent(Double.self, forKey: .atonality) ?? 0.0
+        variants = try c.decodeIfPresent([Int].self, forKey: .variants) ?? Array(repeating: 0, count: 8)
+        volumes = try c.decodeIfPresent([Double].self, forKey: .volumes) ?? Array(repeating: 0.75, count: 8)
+        cutoffs = try c.decodeIfPresent([Double].self, forKey: .cutoffs) ?? Array(repeating: 0.75, count: 8)
+        tones = try c.decodeIfPresent([Double].self, forKey: .tones) ?? Array(repeating: 0.35, count: 8)
+        decays = try c.decodeIfPresent([Double].self, forKey: .decays) ?? Array(repeating: 0.50, count: 8)
+        mutes = try c.decodeIfPresent([Bool].self, forKey: .mutes) ?? Array(repeating: false, count: 8)
+        notes = try c.decodeIfPresent([[Int]].self, forKey: .notes) ?? Array(repeating: Array(repeating: 0, count: 16), count: 8)
     }
 }

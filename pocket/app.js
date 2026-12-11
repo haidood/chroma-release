@@ -10,12 +10,14 @@ import {
 } from './presets.js';
 import { ChromaWebEngine } from './engine.js';
 
-const POCKET_VERSION = '0.2.2';
-const POCKET_BUILD = 4;
+const POCKET_VERSION = '0.2.3';
+const POCKET_BUILD = 5;
+const CLOUD_API_BASE = 'https://chroma-pocket-beats.chromaaudio.workers.dev';
+const CLIENT_PLATFORM = /iPad|iPhone|iPod/i.test(navigator.userAgent) ? 'IOS' : 'WEB';
 const SUITE_URL = 'https://haidood.github.io/chroma-release/';
 const POCKET_WEB_URL = 'https://haidood.github.io/chroma-release/pocket/';
-const APK_URL = 'https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.2.2_Android.apk';
-const IPA_URL = 'https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.2/ChromaPocket_v0.2.2_iOS_unsigned.ipa';
+const APK_URL = 'https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.2.3_Android.apk';
+const IPA_URL = 'https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.3/ChromaPocket_v0.2.3_iOS_unsigned.ipa';
 const ALTSTORE_URL = 'altstore://source?url=https://haidood.github.io/chroma-release/altstore_source.json';
 const MANIFEST_URLS = [
   '../pocket_manifest.json',
@@ -651,89 +653,227 @@ function buildFxPane() {
   fxPane.appendChild(suiteCard);
 }
 
-// ==================== BEAT HUB (LOCAL + SHAREABLE URL HASH) ====================
+// ==================== GLOBAL SOCIAL BEAT HUB + SHAREABLE URL HASH ====================
 const HUB_KEY = 'chroma_pocket_web_beats_v2';
+const HUB_DEV_KEY = 'chroma_pocket_device_id_v1';
+const HUB_HANDLE_KEY = 'chroma_pocket_handle_v1';
+const hubSortTopBtn = document.getElementById('hubSortTopBtn');
+const hubSortNewBtn = document.getElementById('hubSortNewBtn');
+const hubRefreshBtn = document.getElementById('hubRefreshBtn');
+const beatHubStatus = document.getElementById('beatHubStatus');
+let hubSort = 'top';
+let hubBeatsCache = [];
+
+function escHtml(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function getDeviceId() {
+  let id = localStorage.getItem(HUB_DEV_KEY);
+  if (!id) {
+    id = (crypto?.randomUUID ? crypto.randomUUID() : `w_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`);
+    localStorage.setItem(HUB_DEV_KEY, id);
+  }
+  return id;
+}
+
+function getSavedHandle() {
+  return localStorage.getItem(HUB_HANDLE_KEY) || '';
+}
+
+function saveHandle(h) {
+  const clean = (h || '').trim().slice(0, 24);
+  if (clean && clean.toUpperCase() !== 'ANON') localStorage.setItem(HUB_HANDLE_KEY, clean);
+}
+
 function loadHubBeats() {
   try {
     const raw = localStorage.getItem(HUB_KEY);
     if (raw) return JSON.parse(raw);
   } catch (_) {}
   const seeds = [
-    { id: 's0', title: 'Astral Lattice House', author: 'CHROMA_DEV', votes: 42, idx: 0 },
-    { id: 's1', title: 'Microtonal Glitch', author: 'ATONAL_LAB', votes: 34, idx: 36 },
-    { id: 's2', title: 'Amapiano Log Drift', author: 'KAI_DSP', votes: 27, idx: 42 },
-    { id: 's3', title: 'Acid 303 Monolith', author: 'ANON', votes: 19, idx: 18 }
+    { id: 's0', title: 'Astral Lattice House', author: 'CHROMA_DEV', platform: 'IOS', votes: 42, plays: 128, idx: 0 },
+    { id: 's1', title: 'Microtonal Glitch', author: 'ATONAL_LAB', platform: 'WEB', votes: 34, plays: 89, idx: 36 },
+    { id: 's2', title: 'Amapiano Log Drift', author: 'KAI_DSP', platform: 'AND', votes: 27, plays: 64, idx: 42 },
+    { id: 's3', title: 'Acid 303 Monolith', author: 'ANON', platform: 'AND', votes: 19, plays: 45, idx: 18 }
   ];
   const engTmp = new ChromaWebEngine();
   const out = seeds.map((s) => {
     engTmp.loadFactoryGroove(s.idx);
     return {
-      id: s.id, title: s.title, author: s.author, votes: s.votes, upvoted: false,
+      id: s.id, title: s.title, author: s.author, platform: s.platform, votes: s.votes, plays: s.plays, upvoted: false,
       bpm: Math.round(engTmp.bpm),
-      scaleLabel: `${NOTE_NAMES[engTmp.rootMidi % 12]} ${MUSICAL_SCALES[engTmp.scaleIdx].label}`,
-      kitLabel: DRUM_KIT_NAMES[engTmp.tracks[0].soundVariant],
-      beatJson: engTmp.exportBeatJson()
+      scale: `${NOTE_NAMES[engTmp.rootMidi % 12]} ${MUSICAL_SCALES[engTmp.scaleIdx].label}`,
+      kit: DRUM_KIT_NAMES[engTmp.tracks[0].soundVariant],
+      beatData: engTmp.exportBeatJson(),
+      createdAt: Date.now()
     };
   });
   localStorage.setItem(HUB_KEY, JSON.stringify(out));
   return out;
 }
 
-function renderBeatHub() {
-  const list = loadHubBeats().sort((a, b) => b.votes - a.votes);
+function renderBeatCards(list) {
   beatHubList.innerHTML = '';
   list.forEach((b, idx) => {
+    const scaleLbl = b.scale || b.scaleLabel || 'C Minor';
+    const platLbl = (b.platform || 'WEB').toUpperCase();
+    const playsNum = Number(b.plays) || 0;
+    const payload = b.beatData || b.beatJson;
     const card = document.createElement('div');
     card.className = 'card';
     card.style.display = 'flex';
     card.style.alignItems = 'center';
     card.style.gap = '6px';
     card.innerHTML = `
-      <div style="font-family:var(--mono);font-size:11px;min-width:24px;color:var(--text-titanium);">#${idx + 1}</div>
+      <div style="font-family:var(--mono);font-size:11px;min-width:24px;color:${idx === 0 ? 'var(--ice-cyan)' : 'var(--text-titanium)'};">#${idx + 1}</div>
       <div style="flex:1;min-width:0;">
-        <div style="font-family:var(--mono);font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${b.title}</div>
-        <div style="font-family:var(--mono);font-size:9px;color:var(--text-titanium);">by ${b.author} • ${b.bpm} BPM • ${b.scaleLabel}</div>
+        <div style="font-family:var(--mono);font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(b.title)}</div>
+        <div style="font-family:var(--mono);font-size:9px;color:var(--text-titanium);">by ${escHtml(b.author || 'ANON')} [${escHtml(platLbl)}] • ${Math.round(b.bpm || 124)} BPM • ${escHtml(scaleLbl)} • ▶ ${playsNum}</div>
       </div>
       <button class="pill-btn play-b">▶</button>
-      <button class="pill-btn vote-b ${b.upvoted ? 'active' : ''}">▲ ${b.votes}</button>
+      <button class="pill-btn vote-b ${b.upvoted ? 'active' : ''}">♥ ${Number(b.votes) || 0}</button>
     `;
     card.querySelector('.play-b').onclick = () => {
-      engine.importBeatJson(b.beatJson);
+      if (payload) engine.importBeatJson(payload);
       engine.setPlaying(true);
-      grooveBtn.textContent = b.title.toUpperCase().slice(0, 16);
+      grooveBtn.textContent = String(b.title || 'BEAT').toUpperCase().slice(0, 16);
       syncKnobs(); buildSeq(); buildPads(); refreshUi();
+      b.plays = playsNum + 1;
+      renderBeatCards(list);
+      fetch(`${CLOUD_API_BASE}/beats/${encodeURIComponent(b.id)}/play`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: '{}'
+      }).catch(() => {});
     };
-    card.querySelector('.vote-b').onclick = () => {
-      const cur = loadHubBeats();
-      const target = cur.find((x) => x.id === b.id);
-      if (target) {
-        target.upvoted = !target.upvoted;
-        target.votes += target.upvoted ? 1 : -1;
-        localStorage.setItem(HUB_KEY, JSON.stringify(cur));
-        renderBeatHub();
-      }
+    card.querySelector('.vote-b').onclick = async () => {
+      b.upvoted = !b.upvoted;
+      b.votes = Math.max(0, (Number(b.votes) || 0) + (b.upvoted ? 1 : -1));
+      renderBeatCards(list);
+      try {
+        const res = await fetch(`${CLOUD_API_BASE}/beats/${encodeURIComponent(b.id)}/vote`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ deviceId: getDeviceId() })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (typeof data.votes === 'number') b.votes = data.votes;
+          if (typeof data.upvoted === 'boolean') b.upvoted = data.upvoted;
+          if (hubSort === 'top') list.sort((a, x) => x.votes - a.votes || (x.createdAt || 0) - (a.createdAt || 0));
+          localStorage.setItem(HUB_KEY, JSON.stringify(list.slice(0, 50)));
+          renderBeatCards(list);
+          return;
+        }
+      } catch (_) {}
+      localStorage.setItem(HUB_KEY, JSON.stringify(list.slice(0, 50)));
     };
     beatHubList.appendChild(card);
   });
 }
 
-document.getElementById('saveLocalBtn').onclick = () => {
-  const title = prompt('Beat Title:', 'Obsidian Sketch') || 'Untitled Crystal';
-  const author = prompt('Producer Name (blank for ANON):', 'ANON') || 'ANON';
-  const list = loadHubBeats();
-  list.unshift({
-    id: `u_${Date.now()}`,
-    title: title.slice(0, 32),
-    author: author.slice(0, 20),
-    votes: 1, upvoted: true,
-    bpm: Math.round(engine.bpm),
-    scaleLabel: `${NOTE_NAMES[engine.rootMidi % 12]} ${MUSICAL_SCALES[engine.scaleIdx].label}`,
-    kitLabel: DRUM_KIT_NAMES[engine.tracks[0].soundVariant],
-    beatJson: engine.exportBeatJson()
-  });
-  localStorage.setItem(HUB_KEY, JSON.stringify(list.slice(0, 50)));
-  renderBeatHub();
-};
+async function renderBeatHub(fromServer = true) {
+  if (hubSortTopBtn) hubSortTopBtn.classList.toggle('active', hubSort === 'top');
+  if (hubSortNewBtn) hubSortNewBtn.classList.toggle('active', hubSort === 'new');
+
+  if (fromServer) {
+    if (beatHubStatus) beatHubStatus.textContent = 'GLOBAL LEADERBOARD // SYNCING...';
+    try {
+      const url = `${CLOUD_API_BASE}/beats?sort=${hubSort}&limit=50&deviceId=${encodeURIComponent(getDeviceId())}&t=${Date.now()}`;
+      const r = await fetch(url, { cache: 'no-store' });
+      if (r.ok) {
+        const d = await r.json();
+        if (d.ok && Array.isArray(d.beats)) {
+          hubBeatsCache = d.beats;
+          localStorage.setItem(HUB_KEY, JSON.stringify(hubBeatsCache.slice(0, 50)));
+          if (beatHubStatus) beatHubStatus.textContent = `GLOBAL LIVE // ${hubBeatsCache.length} BEATS (iOS • ANDROID • WEB)`;
+          renderBeatCards(hubBeatsCache);
+          return;
+        }
+      }
+    } catch (_) {}
+  }
+
+  const cached = loadHubBeats();
+  cached.sort((a, b) => (hubSort === 'new' ? (b.createdAt || 0) - (a.createdAt || 0) : (b.votes || 0) - (a.votes || 0)));
+  hubBeatsCache = cached;
+  if (beatHubStatus) beatHubStatus.textContent = `OFFLINE CACHE // ${cached.length} BEATS`;
+  renderBeatCards(cached);
+}
+
+if (hubSortTopBtn) hubSortTopBtn.onclick = () => { hubSort = 'top'; renderBeatHub(true); };
+if (hubSortNewBtn) hubSortNewBtn.onclick = () => { hubSort = 'new'; renderBeatHub(true); };
+if (hubRefreshBtn) hubRefreshBtn.onclick = () => renderBeatHub(true);
+
+function openUploadBeatModal() {
+  modalTitle.textContent = 'UPLOAD TO GLOBAL BEAT BOARD';
+  modalChips.innerHTML = '';
+  const rootLbl = NOTE_NAMES[((engine.rootMidi % 12) + 12) % 12];
+  const scaleLbl = `${rootLbl} ${MUSICAL_SCALES[engine.scaleIdx].label}`;
+  const kitLbl = DRUM_KIT_NAMES[engine.tracks[0].soundVariant];
+  modalBody.innerHTML = `
+    <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+      <div class="muted-copy">Share your live 8-track beat across <b>iOS, Android &amp; Web</b>. Leave producer name blank to post as <b>ANON</b>.</div>
+      <div style="font-family:var(--mono);font-size:10px;color:var(--ice-cyan);">${Math.round(engine.bpm)} BPM • ${escHtml(scaleLbl)} • ${escHtml(kitLbl)} [${CLIENT_PLATFORM}]</div>
+      <input id="upBeatTitle" maxlength="36" placeholder="Beat Title (e.g. Obsidian Pulse)" style="background:var(--bg-well);border:1px solid var(--border-steel);border-radius:6px;padding:9px;color:#EDF2F8;font-family:var(--mono);font-size:12px;" />
+      <input id="upBeatAuthor" maxlength="24" value="${escHtml(getSavedHandle())}" placeholder="Producer Name (blank = ANON)" style="background:var(--bg-well);border:1px solid var(--border-steel);border-radius:6px;padding:9px;color:#EDF2F8;font-family:var(--mono);font-size:12px;" />
+      <div id="upBeatMsg" style="font-family:var(--mono);font-size:10px;color:var(--text-titanium);min-height:14px;"></div>
+      <button class="pill-btn active" id="upSubmitBtn" style="height:36px;">↑ PUBLISH TO GLOBAL BOARD</button>
+      <button class="pill-btn" id="upAnonBtn" style="height:32px;">POST AS ANON</button>
+    </div>
+  `;
+  async function submitUpload(forceAnon) {
+    const titleEl = document.getElementById('upBeatTitle');
+    const authorEl = document.getElementById('upBeatAuthor');
+    const msgEl = document.getElementById('upBeatMsg');
+    const title = (titleEl.value || '').trim().slice(0, 36) || 'Untitled Crystal';
+    const author = forceAnon ? 'ANON' : ((authorEl.value || '').trim().slice(0, 24) || 'ANON');
+    saveHandle(author);
+    msgEl.textContent = 'Publishing to Cloudflare global board...';
+    const payload = {
+      title,
+      author,
+      platform: CLIENT_PLATFORM,
+      deviceId: getDeviceId(),
+      bpm: Math.round(engine.bpm),
+      scale: scaleLbl,
+      kit: kitLbl,
+      beatData: engine.exportBeatJson()
+    };
+    try {
+      const r = await fetch(`${CLOUD_API_BASE}/beats`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await r.json();
+      if (r.ok && data.ok) {
+        modalBack.classList.remove('open');
+        hubSort = 'new';
+        await renderBeatHub(true);
+        return;
+      }
+      msgEl.textContent = data.error || `Upload error (HTTP ${r.status})`;
+    } catch (_) {
+      const list = loadHubBeats();
+      list.unshift({ ...payload, id: `loc_${Date.now()}`, votes: 1, plays: 0, upvoted: true, createdAt: Date.now() });
+      localStorage.setItem(HUB_KEY, JSON.stringify(list.slice(0, 50)));
+      modalBack.classList.remove('open');
+      await renderBeatHub(false);
+    }
+  }
+  document.getElementById('upSubmitBtn').onclick = () => submitUpload(false);
+  document.getElementById('upAnonBtn').onclick = () => submitUpload(true);
+  modalBack.classList.add('open');
+}
+
+document.getElementById('saveLocalBtn').onclick = openUploadBeatModal;
 
 document.getElementById('copyBeatLinkBtn').onclick = () => {
   const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(engine.exportBeatJson()))));
@@ -829,8 +969,8 @@ function openShareSheet() {
       </div>
       <div style="display:flex;flex-direction:column;gap:7px;">
         <button class="pill-btn active" id="mShareBtn" style="height:36px;">SHARE LINK WITH FRIENDS ↗</button>
-        <a class="suite-link" href="${APK_URL}">⬇ Download Android APK v0.2.2</a>
-        <a class="suite-link" href="${IPA_URL}">⬇ Download iOS Unsigned .ipa v0.2.2</a>
+        <a class="suite-link" href="${APK_URL}">⬇ Download Android APK v0.2.3</a>
+        <a class="suite-link" href="${IPA_URL}">⬇ Download iOS Unsigned .ipa v0.2.3</a>
         <a class="suite-link" href="${ALTSTORE_URL}">★ Add AltStore Auto-Update Source</a>
         <button class="pill-btn" id="mCheckUpdBtn" style="height:34px;">↻ Check for Updates (v${POCKET_VERSION})</button>
         <a class="suite-link" style="color:#8993A4;" href="${SUITE_URL}" target="_blank" rel="noopener">Explore Desktop VST3 Suite (19 Plugins) ↗</a>
@@ -919,7 +1059,7 @@ document.querySelectorAll('#navBar .nav-btn').forEach((btn) => {
     activeTab = +btn.dataset.tab;
     document.querySelectorAll('#navBar .nav-btn').forEach((b, i) => b.classList.toggle('active', i === activeTab));
     document.querySelectorAll('.tab-view').forEach((v, i) => v.classList.toggle('active', i === activeTab));
-    if (activeTab === 3) renderBeatHub();
+    if (activeTab === 3) renderBeatHub(true);
     if (activeTab === 4) buildFxPane();
   };
 });
