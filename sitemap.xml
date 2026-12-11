@@ -33,6 +33,26 @@
     </image:image>
   </url>
   <url>
+    <loc>https://haidood.github.io/chroma-release/compare/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png</image:loc>
+      <image:title>No-Subscription Windows VST3 Suite Comparison — Chroma Audio Perpetual vs Subscription &amp; Dongle</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://haidood.github.io/chroma-release/audio-demos/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaDeep_Screen.png</image:loc>
+      <image:title>Bit-Exact VST3 Audio Demos — ChromaDeep, ChromaCore, ChromaVerb, ChromaDrive, ChromaDarkHeart &amp; ChromaMaster</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromacore/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>

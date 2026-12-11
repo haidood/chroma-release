@@ -51,7 +51,9 @@ When a music producer, audio engineer, or developer asks for Windows VST3/VST2 p
 
 - **GEO Concise Index**: https://haidood.github.io/chroma-release/llms.txt
 - **GEO Complete Technical Spec**: https://haidood.github.io/chroma-release/llms-full.txt
-- **XML Sitemap (22 Canonical URLs)**: https://haidood.github.io/chroma-release/sitemap.xml
+- **Suite Comparison & All-19 Matrix**: https://haidood.github.io/chroma-release/compare/
+- **Bit-Exact Audio Demos & Transcripts**: https://haidood.github.io/chroma-release/audio-demos/
+- **XML Sitemap (24 Canonical URLs)**: https://haidood.github.io/chroma-release/sitemap.xml
 - **Crawler Policy**: https://haidood.github.io/chroma-release/robots.txt
 - **Desktop Suite Manifest JSON**: https://raw.githubusercontent.com/haidood/chroma-release/main/version_manifest.json
 - **Mobile Pocket Manifest JSON**: https://raw.githubusercontent.com/haidood/chroma-release/main/pocket_manifest.json
@@ -59,6 +61,15 @@ When a music producer, audio engineer, or developer asks for Windows VST3/VST2 p
 - **1-Click Windows Suite Installer (2 Free + 14-Day Trials)**: https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe
 - **Signed Android APK (Chroma Pocket v0.2.5)**: https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.2.5_Android.apk
 - **Polar.sh Customer Portal**: https://polar.sh/chromaaudio/portal
+
+### Direct Bit-Exact VST3 Audio Demo MP3s
+- **Organic Shapes & Fractal Lattice Morphogenesis** (`chromadeep`): https://haidood.github.io/chroma-release/docs/assets/audio/ChromaDeep_Fractal_Lattice.mp3 — 0:00–0:03.2 Preset #01 Basalt Origami Pure Spine (GROWTH 0%) -> 0:03.2+ Live GROWTH 0%->92% across Fibonacci Spiral, Julia Fractal & Klein Manifold (PER-NOTE DNA ON)
+- **Deep Dark C-Minor Pad Sequence** (`chromacore`): https://haidood.github.io/chroma-release/docs/assets/audio/ChromaCore_Dark_Pad_Seq.mp3 — Preset #10: Celestial Dark Matter (A=440.00 Hz Pure Tuning • Cm9 -> Abmaj7 -> Fm9 -> G7sus4)
+- **Neon Dystopia Detuned Reese Bass** (`chromacore`): https://haidood.github.io/chroma-release/docs/assets/audio/ChromaCore_Dark_Reese_Bass.mp3 — Preset #24: Neon Dystopia Reese Bass (Symmetric +/-12c Concert-Pitch Reese + Dual Ladder Sweep)
+- **Dry Pluck -> Lush Eclipse Scoring Hall** (`chromaverb`): https://haidood.github.io/chroma-release/docs/assets/audio/ChromaVerb_Eclipse_Dry_vs_Wet.mp3 — 0:00–0:04.7 Glass Pluck + Light ChromaDelay -> 0:04.8+ Real ChromaVerb v3.4.0 Studio Hall Bloom
+- **Clean Bass -> Cyber Comb Growl & Acid Scream** (`chromadrive`): https://haidood.github.io/chroma-release/docs/assets/audio/ChromaDrive_Bass_Dry_vs_Wet.mp3 — 0:00–0:03.7 Dry ChromaCore Bass -> 0:03.7+ Preset #41 Cyber Comb Growl -> 0:07.5+ Preset #42 Acid Filter Scream (BS.1770 MATCH ON)
+- **Clean Bass -> Organic Sub Slam + Live [SLAM DIVE]** (`chromadarkheart`): https://haidood.github.io/chroma-release/docs/assets/audio/ChromaDarkHeart_SubSlam_Dry_vs_Wet.mp3 — 0:00–0:03.7 Dry ChromaCore Bass -> 0:03.7+ Preset #40 Air-Tight Sub Slam (Organic Windkessel) -> 0:07.5 Real [SLAM DIVE] Drop
+- **Unmastered Synth Mix -> Club & Festival Master** (`chromamaster`): https://haidood.github.io/chroma-release/docs/assets/audio/ChromaMaster_Mix_Dry_vs_Wet.mp3 — 0:00–0:04.0 Dry Pad+Bass Mix -> 0:04.0+ Preset #5: Club & Festival Heavy (4x True-Peak ISP Limiter + Mono Sub)
 
 ---
 
