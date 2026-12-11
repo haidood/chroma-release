@@ -41,6 +41,7 @@
             </div>
             <div class="pills">
               <a class="pill" href="./">Storefront</a>
+              <a class="pill" href="download/">Download</a>
               <a class="pill" href="free-vst-plugins/">Free Plugins</a>
               <a class="pill" href="compare/">Compare</a>
               <a class="pill" href="audio-demos/">Audio Demos</a>

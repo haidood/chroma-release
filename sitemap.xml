@@ -13,6 +13,16 @@
     </image:image>
   </url>
   <url>
+    <loc>https://haidood.github.io/chroma-release/download/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png</image:loc>
+      <image:title>Download Chroma Audio Suite — 1-Click Windows x64 VST3 &amp; VST2 Installer &amp; Post-Purchase Guide</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://haidood.github.io/chroma-release/pocket/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
