@@ -896,10 +896,10 @@ const DATA = [
       {
         "id": "chromapulse",
         "name": "ChromaPulse",
-        "latest": "v3.4.0",
+        "latest": "v3.5.0",
         "screen_image": "assets/ChromaPulse_Screen.png",
         "type": "16-Pad Drum & Step-Sequenced Ratchet Rhythm Workstation",
-        "summary": "Precision 16-pad drum & rhythm workstation with Per-Pad & Master Parametric EQ, 3D depth-blended step bars, wider smooth ribbon waveforms, residual ADAA headroom, and rapid held-key + Left-Click sequencer note modifiers.",
+        "summary": "16-pad drum and groove workstation featuring 64 studio kits across 8 genres, 135 cleared CC0 WAV drum and world percussion samples, an in-canvas 2-pane PULSE VAULT, per-pad and master EQ, and 16-step ratchet splits.",
         "glossary": [
           {
             "term": "Residual-Only ADAA Soft-Clip Ceiling & ChromaMagicMaster",
@@ -922,6 +922,17 @@ const DATA = [
           "A host crash reported by a tester is not yet confirmed by a crash dump."
         ],
         "versions": [
+          {
+            "version": "v3.5.0",
+            "date": "2026-12-10",
+            "title": "64 Studio Kits, 135 Cleared CC0 WAV Samples & Non-Modal PULSE VAULT",
+            "card_image": "assets/ChromaPulse_Screen.png",
+            "highlights": [
+              "**64 Studio Drum Kits (8 Genres)**: Expanded factory kits from 12 to 64 across Trap & 808, House & Techno, DnB & Breaks, Lo-Fi & Boom Bap, Live & Acoustic, Electronic & Pop, Industrial & Cyber, and World & Foley while keeping all 12 legacy DAW project kits intact.",
+              "**135 Cleared CC0-1.0 Drum & World Percussion Samples**: Automatically scans 11 organized folders (Kicks, Snares, Claps, Hats, Toms, Rides, Crashes, Shakers, Percussion, World Acoustic, FX) so producers get real royalty-free hits ready on first launch.",
+              "**Non-Modal 2-Pane PULSE VAULT**: Replaced the tiny popup menu with a fast dark-glass Vault (`KITS` + `SAMPLES`) where clicking any kit or WAV loads and auditions live while keeping the sequencer and pads accessible."
+            ]
+          },
           {
             "version": "v3.4.0",
             "date": "2026-11-21",
@@ -2385,10 +2396,10 @@ const DATA = [
       {
         "id": "chromascramble",
         "name": "ChromaScramble",
-        "latest": "v3.0.0",
+        "latest": "v3.1.0",
         "screen_image": "assets/ChromaScramble_Screen.png",
         "type": "10-Module MSEG Rhythmic Glitch & Multi-FX Sequencer",
-        "summary": "Zero-latency 10-module multi-segment envelope generator (MSEG) for rhythmic time-manipulation, gating, filtering, and glitch articulation.",
+        "summary": "Zero-latency 10-module rhythm and glitch workstation with 96 rhythmic presets across 8 categories, an in-canvas 2-pane SCRAMBLE VAULT, and beat-locked curve editing across time, pitch, tape, filter, drive, space, and panning.",
         "glossary": [
           {
             "term": "MSEG (Multi-Segment Envelope Generator)",
@@ -2396,9 +2407,20 @@ const DATA = [
           }
         ],
         "known_issues": [
-          "None currently open in v2.9.0."
+          "None currently open in v3.1.0."
         ],
         "versions": [
+          {
+            "version": "v3.1.0",
+            "date": "2026-12-10",
+            "title": "96 Rhythmic Presets, 8 New Curve Shapes & Non-Modal SCRAMBLE VAULT",
+            "card_image": "assets/ChromaScramble_Screen.png",
+            "highlights": [
+              "**96 Musical Rhythm Presets (8 Categories)**: Expanded from 12 to 96 curated presets spanning Stutters & Gates, Tape & Vinyl, Half-Time & Swing, Filter Grooves, Pitch & Formant, Glitch & Lo-Fi, Space & Delay Throws, and Full Mix Chains (keeping presets #01\u2013#20 intact).",
+              "**8 New Rhythmic Curve Shapes**: Added Half-Speed, Triplets 1/8T, Vinyl Spinback, Syncopated Chop, Swell Rise, Offbeat Pump, Accelerating Bounce, and Staircase Step shapes.",
+              "**Non-Modal 2-Pane SCRAMBLE VAULT**: Replaced the tiny dropdown with a responsive category-and-preset Vault (`Esc` / `Up` / `Down` supported, DAW Spacebar stays free)."
+            ]
+          },
           {
             "version": "v3.0.0",
             "date": "2026-11-21",
@@ -3781,7 +3803,7 @@ function showHotkeysPortal() {
     <div class="version-card"><div class="version-card-body" style="padding:14px;">${renderHotkeyTable(universalRows, "Shortcut / Gesture", "Action", "How It Works")}</div></div>
     <div class="section-hdr">🎤 ChromaVoice v4.3.1 (Zero-Crackle Live DSP, 5ms Mode &amp; Hard-Tune)</div>
     <div class="version-card"><div class="version-card-body" style="padding:14px;">${renderHotkeyTable(voiceRows, "Control / Gesture", "Action", "How It Works")}</div></div>
-    <div class="section-hdr">🥁 ChromaPulse v3.4.0 (16-Pad Drum &amp; Sequencer Hotkeys)</div>
+    <div class="section-hdr">🥁 ChromaPulse v3.5.0 (16-Pad Drum &amp; Sequencer Hotkeys)</div>
     <div class="version-card"><div class="version-card-body" style="padding:14px;">${renderHotkeyTable(pulseRows, "Key / Gesture", "Action", "How It Works")}</div></div>
     <div class="section-hdr">🎹 ChromaCore v2.9.8, ChromaMaster v1.3.0 &amp; ChromaVerb v3.2.0</div>
     <div class="version-card"><div class="version-card-body" style="padding:14px;">${renderHotkeyTable(coreAndMixRows, "Shortcut / Gesture", "Module / Plugin", "How It Works")}</div></div>

@@ -1,13 +1,13 @@
-# ChromaScramble (`v3.0.0`)
+# ChromaScramble (`v3.1.0`)
 
 > **10-Module MSEG Rhythmic Glitch & Multi-FX Sequencer**  
-> Zero-latency 10-module multi-segment envelope generator (MSEG) for rhythmic time-manipulation, gating, filtering, and glitch articulation.
+> Zero-latency 10-module rhythm and glitch workstation with 96 rhythmic presets across 8 categories, an in-canvas 2-pane SCRAMBLE VAULT, and beat-locked curve editing across time, pitch, tape, filter, drive, space, and panning.
 
-### 🎛️ Plugin Interface (`v3.0.0`)
+### 🎛️ Plugin Interface (`v3.1.0`)
 
 ![ChromaScramble Live Interface](../../assets/ChromaScramble_Screen.png)
 
-![ChromaScramble v3.0.0 Release Card](../../assets/ChromaScramble_v3.0.0_Release_Card.png)
+![ChromaScramble v3.1.0 Release Card](../../assets/ChromaScramble_Screen.png)
 
 ---
 
@@ -19,6 +19,11 @@ Instead of a simple repeating LFO wave (like a sine or triangle), an MSEG lets y
 ---
 
 ## 🗂️ Version & Patch History
+
+- **[`v3.1.0` (2026-12-10) — 96 Rhythmic Presets, 8 New Curve Shapes & Non-Modal SCRAMBLE VAULT](./v3.1.0_2026-12-10.md)**
+  - **96 Musical Rhythm Presets (8 Categories)**: Expanded from 12 to 96 curated presets spanning Stutters & Gates, Tape & Vinyl, Half-Time & Swing, Filter Grooves, Pitch & Formant, Glitch & Lo-Fi, Space & Delay Throws, and Full Mix Chains (keeping presets #01–#20 intact).
+  - **8 New Rhythmic Curve Shapes**: Added Half-Speed, Triplets 1/8T, Vinyl Spinback, Syncopated Chop, Swell Rise, Offbeat Pump, Accelerating Bounce, and Staircase Step shapes.
+  - **Non-Modal 2-Pane SCRAMBLE VAULT**: Replaced the tiny dropdown with a responsive category-and-preset Vault (`Esc` / `Up` / `Down` supported, DAW Spacebar stays free).
 
 - **[`v3.0.0` (2026-11-21) — Astral Slate & Glacier Mist (P3) Overhaul, Beat-Aligned Waveform Backdrop & 12-Preset Bank](./v3.0.0_2026-11-21.md)**
   - **Beat-Aligned Live Waveform MSEG Canvas**: Displays a translucent live audio silhouette locked to `1/4`, `1/2`, `3/4`, and `1 BAR` behind every editable curve, plus an expanded 12-preset browser.
@@ -39,7 +44,7 @@ Instead of a simple repeating LFO wave (like a sine or triangle), an MSEG lets y
 
 ## 🛠️ Known Issues & Bug Reporting
 
-- None currently open in v2.9.0.
+- None currently open in v3.1.0.
 
 **Found a bug or weird preset behavior?**  
 Click the **`[ FEEDBACK ]`** button in the top-right header of the plugin! It automatically snapshots your patch, EQ curve, and screenshot, copies a diagnostic summary to your Clipboard (`Ctrl+V` ready for Discord), or opens a pre-filled [GitHub Bug Report](https://github.com/haidood/chroma-release/issues/new).

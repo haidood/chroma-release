@@ -1,13 +1,13 @@
-# ChromaPulse (`v3.4.0`)
+# ChromaPulse (`v3.5.0`)
 
 > **16-Pad Drum & Step-Sequenced Ratchet Rhythm Workstation**  
-> Precision 16-pad drum & rhythm workstation with Per-Pad & Master Parametric EQ, 3D depth-blended step bars, wider smooth ribbon waveforms, residual ADAA headroom, and rapid held-key + Left-Click sequencer note modifiers.
+> 16-pad drum and groove workstation featuring 64 studio kits across 8 genres, 135 cleared CC0 WAV drum and world percussion samples, an in-canvas 2-pane PULSE VAULT, per-pad and master EQ, and 16-step ratchet splits.
 
-### 🎛️ Plugin Interface (`v3.4.0`)
+### 🎛️ Plugin Interface (`v3.5.0`)
 
 ![ChromaPulse Live Interface](../../assets/ChromaPulse_Screen.png)
 
-![ChromaPulse v3.4.0 Release Card](../../assets/ChromaPulse_v3.4.0_Release_Card.png)
+![ChromaPulse v3.5.0 Release Card](../../assets/ChromaPulse_Screen.png)
 
 ---
 
@@ -28,6 +28,11 @@ Analog drum machines decay like a draining capacitor—fast punch up front follo
 ---
 
 ## 🗂️ Version & Patch History
+
+- **[`v3.5.0` (2026-12-10) — 64 Studio Kits, 135 Cleared CC0 WAV Samples & Non-Modal PULSE VAULT](./v3.5.0_2026-12-10.md)**
+  - **64 Studio Drum Kits (8 Genres)**: Expanded factory kits from 12 to 64 across Trap & 808, House & Techno, DnB & Breaks, Lo-Fi & Boom Bap, Live & Acoustic, Electronic & Pop, Industrial & Cyber, and World & Foley while keeping all 12 legacy DAW project kits intact.
+  - **135 Cleared CC0-1.0 Drum & World Percussion Samples**: Automatically scans 11 organized folders (Kicks, Snares, Claps, Hats, Toms, Rides, Crashes, Shakers, Percussion, World Acoustic, FX) so producers get real royalty-free hits ready on first launch.
+  - **Non-Modal 2-Pane PULSE VAULT**: Replaced the tiny popup menu with a fast dark-glass Vault (`KITS` + `SAMPLES`) where clicking any kit or WAV loads and auditions live while keeping the sequencer and pads accessible.
 
 - **[`v3.4.0` (2026-11-21) — Astral Slate & Glacier Mist (P3) Workstation Redesign, Docked Master Stage & Click-to-Type](./v3.4.0_2026-11-21.md)**
   - **Clean 2-Tier Header & Dedicated Docked Master Card**: Relocated `MAGIC`, `SWING`, `MASTER` dials and stereo peak meters out of the crowded top ribbon into a dedicated Row-2 Master card with zero overlapping controls.

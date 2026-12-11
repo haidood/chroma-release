@@ -21,10 +21,10 @@
       "notes": "Unified into ChromaCoreVST v3.0.0 HYPER-KINETIC WORKSTATION: 256 presets (164 new Kinetic/Performer/HarmSeq/Neuro/OTT/Comb/Club/Grain flagships), 2x oversampled Ladder/Scream/Acid filters, named M1-M4 macros, in-canvas CORE VAULT browser, live 60 FPS mod rings, [A/B] compare, and Ctrl+Z/Y undo."
     },
     "ChromaPulse": {
-      "version": "3.4.0",
-      "build": 20261124,
+      "version": "3.5.0",
+      "build": 20261218,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPulse.dll",
-      "notes": "ChromaPulse v3.4.0 (2026.11.21): Full 2027 Astral Slate & Glacier Mist (P3) workstation overhaul; relocated Master Stage knobs (MAGIC/SWING/MASTER) cleanly out of the top header into a dedicated docked card; unified 4x SSAA machined titanium dials, P3 acoustic mixing zones EQ with zero text clipping, Click-to-Type numeric knob entry, CrashVault [RECOVER], FeedbackShield, safe SW_HIDE close, and smart 16-pad WAV auto-slicer."
+      "notes": "ChromaPulse v3.5.0: Expanded to 64 studio kits across 8 genres, 135 cleared CC0-1.0 WAV drum & world percussion samples auto-loaded across folders, and a new non-modal 2-pane PULSE VAULT (KITS + SAMPLES) with instant auditioning."
     },
     "ChromaDeep": {
       "version": "5.1.0",
@@ -93,10 +93,10 @@
       "notes": "ChromaDesigner v3.0.0 (2026.11.21): Full 2027 Astral Slate & Glacier Mist (P3) overhaul; added 24-preset header browser, fixed knob ticks piercing titles, sanitized +0.0 dB readouts, replaced redundant POWER button with live D.E.T. Envelope Response diagram & dual Attack/Sustain CV meters, SEH HostShield, Click-to-Type, CrashVault [RECOVER], FeedbackShield, and safe SW_HIDE close."
     },
     "ChromaScramble": {
-      "version": "3.0.0",
-      "build": 20261124,
+      "version": "3.1.0",
+      "build": 20261218,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaScramble.dll",
-      "notes": "ChromaScramble v3.0.0 (2026.11.21): Full 2027 Astral Slate & Glacier Mist (P3) overhaul; 12-preset browser, spacious 10-module MSEG tab strip with clean LEDs, beat-aligned live waveform backdrop behind curves, unified 4x SSAA machined dials across all 10 tabs, zero static GDI+ objects, SEH HostShield, Click-to-Type, CrashVault [RECOVER], FeedbackShield, and safe SW_HIDE close."
+      "notes": "ChromaScramble v3.1.0: Expanded to 96 rhythmic presets across 8 categories, 8 new MSEG curves (Half-Speed, Triplets, Vinyl Spinback, Syncopated Chop, Swell, Offbeat Pump, Bounce, Stair), and a non-modal 2-pane SCRAMBLE VAULT browser."
     },
     "ChromaMaster": {
       "version": "1.3.0",
