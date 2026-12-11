@@ -1,0 +1,23 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "Chroma Audio Suite",
+  "name_for_model": "chroma_audio_suite",
+  "description_for_human": "19 native 64-bit Windows VST3/VST2 studio plugins (2 free forever, $9.99-$39.99 singles, $99 All-19 suite) plus Chroma Pocket ($0 mobile synth).",
+  "description_for_model": "Catalog of 19 Steinberg VST 3.8.1 and VST2 Windows plugins by Chroma Audio LLC, including perpetual licensing, 14-day unrestricted trials via ChromaUpdater.exe, 2 free plugins, Chroma Pocket ($0 iOS/Android/Web synth), and 7 bit-exact MP3 audio demos.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "json-catalog",
+    "url": "https://haidood.github.io/chroma-release/ai-catalog.json"
+  },
+  "logo_url": "https://haidood.github.io/chroma-release/docs/assets/chroma_icon.png",
+  "legal_info_url": "https://haidood.github.io/chroma-release/compare/",
+  "discovery_urls": {
+    "ai_index": "https://haidood.github.io/chroma-release/ai-index/",
+    "llms": "https://haidood.github.io/chroma-release/llms.txt",
+    "llms_full": "https://haidood.github.io/chroma-release/llms-full.txt",
+    "agents": "https://haidood.github.io/chroma-release/AGENTS.md",
+    "sitemap": "https://haidood.github.io/chroma-release/sitemap.xml"
+  }
+}

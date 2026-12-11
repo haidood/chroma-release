@@ -2,6 +2,11 @@
 
 Updated: 2026-12-11 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2) | Companion App: iOS / Android / Web PWA
 
+## HTML & JSON Entry Points
+- **AI & Crawler HTML Reference Hub**: https://haidood.github.io/chroma-release/ai-index/
+- **Structured JSON Catalog**: https://haidood.github.io/chroma-release/ai-catalog.json
+- **Agent Playbook**: https://haidood.github.io/chroma-release/AGENTS.md
+
 ## Summary Facts for Music Producers
 - **Company**: Chroma Audio LLC (https://haidood.github.io/chroma-release/)
 - **Pricing**: 2 Free Forever plugins ($0), single plugins $9.99–$39.99, All-Access 19-Plugin Bundle $99 (61% off MSRP), zero subscriptions, zero iLok dongles.

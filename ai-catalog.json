@@ -1,0 +1,389 @@
+{
+  "updated": "2026-12-11",
+  "organization": {
+    "@type": "Organization",
+    "@id": "https://haidood.github.io/chroma-release/#organization",
+    "name": "Chroma Audio LLC",
+    "url": "https://haidood.github.io/chroma-release/"
+  },
+  "site_url": "https://haidood.github.io/chroma-release/",
+  "installer_url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe",
+  "portal_url": "https://polar.sh/chromaaudio/portal",
+  "free_forever": [
+    "ChromaWidener",
+    "ChromaTransientShaper",
+    "Chroma Pocket"
+  ],
+  "bundles": [
+    {
+      "sku": "CHRM-BUNDLE-FX",
+      "name": "Chroma Creative FX & Distortion Bundle (8 Plugins)",
+      "description": "Includes ChromaDrive, ChromaDarkHeart, ChromaCrush, ChromaVerb, ChromaDelay, ChromaFhaser, ChromaSlice, and ChromaScramble.",
+      "price_usd": 39.99,
+      "msrp_usd": 99.0,
+      "count": 8,
+      "checkout_url": "https://buy.polar.sh/polar_cl_rN3X6phy7ef1qintmYTUSchnjPhOxxRqHlhze0QVLtr"
+    },
+    {
+      "sku": "CHRM-BUNDLE-MIX",
+      "name": "Chroma Mixing & Mastering Bundle (7 Plugins)",
+      "description": "Includes ChromaMaster, ChromaEQ, ChromaVoice, ChromaComp, ChromaDesigner, plus free ChromaWidener and ChromaTransientShaper.",
+      "price_usd": 49.99,
+      "msrp_usd": 149.0,
+      "count": 7,
+      "checkout_url": "https://buy.polar.sh/polar_cl_pmNY5jMfqGDHRn2eKUOFBTpbWga1XE4KbD1xQ2usI9K"
+    },
+    {
+      "sku": "CHRM-BUNDLE-SYNTH",
+      "name": "Chroma Instruments & Drums Bundle (4 VSTi Plugins)",
+      "description": "Includes ChromaCore, ChromaPulse, ChromaX, and ChromaDeep.",
+      "price_usd": 59.99,
+      "msrp_usd": 149.0,
+      "count": 4,
+      "checkout_url": "https://buy.polar.sh/polar_cl_v4VM6buYDMmFX4wfRuFX67XhfwwohFzmKa4Db0YvXPA"
+    },
+    {
+      "sku": "CHRM-BUNDLE-ALL",
+      "name": "Chroma Complete All-Access Suite (All 19 Plugins)",
+      "description": "Lifetime perpetual unlock for all 19 Windows VST3/VST2 plugins (Synths, EQ, Effects, Distortion, Vocals, and Mastering) on up to 3 workstations.",
+      "price_usd": 99.0,
+      "msrp_usd": 169.0,
+      "count": 19,
+      "checkout_url": "https://buy.polar.sh/polar_cl_s3fzAIR75o9R3uGODsMqNi4cmwHjQvWu2OWPm0sJydH"
+    }
+  ],
+  "plugins": [
+    {
+      "id": "chromacore",
+      "name": "ChromaCore",
+      "version": "v3.0.0",
+      "category": "Synthesizers",
+      "type": "Hyper-Kinetic Wavetable, FM, Resampler & Performer Workstation (256 Presets)",
+      "summary": "Our high-voltage 10-tab modern workstation synthesizer built to stand completely apart from ChromaDeep: 3\u00d7 81-wavetable oscillators, Osc 4 Internal Live Resampler, audio-rate Mod Osc (RM/Phase-FM/PosMod/Filter-FM/Wavefold), true 2\u00d7 oversampled Ladder/Scream/Acid filters, 16-step PERFORM curve sequencer, 16-step HARM SEQ 1-finger riff engine, 3-band Multiband Distortion, Upward/Downward MB DYN (OTT), 12-band EQ, BIBO-safe BBD Delay, per-preset named M1\u2013M4 macros, live 60 FPS knob mod-ring comet pips, [A/B] compare, Ctrl+Z/Y undo, and 256 zero-leak presets inside the in-canvas CORE VAULT (led by #256 'Hypernova Apex Engine', 28.6% max 8v CPU, 47/47 Steinberg VST 3.8.1).",
+      "free": false,
+      "price_usd": 39.99,
+      "sku": "CHRM-SYNTH-CORE",
+      "url": "https://haidood.github.io/chroma-release/plugins/chromacore/",
+      "checkout_url": "https://buy.polar.sh/polar_cl_QkXhaHwXcwG1YH72gcFi3TfE1CyCvA8QC6wdd1vy70F",
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaCore_Screen.png"
+    },
+    {
+      "id": "chromax",
+      "name": "ChromaX",
+      "version": "v3.1.0",
+      "category": "Synthesizers",
+      "type": "Flagship Synthesizer with 3D Keycaps & LED Jewels",
+      "summary": "High-headroom polyphonic synthesizer featuring tactile 3D hardware keycaps, analog stereo voice spread, inter-stage tube ladder filtering, and studio multi-effects.",
+      "free": false,
+      "price_usd": 24.99,
+      "sku": "CHRM-SYNTH-X",
+      "url": "https://haidood.github.io/chroma-release/plugins/chromax/",
+      "checkout_url": "https://buy.polar.sh/polar_cl_I3rqpdaiuqTYtAAMaw1FMhk4XV6GLbDR7bCdS3mzUyp",
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaX_Screen.png"
+    },
+    {
+      "id": "chromapulse",
+      "name": "ChromaPulse",
+      "version": "v3.5.1",
+      "category": "Synthesizers",
+      "type": "16-Pad Drum & Step-Sequenced Ratchet Rhythm Workstation",
+      "summary": "16-pad drum and groove workstation featuring 64 studio kits across 8 genres, 135 cleared CC0 WAV drum and world percussion samples, an in-canvas 2-pane PULSE VAULT, per-pad and master EQ, and 16-step ratchet splits.",
+      "free": false,
+      "price_usd": 24.99,
+      "sku": "CHRM-SYNTH-PULSE",
+      "url": "https://haidood.github.io/chroma-release/plugins/chromapulse/",
+      "checkout_url": "https://buy.polar.sh/polar_cl_kDpbMd7vXcNUq4p0qAmKhnKuYttOHTbu5N0JW3fj5el",
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaPulse_Screen.png"
+    },
+    {
+      "id": "chromadeep",
+      "name": "ChromaDeep",
+      "version": "v5.1.0",
+      "category": "Synthesizers",
+      "type": "Analog, Acoustic & Human Resonance Synthesizer (440 Presets)",
+      "summary": "Flagship monochrome synthesizer built for emotional depth, organic warmth, and playable character. Explore 440 inspiring presets inside the distraction-free DEEP VAULT\u2014spanning warm analog brass, velvety keys, expressive voice and choir formants, real-touch acoustic guitar and cello, deep cinema subs, and restorative 432/528 Hz soundscapes.",
+      "free": false,
+      "price_usd": 19.99,
+      "sku": "CHRM-SYNTH-DEEP",
+      "url": "https://haidood.github.io/chroma-release/plugins/chromadeep/",
+      "checkout_url": "https://buy.polar.sh/polar_cl_3rubQ6rahE3Z0RqXrXnlU5ncbkKL9khR8A38e3QZ0B1",
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaDeep_Screen.png"
+    },
+    {
+      "id": "chromaverb",
+      "name": "ChromaVerb",
+      "version": "v3.6.0",
+      "category": "Reverb & Delay",
+      "type": "Architectural Multi-Room FDN Reverb, Grand Halls, Cathedrals & Shimmer",
+      "summary": "Lush, zero-metallic algorithmic studio reverb featuring 16 SpaceModels across 7 architectural reflection geometries (from Wood Room & Tiled Booth to Symphony Hall, Scoring Stage, Gothic Basilica, Crystal Cathedral, Deep Nebula & Abyssal Void), a 16-line unitary FDN with Jot damping, tempo-synced Pre-Delay & Pre-Reverb Echo, Pre-Tank Tone Lo/Hi-Cut filters, a 2x8 [ADVANCED] GPU cockpit, and a 112-preset 10-category VERB VAULT.",
+      "free": false,
+      "price_usd": 24.99,
+      "sku": "CHRM-VERB",
+      "url": "https://haidood.github.io/chroma-release/plugins/chromaverb/",
+      "checkout_url": "https://buy.polar.sh/polar_cl_tkQ5qWZfR1THtY6jpGA8dGlRi5lugnvDOUEII096YQ6",
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaVerb_Screen.png"
+    },
+    {
+      "id": "chromadelay",
+      "name": "ChromaDelay",
+      "version": "v3.1.0",
+      "category": "Reverb & Delay",
+      "type": "Bouncing Stereo Ping-Pong Tape & BBD Delay",
+      "summary": "Multi-character stereo delay modeling classic analog Bucket-Brigade chips, 15 IPS Studio Tape, Oil-Can Echo, Vintage 12-Bit Digital, and Shimmer Cascade.",
+      "free": false,
+      "price_usd": 9.99,
+      "sku": "CHRM-FX-DELAY",
+      "url": "https://haidood.github.io/chroma-release/plugins/chromadelay/",
+      "checkout_url": "https://buy.polar.sh/polar_cl_4wyk0a8OhgNu5yEdMJLrsqGDuGqzWmcJb2Lvw25Icg4",
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaDelay_Screen.png"
+    },
+    {
+      "id": "chromadrive",
+      "name": "ChromaDrive",
+      "version": "v1.2.0",
+      "category": "Dynamics & Saturation",
+      "type": "Phase-Coherent 4-Band Multiband Distortion & Filter-Drive Reactor",
+      "summary": "47-parameter 4-band multiband reactor pairing exact double-precision Linkwitz-Riley (LR4) crossovers and phase-aligned parallel Dry/Wet with 16 non-redundant anti-aliased distortion & resonant filter-drive engines, a brushed carbon & scarlet weathered chassis, a categorized 2-pane preset browser (9 categories x 8 presets with Engineer's Notes), ITU-R BS.1770 [MATCH], strict Sub-Bass Mono Anchor, and 72 studio presets.",
+      "free": false,
+      "price_usd": 19.99,
+      "sku": "CHRM-DRIVE",
+      "url": "https://haidood.github.io/chroma-release/plugins/chromadrive/",
+      "checkout_url": "https://buy.polar.sh/polar_cl_QAUlB1cc3hBc4luGOfn44STfqHyzaMN6Y846x0yRhbc",
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaDrive_Screen.png"
+    },
+    {
+      "id": "chromadarkheart",
+      "name": "ChromaDarkHeart",
+      "version": "v1.2.1",
+      "category": "Dynamics & Saturation",
+      "type": "Living Organ Bio-Analog & Human-Engine Mandelbrot Bitcrusher / Dive",
+      "summary": "30-parameter wet-analog biological organ & bitcrush/dive processor combining a complementary <110 Hz sub crossover (20\u201365 Hz pure core + 65\u2013260 Hz saturated growl + 2.5ms/42ms sub slam + oversampled ADAA bus clip) with the [ORGANIC] Living Organ core, 4 ADAA drive stages, 1.0\u201316.0 bit crushing, +/-24 st octave pitch dive, and BS.1770 [MATCH] across 40 studio presets.",
+      "free": false,
+      "price_usd": 19.99,
+      "sku": "CHRM-DARKHEART",
+      "url": "https://haidood.github.io/chroma-release/plugins/chromadarkheart/",
+      "checkout_url": "https://buy.polar.sh/polar_cl_IB2Hf6fgffk7uI9MappIFFFUNbF4bSokSn4R61iS9hB",
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaDarkHeart_Screen.png"
+    },
+    {
+      "id": "chromacrush",
+      "name": "ChromaCrush",
+      "version": "v1.0.0",
+      "category": "Dynamics & Saturation",
+      "type": "Dual-Stage Spectral & Analog Bitcrusher + ADAA Waveshaper",
+      "summary": "Precision dual-stage bitcrusher, sample-rate reducer, and oversampled ADAA waveshaper delivering everything from warm 12-bit vintage sampler character to surgical digital destruction with phase-matched parallel blend.",
+      "free": false,
+      "price_usd": 9.99,
+      "sku": "CHRM-FX-CRUSH",
+      "url": "https://haidood.github.io/chroma-release/plugins/chromacrush/",
+      "checkout_url": "https://buy.polar.sh/polar_cl_AUO1jFDDEx1NlwS45zzYYWHifEAUyYwUxODu74dJYoM",
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaCrush_Screen.png"
+    },
+    {
+      "id": "chromacomp",
+      "name": "ChromaComp",
+      "version": "v3.1.0",
+      "category": "Dynamics & Saturation",
+      "type": "Analog VCA / Opto Bus & Mastering Compressor with 24-Band EQ",
+      "summary": "Dual-stage studio compressor and 20-band parametric equalizer modeling Harmonic Knee Compression, Ultra-Fast FET Peak Limiting, Program-Dependent Optical Leveling, and Master Bus VCA Glue with 96 presets in an 8-category COMP VAULT.",
+      "free": false,
+      "price_usd": 9.99,
+      "sku": "CHRM-FX-COMP",
+      "url": "https://haidood.github.io/chroma-release/plugins/chromacomp/",
+      "checkout_url": "https://buy.polar.sh/polar_cl_2ebEjrlWMzljqJUybfoOwiNqtLCJ6ZIpCoixm03khre",
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaComp_Screen.png"
+    },
+    {
+      "id": "chromatransientshaper",
+      "name": "ChromaTransientShaper",
+      "version": "v3.0.0",
+      "category": "Dynamics & Saturation",
+      "type": "Differential Envelope Transient Designer",
+      "summary": "Level-independent transient shaper that lets you boost or tame drum attack snap and room sustain regardless of how loud or quiet the incoming hit is.",
+      "free": true,
+      "price_usd": 0.0,
+      "sku": "CHRM-FREE-TRANSIENT",
+      "url": "https://haidood.github.io/chroma-release/plugins/chromatransientshaper/",
+      "checkout_url": "https://buy.polar.sh/polar_cl_7zeEWtnUPGES1wtkFA7BYr3hXOsj0LfLJh2SF10Bze4",
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaTransientShaper_Screen.png"
+    },
+    {
+      "id": "chromadesigner",
+      "name": "ChromaDesigner",
+      "version": "v3.0.0",
+      "category": "Dynamics & Saturation",
+      "type": "Dual 500-Series Modular Analog Saturation & Tone Rack",
+      "summary": "Dual-slot 500-series hardware saturation processor modeling discrete console transformers, triode tubes, and harmonic exciter circuits.",
+      "free": false,
+      "price_usd": 9.99,
+      "sku": "CHRM-FX-DESIGNER",
+      "url": "https://haidood.github.io/chroma-release/plugins/chromadesigner/",
+      "checkout_url": "https://buy.polar.sh/polar_cl_XfxwYO1hh7JxY9dYhYIlFjolUVeP3gwUWtvdV0DIEvJ",
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaDesigner_Screen.png"
+    },
+    {
+      "id": "chromafhaser",
+      "name": "ChromaFhaser",
+      "version": "v3.1.0",
+      "category": "Modulation & Rhythm",
+      "type": "40-Stage Harmonic Phaser, Dual BBD Chorus & Tri-Ensemble Processor",
+      "summary": "Deep analog-modeled phaser with up to 40 all-pass stages, Thru-Zero Flanger, 2-Voice BBD Stereo Chorus, 3-Voice Ensemble, 3D waterfall spectrum, 24-band EQ, and a 108-preset 8-category FHASER VAULT.",
+      "free": false,
+      "price_usd": 9.99,
+      "sku": "CHRM-FX-FHASER",
+      "url": "https://haidood.github.io/chroma-release/plugins/chromafhaser/",
+      "checkout_url": "https://buy.polar.sh/polar_cl_fD4DgP9nIVi8RIrLayNmbRdqHfV9yVlTeX8wA1pzLNo",
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaFhaser_Screen.png"
+    },
+    {
+      "id": "chromascramble",
+      "name": "ChromaScramble",
+      "version": "v3.1.0",
+      "category": "Modulation & Rhythm",
+      "type": "10-Module MSEG Rhythmic Glitch & Multi-FX Sequencer",
+      "summary": "Zero-latency 10-module rhythm and glitch workstation with 96 rhythmic presets across 8 categories, an in-canvas 2-pane SCRAMBLE VAULT, and beat-locked curve editing across time, pitch, tape, filter, drive, space, and panning.",
+      "free": false,
+      "price_usd": 9.99,
+      "sku": "CHRM-FX-SCRAMBLE",
+      "url": "https://haidood.github.io/chroma-release/plugins/chromascramble/",
+      "checkout_url": "https://buy.polar.sh/polar_cl_N5hkBKcu2Kg79gZ02EG3hj3ODp8ob07lEPSwR2EGkND",
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaScramble_Screen.png"
+    },
+    {
+      "id": "chromaslice",
+      "name": "ChromaSlice",
+      "version": "v3.0.0",
+      "category": "Modulation & Rhythm",
+      "type": "Rhythmic Chopper, Transient Gate & Noise Suppressor",
+      "summary": "Precision rhythmic trance-gate, chopper, and smart transient noise suppressor.",
+      "free": false,
+      "price_usd": 9.99,
+      "sku": "CHRM-FX-SLICE",
+      "url": "https://haidood.github.io/chroma-release/plugins/chromaslice/",
+      "checkout_url": "https://buy.polar.sh/polar_cl_Yh0TXb8qDJxfYFI47hA9hyN2nfzThQFNsfNsg1op30w",
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaSlice_Screen.png"
+    },
+    {
+      "id": "chromavoice",
+      "name": "ChromaVoice",
+      "version": "v4.3.1",
+      "category": "Vocal & Stereo Field",
+      "type": "Astral Slate Zero-Crackle Live DSP, 5ms Live Tracking, Zero-Lag Hard-Tune & Harmonies",
+      "summary": "Zero-crackle live vocal & Hard Pitch-Lock engine with 1-click LIVE: 5ms vs STUDIO HQ tracking (4.4-5.4 ms latency with full VST2/VST3 DAW PDC), 6x faster Hybrid Local-Track + Coarse-to-Fine YIN pitch detector, room-noise ALM protection, bidirectional runway PSOLA, toggleable Live MIDI Target & Polyphonic Chord Steering, Smart +-48 st shifting, and 4-channel L/R harmonic doubler console.",
+      "free": false,
+      "price_usd": 29.99,
+      "sku": "CHRM-VOICE",
+      "url": "https://haidood.github.io/chroma-release/plugins/chromavoice/",
+      "checkout_url": "https://buy.polar.sh/polar_cl_a80KzPXEconiYFLzcG79nmNyofcl8X1ZAk2HW09u9Qx",
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaVoice_Screen.png"
+    },
+    {
+      "id": "chromawidener",
+      "name": "ChromaWidener",
+      "version": "v3.1.0",
+      "category": "Vocal & Stereo Field",
+      "type": "Phase-Safe Multiband Spatializer & Stereo Widener",
+      "summary": "Expands stereo width across mid and high frequencies while keeping sub-bass anchored and 100% mono-compatible.",
+      "free": true,
+      "price_usd": 0.0,
+      "sku": "CHRM-FREE-WIDENER",
+      "url": "https://haidood.github.io/chroma-release/plugins/chromawidener/",
+      "checkout_url": "https://buy.polar.sh/polar_cl_8JHXYYnlVRFxjoWnzPAMrQkaW9Ig7ErrIg2P42UYlmF",
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaWidener_Screen.png"
+    },
+    {
+      "id": "chromaeq",
+      "name": "ChromaEQ",
+      "version": "v1.0.0",
+      "category": "Mastering",
+      "type": "8-Band Parametric Mid/Side & Dynamic Studio Equalizer",
+      "summary": "A complete mixing and mastering parametric EQ built in monochrome basalt. Includes 8 interactive bands with Stereo/Mid/Side/Left/Right routing, Nyquist-accurate high bands, 12-48 dB/oct filters, per-band dynamics, analog console & tube warmth, loudness-matched [MATCH], live spectrum views, and a 64-preset Vault tailored for Master, Mix, Drum, Synth, Vocal, and Bass buses.",
+      "free": false,
+      "price_usd": 19.99,
+      "sku": "CHRM-FX-EQ",
+      "url": "https://haidood.github.io/chroma-release/plugins/chromaeq/",
+      "checkout_url": "https://polar.sh/chromaaudio/portal",
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaEQ_Screen.png"
+    },
+    {
+      "id": "chromamaster",
+      "name": "ChromaMaster",
+      "version": "v1.3.0",
+      "category": "Mastering",
+      "type": "Whole-Song Mastering Workstation (64 Categorized Presets, Reorderable 6-Slot Chain, Custom Ref Match, Lin-Phase EQ, Bark Tamer & 4x TP)",
+      "summary": "Complete mastering & mix-bus console with a categorized 2-pane browser (64 purpose-built presets across Master, Whole Mix, Drums, Vocals, Synths, Bass, Space & Width, and Mid Scoops), reorderable 6-slot chain, live & .WAV Custom Reference Track Match, 193/385-tap Kaiser Linear-Phase EQ, and 5th-order Psychoacoustic Dither.",
+      "free": false,
+      "price_usd": 39.99,
+      "sku": "CHRM-MASTER",
+      "url": "https://haidood.github.io/chroma-release/plugins/chromamaster/",
+      "checkout_url": "https://buy.polar.sh/polar_cl_rN7E1pUvqMuRy3ae1GlihTD5BtjS4sw9cLem20GsThA",
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaMaster_Screen.png"
+    }
+  ],
+  "audio_demos": [
+    {
+      "mp3_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaDeep_Fractal_Lattice.mp3",
+      "pluginId": "chromadeep",
+      "title": "Organic Shapes & Fractal Lattice Morphogenesis",
+      "badge": "CHROMADEEP v4.3.0 // 12 ORGANIC SHAPES & MONOLITH HARP",
+      "transcript": "0:00\u20130:03.2 Preset #01 Basalt Origami Pure Spine (GROWTH 0%) -> 0:03.2+ Live GROWTH 0%->92% across Fibonacci Spiral, Julia Fractal & Klein Manifold (PER-NOTE DNA ON)"
+    },
+    {
+      "mp3_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaCore_Dark_Pad_Seq.mp3",
+      "pluginId": "chromacore",
+      "title": "Deep Dark C-Minor Pad Sequence",
+      "badge": "CHROMACORE v2.9.8 // REAL VST2 RENDER",
+      "transcript": "Preset #10: Celestial Dark Matter (A=440.00 Hz Pure Tuning \u2022 Cm9 -> Abmaj7 -> Fm9 -> G7sus4)"
+    },
+    {
+      "mp3_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaCore_Dark_Reese_Bass.mp3",
+      "pluginId": "chromacore",
+      "title": "Neon Dystopia Detuned Reese Bass",
+      "badge": "CHROMACORE v2.9.8 // REAL VST2 RENDER",
+      "transcript": "Preset #24: Neon Dystopia Reese Bass (Symmetric +/-12c Concert-Pitch Reese + Dual Ladder Sweep)"
+    },
+    {
+      "mp3_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaVerb_Eclipse_Dry_vs_Wet.mp3",
+      "pluginId": "chromaverb",
+      "title": "Dry Pluck -> Lush Eclipse Scoring Hall",
+      "badge": "CHROMAVERB v3.4.0 // DRY vs. WET",
+      "transcript": "0:00\u20130:04.7 Glass Pluck + Light ChromaDelay -> 0:04.8+ Real ChromaVerb v3.4.0 Studio Hall Bloom"
+    },
+    {
+      "mp3_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaDrive_Bass_Dry_vs_Wet.mp3",
+      "pluginId": "chromadrive",
+      "title": "Clean Bass -> Cyber Comb Growl & Acid Scream",
+      "badge": "CHROMADRIVE v1.2.1 // DRY -> CYBER COMB -> ACID",
+      "transcript": "0:00\u20130:03.7 Dry ChromaCore Bass -> 0:03.7+ Preset #41 Cyber Comb Growl -> 0:07.5+ Preset #42 Acid Filter Scream (BS.1770 MATCH ON)"
+    },
+    {
+      "mp3_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaDarkHeart_SubSlam_Dry_vs_Wet.mp3",
+      "pluginId": "chromadarkheart",
+      "title": "Clean Bass -> Organic Sub Slam + Live [SLAM DIVE]",
+      "badge": "CHROMADARKHEART v1.2.2 // DRY -> SUB SLAM + DIVE",
+      "transcript": "0:00\u20130:03.7 Dry ChromaCore Bass -> 0:03.7+ Preset #40 Air-Tight Sub Slam (Organic Windkessel) -> 0:07.5 Real [SLAM DIVE] Drop"
+    },
+    {
+      "mp3_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaMaster_Mix_Dry_vs_Wet.mp3",
+      "pluginId": "chromamaster",
+      "title": "Unmastered Synth Mix -> Club & Festival Master",
+      "badge": "CHROMAMASTER v1.3.0 // DRY vs. MASTERED",
+      "transcript": "0:00\u20130:04.0 Dry Pad+Bass Mix -> 0:04.0+ Preset #5: Club & Festival Heavy (4x True-Peak ISP Limiter + Mono Sub)"
+    }
+  ],
+  "pocket": {
+    "name": "Chroma Pocket",
+    "version": "v0.2.5",
+    "price_usd": 0.0,
+    "web_url": "https://haidood.github.io/chroma-release/pocket/",
+    "android_apk_url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.2.5_Android.apk",
+    "ios_altstore_url": "https://haidood.github.io/chroma-release/altstore_source.json"
+  },
+  "feeds": {
+    "sitemap": "https://haidood.github.io/chroma-release/sitemap.xml",
+    "llms": "https://haidood.github.io/chroma-release/llms.txt",
+    "llms_full": "https://haidood.github.io/chroma-release/llms-full.txt",
+    "agents": "https://haidood.github.io/chroma-release/AGENTS.md",
+    "ai_index": "https://haidood.github.io/chroma-release/ai-index/"
+  }
+}
