@@ -2,7 +2,7 @@
 
 ![Chroma Audio Suite Overview](docs/assets/ChromaAudio_Suite_Hero.png)
 
-**Harmonic Color. Hardware Soul. Native Speed.** — Pure native 64-bit C++ synthesizers and studio effects built for analog weight, sub-2 ms UI responsiveness, and near-zero idle CPU.
+**Harmonic Color. Hardware Soul. Native Speed.** — Pure native 64-bit C++ synthesizers and studio effects built for analog weight, sub-2 ms UI responsiveness, and near-zero idle CPU. **19/19 plugins pass 47/47 checks in Steinberg's official VST 3.8.1 `validator.exe`.** See the full [**📊 Live Benchmarks & Engineering Report**](https://haidood.github.io/chroma-release/benchmarks/).
 
 ## ⬇️ Downloads — 14-Day Free Desktop Trials & Free-Forever Mobile App
 

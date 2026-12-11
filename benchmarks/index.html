@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chroma Audio VST3 Benchmarks &amp; Architecture | Suite</title>
+<meta name="description" content="Measured CPU %, sub-5 ms UI frame times, 47/47 Steinberg VST 3.8.1 validation, and crash-shielded C++17 benchmarks across all 19 Chroma Audio plugins.">
+<link rel="canonical" href="https://haidood.github.io/chroma-release/benchmarks/">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://haidood.github.io/chroma-release/sitemap.xml">
+<link rel="alternate" type="text/markdown" title="LLMs Index" href="https://haidood.github.io/chroma-release/llms.txt">
+<link rel="alternate" type="text/markdown" title="LLMs Full Spec" href="https://haidood.github.io/chroma-release/llms-full.txt">
+<link rel="alternate" type="text/markdown" title="AI Agent Discovery Guide" href="https://haidood.github.io/chroma-release/AGENTS.md">
+<link rel="alternate" type="application/json" title="Chroma Audio AI Catalog JSON" href="https://haidood.github.io/chroma-release/ai-catalog.json">
+<link rel="alternate" type="application/rss+xml" title="Chroma Audio Suite Releases (RSS)" href="https://haidood.github.io/chroma-release/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Chroma Audio">
+<meta property="og:url" content="https://haidood.github.io/chroma-release/benchmarks/">
+<meta property="og:title" content="Chroma Audio VST3 Benchmarks &amp; Steinberg 3.8.1 Validation Report">
+<meta property="og:description" content="Measured DSP CPU %, sub-5 ms UI paint times, 47/47 Steinberg VST3 validator checks, and lock-free C++17 architecture.">
+<meta property="og:image" content="https://haidood.github.io/chroma-release/docs/assets/ChromaMaster_Screen.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chroma Audio VST3 Benchmarks &amp; Architecture | Suite">
+<meta name="twitter:description" content="47/47 Steinberg VST 3.8.1 validation, 0.02% idle CPU, sub-5ms UI rendering, and full plugin telemetry.">
+<meta name="twitter:image" content="https://haidood.github.io/chroma-release/docs/assets/ChromaMaster_Screen.png">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Chroma Audio VST3 Benchmarks & Steinberg 3.8.1 Validation Report",
+  "url": "https://haidood.github.io/chroma-release/benchmarks/",
+  "dateModified": "2026-12-11",
+  "description": "Measured CPU %, sub-5 ms UI frame times, 47/47 Steinberg VST 3.8.1 validation, and crash-shielded C++17 benchmarks across all 19 Chroma Audio plugins.",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://haidood.github.io/chroma-release/#organization",
+    "name": "Chroma Audio LLC",
+    "url": "https://haidood.github.io/chroma-release/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://haidood.github.io/chroma-release/#organization",
+    "name": "Chroma Audio LLC",
+    "url": "https://haidood.github.io/chroma-release/"
+  }
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Chroma Audio Suite",
+      "item": "https://haidood.github.io/chroma-release/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Benchmarks & Validation",
+      "item": "https://haidood.github.io/chroma-release/benchmarks/"
+    }
+  ]
+}</script>
+<style>
+      :root { --bg:#040507; --panel:#0e1118; --hdr:#080a0f; --border:#28303d; --text:#eaeff5; --muted:#b4c0ce; --cyan:#6ec3e4; --green:#2db987; --gold:#f6d379; }
+      * { box-sizing:border-box; margin:0; padding:0; }
+      body { background:var(--bg); color:var(--text); font-family:'Segoe UI',-apple-system,sans-serif; line-height:1.6; }
+      a { color:var(--cyan); text-decoration:none; }
+      .nav { background:var(--hdr); border-bottom:1px solid var(--border); padding:14px 20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+      .brand { font-weight:700; letter-spacing:0.8px; color:var(--text); }
+      .nav-links { display:flex; flex-wrap:wrap; gap:8px; }
+      .wrap { max-width:980px; margin:0 auto; padding:28px 18px 60px; }
+      .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:22px; margin-bottom:20px; }
+      .btn { display:inline-block; padding:10px 16px; border-radius:6px; border:1px solid var(--border); background:#181e28; color:var(--text); font-weight:600; font-size:13.5px; }
+      .btn-green { background:linear-gradient(180deg,#24a879,#197856); border-color:#3ce0a8; color:#fff; }
+      .btn-blue { background:linear-gradient(180deg,#2679a6,#195476); border-color:#5bb5dc; color:#fff; }
+      .btn-gold { background:linear-gradient(180deg,#d9a338,#9c6f19); border-color:#f6d379; color:#0b0d12; }
+      .pill { display:inline-block; font-family:Consolas,monospace; font-size:11.5px; padding:3px 9px; border-radius:4px; border:1px solid var(--border); background:#0b0e14; color:var(--muted); margin:0 6px 6px 0; }
+      .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+      h1 { font-size:28px; line-height:1.25; margin:6px 0 10px; }
+      h2 { font-size:19px; margin:22px 0 10px; border-bottom:1px solid var(--border); padding-bottom:6px; }
+      img.hero { width:100%; max-height:480px; object-fit:contain; background:#06080c; border-radius:8px; border:1px solid var(--border); margin:14px 0; }
+    
+  table.ref { width:100%; border-collapse:collapse; font-size:13px; margin:12px 0; background:#0a0d12; border:1px solid var(--border); }
+  table.ref th, table.ref td { padding:8px 10px; border:1px solid var(--border); text-align:left; vertical-align:top; }
+  table.ref th { background:#080a0f; color:var(--muted); font-family:Consolas,monospace; font-size:11.5px; text-transform:uppercase; }
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="../" style="display:flex;align-items:center;"><img src="../docs/assets/chroma_logo.svg" alt="Chroma Audio" style="height:20px;width:auto;display:block;"></a>
+    <div class="nav-links">
+      <a class="btn" href="../">Portal</a>
+      <a class="btn" href="../free-vst-plugins/">Free Plugins</a>
+      <a class="btn" href="../compare/">Compare</a>
+      <a class="btn" href="../audio-demos/">Audio Demos</a>
+      <a class="btn" href="../ai-index/">AI Index</a>
+      <a class="btn btn-gold" href="../#store">Store ($99.00 Suite)</a>
+    </div>
+  </nav>
+  <main class="wrap">
+    <div class="card" style="border-left:4px solid var(--green);">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+        <span style="font-family:Consolas,monospace;font-size:12px;color:var(--green);">VERIFIED ENGINEERING REPORT // 47/47 STEINBERG VST 3.8.1 PASS</span>
+        <span class="pill" style="margin:0;"><time datetime="2026-12-11">Updated 2026-12-11</time></span>
+      </div>
+      <h1>Chroma Audio Suite — Measured CPU, Latency &amp; VST 3.8.1 Validation</h1>
+      <p style="color:var(--muted);margin-bottom:14px;">Objective engineering telemetry across our native 64-bit Windows C++17 VST3/VST2 suite: official Steinberg SDK <code>validator.exe</code> compliance, automated DAW crash-safety checks, lock-free real-time DSP budgets at 48 kHz / 256 samples, and offscreen 32-bit DIB UI timings.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <a class="btn btn-green" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe">&#11015; Test Free Plugins &amp; 14-Day Trials</a>
+        <a class="btn" href="../audio-demos/">Hear 7 Bit-Exact Audio Renders &rarr;</a>
+        <a class="btn btn-gold" href="../compare/">Compare Plans ($99 All-19 Suite) &rarr;</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Suite-Wide Automated Verification Gates</h2>
+      <ul style="padding-left:18px;color:var(--muted);font-size:13.5px;line-height:1.7;">
+        <li><strong>Steinberg VST 3.8.1 Official Validator:</strong> <strong>19/19 plugins pass 47/47 tests</strong> in Steinberg's <code>validator.exe</code> (parameter normalization, state save/restore, bus layout, processing alignment, tail &amp; automation).</li>
+        <li><strong>Automated DAW Host Smoke Suite:</strong> <strong>19/19 VST2 &amp; VST3 builds pass</strong> automated open/close, multi-instance load, preset recall, and zero-NaN / zero-clip audio verification.</li>
+        <li><strong>Zero-Allocation Audio Thread &amp; Fault Isolation:</strong> Zero <code>malloc</code>/<code>new</code>/mutexes inside <code>processReplacing</code>, 0.0/s idle GUI repaint throttling, SEH <code>ChromaHostShield</code> fault isolation, and <code>ChromaCrashVault</code> session recovery.</li>
+        <li><strong>Honest Level-Matched Calibration:</strong> <code>ChromaEQ</code>, <code>ChromaDrive</code>, and <code>ChromaDarkHeart</code> include ITU-R BS.1770 loudness-matched bypass (<code>[MATCH]</code>) so A/B comparisons evaluate true tonal quality rather than volume boosts.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Measured Real-Time DSP &amp; UI Frame-Time Benchmarks (48 kHz / 256-Sample)</h2>
+      <div style="overflow-x:auto;">
+        <table class="ref">
+          <thead>
+            <tr>
+              <th>Plugin</th>
+              <th>Idle DSP</th>
+              <th>Active DSP</th>
+              <th>Post-Tail</th>
+              <th>Live Paint</th>
+              <th>Idle Repaints</th>
+              <th>Architecture Highlights</th>
+            </tr>
+          </thead>
+          <tbody><tr><td><a href="../plugins/chromaeq/"><strong>ChromaEQ</strong></a> <span class="pill" style="margin:0 0 0 4px;">v1.0.0</span></td><td style="font-family:Consolas,monospace;color:var(--green);">0.02%</td><td style="font-family:Consolas,monospace;">3.10%</td><td style="font-family:Consolas,monospace;">0.02%</td><td style="font-family:Consolas,monospace;">1.8 ms</td><td style="font-family:Consolas,monospace;">0.0/s</td><td style="color:var(--muted);">64-bit PrecisionBiquad M/S Dynamic EQ + live FFT + BS.1770 Match</td></tr><tr><td><a href="../plugins/chromacomp/"><strong>ChromaComp</strong></a> <span class="pill" style="margin:0 0 0 4px;">v3.1.0</span></td><td style="font-family:Consolas,monospace;color:var(--green);">0.15%</td><td style="font-family:Consolas,monospace;">4.20%</td><td style="font-family:Consolas,monospace;">0.04%</td><td style="font-family:Consolas,monospace;">4.83 ms</td><td style="font-family:Consolas,monospace;">0.0/s</td><td style="color:var(--muted);">VCA/Opto bus dynamics + 64-bit PrecisionBiquad tone EQ</td></tr><tr><td><a href="../plugins/chromafhaser/"><strong>ChromaFhaser</strong></a> <span class="pill" style="margin:0 0 0 4px;">v3.1.0</span></td><td style="font-family:Consolas,monospace;color:var(--green);">0.16%</td><td style="font-family:Consolas,monospace;">4.90%</td><td style="font-family:Consolas,monospace;">0.02%</td><td style="font-family:Consolas,monospace;">4.81 ms</td><td style="font-family:Consolas,monospace;">0.0/s</td><td style="color:var(--muted);">2-Voice BBD Chorus & Tri-Ensemble + phaser lattice</td></tr><tr><td><a href="../plugins/chromaverb/"><strong>ChromaVerb</strong></a> <span class="pill" style="margin:0 0 0 4px;">v3.6.0</span></td><td style="font-family:Consolas,monospace;color:var(--green);">0.25%</td><td style="font-family:Consolas,monospace;">9.10%</td><td style="font-family:Consolas,monospace;">0.02%</td><td style="font-family:Consolas,monospace;">4.73 ms</td><td style="font-family:Consolas,monospace;">0.0/s</td><td style="color:var(--muted);">16x16 prime Hadamard FWHT FDN + 4-band damping</td></tr><tr><td><a href="../plugins/chromax/"><strong>ChromaX</strong></a> <span class="pill" style="margin:0 0 0 4px;">v3.1.0</span></td><td style="font-family:Consolas,monospace;color:var(--green);">0.13%</td><td style="font-family:Consolas,monospace;">21.60%</td><td style="font-family:Consolas,monospace;">0.02%</td><td style="font-family:Consolas,monospace;">3.05 ms</td><td style="font-family:Consolas,monospace;">0.0/s</td><td style="color:var(--muted);">4x ADAA wavefolder + dual ZDF/LPG vector engine</td></tr><tr><td><a href="../plugins/chromadeep/"><strong>ChromaDeep</strong></a> <span class="pill" style="margin:0 0 0 4px;">v5.1.0</span></td><td style="font-family:Consolas,monospace;color:var(--green);">0.02%</td><td style="font-family:Consolas,monospace;">32.10% (8v)</td><td style="font-family:Consolas,monospace;">1.02%</td><td style="font-family:Consolas,monospace;">0.86 ms</td><td style="font-family:Consolas,monospace;">0.0/s</td><td style="color:var(--muted);">8-voice polyphonic chord + 2x Ladder/FM + BBD + 8x8 shimmer</td></tr><tr><td><a href="../plugins/chromacore/"><strong>ChromaCore</strong></a> <span class="pill" style="margin:0 0 0 4px;">v3.0.0</span></td><td style="font-family:Consolas,monospace;color:var(--green);">0.02%</td><td style="font-family:Consolas,monospace;">5.48%</td><td style="font-family:Consolas,monospace;">0.02%</td><td style="font-family:Consolas,monospace;">1.77 ms</td><td style="font-family:Consolas,monospace;">0.0/s</td><td style="color:var(--muted);">Triple wavetable + 2x Ladder/Acid/Scream + Performer</td></tr><tr><td><a href="../plugins/chromapulse/"><strong>ChromaPulse</strong></a> <span class="pill" style="margin:0 0 0 4px;">v3.5.1</span></td><td style="font-family:Consolas,monospace;color:var(--green);">0.22%</td><td style="font-family:Consolas,monospace;">2.88%</td><td style="font-family:Consolas,monospace;">0.02%</td><td style="font-family:Consolas,monospace;">1.98 ms</td><td style="font-family:Consolas,monospace;">0.0/s</td><td style="color:var(--muted);">64 kits, 135 CC0 WAVs, per-pad + master EQ, residual ADAA</td></tr><tr><td><a href="../plugins/chromadelay/"><strong>ChromaDelay</strong></a> <span class="pill" style="margin:0 0 0 4px;">v3.1.0</span></td><td style="font-family:Consolas,monospace;color:var(--green);">0.13%</td><td style="font-family:Consolas,monospace;">1.09%</td><td style="font-family:Consolas,monospace;">0.02%</td><td style="font-family:Consolas,monospace;">1.87 ms</td><td style="font-family:Consolas,monospace;">0.0/s</td><td style="color:var(--muted);">5-model physics (BBD/Tape/Oil-Can/Digital/Shimmer) + Orfanidis BIBO</td></tr><tr><td><a href="../plugins/chromavoice/"><strong>ChromaVoice</strong></a> <span class="pill" style="margin:0 0 0 4px;">v4.3.1</span></td><td style="font-family:Consolas,monospace;color:var(--green);">0.02%</td><td style="font-family:Consolas,monospace;">4.97%</td><td style="font-family:Consolas,monospace;">0.45%</td><td style="font-family:Consolas,monospace;">1.96 ms</td><td style="font-family:Consolas,monospace;">0.0/s</td><td style="color:var(--muted);">5 ms live Hybrid YIN pitch + +/-48 st PSOLA harmony</td></tr><tr><td><a href="../plugins/chromascramble/"><strong>ChromaScramble</strong></a> <span class="pill" style="margin:0 0 0 4px;">v3.1.0</span></td><td style="font-family:Consolas,monospace;color:var(--green);">0.02%</td><td style="font-family:Consolas,monospace;">1.51%</td><td style="font-family:Consolas,monospace;">1.41%</td><td style="font-family:Consolas,monospace;"><1.0 ms</td><td style="font-family:Consolas,monospace;">0.0/s</td><td style="color:var(--muted);">Multi-stage spectral/time glitch + 8 MSEGs</td></tr><tr><td><a href="../plugins/chromaslice/"><strong>ChromaSlice</strong></a> <span class="pill" style="margin:0 0 0 4px;">v3.0.0</span></td><td style="font-family:Consolas,monospace;color:var(--green);">0.03%</td><td style="font-family:Consolas,monospace;">0.85%</td><td style="font-family:Consolas,monospace;">0.03%</td><td style="font-family:Consolas,monospace;">3.52 ms</td><td style="font-family:Consolas,monospace;">0.0/s</td><td style="color:var(--muted);">16-step beat slicer with anti-aliased micro-ramps</td></tr><tr><td><a href="../plugins/chromawidener/"><strong>ChromaWidener</strong></a> <span class="pill" style="margin:0 0 0 4px;">v3.1.0</span></td><td style="font-family:Consolas,monospace;color:var(--green);">0.09%</td><td style="font-family:Consolas,monospace;">1.36%</td><td style="font-family:Consolas,monospace;">0.02%</td><td style="font-family:Consolas,monospace;">2.74 ms</td><td style="font-family:Consolas,monospace;">0.0/s</td><td style="color:var(--muted);">Comb-free allpass diffuser + 48 dB/oct sub mono anchor ($0 Free)</td></tr><tr><td><a href="../plugins/chromatransientshaper/"><strong>ChromaTransientShaper</strong></a> <span class="pill" style="margin:0 0 0 4px;">v3.0.0</span></td><td style="font-family:Consolas,monospace;color:var(--green);">0.03%</td><td style="font-family:Consolas,monospace;">0.17%</td><td style="font-family:Consolas,monospace;">0.02%</td><td style="font-family:Consolas,monospace;">4.21 ms</td><td style="font-family:Consolas,monospace;">0.0/s</td><td style="color:var(--muted);">Dual-trace scope attack/sustain shaper ($0 Free)</td></tr><tr><td><a href="../plugins/chromadesigner/"><strong>ChromaDesigner</strong></a> <span class="pill" style="margin:0 0 0 4px;">v3.0.0</span></td><td style="font-family:Consolas,monospace;color:var(--green);">0.03%</td><td style="font-family:Consolas,monospace;">0.35%</td><td style="font-family:Consolas,monospace;">0.02%</td><td style="font-family:Consolas,monospace;">0.29 ms</td><td style="font-family:Consolas,monospace;">0.0/s</td><td style="color:var(--muted);">Astral Slate D.E.T. shaper with live response curve</td></tr><tr><td><a href="../plugins/chromamaster/"><strong>ChromaMaster</strong></a> <span class="pill" style="margin:0 0 0 4px;">v1.3.0</span></td><td style="font-family:Consolas,monospace;color:var(--green);">0.02%</td><td style="font-family:Consolas,monospace;">2.90%</td><td style="font-family:Consolas,monospace;">0.02%</td><td style="font-family:Consolas,monospace;">D2D 60fps</td><td style="font-family:Consolas,monospace;">0.0/s</td><td style="color:var(--muted);">193-tap Kaiser LIN FIR + 24-band Bark Tamer + 4x ISP TP Limiter</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    
+    <footer style="margin-top:26px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+      <span>Chroma Audio LLC &middot; Native 64-bit Windows VST3 &amp; VST2 &middot; Perpetual Offline Licensing</span>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <a class="pill" href="../sitemap.xml">Sitemap</a>
+        <a class="pill" href="../benchmarks/">Benchmarks</a>
+        <a class="pill" href="../ai-index/">AI Reference Hub</a>
+        <a class="pill" href="../ai-catalog.json">JSON Catalog</a>
+        <a class="pill" href="../llms.txt">llms.txt</a>
+        <a class="pill" href="../AGENTS.md">AGENTS.md</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

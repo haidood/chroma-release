@@ -63,6 +63,16 @@
     </image:image>
   </url>
   <url>
+    <loc>https://haidood.github.io/chroma-release/benchmarks/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaMaster_Screen.png</image:loc>
+      <image:title>Chroma Audio VST3 Benchmarks &amp; Steinberg 3.8.1 Validation Report</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromacore/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>

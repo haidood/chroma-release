@@ -384,6 +384,7 @@
     "llms": "https://haidood.github.io/chroma-release/llms.txt",
     "llms_full": "https://haidood.github.io/chroma-release/llms-full.txt",
     "agents": "https://haidood.github.io/chroma-release/AGENTS.md",
-    "ai_index": "https://haidood.github.io/chroma-release/ai-index/"
+    "ai_index": "https://haidood.github.io/chroma-release/ai-index/",
+    "benchmarks": "https://haidood.github.io/chroma-release/benchmarks/"
   }
 }
