@@ -12,6 +12,9 @@ final class SynthVoice {
     var phase0: Float = 0
     var phase1: Float = 0
     var phase2: Float = 0
+    var phase3: Float = 0
+    var lfoPhase: Float = 0
+    var envSamples: Int = 0
     var env: Float = 0
     var stage = 0
     let filter = AnalogFilter()
@@ -195,9 +198,14 @@ final class ChromaTrackRuntime {
         voice.freq = min(7000.0, max(28.0, midiToHz(note) * atMul))
         voice.velocity = v
         voice.stage = 1
+        voice.envSamples = 0
         if !wasActive {
-            voice.env = 0; voice.phase0 = 0; voice.phase1 = 0.25; voice.phase2 = 0.67
+            voice.env = 0; voice.phase0 = 0; voice.phase1 = 0.25; voice.phase2 = 0.67; voice.phase3 = 0.41
+            let seedLfo = Float(voiceCounter % 17) * 0.37
+            voice.lfoPhase = seedLfo.truncatingRemainder(dividingBy: kChromaTwoPi)
             voice.filter.reset()
+        } else if meta.kind == .corePoly {
+            voice.env = 0
         }
     }
 
@@ -302,11 +310,32 @@ final class ChromaTrackRuntime {
     }
 
     private func renderSynthVoice(_ v: SynthVoice, atonality: Float) -> (Float, Float) {
-        let dt = 1.0 / kChromaSampleRate
+        let dt: Float = 1.0 / kChromaSampleRate
         let patch = min(11, max(0, soundVariant))
         let at = min(1.0, max(0.0, atonality))
-        let atkRate: Float = meta.kind == .deepPad ? 0.00035 : (meta.kind == .xWavefold ? 0.009 : 0.006)
-        let decRate: Float = 1.0 / ((meta.kind == .deepPad ? (0.45 + decay * 1.8) : (0.16 + decay * 0.9)) * kChromaSampleRate)
+
+        let coreAtkRates: [Float] = [0.0085, 0.012, 0.00032, 0.014, 0.0055, 0.00016, 0.0012, 0.007, 0.018, 0.020, 0.00018, 0.006]
+        let coreBaseDecs: [Float] = [0.18, 0.30, 0.28, 0.40, 0.35, 0.45, 0.32, 0.24, 0.09, 0.12, 0.48, 0.22]
+        let coreScaleDecs: [Float] = [0.62, 1.05, 0.90, 1.25, 1.10, 1.45, 1.15, 0.85, 0.28, 0.36, 1.50, 0.78]
+
+        let atkRate: Float
+        let decRate: Float
+        if meta.kind == .deepPad {
+            atkRate = (patch == 4 || patch == 6) ? 0.0012 : 0.00035
+            decRate = 1.0 / ((0.45 + decay * 1.8) * kChromaSampleRate)
+        } else if meta.kind == .corePoly {
+            atkRate = coreAtkRates[patch]
+            decRate = 1.0 / ((coreBaseDecs[patch] + decay * coreScaleDecs[patch]) * kChromaSampleRate)
+        } else if meta.kind == .xWavefold {
+            atkRate = 0.009
+            decRate = 1.0 / ((0.14 + decay * 0.95) * kChromaSampleRate)
+        } else {
+            atkRate = 0.006
+            decRate = 1.0 / ((0.18 + decay * 0.85) * kChromaSampleRate)
+        }
+
+        v.envSamples += 1
+        let envSec: Float = Float(v.envSamples) * dt
 
         if v.stage == 1 {
             v.env += atkRate; if v.env >= 1.0 { v.env = 1.0; v.stage = 2 }
@@ -341,16 +370,155 @@ final class ChromaTrackRuntime {
             let sat = fastTanh(v.filter.process(raw, cutoffHz: fc, resonance: 0.30 + smTone * 0.35) * (1.15 + smTone * 1.4))
             sigL = sat; sigR = sat
         case .corePoly:
-            let det: Float = 0.0065 + smTone * 0.01
-            v.phase1 += inc0 * ((patch == 3 || patch == 11 ? 2.41 : (1.0 - det)) + inharm); if v.phase1 > kChromaTwoPi { v.phase1 -= kChromaTwoPi }
-            v.phase2 += inc0 * ((patch == 4 ? 2.0 : (1.0 + det)) + inharm * 0.7); if v.phase2 > kChromaTwoPi { v.phase2 -= kChromaTwoPi }
-            let sw0 = (v.phase0 / Float.pi) - 1.0
-            let sw1 = (v.phase1 / Float.pi) - 1.0
-            let mix: Float = (patch == 1 || patch == 3 || patch == 9) ? fastSinPhase(v.phase0 + fastSinPhase(v.phase1) * 0.8 * v.env) : (sw0 + sw1) * 0.45
-            let fc = 180.0 + smCutoff * smCutoff * 7600.0 * (0.2 + 0.8 * v.env)
-            let flt = v.filter.process(mix, cutoffHz: fc, resonance: 0.22 + smTone * 0.35)
-            let w = fastSinPhase(v.phase1 - v.phase0) * 0.10
-            sigL = (flt + w) * 0.46; sigR = (flt - w) * 0.46
+            let lfoRate: Float
+            if patch == 1 { lfoRate = 5.2 }
+            else if patch == 4 { lfoRate = 6.2 }
+            else if patch == 5 { lfoRate = 5.6 }
+            else if patch == 6 { lfoRate = 1.8 }
+            else if patch == 7 { lfoRate = 1.1 }
+            else { lfoRate = 2.4 }
+
+            v.lfoPhase += kChromaTwoPi * lfoRate * dt
+            if v.lfoPhase > kChromaTwoPi { v.lfoPhase -= kChromaTwoPi }
+            let lfo = fastSinPhase(v.lfoPhase)
+            let shapedEnv = v.env * (0.45 + 0.55 * v.env)
+
+            if patch == 0 { // SUPERSAW STAB
+                let det: Float = 0.0055 + smTone * 0.012
+                v.phase1 += inc0 * (1.0 - det * 1.4 + inharm); if v.phase1 > kChromaTwoPi { v.phase1 -= kChromaTwoPi }
+                v.phase2 += inc0 * (1.0 + det * 1.4 + inharm * 0.6); if v.phase2 > kChromaTwoPi { v.phase2 -= kChromaTwoPi }
+                v.phase3 += inc0 * (1.0 + det * 0.45); if v.phase3 > kChromaTwoPi { v.phase3 -= kChromaTwoPi }
+                let s0 = (v.phase0 / Float.pi) - 1.0
+                let s1 = (v.phase1 / Float.pi) - 1.0
+                let s2 = (v.phase2 / Float.pi) - 1.0
+                let s3 = (v.phase3 / Float.pi) - 1.0
+                let mixL = fastTanh((s0 * 0.35 + s1 * 0.45 + s3 * 0.25) * (1.1 + smTone * 0.5))
+                let mixR = fastTanh((s0 * 0.35 + s2 * 0.45 + s3 * 0.25) * (1.1 + smTone * 0.5))
+                let snap = expf(-envSec * 7.5)
+                let fc = 240.0 + smCutoff * smCutoff * (2400.0 + 7800.0 * snap)
+                let mono = v.filter.process((mixL + mixR) * 0.5, cutoffHz: fc, resonance: 0.22 + smTone * 0.32)
+                let spread = (mixL - mixR) * 0.35
+                sigL = (mono + spread) * 0.52; sigR = (mono - spread) * 0.52
+            } else if patch == 1 { // WARM TINE EP
+                v.phase1 += inc0 * (7.0 + inharm * 2.0); if v.phase1 > kChromaTwoPi { v.phase1 -= kChromaTwoPi }
+                let tine = fastSinPhase(v.phase1) * expf(-envSec * 22.0) * (0.55 + smTone * 1.15)
+                let body = fastSinPhase(v.phase0 + tine) * 0.72 + fastSinPhase(v.phase0 * 2.0) * 0.16 * v.env
+                let fc = 380.0 + smCutoff * smCutoff * 4200.0
+                let flt = v.filter.process(body, cutoffHz: fc, resonance: 0.12)
+                let panMod = lfo * 0.32
+                sigL = flt * (0.68 + panMod); sigR = flt * (0.68 - panMod)
+            } else if patch == 2 { // ANALOG BRASS
+                let scoop = 1.0 - expf(-envSec * 26.0) * 0.025
+                v.phase1 += inc0 * scoop * (0.993 + inharm * 0.4); if v.phase1 > kChromaTwoPi { v.phase1 -= kChromaTwoPi }
+                v.phase2 += inc0 * scoop * (1.007 + inharm * 0.7); if v.phase2 > kChromaTwoPi { v.phase2 -= kChromaTwoPi }
+                let sw0 = (v.phase0 / Float.pi) - 1.0
+                let sw1 = (v.phase1 / Float.pi) - 1.0
+                let sw2 = (v.phase2 / Float.pi) - 1.0
+                let mix = fastTanh((sw0 * 0.38 + sw1 * 0.34 + sw2 * 0.34) * 1.15)
+                let bloom = v.stage == 1 ? v.env : shapedEnv
+                let fc = 180.0 + smCutoff * smCutoff * (900.0 + 5600.0 * bloom)
+                let flt = v.filter.process(mix, cutoffHz: fc, resonance: 0.36 + smTone * 0.32)
+                let sp = (sw1 - sw2) * 0.14
+                sigL = (flt + sp) * 0.50; sigR = (flt - sp) * 0.50
+            } else if patch == 3 { // CRYSTAL FM BELL
+                v.phase1 += inc0 * (3.50 + inharm * 1.4); if v.phase1 > kChromaTwoPi { v.phase1 -= kChromaTwoPi }
+                v.phase2 += inc0 * (1.0045 + inharm * 0.3); if v.phase2 > kChromaTwoPi { v.phase2 -= kChromaTwoPi }
+                let fmIdx = (0.4 + smTone * 2.2) * expf(-envSec * 7.5)
+                let cL = fastSinPhase(v.phase0 + fastSinPhase(v.phase1) * fmIdx)
+                let cR = fastSinPhase(v.phase2 + fastSinPhase(v.phase1 * 1.01) * fmIdx)
+                let over = fastSinPhase(v.phase0 * 2.0) * 0.22 * v.env
+                let fc = 600.0 + smCutoff * smCutoff * 9200.0
+                let flt = v.filter.process((cL + cR) * 0.5 + over, cutoffHz: fc, resonance: 0.16)
+                let w = (cL - cR) * 0.28
+                sigL = (flt + w) * 0.54; sigR = (flt - w) * 0.54
+            } else if patch == 4 { // CATHEDRAL ORGAN
+                let vib = 1.0 + lfo * (0.0025 + smTone * 0.003)
+                v.phase1 += inc0 * 0.5 * vib; if v.phase1 > kChromaTwoPi { v.phase1 -= kChromaTwoPi }
+                v.phase2 += inc0 * 2.0 * vib; if v.phase2 > kChromaTwoPi { v.phase2 -= kChromaTwoPi }
+                let drawbar = fastSinPhase(v.phase1) * 0.36 +
+                    fastSinPhase(v.phase0 * vib) * 0.44 +
+                    fastSinPhase(v.phase2) * 0.26 +
+                    fastSinPhase(v.phase0 * 3.0) * (0.14 + smTone * 0.14) +
+                    fastSinPhase(v.phase0 * 4.0) * (0.08 + smTone * 0.12)
+                let fc = 420.0 + smCutoff * smCutoff * 6200.0
+                let flt = v.filter.process(drawbar, cutoffHz: fc, resonance: 0.14)
+                let rotary = lfo * 0.18
+                sigL = flt * (0.56 + rotary); sigR = flt * (0.56 - rotary)
+            } else if patch == 5 { // SILK STRINGS
+                let vib = 1.0 + lfo * 0.0042 * min(1.0, envSec * 3.0)
+                v.phase1 += inc0 * vib * (0.992 + inharm * 0.35); if v.phase1 > kChromaTwoPi { v.phase1 -= kChromaTwoPi }
+                v.phase2 += inc0 * vib * (1.0085 + inharm * 0.5); if v.phase2 > kChromaTwoPi { v.phase2 -= kChromaTwoPi }
+                let tri0 = 1.0 - 2.0 * abs((v.phase0 / Float.pi) - 1.0)
+                let s1 = (v.phase1 / Float.pi) - 1.0
+                let s2 = (v.phase2 / Float.pi) - 1.0
+                let ens = tri0 * 0.44 + s1 * 0.28 + s2 * 0.28
+                let fc = 260.0 + smCutoff * smCutoff * 4600.0
+                let flt = v.filter.process(ens, cutoffHz: fc, resonance: 0.18 + smTone * 0.20)
+                let spread = (s1 - s2) * 0.22
+                sigL = (flt + spread) * 0.50; sigR = (flt - spread) * 0.50
+            } else if patch == 6 { // ANALOG CHORUS POLY
+                v.phase1 += inc0 * 0.5; if v.phase1 > kChromaTwoPi { v.phase1 -= kChromaTwoPi }
+                v.phase2 += inc0 * (1.005 + inharm * 0.4); if v.phase2 > kChromaTwoPi { v.phase2 -= kChromaTwoPi }
+                let thresh = 0.38 * lfo
+                let rawPulse: Float = fastSinPhase(v.phase0) > thresh ? 0.55 : -0.55
+                let smoothP = fastTanh(rawPulse * 1.4 + fastSinPhase(v.phase0) * 0.45)
+                let subTri = 1.0 - 2.0 * abs((v.phase1 / Float.pi) - 1.0)
+                let mix = smoothP * 0.60 + subTri * 0.35 + fastSinPhase(v.phase2) * 0.25
+                let fc = 240.0 + smCutoff * smCutoff * 6000.0 * (0.25 + 0.75 * v.env)
+                let flt = v.filter.process(mix, cutoffHz: fc, resonance: 0.32 + smTone * 0.30)
+                let chorus = fastSinPhase(v.phase2 - v.phase0) * 0.20
+                sigL = (flt + chorus) * 0.48; sigR = (flt - chorus) * 0.48
+            } else if patch == 7 { // LOFI TAPE KEYS
+                let flutter = fastSinPhase(v.lfoPhase * 3.8) * 0.0035
+                let wow = 1.0 + lfo * 0.0075 + flutter
+                v.phase1 += inc0 * wow * (1.003 + inharm * 0.3); if v.phase1 > kChromaTwoPi { v.phase1 -= kChromaTwoPi }
+                let tri = 1.0 - 2.0 * abs((v.phase0 / Float.pi) - 1.0)
+                let raw = fastTanh((fastSinPhase(v.phase0) * 0.62 + tri * 0.35 + fastSinPhase(v.phase1 * 2.0) * 0.14 * shapedEnv) * (1.25 + smTone * 0.6))
+                let fc = 220.0 + smCutoff * smCutoff * 2400.0
+                let flt = v.filter.process(raw, cutoffHz: fc, resonance: 0.18)
+                let w = (fastSinPhase(v.phase1) - fastSinPhase(v.phase0)) * 0.14
+                sigL = (flt + w) * 0.56; sigR = (flt - w) * 0.56
+            } else if patch == 8 { // DUB MINOR STAB
+                v.phase1 += inc0 * (0.996 + inharm * 0.3); if v.phase1 > kChromaTwoPi { v.phase1 -= kChromaTwoPi }
+                v.phase2 += inc0 * (1.004 + inharm * 0.5); if v.phase2 > kChromaTwoPi { v.phase2 -= kChromaTwoPi }
+                let sw = ((v.phase0 / Float.pi) - 1.0) * 0.45 + ((v.phase1 / Float.pi) - 1.0) * 0.35 + fastSinPhase(v.phase2) * 0.25
+                let stabDecay = expf(-envSec * 14.0)
+                let fc = 190.0 + smCutoff * smCutoff * (420.0 + 7600.0 * stabDecay)
+                let flt = v.filter.process(sw, cutoffHz: fc, resonance: 0.62 + smTone * 0.25)
+                let sp = fastSinPhase(v.phase2 - v.phase1) * 0.18
+                sigL = fastTanh((flt + sp) * 1.25) * 0.56; sigR = fastTanh((flt - sp) * 1.25) * 0.56
+            } else if patch == 9 { // GLASS MARIMBA
+                v.phase1 += inc0 * (4.0 + inharm); if v.phase1 > kChromaTwoPi { v.phase1 -= kChromaTwoPi }
+                v.phase2 += inc0 * (3.0 + inharm * 0.5); if v.phase2 > kChromaTwoPi { v.phase2 -= kChromaTwoPi }
+                let malletPing = expf(-envSec * 38.0)
+                let woodHit = fastSinPhase(v.phase1) * (0.65 + smTone * 0.8) * malletPing
+                let body = fastSinPhase(v.phase0) * 0.82 + fastSinPhase(v.phase2) * 0.14 * shapedEnv + woodHit * 0.52
+                let fc = 360.0 + smCutoff * smCutoff * 6800.0
+                let flt = v.filter.process(body, cutoffHz: fc, resonance: 0.20)
+                let w = woodHit * 0.16
+                sigL = (flt + w) * 0.62; sigR = (flt - w) * 0.62
+            } else if patch == 10 { // CHOIR PAD CHORD
+                let vib = 1.0 + lfo * 0.003
+                v.phase1 += inc0 * vib * (3.0 + inharm * 0.5); if v.phase1 > kChromaTwoPi { v.phase1 -= kChromaTwoPi }
+                v.phase2 += inc0 * vib * (5.0 + inharm * 0.8); if v.phase2 > kChromaTwoPi { v.phase2 -= kChromaTwoPi }
+                let vowelShift: Float = 0.5 + 0.5 * lfo
+                let f1 = fastSinPhase(v.phase1) * (0.36 * (1.0 - vowelShift * 0.5))
+                let f2 = fastSinPhase(v.phase2) * (0.24 * (0.4 + vowelShift * 0.6))
+                let choir = fastSinPhase(v.phase0 * vib) * 0.55 + fastSinPhase(v.phase0 * 2.0) * 0.25 + f1 + f2
+                let fc = 260.0 + smCutoff * smCutoff * 4800.0
+                let flt = v.filter.process(choir, cutoffHz: fc, resonance: 0.42 + smTone * 0.24)
+                let sp = (f1 - f2) * 0.25
+                sigL = (flt + sp) * 0.52; sigR = (flt - sp) * 0.52
+            } else { // DISSONANT CLUSTER
+                v.phase1 += inc0 * (1.4142 + inharm); if v.phase1 > kChromaTwoPi { v.phase1 -= kChromaTwoPi }
+                v.phase2 += inc0 * (2.7183 + inharm * 1.2); if v.phase2 > kChromaTwoPi { v.phase2 -= kChromaTwoPi }
+                let folded = wavefold2Stage(fastSinPhase(v.phase0) * 0.7 + fastSinPhase(v.phase1) * 0.4, foldAmt: 0.45 + smTone * 0.45)
+                let ring = folded * (0.65 + 0.35 * fastSinPhase(v.phase2))
+                let fc = 240.0 + smCutoff * smCutoff * 8400.0 * (0.2 + 0.8 * shapedEnv)
+                let flt = v.filter.process(ring, cutoffHz: fc, resonance: 0.48 + smTone * 0.30)
+                let sp = fastSinPhase(v.phase2 - v.phase1) * 0.22
+                sigL = (flt + sp) * 0.50; sigR = (flt - sp) * 0.50
+            }
         case .xWavefold:
             let lpg = v.env * v.env
             v.phase1 += inc0 * ((patch == 3 || patch == 11 ? 2.73 : 1.5) + inharm); if v.phase1 > kChromaTwoPi { v.phase1 -= kChromaTwoPi }
@@ -553,21 +721,45 @@ final class ChromaAudioEngine: ObservableObject {
         trigQueueLock.unlock()
     }
 
+    private func diatonicNoteAbove(_ note: Int, scaleSteps: Int) -> Int {
+        let iv = currentScale.intervals
+        let rel = ((note - rootMidi) % 12 + 12) % 12
+        var bestDeg = 0
+        var bestDist = 99
+        for i in 0..<iv.count {
+            let d = abs(iv[i] - rel)
+            if d < bestDist {
+                bestDist = d
+                bestDeg = i
+            }
+        }
+        let targetDeg = bestDeg + scaleSteps
+        let octShift = (targetDeg / iv.count) * 12
+        let wrappedDeg = targetDeg % iv.count
+        let semiDelta = (iv[wrappedDeg] - iv[bestDeg]) + octShift
+        return min(96, note + semiDelta)
+    }
+
     private func triggerChordAware(_ t: Int, note: Int, vel: Float, at: Float) {
         let tr = tracks[t]
         tr.trigger(note: note, vel: vel, atonality: at)
         if t == 5 {
             if at <= 0.35 {
-                tr.trigger(note: min(96, note + 3), vel: vel * 0.8, atonality: at)
-                tr.trigger(note: min(96, note + 7), vel: vel * 0.8, atonality: at)
+                tr.trigger(note: diatonicNoteAbove(note, scaleSteps: 2), vel: vel * 0.8, atonality: at)
+                tr.trigger(note: diatonicNoteAbove(note, scaleSteps: 4), vel: vel * 0.8, atonality: at)
+                let p = tr.soundVariant
+                if p == 1 || p == 5 || p == 6 || p == 10 {
+                    tr.trigger(note: diatonicNoteAbove(note, scaleSteps: 6), vel: vel * 0.58, atonality: at)
+                }
             } else {
                 tr.trigger(note: min(96, note + 1), vel: vel * 0.78, atonality: at)
                 tr.trigger(note: min(96, note + 6), vel: vel * 0.80, atonality: at)
             }
         } else if t == 7 {
             if at <= 0.35 {
-                tr.trigger(note: min(96, note + 3), vel: vel * 0.72, atonality: at)
-                tr.trigger(note: min(96, note + 7), vel: vel * 0.72, atonality: at)
+                tr.trigger(note: diatonicNoteAbove(note, scaleSteps: 2), vel: vel * 0.72, atonality: at)
+                tr.trigger(note: diatonicNoteAbove(note, scaleSteps: 4), vel: vel * 0.72, atonality: at)
+                tr.trigger(note: diatonicNoteAbove(note, scaleSteps: 6), vel: vel * 0.62, atonality: at)
             } else {
                 tr.trigger(note: min(96, note + 1), vel: vel * 0.72, atonality: at)
                 tr.trigger(note: min(96, note + 6), vel: vel * 0.72, atonality: at)

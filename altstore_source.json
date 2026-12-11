@@ -18,12 +18,20 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.2.2",
+          "buildVersion": "4",
+          "date": "2026-12-11T07:00:00Z",
+          "localizedDescription": "Overhauled Track 6 (CHORDS) engine with 12 completely distinct synth topologies and scale-aware diatonic chord voicings.",
+          "downloadURL": "https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.2/ChromaPocket_v0.2.2_iOS_unsigned.ipa",
+          "size": 625000
+        },
+        {
           "version": "0.2.1",
           "buildVersion": "3",
           "date": "2026-12-11T06:30:00Z",
           "localizedDescription": "Built-in in-app update checker, AltStore auto-update feed, 48 categorized presets, 12 drum kits, 48 synth patches, and real-time Atonal warp.",
           "downloadURL": "https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.1/ChromaPocket_v0.2.1_iOS_unsigned.ipa",
-          "size": 575457
+          "size": 620291
         }
       ],
       "appPermissions": {

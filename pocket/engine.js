@@ -321,6 +321,21 @@ export class ChromaWebEngine {
     }
   }
 
+  _diatonicNoteAbove(note, scaleSteps) {
+    const iv = MUSICAL_SCALES[this.scaleIdx].intervals;
+    const rel = (((note - this.rootMidi) % 12) + 12) % 12;
+    let bestDeg = 0;
+    let bestDist = 99;
+    for (let i = 0; i < iv.length; i++) {
+      const d = Math.abs(iv[i] - rel);
+      if (d < bestDist) { bestDist = d; bestDeg = i; }
+    }
+    const targetDeg = bestDeg + scaleSteps;
+    const octShift = Math.floor(targetDeg / iv.length) * 12;
+    const wrapped = targetDeg % iv.length;
+    return Math.min(96, note + (iv[wrapped] - iv[bestDeg]) + octShift);
+  }
+
   _triggerTrackChordAware(t, note, vel, when) {
     const tr = this.tracks[t];
     if (tr.muted) return;
@@ -328,8 +343,12 @@ export class ChromaWebEngine {
     const at = this.atonality;
     if (t === 5) {
       if (at <= 0.35) {
-        this._triggerVoice(tr, Math.min(96, note + 3), vel * 0.72, when);
-        this._triggerVoice(tr, Math.min(96, note + 7), vel * 0.72, when);
+        this._triggerVoice(tr, this._diatonicNoteAbove(note, 2), vel * 0.72, when);
+        this._triggerVoice(tr, this._diatonicNoteAbove(note, 4), vel * 0.72, when);
+        const p = tr.soundVariant;
+        if (p === 1 || p === 5 || p === 6 || p === 10) {
+          this._triggerVoice(tr, this._diatonicNoteAbove(note, 6), vel * 0.52, when);
+        }
       } else if (at <= 0.75) {
         this._triggerVoice(tr, Math.min(96, note + 1), vel * 0.70, when);
         this._triggerVoice(tr, Math.min(96, note + 6), vel * 0.74, when);
@@ -340,9 +359,9 @@ export class ChromaWebEngine {
       }
     } else if (t === 7) {
       if (at <= 0.35) {
-        this._triggerVoice(tr, Math.min(96, note + 3), vel * 0.65, when);
-        this._triggerVoice(tr, Math.min(96, note + 7), vel * 0.65, when);
-        this._triggerVoice(tr, Math.min(96, note + 10), vel * 0.58, when);
+        this._triggerVoice(tr, this._diatonicNoteAbove(note, 2), vel * 0.65, when);
+        this._triggerVoice(tr, this._diatonicNoteAbove(note, 4), vel * 0.65, when);
+        this._triggerVoice(tr, this._diatonicNoteAbove(note, 6), vel * 0.56, when);
       } else {
         this._triggerVoice(tr, Math.min(96, note + 1), vel * 0.65, when);
         this._triggerVoice(tr, Math.min(96, note + 6), vel * 0.65, when);
@@ -453,7 +472,158 @@ export class ChromaWebEngine {
       return;
     }
 
-    // SYNTH TRACKS (4..7)
+    // TRACK 6 (tIdx === 5): Dedicated 12-Patch Poly Synth Engine
+    if (tIdx === 5) {
+      const freq = Math.max(28, Math.min(7000, midiToHz(note) * this._atonalFreqMul(note, 5, false)));
+      const flt = c.createBiquadFilter();
+      const g = c.createGain();
+      const voicePan = c.createStereoPanner();
+      let atk = 0.006;
+      let dur = 0.24 + tr.decay * 0.75;
+      const tone = tr.toneOrFold;
+      const cut = tr.cutoff;
+      const oscs = [];
+      const addOsc = (type, f, gainVal, detuneCents = 0, panVal = 0) => {
+        const o = c.createOscillator();
+        const og = c.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(f, when);
+        if (detuneCents) o.detune.setValueAtTime(detuneCents, when);
+        og.gain.value = gainVal;
+        if (panVal !== 0) {
+          const p = c.createStereoPanner();
+          p.pan.value = panVal;
+          o.connect(og); og.connect(p); p.connect(flt);
+        } else {
+          o.connect(og); og.connect(flt);
+        }
+        oscs.push(o);
+        return { o, og };
+      };
+
+      flt.type = 'lowpass';
+      const fcPeak = 240 + cut * cut * 7600;
+      flt.frequency.setValueAtTime(fcPeak, when);
+      flt.Q.setValueAtTime(1.1 + tone * 3.5, when);
+
+      if (kit === 0) { // SUPERSAW STAB
+        dur = 0.22 + tr.decay * 0.62;
+        addOsc('sawtooth', freq, 0.34, -14 - tone * 14, -0.35);
+        addOsc('sawtooth', freq, 0.34, 14 + tone * 14, 0.35);
+        addOsc('sawtooth', freq * (1 + at * 0.414), 0.30, 3, 0);
+        flt.frequency.setValueAtTime(240 + cut * cut * 8200, when);
+        flt.frequency.exponentialRampToValueAtTime(Math.max(120, 200 + cut * 1600), when + dur * 0.75);
+      } else if (kit === 1) { // WARM TINE EP
+        dur = 0.32 + tr.decay * 1.05;
+        const { og: tineG } = addOsc('sine', freq * (7 + at * 2), 0.22, 0, 0);
+        tineG.gain.exponentialRampToValueAtTime(0.001, when + 0.055);
+        addOsc('sine', freq, 0.65, 0, -0.15);
+        addOsc('triangle', freq * 2, 0.14, 4, 0.15);
+        const lfo = c.createOscillator();
+        const lfoG = c.createGain();
+        lfo.frequency.value = 5.2; lfoG.gain.value = 0.35;
+        lfo.connect(lfoG); lfoG.connect(voicePan.pan);
+        oscs.push(lfo);
+        flt.frequency.setValueAtTime(380 + cut * cut * 3800, when);
+      } else if (kit === 2) { // ANALOG BRASS
+        atk = 0.065; dur = 0.30 + tr.decay * 0.90;
+        const { o: b1 } = addOsc('sawtooth', freq * 0.975, 0.38, -8, -0.22);
+        const { o: b2 } = addOsc('sawtooth', freq * 0.975, 0.38, 8 + at * 18, 0.22);
+        b1.frequency.exponentialRampToValueAtTime(freq, when + 0.045);
+        b2.frequency.exponentialRampToValueAtTime(freq, when + 0.045);
+        flt.frequency.setValueAtTime(220, when);
+        flt.frequency.exponentialRampToValueAtTime(Math.max(260, 420 + cut * cut * 5800), when + 0.085);
+        flt.frequency.exponentialRampToValueAtTime(Math.max(180, 260 + cut * 1400), when + dur);
+        flt.Q.setValueAtTime(2.8 + tone * 3.0, when);
+      } else if (kit === 3) { // CRYSTAL FM BELL
+        dur = 0.42 + tr.decay * 1.25;
+        const mod = c.createOscillator();
+        const modG = c.createGain();
+        mod.type = 'sine';
+        mod.frequency.setValueAtTime(freq * (3.5 + at * 1.4), when);
+        modG.gain.setValueAtTime(freq * (0.9 + tone * 2.2), when);
+        modG.gain.exponentialRampToValueAtTime(1.0, when + 0.26);
+        const { o: carL } = addOsc('sine', freq, 0.45, -5, -0.35);
+        const { o: carR } = addOsc('sine', freq, 0.45, 5, 0.35);
+        mod.connect(modG); modG.connect(carL.frequency); modG.connect(carR.frequency);
+        oscs.push(mod);
+        flt.frequency.setValueAtTime(600 + cut * cut * 8500, when);
+      } else if (kit === 4) { // CATHEDRAL ORGAN
+        atk = 0.004; dur = 0.36 + tr.decay * 1.1;
+        addOsc('sine', freq * 0.5, 0.34, 0, -0.15);
+        addOsc('sine', freq, 0.42, 0, 0);
+        addOsc('sine', freq * 2, 0.24, 3, 0.15);
+        addOsc('sine', freq * 3, 0.14 + tone * 0.12, -3, -0.2);
+        addOsc('sine', freq * 4, 0.10 + tone * 0.10, 0, 0.2);
+        flt.frequency.setValueAtTime(420 + cut * cut * 5600, when);
+      } else if (kit === 5) { // SILK STRINGS
+        atk = 0.135; dur = 0.48 + tr.decay * 1.4;
+        addOsc('sawtooth', freq, 0.24, -14, -0.45);
+        addOsc('triangle', freq, 0.42, 0, 0);
+        addOsc('sawtooth', freq * (1 + at * 0.35), 0.24, 14, 0.45);
+        flt.frequency.setValueAtTime(280 + cut * cut * 4200, when);
+      } else if (kit === 6) { // ANALOG CHORUS POLY
+        atk = 0.018; dur = 0.34 + tr.decay * 1.15;
+        addOsc('square', freq, 0.26, -9, -0.32);
+        addOsc('sawtooth', freq * (1.004 + at * 0.4), 0.28, 9, 0.32);
+        addOsc('triangle', freq * 0.5, 0.32, 0, 0);
+        flt.frequency.setValueAtTime(240 + cut * cut * 5600, when);
+        flt.frequency.exponentialRampToValueAtTime(Math.max(160, 220 + cut * 1200), when + dur);
+      } else if (kit === 7) { // LOFI TAPE KEYS
+        dur = 0.26 + tr.decay * 0.85;
+        const { o: t1 } = addOsc('triangle', freq, 0.52, -6, -0.2);
+        const { o: t2 } = addOsc('sine', freq * 2, 0.16, 6, 0.2);
+        const wow = c.createOscillator();
+        const wowG = c.createGain();
+        wow.frequency.value = 1.6; wowG.gain.value = freq * 0.008;
+        wow.connect(wowG); wowG.connect(t1.frequency); wowG.connect(t2.frequency);
+        oscs.push(wow);
+        flt.frequency.setValueAtTime(240 + cut * cut * 2200, when);
+      } else if (kit === 8) { // DUB MINOR STAB
+        atk = 0.003; dur = 0.12 + tr.decay * 0.28;
+        addOsc('sawtooth', freq, 0.38, -7, -0.25);
+        addOsc('sawtooth', freq, 0.38, 7, 0.25);
+        flt.Q.setValueAtTime(6.8 + tone * 4.5, when);
+        flt.frequency.setValueAtTime(320 + cut * cut * 7600, when);
+        flt.frequency.exponentialRampToValueAtTime(140, when + Math.min(dur, 0.16));
+      } else if (kit === 9) { // GLASS MARIMBA
+        atk = 0.002; dur = 0.14 + tr.decay * 0.36;
+        const { og: hitG } = addOsc('sine', freq * (4 + at), 0.42, 0, 0.2);
+        hitG.gain.exponentialRampToValueAtTime(0.001, when + 0.032);
+        addOsc('sine', freq, 0.68, 0, -0.1);
+        addOsc('sine', freq * 3, 0.14, 0, 0.1);
+        flt.frequency.setValueAtTime(360 + cut * cut * 6400, when);
+      } else if (kit === 10) { // CHOIR PAD CHORD
+        atk = 0.12; dur = 0.50 + tr.decay * 1.45;
+        addOsc('sine', freq, 0.45, -5, -0.25);
+        addOsc('sine', freq * 2, 0.24, 5, 0.25);
+        addOsc('triangle', freq * (3 + at * 0.5), 0.18, 0, 0);
+        flt.type = 'bandpass';
+        flt.frequency.setValueAtTime(420 + cut * 1800, when);
+        flt.Q.setValueAtTime(1.8 + tone * 2.2, when);
+      } else { // DISSONANT CLUSTER
+        dur = 0.24 + tr.decay * 0.78;
+        addOsc('sawtooth', freq, 0.34, 0, -0.35);
+        addOsc('triangle', freq * (1.4142 + at * 0.4), 0.34, 0, 0.35);
+        addOsc('sine', freq * (2.7183 + at * 0.6), 0.26, 0, 0);
+        flt.frequency.setValueAtTime(260 + cut * cut * 7800, when);
+        flt.Q.setValueAtTime(3.2 + tone * 4.5, when);
+      }
+
+      const level = 0.24 * vel;
+      g.gain.setValueAtTime(0.0001, when);
+      g.gain.linearRampToValueAtTime(level, when + atk);
+      g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+
+      flt.connect(g);
+      g.connect(voicePan);
+      voicePan.connect(tr.gainNode);
+
+      oscs.forEach((o) => { o.start(when); o.stop(when + dur + 0.04); });
+      return;
+    }
+
+    // SYNTH TRACKS (4, 6, 7)
     const freq = Math.max(28, Math.min(7000, midiToHz(note) * this._atonalFreqMul(note, tIdx, false)));
     const atk = tIdx === 7 ? 0.08 : 0.007;
     const dur = tIdx === 7 ? (0.65 + tr.decay * 1.4) : tIdx === 4 ? (0.22 + tr.decay * 0.65) : (0.18 + tr.decay * 0.75);
@@ -476,12 +646,6 @@ export class ChromaWebEngine {
       osc1.frequency.setValueAtTime(freq, when);
       const ratio2 = kit === 11 || at > 0.35 ? (1.414 + at * 0.35) : (kit === 2 || kit === 4 ? 1.008 : 2.0);
       osc2.frequency.setValueAtTime(freq * ratio2, when);
-    } else if (tIdx === 5) {
-      osc1.type = kit === 1 || kit === 7 ? 'triangle' : 'sawtooth';
-      osc2.type = kit === 3 || kit === 11 ? 'sine' : 'sawtooth';
-      osc1.frequency.setValueAtTime(freq, when);
-      const det = kit === 3 || kit === 11 ? (1.414 + at * 0.5) : (1.006 + at * 0.414);
-      osc2.frequency.setValueAtTime(freq * det, when);
     } else if (tIdx === 6) {
       osc1.type = kit === 6 || kit === 10 ? 'sawtooth' : 'triangle';
       osc2.type = 'sine';
@@ -494,7 +658,7 @@ export class ChromaWebEngine {
       osc2.frequency.setValueAtTime(freq * (kit === 1 || kit === 6 ? 2.0 : 1.009 + at * 0.414), when);
     }
 
-    const level = (tIdx === 5 ? 0.22 : tIdx === 7 ? 0.18 : 0.36) * vel;
+    const level = (tIdx === 7 ? 0.18 : 0.36) * vel;
     g.gain.setValueAtTime(0.0001, when);
     g.gain.linearRampToValueAtTime(level, when + atk);
     g.gain.exponentialRampToValueAtTime(0.0001, when + dur);

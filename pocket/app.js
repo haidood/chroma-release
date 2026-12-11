@@ -10,12 +10,12 @@ import {
 } from './presets.js';
 import { ChromaWebEngine } from './engine.js';
 
-const POCKET_VERSION = '0.2.1';
-const POCKET_BUILD = 3;
+const POCKET_VERSION = '0.2.2';
+const POCKET_BUILD = 4;
 const SUITE_URL = 'https://haidood.github.io/chroma-release/';
 const POCKET_WEB_URL = 'https://haidood.github.io/chroma-release/pocket/';
-const APK_URL = 'https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.2.1_Android.apk';
-const IPA_URL = 'https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.1/ChromaPocket_v0.2.1_iOS_unsigned.ipa';
+const APK_URL = 'https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.2.2_Android.apk';
+const IPA_URL = 'https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.2/ChromaPocket_v0.2.2_iOS_unsigned.ipa';
 const ALTSTORE_URL = 'altstore://source?url=https://haidood.github.io/chroma-release/altstore_source.json';
 const MANIFEST_URLS = [
   '../pocket_manifest.json',
@@ -627,8 +627,8 @@ function buildFxPane() {
         : '<b>Android & iPhone Free Beta:</b> Send friends this URL for instant iPhone/browser play, or grab the native signed Android APK directly.'}
     </div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;">
-      <a class="suite-link" style="flex:1;min-width:140px;color:#EDF2F8;border-color:#566073;" href="${APK_URL}">⬇ Android APK v0.2.1</a>
-      <a class="suite-link" style="flex:1;min-width:140px;color:#D6E8FF;border-color:#566073;" href="${IPA_URL}">⬇ iOS .ipa v0.2.1</a>
+      <a class="suite-link" style="flex:1;min-width:140px;color:#EDF2F8;border-color:#566073;" href="${APK_URL}">⬇ Android APK v0.2.2</a>
+      <a class="suite-link" style="flex:1;min-width:140px;color:#D6E8FF;border-color:#566073;" href="${IPA_URL}">⬇ iOS .ipa v0.2.2</a>
       <a class="suite-link" style="flex:1;min-width:160px;color:#D6E8FF;" href="${ALTSTORE_URL}">★ Add AltStore Source</a>
       <button class="pill-btn" id="copyPocketUrlBtn" style="flex:1;min-width:120px;height:34px;">📋 Copy App Link</button>
       <button class="pill-btn" id="checkWebUpdBtn" style="flex:1;min-width:120px;height:34px;">↻ Check Updates</button>
@@ -829,8 +829,8 @@ function openShareSheet() {
       </div>
       <div style="display:flex;flex-direction:column;gap:7px;">
         <button class="pill-btn active" id="mShareBtn" style="height:36px;">SHARE LINK WITH FRIENDS ↗</button>
-        <a class="suite-link" href="${APK_URL}">⬇ Download Android APK v0.2.1</a>
-        <a class="suite-link" href="${IPA_URL}">⬇ Download iOS Unsigned .ipa v0.2.1</a>
+        <a class="suite-link" href="${APK_URL}">⬇ Download Android APK v0.2.2</a>
+        <a class="suite-link" href="${IPA_URL}">⬇ Download iOS Unsigned .ipa v0.2.2</a>
         <a class="suite-link" href="${ALTSTORE_URL}">★ Add AltStore Auto-Update Source</a>
         <button class="pill-btn" id="mCheckUpdBtn" style="height:34px;">↻ Check for Updates (v${POCKET_VERSION})</button>
         <a class="suite-link" style="color:#8993A4;" href="${SUITE_URL}" target="_blank" rel="noopener">Explore Desktop VST3 Suite (19 Plugins) ↗</a>

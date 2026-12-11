@@ -50,20 +50,20 @@ jobs:
         working-directory: ChromaPocketIOS
         run: |
           test -d build/Build/Products/Release-iphoneos/ChromaPocket.app
-          rm -rf Payload ChromaPocket_v0.2.1_iOS_unsigned.ipa
+          rm -rf Payload ChromaPocket_v0.2.2_iOS_unsigned.ipa
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/ChromaPocket.app Payload/
-          zip -r ChromaPocket_v0.2.1_iOS_unsigned.ipa Payload
+          zip -r ChromaPocket_v0.2.2_iOS_unsigned.ipa Payload
 
       - name: Upload unsigned IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ChromaPocket_v0.2.1_iOS_unsigned
-          path: ChromaPocketIOS/ChromaPocket_v0.2.1_iOS_unsigned.ipa
+          name: ChromaPocket_v0.2.2_iOS_unsigned
+          path: ChromaPocketIOS/ChromaPocket_v0.2.2_iOS_unsigned.ipa
 
       - name: Publish permanent GitHub Release IPA
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release view pocket-v0.2.1 || gh release create pocket-v0.2.1 --title "Chroma Pocket v0.2.1" --notes "Free 8-track mobile companion with in-app update checker (unsigned iOS .ipa for AltStore / SideStore / Sideloadly)"
-          gh release upload pocket-v0.2.1 ChromaPocketIOS/ChromaPocket_v0.2.1_iOS_unsigned.ipa --clobber
+          gh release view pocket-v0.2.2 || gh release create pocket-v0.2.2 --title "Chroma Pocket v0.2.2" --notes "Overhauled 12-patch Track 6 Chords synth engine + diatonic scale chord voicings + OTA updater"
+          gh release upload pocket-v0.2.2 ChromaPocketIOS/ChromaPocket_v0.2.2_iOS_unsigned.ipa --clobber
