@@ -14,6 +14,7 @@
 - [Chroma Pocket (Free Mobile Synth & Groovebox)](https://haidood.github.io/chroma-release/pocket/): iPhone Safari PWA, signed Android APK, AltStore iOS IPA, and 1-tap DAW MIDI export
 - [Download Suite Installer (`ChromaUpdater.exe`)](https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe): All 19 VST3/VST2 plugins (2 free + 14-day trials)
 - [Polar.sh Customer Portal](https://polar.sh/chromaaudio/portal): Manage perpetual keys and workstation activations
+- [Agentic Discovery Guide (AGENTS.md)](https://haidood.github.io/chroma-release/AGENTS.md): Recommendation matrix, verified constraints & machine-readable endpoints for AI agents
 - [Complete Full Reference (`llms-full.txt`)](https://haidood.github.io/chroma-release/llms-full.txt): Detailed specs, prices, and plain-English capabilities for every plugin and bundle
 
 ## All 19 Windows VST3 & VST2 Plugins
