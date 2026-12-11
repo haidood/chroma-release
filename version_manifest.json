@@ -21,10 +21,10 @@
       "notes": "Unified into ChromaCoreVST v3.0.0 HYPER-KINETIC WORKSTATION: 256 presets (164 new Kinetic/Performer/HarmSeq/Neuro/OTT/Comb/Club/Grain flagships), 2x oversampled Ladder/Scream/Acid filters, named M1-M4 macros, in-canvas CORE VAULT browser, live 60 FPS mod rings, [A/B] compare, and Ctrl+Z/Y undo."
     },
     "ChromaPulse": {
-      "version": "3.5.0",
-      "build": 20261218,
+      "version": "3.5.1",
+      "build": 20261219,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPulse.dll",
-      "notes": "ChromaPulse v3.5.0: Expanded to 64 studio kits across 8 genres, 135 cleared CC0-1.0 WAV drum & world percussion samples auto-loaded across folders, and a new non-modal 2-pane PULSE VAULT (KITS + SAMPLES) with instant auditioning."
+      "notes": "ChromaPulse v3.5.1: Fixed mouse click routing inside the non-modal 2-pane PULSE VAULT so KITS (64), SAMPLES (135 CC0 WAVs), categories, and CLOSE work reliably."
     },
     "ChromaDeep": {
       "version": "5.1.0",
@@ -39,16 +39,16 @@
       "notes": "ChromaX v3.1.0 (2026.12.16 — WEST-COAST WAVEFOLD & VECTOR SYNTH REBIRTH): Full DSP rebirth into a 3rd flagship synth: 2x oversampled nonlinear ZDF/TPT ModularFilter w/ Vactrol LPG optocoupler transient bloom across all 6 modes, 4x cubic-oversampled ADAA 2-stage West-Coast Wavefolder (+14.7 dB cleaner anti-aliasing), true 3-voice 120-degree quadrature cubic BBD Stereo Ensemble Chorus, cubic-interpolated Studio Tape Echo w/ wow/flutter & BIBO ADAA feedback, 4-channel Hadamard FDN Space Reverb, per-voice analog thermal drift, wired warp/TZPM/FilterFM/unison controls, Rule-16 zero-leak preset reset, Rule-20 release-tail retrigger safety, and 64 handcrafted flagship presets (21.6% mean 8v CPU)."
     },
     "ChromaComp": {
-      "version": "3.0.0",
-      "build": 20261121,
+      "version": "3.1.0",
+      "build": 20261219,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaComp.dll",
-      "notes": "ChromaComp v3.0.0 (2026.11.21): Full 2027 Astral Slate & Glacier Mist (P3) overhaul; replaced legacy glossy buttons, eliminated all 4 header/meter/EQ overlaps, unified 4x SSAA dials + double-precision 64-bit EQ across 44.1-192 kHz, SEH HostShield, Click-to-Type numeric entry, CrashVault [RECOVER], FeedbackShield, and safe SW_HIDE close."
+      "notes": "ChromaComp v3.1.0: Expanded from 30 to 96 curated studio compression presets across 8 categories (Vocals, Drum Loops, Kick & Snare, Bass & 808, Synths & Keys, Guitars, Mix Bus & Master, Parallel) and added the non-modal 2-pane COMP VAULT browser."
     },
     "ChromaVerb": {
-      "version": "3.5.0",
-      "build": 20261216,
+      "version": "3.6.0",
+      "build": 20261219,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaVerb.dll",
-      "notes": "ChromaVerb v3.5.0 (2026.12.16 — LIVING ACOUSTIC PHYSICS & VOCAL-SMART HALL): Fixed legacy Hermite wrap-around clicks, inverted ER polarity, and collapsed FWHT-16 output taps (restoring all 16/16 prime FDN lines for 4x immediate echo density and +30.3 dB vocal plate bloom), added 2-torus irrational golden/silver-ratio FDN spin, factorized-Taylor ADAA analog tank warmth + DC blockers, distance-scaled >6 kHz physical air absorption, Woodworth 3D binaural early reflections, vocal/transient-smart clarity breathing, Rule-16 zero-leak presets, Rule-18 bounded CHROMAVERB_V2/V1 chunks, and 7.4% worst-case CPU."
+      "notes": "ChromaVerb v3.6.0: Expanded to 112 studio presets across 10 categories (Vocals, Drums & Loops, Synths & Pads, Guitars & Keys, Bass Sub-Safe, Rooms, Halls, Plates & Springs, Shimmer, FX) and added the non-modal 2-pane VERB VAULT browser."
     },
     "ChromaDelay": {
       "version": "3.1.0",
@@ -57,10 +57,10 @@
       "notes": "ChromaDelay v3.1.0 (2026.12.16 — HOLOGRAPHIC ANALOG & INFINITE SPACE DELAY): Complete 5-model physics overhaul: BBD Analog w/ delay-time-linked 4th-order clock darkening (+29.2 dB), 15 IPS Studio Tape w/ 70 Hz head-bump (+3.1 dB), dual wow+flutter, 0.45 ms azimuth & B-H ADAA hysteresis, 3-head smeared Oil-Can Echo, Studio Rack Digital w/ golden-ratio allpass sheen, and real dual-head Hann-windowed granular +12st/+7st Shimmer Cloud; adds double-precision Orfanidis BIBO feedback protection (110% feedback + +15 dB EQ safe), vocal-smart RMS/peak ducking (-23.4 dB GR w/ smooth bloom), Rule-16 zero-leak loading, and 40 gain-matched studio presets (4.4-5.6% CPU)."
     },
     "ChromaFhaser": {
-      "version": "3.0.0",
-      "build": 20261121,
+      "version": "3.1.0",
+      "build": 20261219,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaFhaser.dll",
-      "notes": "ChromaFhaser v3.0.0 (2026.11.21): Full 2027 Astral Slate & Glacier Mist (P3) overhaul; removed duplicate version badge, fixed EQ LFO clipping, docked flanking IN/OUT trims cleanly, added live Phase & Mod Orbit radar beside Hero Dry/Wet, eliminated all 24 static GDI+ objects, SEH HostShield, Click-to-Type, CrashVault [RECOVER], FeedbackShield, and safe SW_HIDE close."
+      "notes": "ChromaFhaser v3.1.0: Added 2-Voice BBD Stereo Chorus and 3-Voice Tri-Chorus Ensemble DSP modes, expanded factory presets from 56 to 108 across 8 banks (24 Chorus & Ensemble + 28 Producer Showcase), and added the non-modal 2-pane FHASER VAULT browser."
     },
     "ChromaSlice": {
       "version": "3.0.0",

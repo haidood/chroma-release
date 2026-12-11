@@ -1,13 +1,13 @@
-# ChromaPulse (`v3.5.0`)
+# ChromaPulse (`v3.5.1`)
 
 > **16-Pad Drum & Step-Sequenced Ratchet Rhythm Workstation**  
 > 16-pad drum and groove workstation featuring 64 studio kits across 8 genres, 135 cleared CC0 WAV drum and world percussion samples, an in-canvas 2-pane PULSE VAULT, per-pad and master EQ, and 16-step ratchet splits.
 
-### 🎛️ Plugin Interface (`v3.5.0`)
+### 🎛️ Plugin Interface (`v3.5.1`)
 
 ![ChromaPulse Live Interface](../../assets/ChromaPulse_Screen.png)
 
-![ChromaPulse v3.5.0 Release Card](../../assets/ChromaPulse_Screen.png)
+![ChromaPulse v3.5.1 Release Card](../../assets/ChromaPulse_Screen.png)
 
 ---
 
@@ -28,6 +28,10 @@ Analog drum machines decay like a draining capacitor—fast punch up front follo
 ---
 
 ## 🗂️ Version & Patch History
+
+- **[`v3.5.1` (2026-12-19) — Responsive In-Canvas PULSE VAULT Kit & Sample Browser Click Routing](./v3.5.1_2026-12-19.md)**
+  - **Fixed In-Canvas PULSE VAULT Click Routing**: Moved `pulseVaultOpen` category, preset/WAV row, `KITS`/`SAMPLES` toggle, and Close hit-testing out of the top header bounds so clicking any kit or CC0 sample loads and auditions immediately.
+  - **Preserved 64 Kits & 135 CC0 Samples**: Full live kit/sample auditioning, keyboard deck playback, and `Up`/`Down`/`Esc` navigation verified cleanly.
 
 - **[`v3.5.0` (2026-12-10) — 64 Studio Kits, 135 Cleared CC0 WAV Samples & Non-Modal PULSE VAULT](./v3.5.0_2026-12-10.md)**
   - **64 Studio Drum Kits (8 Genres)**: Expanded factory kits from 12 to 64 across Trap & 808, House & Techno, DnB & Breaks, Lo-Fi & Boom Bap, Live & Acoustic, Electronic & Pop, Industrial & Cyber, and World & Foley while keeping all 12 legacy DAW project kits intact.

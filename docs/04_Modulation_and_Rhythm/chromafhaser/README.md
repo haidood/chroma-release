@@ -1,13 +1,13 @@
-# ChromaFhaser (`v3.0.0`)
+# ChromaFhaser (`v3.1.0`)
 
-> **40-Stage Dual Harmonic Phase Processor**  
-> Deep analog-modeled phaser with up to 40 all-pass stages, thru-zero flanger, 3D waterfall spectrum display, and 24-band parametric EQ sculpting.
+> **40-Stage Harmonic Phaser, Dual BBD Chorus & Tri-Ensemble Processor**  
+> Deep analog-modeled phaser with up to 40 all-pass stages, Thru-Zero Flanger, 2-Voice BBD Stereo Chorus, 3-Voice Ensemble, 3D waterfall spectrum, 24-band EQ, and a 108-preset 8-category FHASER VAULT.
 
-### 🎛️ Plugin Interface (`v3.0.0`)
+### 🎛️ Plugin Interface (`v3.1.0`)
 
 ![ChromaFhaser Live Interface](../../assets/ChromaFhaser_Screen.png)
 
-![ChromaFhaser v3.0.0 Release Card](../../assets/ChromaFhaser_v3.0.0_Release_Card.png)
+![ChromaFhaser v3.1.0 Release Card](../../assets/ChromaFhaser_Screen.png)
 
 ---
 
@@ -19,6 +19,10 @@ A phaser doesn't delay the whole sound like a flanger; instead, it pushes specif
 ---
 
 ## 🗂️ Version & Patch History
+
+- **[`v3.1.0` (2026-12-19) — BBD Stereo Chorus & Tri-Ensemble Engines + 108-Preset FHASER VAULT](./v3.1.0_2026-12-19.md)**
+  - **2-Voice BBD Stereo Chorus & 3-Voice Tri-Ensemble Modes**: Extended `ChromaFhaserEngine` to a 16K delay buffer with lush quadrature BBD chorus (`CHORUS`) and 3-phase lush ensemble (`ENSMB`) plus pure-chorus static allpass bypass.
+  - **108 Producer Presets (56 -> 108) & Non-Modal 2-Pane FHASER VAULT**: Reorganized into 8 categories (`Chorus & Ensemble`, `Analog Phasers`, `Thru-Zero Flangers`, `Vocals & Air`, `Synths & Pads`, `Guitars & Keys`, `Drums & Bass`, `Ambient & FX`) while keeping all 56 legacy DAW presets safe.
 
 - **[`v3.0.0` (2026-11-21) — Astral Slate & Glacier Mist (P3) Overhaul, Phase/Mod Orbit Radar & 24 Static GDI+ Fixes](./v3.0.0_2026-11-21.md)**
   - **Live Phase & Mod Orbit Radar + Clean Flanking Trims**: Added a real-time Phase & Modulation Orbit display beside the Hero Dry/Wet dial, docked IN/OUT trims cleanly, removed duplicate version badge, and fixed EQ LFO clipping.
@@ -48,7 +52,7 @@ A phaser doesn't delay the whole sound like a flanger; instead, it pushes specif
 
 ## 🛠️ Known Issues & Bug Reporting
 
-- None currently open in v2.9.2.
+- None currently open in v3.1.0.
 
 **Found a bug or weird preset behavior?**  
 Click the **`[ FEEDBACK ]`** button in the top-right header of the plugin! It automatically snapshots your patch, EQ curve, and screenshot, copies a diagnostic summary to your Clipboard (`Ctrl+V` ready for Discord), or opens a pre-filled [GitHub Bug Report](https://github.com/haidood/chroma-release/issues/new).

@@ -1,13 +1,13 @@
-# ChromaComp (`v3.0.0`)
+# ChromaComp (`v3.1.0`)
 
 > **Analog VCA / Opto Bus & Mastering Compressor with 24-Band EQ**  
-> Dual-stage studio compressor and 20-band parametric equalizer modeling Harmonic Knee Compression, Ultra-Fast FET Peak Limiting, Program-Dependent Optical Leveling, and Master Bus VCA Glue.
+> Dual-stage studio compressor and 20-band parametric equalizer modeling Harmonic Knee Compression, Ultra-Fast FET Peak Limiting, Program-Dependent Optical Leveling, and Master Bus VCA Glue with 96 presets in an 8-category COMP VAULT.
 
-### 🎛️ Plugin Interface (`v3.0.0`)
+### 🎛️ Plugin Interface (`v3.1.0`)
 
 ![ChromaComp Live Interface](../../assets/ChromaComp_Screen.png)
 
-![ChromaComp v3.0.0 Release Card](../../assets/ChromaComp_v3.0.0_Release_Card.png)
+![ChromaComp v3.1.0 Release Card](../../assets/ChromaComp_Screen.png)
 
 ---
 
@@ -22,6 +22,10 @@ In v2.9.0 we fixed a sign inversion in the High-Shelf EQ formula so boosting or 
 ---
 
 ## 🗂️ Version & Patch History
+
+- **[`v3.1.0` (2026-12-19) — 96-Preset 8-Category COMP VAULT & Producer Bus Bank Expansion](./v3.1.0_2026-12-19.md)**
+  - **96 Studio Dynamics Presets (30 -> 96)**: Expanded across 8 dedicated Vault categories (`Vocals & Dialogue`, `Drum Loops & Bus`, `Kick & Snare`, `Bass & 808`, `Synths & Keys`, `Guitars & Acoustic`, `Mix Bus & Master`, `Parallel & Creative`) with all 30 legacy DAW presets intact.
+  - **Non-Modal 2-Pane COMP VAULT**: Fast Astral Slate browser displaying live model, ratio, and parallel mix metadata with wheel scrolling and `Up`/`Down`/`Esc` audition.
 
 - **[`v3.0.0` (2026-11-21) — Astral Slate & Glacier Mist (P3) Overhaul, Zero-Collision EQ Workbench & 4x SSAA Dials](./v3.0.0_2026-11-21.md)**
   - **Eliminated All 4 Layout Overlaps**: Fixed collisions on `Chroma Dist`, `AUTO GAIN`, EQ toolbar vs acoustic zones, and `-36 dB`, and retired glossy 2010 orange buttons for flat titanium Astral Slate pills.
@@ -51,7 +55,7 @@ In v2.9.0 we fixed a sign inversion in the High-Shelf EQ formula so boosting or 
 
 ## 🛠️ Known Issues & Bug Reporting
 
-- None currently open in v2.9.2.
+- None currently open in v3.1.0.
 
 **Found a bug or weird preset behavior?**  
 Click the **`[ FEEDBACK ]`** button in the top-right header of the plugin! It automatically snapshots your patch, EQ curve, and screenshot, copies a diagnostic summary to your Clipboard (`Ctrl+V` ready for Discord), or opens a pre-filled [GitHub Bug Report](https://github.com/haidood/chroma-release/issues/new).
