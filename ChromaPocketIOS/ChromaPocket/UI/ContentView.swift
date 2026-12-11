@@ -1,4 +1,5 @@
 import SwiftUI
+import Combine
 
 private let kSuiteURL = URL(string: "https://haidood.github.io/chroma-release/")!
 private let kPocketWebURL = URL(string: "https://haidood.github.io/chroma-release/pocket/")!
@@ -16,12 +17,14 @@ struct ContentView: View {
     @State private var showUpdateSheet = false
     @State private var showUploadSheet = false
     @State private var showBpmSheet = false
+    @State private var showCoffeeSheet = false
     @State private var tapTimes: [Date] = []
     @State private var bpmDragStart: Float? = nil
     @State private var uploadTitle = ""
     @State private var uploadAuthor = ""
     @State private var uploadStatus = ""
     @State private var isUploading = false
+    private let usageTicker = Timer.publish(every: 10, on: .main, in: .common).autoconnect()
 
     private var isLandscape: Bool { vSizeClass == .compact }
 
@@ -151,6 +154,20 @@ struct ContentView: View {
         .sheet(isPresented: $showBpmSheet) {
             bpmSheet
         }
+        .sheet(isPresented: $showCoffeeSheet) {
+            coffeeStoreSheet
+        }
+        .onReceive(usageTicker) { _ in
+            guard engine.isPlaying || engine.peakL > 0.01 else { return }
+            let d = UserDefaults.standard
+            if d.bool(forKey: "chroma_pocket_coffee_shown") { return }
+            let next = d.integer(forKey: "chroma_pocket_play_sec") + 10
+            d.set(next, forKey: "chroma_pocket_play_sec")
+            if next >= 1200 {
+                d.set(true, forKey: "chroma_pocket_coffee_shown")
+                showCoffeeSheet = true
+            }
+        }
         .task {
             await updater.checkForUpdates(manual: false)
         }
@@ -241,16 +258,67 @@ struct ContentView: View {
         }
     }
 
+    private var deckCutoffBinding: Binding<Float> {
+        Binding(
+            get: { engine.masterKnobMode ? engine.masterCutoff : engine.tracks[engine.activeTrackIdx].cutoff },
+            set: { val in
+                if engine.masterKnobMode { engine.masterCutoff = val }
+                else { engine.tracks[engine.activeTrackIdx].cutoff = val; engine.objectWillChange.send() }
+            }
+        )
+    }
+
+    private var deckResoBinding: Binding<Float> {
+        Binding(
+            get: { engine.masterKnobMode ? engine.masterResonance : engine.tracks[engine.activeTrackIdx].resonance },
+            set: { val in
+                if engine.masterKnobMode { engine.masterResonance = val }
+                else { engine.tracks[engine.activeTrackIdx].resonance = val; engine.objectWillChange.send() }
+            }
+        )
+    }
+
+    private var deckFoldBinding: Binding<Float> {
+        Binding(
+            get: { engine.masterKnobMode ? engine.masterFold : engine.tracks[engine.activeTrackIdx].toneOrFold },
+            set: { val in
+                if engine.masterKnobMode { engine.masterFold = val }
+                else { engine.tracks[engine.activeTrackIdx].toneOrFold = val; engine.objectWillChange.send() }
+            }
+        )
+    }
+
+    private var deckAtonalBinding: Binding<Float> {
+        Binding(
+            get: { engine.masterKnobMode ? engine.atonality : engine.tracks[engine.activeTrackIdx].atonality },
+            set: { val in
+                if engine.masterKnobMode { engine.atonality = val }
+                else { engine.tracks[engine.activeTrackIdx].atonality = val; engine.objectWillChange.send() }
+            }
+        )
+    }
+
+    private var deckSpaceBinding: Binding<Float> {
+        Binding(
+            get: { engine.masterKnobMode ? engine.verbMix : engine.tracks[engine.activeTrackIdx].reverbSend },
+            set: { val in
+                if engine.masterKnobMode { engine.verbMix = val }
+                else { engine.tracks[engine.activeTrackIdx].reverbSend = val; engine.objectWillChange.send() }
+            }
+        )
+    }
+
     private var knobDeckView: some View {
         HStack(spacing: 1) {
-            RotaryKnobView(label: "CUTOFF", value: $engine.masterCutoff, defaultVal: 0.92,
+            RotaryKnobView(label: "CUTOFF", value: deckCutoffBinding, defaultVal: 0.92,
                            formatter: { "\(Int(110 + $0 * $0 * 16500))Hz" })
-            RotaryKnobView(label: "FOLD", value: $engine.masterFold, defaultVal: 0.08)
-            RotaryKnobView(label: "ATONAL", value: $engine.atonality, defaultVal: 0.0, accent: ChromaThemeIOS.iceCyan)
+            RotaryKnobView(label: "RESO", value: deckResoBinding, defaultVal: 0.24)
+            RotaryKnobView(label: "FOLD", value: deckFoldBinding, defaultVal: 0.08)
+            RotaryKnobView(label: engine.masterKnobMode ? "ATONAL" : "TRK ATN",
+                           value: deckAtonalBinding, defaultVal: 0.0, accent: ChromaThemeIOS.iceCyan)
             RotaryKnobView(label: "SWING", value: $engine.swing, defaultVal: 0.08, accent: ChromaThemeIOS.iceCyan,
                            formatter: { "\(Int(50 + $0 * 25))%" })
-            RotaryKnobView(label: "DELAY", value: $engine.delayMix, defaultVal: 0.25)
-            RotaryKnobView(label: "SPACE", value: $engine.verbMix, defaultVal: 0.34)
+            RotaryKnobView(label: "SPACE", value: deckSpaceBinding, defaultVal: 0.34)
         }
         .padding(.vertical, 4)
         .background(ChromaThemeIOS.bgPanel)
@@ -374,9 +442,41 @@ struct ContentView: View {
         }
     }
 
+    private var subPitchBinding: Binding<Float> {
+        Binding(
+            get: { Float(engine.subPitchSemi + 12) / 24.0 },
+            set: { val in
+                engine.subPitchSemi = max(-12, min(12, Int((val * 24.0 - 12.0).rounded())))
+            }
+        )
+    }
+
+    private var beatPitchBinding: Binding<Float> {
+        Binding(
+            get: { Float(engine.beatPitchSemi + 12) / 24.0 },
+            set: { val in
+                engine.beatPitchSemi = max(-12, min(12, Int((val * 24.0 - 12.0).rounded())))
+            }
+        )
+    }
+
     private var fxTab: some View {
         ScrollView {
             VStack(spacing: 8) {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("PITCH & FILTER // SUB <250Hz + BEAT")
+                        .font(.system(size: 10, weight: .bold, design: .monospaced))
+                        .foregroundColor(ChromaThemeIOS.iceCyan)
+                    HStack {
+                        RotaryKnobView(label: "SUB ST", value: subPitchBinding, defaultVal: 0.5, accent: ChromaThemeIOS.iceCyan,
+                                       formatter: { let st = Int(($0 * 24 - 12).rounded()); return st >= 0 ? "+\(st)st" : "\(st)st" })
+                        RotaryKnobView(label: "BEAT ST", value: beatPitchBinding, defaultVal: 0.5, accent: ChromaThemeIOS.iceCyan,
+                                       formatter: { let st = Int(($0 * 24 - 12).rounded()); return st >= 0 ? "+\(st)st" : "\(st)st" })
+                        RotaryKnobView(label: "RESO", value: $engine.masterResonance, defaultVal: 0.24)
+                    }
+                }
+                .padding(10).background(ChromaThemeIOS.bgPanel).cornerRadius(8)
+
                 VStack(alignment: .leading, spacing: 6) {
                     Text("CHROMAVERB LITE // STEREO FDN")
                         .font(.system(size: 10, weight: .bold, design: .monospaced))
@@ -822,6 +922,43 @@ struct ContentView: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { showUpdateSheet = false }
+                }
+            }
+        }
+    }
+
+    private var coffeeStoreSheet: some View {
+        NavigationStack {
+            VStack(alignment: .leading, spacing: 14) {
+                Text("Enjoying Chroma Pocket? ☕")
+                    .font(.system(size: 16, weight: .bold, design: .monospaced))
+                    .foregroundColor(ChromaThemeIOS.platinum)
+
+                Text("You've been jamming for 20 minutes — thanks for making beats with Chroma Pocket!\n\nChroma Pocket stays free forever. If you ever want to buy me a coffee or check out the 19 full desktop VST2/VST3 instruments & effects, swing by the store anytime.")
+                    .font(.system(size: 13))
+                    .foregroundColor(ChromaThemeIOS.titanium)
+
+                Link(destination: URL(string: "https://haidood.github.io/chroma-release/#store")!) {
+                    Text("Check Out the Store ↗")
+                        .font(.system(size: 12, weight: .bold, design: .monospaced))
+                        .frame(maxWidth: .infinity)
+                        .padding(11)
+                        .background(ChromaThemeIOS.iceCyan)
+                        .foregroundColor(ChromaThemeIOS.bgObsidian)
+                        .cornerRadius(8)
+                }
+
+                Button("Keep Jamming") { showCoffeeSheet = false }
+                    .buttonStyle(ChromaPillStyle())
+                    .frame(maxWidth: .infinity)
+
+                Spacer()
+            }
+            .padding(16)
+            .background(ChromaThemeIOS.bgObsidian.ignoresSafeArea())
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { showCoffeeSheet = false }
                 }
             }
         }

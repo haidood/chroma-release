@@ -50,20 +50,20 @@ jobs:
         working-directory: ChromaPocketIOS
         run: |
           test -d build/Build/Products/Release-iphoneos/ChromaPocket.app
-          rm -rf Payload ChromaPocket_v0.2.4_iOS_unsigned.ipa
+          rm -rf Payload ChromaPocket_v0.2.5_iOS_unsigned.ipa
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/ChromaPocket.app Payload/
-          zip -r ChromaPocket_v0.2.4_iOS_unsigned.ipa Payload
+          zip -r ChromaPocket_v0.2.5_iOS_unsigned.ipa Payload
 
       - name: Upload unsigned IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ChromaPocket_v0.2.4_iOS_unsigned
-          path: ChromaPocketIOS/ChromaPocket_v0.2.4_iOS_unsigned.ipa
+          name: ChromaPocket_v0.2.5_iOS_unsigned
+          path: ChromaPocketIOS/ChromaPocket_v0.2.5_iOS_unsigned.ipa
 
       - name: Publish permanent GitHub Release IPA
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release view pocket-v0.2.4 || gh release create pocket-v0.2.4 --title "Chroma Pocket v0.2.4" --notes "96 factory grooves (12 categories), 100 sounds (20 drum kits + 80 synth patches), live SWING knob, landscape mode, and Tap Tempo + BPM slider across iOS, Android & Web."
-          gh release upload pocket-v0.2.4 ChromaPocketIOS/ChromaPocket_v0.2.4_iOS_unsigned.ipa --clobber
+          gh release view pocket-v0.2.5 || gh release create pocket-v0.2.5 --title "Chroma Pocket v0.2.5" --notes "Added dedicated Resonance (RESO), separate Sub (<250 Hz) & Beat pitch controls, tamed per-sample Atonal detuning, upgraded studio Chords engine, and optional 20-minute coffee/store link across iOS, Android & Web."
+          gh release upload pocket-v0.2.5 ChromaPocketIOS/ChromaPocket_v0.2.5_iOS_unsigned.ipa --clobber

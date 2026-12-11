@@ -10,9 +10,9 @@
 |---|---|---|---|
 | **Windows x64 (VST3 / VST2)** | **Desktop Suite (19 Plugins)** | [**⬇ Download `ChromaUpdater.exe`**](https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe) | 2 plugins free forever (`ChromaWidener`, `ChromaTransientShaper`) + built-in **14-day free trial** on all 17 paid plugins (no signup needed) |
 | **Store, Audio Demos & Guides** | **Web Portal** | [**🌐 haidood.github.io/chroma-release**](https://haidood.github.io/chroma-release/) | Audition bit-exact audio demos, compare bundles, or manage licenses |
-| **iPhone / iPad / Web** | **Chroma Pocket v0.2.4 (Free Forever)** | [**📱 Launch Pocket App**](https://haidood.github.io/chroma-release/pocket/) | Zero App Store fee: open in Safari → **Share → Add to Home Screen** (offline audio + auto-updates) |
-| **Android Phone / Tablet** | **Chroma Pocket v0.2.4 (Free Forever)** | [**⬇ Download Signed APK**](https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.2.4_Android.apk) | 8-track synth, 96 presets, 100 sounds, Swing & Atonal warp, global beat board |
-| **iOS Sideload (AltStore / SideStore)** | **Chroma Pocket v0.2.4 (Free Forever)** | [**⬇ Download `.ipa`**](https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.4/ChromaPocket_v0.2.4_iOS_unsigned.ipa) · [AltStore Source](https://haidood.github.io/chroma-release/altstore_source.json) | Native SwiftUI + `AVAudioEngine` iOS build compiled cleanly in GitHub Actions |
+| **iPhone / iPad / Web** | **Chroma Pocket v0.2.5 (Free Forever)** | [**📱 Launch Pocket App**](https://haidood.github.io/chroma-release/pocket/) | Zero App Store fee: open in Safari → **Share → Add to Home Screen** (offline audio + auto-updates) |
+| **Android Phone / Tablet** | **Chroma Pocket v0.2.5 (Free Forever)** | [**⬇ Download Signed APK**](https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.2.5_Android.apk) | 8-track synth, 96 presets, Resonance, Sub/Beat pitch split, per-sample Atonal, global board |
+| **iOS Sideload (AltStore / SideStore)** | **Chroma Pocket v0.2.5 (Free Forever)** | [**⬇ Download `.ipa`**](https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.5/ChromaPocket_v0.2.5_iOS_unsigned.ipa) · [AltStore Source](https://haidood.github.io/chroma-release/altstore_source.json) | Native SwiftUI + `AVAudioEngine` iOS build compiled cleanly in GitHub Actions |
 
 ![ChromaMaster Live Interface](docs/assets/ChromaMaster_Screen.png)
 

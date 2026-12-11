@@ -33,6 +33,39 @@ func fastTanh(_ x: Float) -> Float {
 }
 
 @inline(__always)
+func polyBlep(_ t: Float, _ dt: Float) -> Float {
+    if t < dt {
+        let n = t / max(1e-6, dt)
+        return n + n - n * n - 1.0
+    } else if t > 1.0 - dt {
+        let n = (t - 1.0) / max(1e-6, dt)
+        return n * n + n + n + 1.0
+    }
+    return 0.0
+}
+
+@inline(__always)
+func blepSaw(_ phaseRad: Float, _ incRad: Float) -> Float {
+    var t = phaseRad * kInvTwoPi
+    t -= floorf(t)
+    let dt = abs(incRad) * kInvTwoPi
+    return (2.0 * t - 1.0) - polyBlep(t, dt)
+}
+
+@inline(__always)
+func blepPulse(_ phaseRad: Float, _ incRad: Float, _ width: Float = 0.5) -> Float {
+    var t = phaseRad * kInvTwoPi
+    t -= floorf(t)
+    let dt = abs(incRad) * kInvTwoPi
+    var v: Float = t < width ? 1.0 : -1.0
+    v += polyBlep(t, dt)
+    var t2 = t - width
+    if t2 < 0.0 { t2 += 1.0 }
+    v -= polyBlep(t2, dt)
+    return v
+}
+
+@inline(__always)
 func midiToHz(_ note: Int) -> Float {
     return 440.0 * powf(2.0, Float(note - 69) / 12.0)
 }
@@ -222,9 +255,11 @@ final class ChromaMasterLite {
     private let filterL = AnalogFilter()
     private let filterR = AnalogFilter()
     private var smCutoff: Float = 0.92
+    private var smReso: Float = 0.24
 
-    func processSample(_ inL: Float, _ inR: Float, drive: Float, width: Float, masterCutoff: Float) -> (Float, Float) {
+    func processSample(_ inL: Float, _ inR: Float, drive: Float, width: Float, masterCutoff: Float, masterResonance: Float = 0.24) -> (Float, Float) {
         smCutoff += 0.004 * (min(1.0, max(0.0, masterCutoff)) - smCutoff)
+        smReso += 0.004 * (min(1.0, max(0.0, masterResonance)) - smReso)
 
         let cleanL = inL - dcPrevInL + 0.9990 * dcPrevOutL; dcPrevInL = inL; dcPrevOutL = cleanL
         let cleanR = inR - dcPrevInR + 0.9990 * dcPrevOutR; dcPrevInR = inR; dcPrevOutR = cleanR
@@ -235,9 +270,9 @@ final class ChromaMasterLite {
         var l = mid + side
         var r = mid - side
 
-        if smCutoff < 0.97 {
+        if smCutoff < 0.97 || smReso > 0.28 {
             let fc = 110.0 + smCutoff * smCutoff * 16500.0
-            let res = 0.22 + (1.0 - smCutoff) * 0.42
+            let res = min(0.88, max(0.10, 0.08 + smReso * 0.78 + (1.0 - smCutoff) * 0.14))
             l = filterL.process(l, cutoffHz: fc, resonance: res)
             r = filterR.process(r, cutoffHz: fc, resonance: res)
         }

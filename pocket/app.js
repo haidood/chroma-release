@@ -10,14 +10,14 @@ import {
 } from './presets.js';
 import { ChromaWebEngine } from './engine.js';
 
-const POCKET_VERSION = '0.2.4';
-const POCKET_BUILD = 6;
+const POCKET_VERSION = '0.2.5';
+const POCKET_BUILD = 7;
 const CLOUD_API_BASE = 'https://chroma-pocket-beats.chromaaudio.workers.dev';
 const CLIENT_PLATFORM = /iPad|iPhone|iPod/i.test(navigator.userAgent) ? 'IOS' : 'WEB';
 const SUITE_URL = 'https://haidood.github.io/chroma-release/';
 const POCKET_WEB_URL = 'https://haidood.github.io/chroma-release/pocket/';
-const APK_URL = 'https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.2.4_Android.apk';
-const IPA_URL = 'https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.4/ChromaPocket_v0.2.4_iOS_unsigned.ipa';
+const APK_URL = 'https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.2.5_Android.apk';
+const IPA_URL = 'https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.5/ChromaPocket_v0.2.5_iOS_unsigned.ipa';
 const ALTSTORE_URL = 'altstore://source?url=https://haidood.github.io/chroma-release/altstore_source.json';
 const MANIFEST_URLS = [
   '../pocket_manifest.json',
@@ -217,54 +217,58 @@ const kCutoff = createKnob('CUTOFF', 0.92, '#EDF2F8', (v) => `${Math.round(110 +
   else engine.tracks[engine.activeTrackIdx].cutoff = v;
   engine.syncAudioParams();
 });
+const kReso = createKnob('RESO', 0.24, '#EDF2F8', (v) => `${Math.round(v * 100)}%`, (v) => {
+  if (masterKnobMode) engine.masterResonance = v;
+  else engine.tracks[engine.activeTrackIdx].resonance = v;
+  engine.syncAudioParams();
+});
 const kFold = createKnob('FOLD', 0.08, '#EDF2F8', (v) => `${Math.round(v * 100)}%`, (v) => {
   if (masterKnobMode) engine.masterFold = v;
   else engine.tracks[engine.activeTrackIdx].toneOrFold = v;
   engine.syncAudioParams();
 });
 const kAtonal = createKnob('ATONAL', 0.0, '#D6E8FF', (v) => `${Math.round(v * 100)}%`, (v) => {
-  engine.atonality = v;
+  if (masterKnobMode) engine.atonality = v;
+  else engine.tracks[engine.activeTrackIdx].atonality = v;
 });
 const kSwing = createKnob('SWING', 0.08, '#D6E8FF', (v) => `${Math.round(50 + v * 25)}%`, (v) => {
   engine.swing = v;
-});
-const kDelay = createKnob('DELAY', 0.25, '#EDF2F8', (v) => `${Math.round(v * 100)}%`, (v) => {
-  if (masterKnobMode) engine.delayMix = v;
-  else engine.tracks[engine.activeTrackIdx].decay = v;
-  engine.syncAudioParams();
 });
 const kSpace = createKnob('SPACE', 0.34, '#EDF2F8', (v) => `${Math.round(v * 100)}%`, (v) => {
   if (masterKnobMode) engine.verbMix = v;
   else engine.tracks[engine.activeTrackIdx].reverbSend = v;
   engine.syncAudioParams();
 });
-[kCutoff, kFold, kAtonal, kSwing, kDelay, kSpace].forEach((k) => knobDeck.appendChild(k.el));
+[kCutoff, kReso, kFold, kAtonal, kSwing, kSpace].forEach((k) => knobDeck.appendChild(k.el));
 
 function syncKnobs() {
-  kAtonal.value = engine.atonality;
   kSwing.value = engine.swing;
   if (masterKnobMode) {
     kCutoff.accent = '#EDF2F8';
+    kReso.accent = '#EDF2F8';
     kFold.accent = '#EDF2F8';
-    kDelay.accent = '#EDF2F8';
-    kDelay.label = 'DELAY';
+    kAtonal.accent = '#D6E8FF';
+    kAtonal.label = 'ATONAL';
     kCutoff.value = engine.masterCutoff;
+    kReso.value = engine.masterResonance;
     kFold.value = engine.masterFold;
-    kDelay.value = engine.delayMix;
+    kAtonal.value = engine.atonality;
     kSpace.value = engine.verbMix;
   } else {
     const tr = engine.tracks[engine.activeTrackIdx];
     const acc = tr.meta.accent;
     kCutoff.accent = acc;
+    kReso.accent = acc;
     kFold.accent = acc;
-    kDelay.accent = acc;
-    kDelay.label = 'DECAY';
+    kAtonal.accent = acc;
+    kAtonal.label = 'TRK ATN';
     kCutoff.value = tr.cutoff;
+    kReso.value = tr.resonance;
     kFold.value = tr.toneOrFold;
-    kDelay.value = tr.decay;
+    kAtonal.value = tr.atonality;
     kSpace.value = tr.reverbSend;
   }
-  [kCutoff, kFold, kAtonal, kSwing, kDelay, kSpace].forEach((k) => k.draw());
+  [kCutoff, kReso, kFold, kAtonal, kSwing, kSpace].forEach((k) => k.draw());
 }
 
 // ==================== CRYSTALLINE STAGE ====================
@@ -582,17 +586,18 @@ function buildFxPane() {
     card.innerHTML = `<div class="card-hdr"><span>${title}</span></div>`;
     const row = document.createElement('div');
     row.className = 'fx-row';
-    items.forEach(([lbl, val, onSet]) => {
+    items.forEach(([lbl, val, onSet, fmt]) => {
+      const formatFn = fmt || ((v) => `${Math.round(v * 100)}%`);
       const box = document.createElement('div');
       box.className = 'slider-row';
       const txt = document.createElement('span');
-      txt.textContent = `${lbl} ${Math.round(val * 100)}%`;
+      txt.textContent = `${lbl} ${formatFn(val)}`;
       const inp = document.createElement('input');
       inp.type = 'range'; inp.min = 0; inp.max = 100; inp.value = Math.round(val * 100);
       inp.oninput = () => {
         const nv = inp.value / 100;
         onSet(nv);
-        txt.textContent = `${lbl} ${inp.value}%`;
+        txt.textContent = `${lbl} ${formatFn(nv)}`;
         engine.syncAudioParams();
       };
       box.append(txt, inp);
@@ -601,6 +606,16 @@ function buildFxPane() {
     card.appendChild(row);
     return card;
   };
+
+  fxPane.appendChild(makeSliderCard('PITCH & FILTER // SUB <250Hz + BEAT', [
+    ['SUB ST', (engine.subPitchSemi + 12) / 24, (v) => {
+      engine.subPitchSemi = Math.max(-12, Math.min(12, Math.round(v * 24 - 12)));
+    }, () => `${engine.subPitchSemi >= 0 ? '+' : ''}${engine.subPitchSemi}st`],
+    ['BEAT ST', (engine.beatPitchSemi + 12) / 24, (v) => {
+      engine.beatPitchSemi = Math.max(-12, Math.min(12, Math.round(v * 24 - 12)));
+    }, () => `${engine.beatPitchSemi >= 0 ? '+' : ''}${engine.beatPitchSemi}st`],
+    ['RESO', engine.masterResonance, (v) => { engine.masterResonance = v; syncKnobs(); }]
+  ]));
 
   fxPane.appendChild(makeSliderCard('CHROMAVERB LITE // STEREO DIFFUSION', [
     ['MIX', engine.verbMix, (v) => { engine.verbMix = v; syncKnobs(); }],
@@ -616,7 +631,7 @@ function buildFxPane() {
 
   fxPane.appendChild(makeSliderCard('CHROMAMASTER LITE // BUS LIMITER', [
     ['DRIVE', engine.masterDrive, (v) => { engine.masterDrive = v; }],
-    ['SWING', engine.swing, (v) => { engine.swing = v; }],
+    ['SWING', engine.swing, (v) => { engine.swing = v; syncKnobs(); }],
     ['ATONAL', engine.atonality, (v) => { engine.atonality = v; syncKnobs(); }]
   ]));
 
@@ -633,8 +648,8 @@ function buildFxPane() {
         : '<b>Android & iPhone Free Beta:</b> Send friends this URL for instant iPhone/browser play, or grab the native signed Android APK directly.'}
     </div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;">
-      <a class="suite-link" style="flex:1;min-width:140px;color:#EDF2F8;border-color:#566073;" href="${APK_URL}">⬇ Android APK v0.2.4</a>
-      <a class="suite-link" style="flex:1;min-width:140px;color:#D6E8FF;border-color:#566073;" href="${IPA_URL}">⬇ iOS .ipa v0.2.4</a>
+      <a class="suite-link" style="flex:1;min-width:140px;color:#EDF2F8;border-color:#566073;" href="${APK_URL}">⬇ Android APK v0.2.5</a>
+      <a class="suite-link" style="flex:1;min-width:140px;color:#D6E8FF;border-color:#566073;" href="${IPA_URL}">⬇ iOS .ipa v0.2.5</a>
       <a class="suite-link" style="flex:1;min-width:160px;color:#D6E8FF;" href="${ALTSTORE_URL}">★ Add AltStore Source</a>
       <button class="pill-btn" id="copyPocketUrlBtn" style="flex:1;min-width:120px;height:34px;">📋 Copy App Link</button>
       <button class="pill-btn" id="checkWebUpdBtn" style="flex:1;min-width:120px;height:34px;">↻ Check Updates</button>
@@ -1020,8 +1035,8 @@ function openShareSheet() {
       </div>
       <div style="display:flex;flex-direction:column;gap:7px;">
         <button class="pill-btn active" id="mShareBtn" style="height:36px;">SHARE LINK WITH FRIENDS ↗</button>
-        <a class="suite-link" href="${APK_URL}">⬇ Download Android APK v0.2.4</a>
-        <a class="suite-link" href="${IPA_URL}">⬇ Download iOS Unsigned .ipa v0.2.4</a>
+        <a class="suite-link" href="${APK_URL}">⬇ Download Android APK v0.2.5</a>
+        <a class="suite-link" href="${IPA_URL}">⬇ Download iOS Unsigned .ipa v0.2.5</a>
         <a class="suite-link" href="${ALTSTORE_URL}">★ Add AltStore Auto-Update Source</a>
         <button class="pill-btn" id="mCheckUpdBtn" style="height:34px;">↻ Check for Updates (v${POCKET_VERSION})</button>
         <a class="suite-link" style="color:#8993A4;" href="${SUITE_URL}" target="_blank" rel="noopener">Explore Desktop VST3 Suite (19 Plugins) ↗</a>
@@ -1157,3 +1172,23 @@ syncKnobs();
 refreshUi();
 checkForPocketUpdates(false);
 requestAnimationFrame(drawCrystalAndScope);
+
+// 20-minute non-forced Coffee / Store one-time prompt
+let coffeeShown = localStorage.getItem('chroma_pocket_coffee_shown') === '1';
+setInterval(() => {
+  if (coffeeShown || document.hidden) return;
+  if (!engine.isPlaying && engine.peakL <= 0.01) return;
+  const prev = parseInt(localStorage.getItem('chroma_pocket_play_sec') || '0', 10) || 0;
+  const next = prev + 10;
+  localStorage.setItem('chroma_pocket_play_sec', String(next));
+  if (next >= 1200) {
+    coffeeShown = true;
+    localStorage.setItem('chroma_pocket_coffee_shown', '1');
+    showModal(
+      'Enjoying Chroma Pocket? ☕',
+      `<div class="muted-copy">You've been jamming for 20 minutes — thanks for making beats with Chroma Pocket!<br><br>Chroma Pocket stays free forever. If you ever want to buy me a coffee or explore the 19 full desktop VST2/VST3 instruments &amp; effects, swing by the store anytime.</div>`,
+      `<a class="pill-btn primary" style="text-decoration:none;display:inline-flex;align-items:center;" href="${SUITE_URL}#store" target="_blank" rel="noopener">Check Out the Store ↗</a><button class="pill-btn" id="mDismissCoffee">Keep Jamming</button>`
+    );
+    document.getElementById('mDismissCoffee').onclick = closeModal;
+  }
+}, 10000);

@@ -18,6 +18,14 @@
       "category": "utilities",
       "versions": [
         {
+          "version": "0.2.5",
+          "buildVersion": "7",
+          "date": "2026-12-11T11:00:00Z",
+          "localizedDescription": "Dedicated filter Resonance (RESO), separate Sub (<250 Hz) & Beat pitch controls, tamed per-sample Atonal detuning, upgraded studio Chords engine, and an optional 20-minute coffee/store link.",
+          "downloadURL": "https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.5/ChromaPocket_v0.2.5_iOS_unsigned.ipa",
+          "size": 675000
+        },
+        {
           "version": "0.2.4",
           "buildVersion": "6",
           "date": "2026-12-11T08:00:00Z",

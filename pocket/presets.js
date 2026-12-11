@@ -91,7 +91,7 @@ export const FACTORY_PRESETS = [
   {
     index: 1, name: '02 // DEEP OBSIDIAN', category: 'CLUB & HOUSE',
     bpm: 121, scale: 1, rootMidi: 45, kit: 10, patches: [9, 6, 1, 2],
-    verbMix: 0.44, delayMix: 0.30, masterCutoff: 0.80, masterFold: 0.06, atonality: 0.04, swing: 0.14,
+    verbMix: 0.44, delayMix: 0.30, masterCutoff: 0.80, masterFold: 0.06, atonality: 0.00, swing: 0.14,
     kick: [0, 4, 8, 12], snare: [4, 12], hat: [2, 6, 10, 14, 15], clap: [12],
     sub: { 0: 33, 3: 33, 6: 36, 10: 40, 14: 38 },
     chords: { 0: 45, 3: 48, 6: 52, 11: 55 },
@@ -151,7 +151,7 @@ export const FACTORY_PRESETS = [
   {
     index: 7, name: '08 // PHONK 808', category: 'TRAP & 808',
     bpm: 128, scale: 2, rootMidi: 45, kit: 11, patches: [4, 4, 5, 3],
-    verbMix: 0.28, delayMix: 0.22, masterCutoff: 0.92, masterFold: 0.24, atonality: 0.08, swing: 0.05,
+    verbMix: 0.28, delayMix: 0.22, masterCutoff: 0.92, masterFold: 0.24, atonality: 0.00, swing: 0.05,
     kick: [0, 3, 6, 10], snare: [4, 12], hat: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], clap: [0, 3, 6, 8, 11, 14],
     sub: { 0: 33, 3: 33, 6: 34, 10: 33, 12: 40, 14: 38 },
     chords: { 0: 45, 8: 46 },
@@ -161,7 +161,7 @@ export const FACTORY_PRESETS = [
   {
     index: 8, name: '09 // DARK TRAP', category: 'TRAP & 808',
     bpm: 144, scale: 2, rootMidi: 48, kit: 5, patches: [0, 3, 3, 3],
-    verbMix: 0.40, delayMix: 0.28, masterCutoff: 0.88, masterFold: 0.14, atonality: 0.05, swing: 0.04,
+    verbMix: 0.40, delayMix: 0.28, masterCutoff: 0.88, masterFold: 0.14, atonality: 0.00, swing: 0.04,
     kick: [0, 6, 11], snare: [8], hat: [0, 2, 4, 6, 8, 9, 10, 12, 14, 15], clap: [8],
     sub: { 0: 36, 6: 37, 11: 36, 14: 43 },
     chords: { 0: 48, 8: 49 },
@@ -171,7 +171,7 @@ export const FACTORY_PRESETS = [
   {
     index: 9, name: '10 // RAGE HYPER', category: 'TRAP & 808',
     bpm: 148, scale: 0, rootMidi: 46, kit: 5, patches: [2, 0, 10, 1],
-    verbMix: 0.30, delayMix: 0.24, masterCutoff: 0.96, masterFold: 0.26, atonality: 0.06, swing: 0.00,
+    verbMix: 0.30, delayMix: 0.24, masterCutoff: 0.96, masterFold: 0.26, atonality: 0.00, swing: 0.00,
     kick: [0, 3, 8, 11, 14], snare: [8], hat: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], clap: [8],
     sub: { 0: 34, 3: 34, 8: 37, 11: 39, 14: 41 },
     chords: { 0: 58, 2: 58, 6: 61, 10: 65, 14: 63 },
@@ -181,7 +181,7 @@ export const FACTORY_PRESETS = [
   {
     index: 10, name: '11 // DRILL SLIDE', category: 'TRAP & 808',
     bpm: 142, scale: 5, rootMidi: 48, kit: 6, patches: [6, 10, 3, 7],
-    verbMix: 0.35, delayMix: 0.26, masterCutoff: 0.90, masterFold: 0.12, atonality: 0.03, swing: 0.08,
+    verbMix: 0.35, delayMix: 0.26, masterCutoff: 0.90, masterFold: 0.12, atonality: 0.00, swing: 0.08,
     kick: [0, 3, 11], snare: [8, 15], hat: [0, 2, 3, 6, 8, 9, 11, 14, 15], clap: [8],
     sub: { 0: 36, 3: 36, 11: 43, 13: 44, 15: 48 },
     chords: { 0: 48, 6: 51, 12: 59 },
@@ -191,7 +191,7 @@ export const FACTORY_PRESETS = [
   {
     index: 11, name: '12 // MEMPHIS TAPE', category: 'TRAP & 808',
     bpm: 134, scale: 0, rootMidi: 43, kit: 4, patches: [0, 7, 2, 9],
-    verbMix: 0.38, delayMix: 0.20, masterCutoff: 0.78, masterFold: 0.18, atonality: 0.10, swing: 0.07,
+    verbMix: 0.38, delayMix: 0.20, masterCutoff: 0.78, masterFold: 0.18, atonality: 0.00, swing: 0.07,
     kick: [0, 7, 10], snare: [8], hat: [0, 2, 4, 6, 8, 10, 11, 12, 14], clap: [4, 12],
     sub: { 0: 31, 7: 34, 10: 31, 14: 38 },
     chords: { 0: 43, 8: 46 },
@@ -211,7 +211,7 @@ export const FACTORY_PRESETS = [
   {
     index: 13, name: '14 // JUNGLE BREAK', category: 'BASS & DNB',
     bpm: 166, scale: 0, rootMidi: 48, kit: 4, patches: [0, 1, 5, 4],
-    verbMix: 0.34, delayMix: 0.28, masterCutoff: 0.90, masterFold: 0.12, atonality: 0.04, swing: 0.10,
+    verbMix: 0.34, delayMix: 0.28, masterCutoff: 0.90, masterFold: 0.12, atonality: 0.00, swing: 0.10,
     kick: [0, 2, 10], snare: [4, 7, 9, 12, 15], hat: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], clap: [4, 12],
     sub: { 0: 36, 8: 39, 12: 41 },
     chords: { 0: 48, 10: 51 },
@@ -221,7 +221,7 @@ export const FACTORY_PRESETS = [
   {
     index: 14, name: '15 // NEURO REESE', category: 'BASS & DNB',
     bpm: 174, scale: 2, rootMidi: 45, kit: 3, patches: [4, 2, 9, 3],
-    verbMix: 0.28, delayMix: 0.24, masterCutoff: 0.94, masterFold: 0.30, atonality: 0.14, swing: 0.00,
+    verbMix: 0.28, delayMix: 0.24, masterCutoff: 0.94, masterFold: 0.30, atonality: 0.00, swing: 0.00,
     kick: [0, 10], snare: [4, 12], hat: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], clap: [4, 12, 15],
     sub: { 0: 33, 4: 34, 8: 33, 12: 40, 14: 39 },
     chords: { 0: 45, 8: 46 },
@@ -231,7 +231,7 @@ export const FACTORY_PRESETS = [
   {
     index: 15, name: '16 // DUBSTEP WOBBLE', category: 'BASS & DNB',
     bpm: 140, scale: 0, rootMidi: 45, kit: 3, patches: [4, 2, 0, 3],
-    verbMix: 0.32, delayMix: 0.26, masterCutoff: 0.92, masterFold: 0.22, atonality: 0.06, swing: 0.04,
+    verbMix: 0.32, delayMix: 0.26, masterCutoff: 0.92, masterFold: 0.22, atonality: 0.00, swing: 0.04,
     kick: [0, 10], snare: [8], hat: [0, 2, 4, 6, 8, 10, 12, 14], clap: [8, 14],
     sub: { 0: 33, 2: 33, 4: 36, 6: 33, 10: 40, 12: 38, 14: 36 },
     chords: { 0: 45, 8: 48 },
@@ -241,7 +241,7 @@ export const FACTORY_PRESETS = [
   {
     index: 16, name: '17 // HALFTIME ROLL', category: 'BASS & DNB',
     bpm: 162, scale: 1, rootMidi: 46, kit: 6, patches: [10, 8, 5, 7],
-    verbMix: 0.36, delayMix: 0.32, masterCutoff: 0.88, masterFold: 0.16, atonality: 0.10, swing: 0.08,
+    verbMix: 0.36, delayMix: 0.32, masterCutoff: 0.88, masterFold: 0.16, atonality: 0.00, swing: 0.08,
     kick: [0, 6, 14], snare: [8], hat: [0, 2, 4, 7, 8, 10, 12, 15], clap: [8, 14],
     sub: { 0: 34, 6: 37, 10: 41, 14: 39 },
     chords: { 0: 46, 10: 49 },
@@ -251,7 +251,7 @@ export const FACTORY_PRESETS = [
   {
     index: 17, name: '18 // SUB MONOLITH', category: 'BASS & DNB',
     bpm: 138, scale: 0, rootMidi: 43, kit: 10, patches: [9, 10, 8, 3],
-    verbMix: 0.48, delayMix: 0.34, masterCutoff: 0.82, masterFold: 0.14, atonality: 0.05, swing: 0.06,
+    verbMix: 0.48, delayMix: 0.34, masterCutoff: 0.82, masterFold: 0.14, atonality: 0.00, swing: 0.06,
     kick: [0, 10], snare: [8], hat: [2, 6, 10, 14], clap: [8],
     sub: { 0: 31, 6: 34, 10: 36, 14: 38 },
     chords: { 0: 43, 8: 50 },
@@ -271,7 +271,7 @@ export const FACTORY_PRESETS = [
   {
     index: 19, name: '20 // CYBER INDUSTRIAL', category: 'TECHNO & ACID',
     bpm: 136, scale: 2, rootMidi: 45, kit: 3, patches: [4, 2, 5, 3],
-    verbMix: 0.34, delayMix: 0.24, masterCutoff: 0.92, masterFold: 0.28, atonality: 0.15, swing: 0.02,
+    verbMix: 0.34, delayMix: 0.24, masterCutoff: 0.92, masterFold: 0.28, atonality: 0.00, swing: 0.02,
     kick: [0, 4, 8, 12], snare: [4, 12, 14], hat: [2, 5, 7, 10, 13, 15], clap: [6, 11],
     sub: { 1: 33, 3: 33, 5: 33, 7: 33, 9: 33, 11: 33, 13: 34, 15: 34 },
     chords: { 0: 45, 8: 46 },
@@ -281,7 +281,7 @@ export const FACTORY_PRESETS = [
   {
     index: 20, name: '21 // WAREHOUSE 138', category: 'TECHNO & ACID',
     bpm: 138, scale: 2, rootMidi: 45, kit: 1, patches: [3, 8, 6, 10],
-    verbMix: 0.42, delayMix: 0.30, masterCutoff: 0.90, masterFold: 0.20, atonality: 0.12, swing: 0.00,
+    verbMix: 0.42, delayMix: 0.30, masterCutoff: 0.90, masterFold: 0.20, atonality: 0.00, swing: 0.00,
     kick: [0, 4, 8, 12], snare: [4, 12], hat: [2, 6, 10, 14], clap: [7, 15],
     sub: { 0: 33, 2: 33, 3: 34, 6: 33, 8: 33, 10: 40, 14: 34 },
     chords: { 0: 45, 10: 46 },
@@ -291,7 +291,7 @@ export const FACTORY_PRESETS = [
   {
     index: 21, name: '22 // PEAK HYPNOTIC', category: 'TECHNO & ACID',
     bpm: 135, scale: 8, rootMidi: 48, kit: 1, patches: [1, 3, 10, 6],
-    verbMix: 0.38, delayMix: 0.38, masterCutoff: 0.94, masterFold: 0.14, atonality: 0.18, swing: 0.04,
+    verbMix: 0.38, delayMix: 0.38, masterCutoff: 0.94, masterFold: 0.14, atonality: 0.00, swing: 0.04,
     kick: [0, 4, 8, 12], snare: [4, 12], hat: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], clap: [12],
     sub: { 0: 36, 2: 39, 4: 36, 6: 42, 8: 36, 10: 39, 12: 42, 14: 45 },
     chords: { 0: 48, 6: 54, 12: 51 },
@@ -301,7 +301,7 @@ export const FACTORY_PRESETS = [
   {
     index: 22, name: '23 // HARD STOMP', category: 'TECHNO & ACID',
     bpm: 146, scale: 2, rootMidi: 43, kit: 9, patches: [10, 4, 9, 10],
-    verbMix: 0.30, delayMix: 0.20, masterCutoff: 0.96, masterFold: 0.34, atonality: 0.20, swing: 0.00,
+    verbMix: 0.30, delayMix: 0.20, masterCutoff: 0.96, masterFold: 0.34, atonality: 0.00, swing: 0.00,
     kick: [0, 4, 8, 12], snare: [4, 12], hat: [2, 6, 10, 14], clap: [4, 12, 15],
     sub: { 0: 31, 2: 31, 4: 32, 8: 31, 10: 38, 14: 32 },
     chords: { 0: 43, 6: 44 },
@@ -311,7 +311,7 @@ export const FACTORY_PRESETS = [
   {
     index: 23, name: '24 // MINIMAL DUB', category: 'TECHNO & ACID',
     bpm: 126, scale: 0, rootMidi: 48, kit: 10, patches: [0, 8, 1, 2],
-    verbMix: 0.52, delayMix: 0.48, masterCutoff: 0.78, masterFold: 0.06, atonality: 0.05, swing: 0.14,
+    verbMix: 0.52, delayMix: 0.48, masterCutoff: 0.78, masterFold: 0.06, atonality: 0.00, swing: 0.14,
     kick: [0, 4, 8, 12], snare: [4, 12], hat: [2, 6, 10, 14], clap: [11],
     sub: { 0: 36, 7: 39, 10: 36 },
     chords: { 3: 48, 11: 55 },
@@ -341,7 +341,7 @@ export const FACTORY_PRESETS = [
   {
     index: 26, name: '27 // VAPOR DRIFT', category: 'SYNTH & RETRO',
     bpm: 94, scale: 4, rootMidi: 48, kit: 8, patches: [9, 6, 8, 2],
-    verbMix: 0.54, delayMix: 0.40, masterCutoff: 0.74, masterFold: 0.05, atonality: 0.12, swing: 0.16,
+    verbMix: 0.54, delayMix: 0.40, masterCutoff: 0.74, masterFold: 0.05, atonality: 0.00, swing: 0.16,
     kick: [0, 10], snare: [4, 12], hat: [0, 2, 4, 6, 8, 10, 12, 14], clap: [4, 12],
     sub: { 0: 36, 6: 41, 10: 43, 14: 40 },
     chords: { 0: 48, 6: 53, 10: 55, 14: 52 },
@@ -381,7 +381,7 @@ export const FACTORY_PRESETS = [
   {
     index: 30, name: '31 // LOFI VINYL', category: 'AMBIENT & CHILL',
     bpm: 88, scale: 4, rootMidi: 50, kit: 4, patches: [0, 7, 1, 9],
-    verbMix: 0.40, delayMix: 0.22, masterCutoff: 0.76, masterFold: 0.08, atonality: 0.08, swing: 0.22,
+    verbMix: 0.40, delayMix: 0.22, masterCutoff: 0.76, masterFold: 0.08, atonality: 0.00, swing: 0.22,
     kick: [0, 7, 10], snare: [4, 12], hat: [0, 2, 4, 6, 8, 10, 12, 14], clap: [12],
     sub: { 0: 38, 7: 42, 10: 45 },
     chords: { 0: 50, 8: 54, 12: 57 },
@@ -391,7 +391,7 @@ export const FACTORY_PRESETS = [
   {
     index: 31, name: '32 // CATHEDRAL AMBIENT', category: 'AMBIENT & CHILL',
     bpm: 96, scale: 1, rootMidi: 50, kit: 2, patches: [0, 5, 3, 0],
-    verbMix: 0.66, delayMix: 0.42, masterCutoff: 0.84, masterFold: 0.04, atonality: 0.03, swing: 0.06,
+    verbMix: 0.66, delayMix: 0.42, masterCutoff: 0.84, masterFold: 0.04, atonality: 0.00, swing: 0.06,
     kick: [0, 10], snare: [], hat: [], clap: [8],
     sub: { 0: 38, 8: 45 },
     chords: { 0: 50, 8: 53 },
@@ -401,7 +401,7 @@ export const FACTORY_PRESETS = [
   {
     index: 32, name: '33 // SOLFEGGIO MIST', category: 'AMBIENT & CHILL',
     bpm: 82, scale: 7, rootMidi: 48, kit: 10, patches: [9, 9, 8, 5],
-    verbMix: 0.70, delayMix: 0.44, masterCutoff: 0.80, masterFold: 0.02, atonality: 0.06, swing: 0.05,
+    verbMix: 0.70, delayMix: 0.44, masterCutoff: 0.80, masterFold: 0.02, atonality: 0.00, swing: 0.05,
     kick: [0], snare: [], hat: [4, 12], clap: [],
     sub: { 0: 36, 8: 43 },
     chords: { 0: 48, 8: 55 },
@@ -411,7 +411,7 @@ export const FACTORY_PRESETS = [
   {
     index: 33, name: '34 // TAPE NOCTURNE', category: 'AMBIENT & CHILL',
     bpm: 78, scale: 0, rootMidi: 45, kit: 4, patches: [0, 7, 7, 2],
-    verbMix: 0.58, delayMix: 0.36, masterCutoff: 0.72, masterFold: 0.06, atonality: 0.14, swing: 0.18,
+    verbMix: 0.58, delayMix: 0.36, masterCutoff: 0.72, masterFold: 0.06, atonality: 0.00, swing: 0.18,
     kick: [0, 10], snare: [8], hat: [0, 4, 8, 12], clap: [],
     sub: { 0: 33, 10: 38 },
     chords: { 0: 45, 6: 48, 10: 52 },
@@ -421,7 +421,7 @@ export const FACTORY_PRESETS = [
   {
     index: 34, name: '35 // RAINY TINES', category: 'AMBIENT & CHILL',
     bpm: 86, scale: 1, rootMidi: 48, kit: 4, patches: [9, 1, 7, 9],
-    verbMix: 0.52, delayMix: 0.30, masterCutoff: 0.82, masterFold: 0.04, atonality: 0.05, swing: 0.20,
+    verbMix: 0.52, delayMix: 0.30, masterCutoff: 0.82, masterFold: 0.04, atonality: 0.00, swing: 0.20,
     kick: [0, 7], snare: [12], hat: [2, 6, 10, 14], clap: [4],
     sub: { 0: 36, 7: 41, 12: 43 },
     chords: { 0: 48, 4: 51, 8: 55, 12: 57 },
@@ -431,7 +431,7 @@ export const FACTORY_PRESETS = [
   {
     index: 35, name: '36 // SUBTERRANEAN', category: 'AMBIENT & CHILL',
     bpm: 92, scale: 2, rootMidi: 43, kit: 10, patches: [0, 10, 8, 7],
-    verbMix: 0.64, delayMix: 0.45, masterCutoff: 0.68, masterFold: 0.10, atonality: 0.16, swing: 0.04,
+    verbMix: 0.64, delayMix: 0.45, masterCutoff: 0.68, masterFold: 0.10, atonality: 0.00, swing: 0.04,
     kick: [0, 11], snare: [], hat: [6, 14], clap: [8],
     sub: { 0: 31, 8: 32 },
     chords: { 0: 43, 8: 44 },
@@ -441,7 +441,7 @@ export const FACTORY_PRESETS = [
   {
     index: 36, name: '37 // MICROTONAL GLITCH', category: 'ATONAL & IDM',
     bpm: 136, scale: 9, rootMidi: 48, kit: 9, patches: [11, 11, 11, 11],
-    verbMix: 0.40, delayMix: 0.34, masterCutoff: 0.94, masterFold: 0.22, atonality: 0.45, swing: 0.08,
+    verbMix: 0.40, delayMix: 0.34, masterCutoff: 0.94, masterFold: 0.22, atonality: 0.25, swing: 0.08,
     kick: [0, 3, 11], snare: [5, 12], hat: [1, 2, 4, 7, 9, 10, 13, 15], clap: [6, 14],
     sub: { 0: 36, 3: 42, 8: 37, 11: 43, 14: 39 },
     chords: { 0: 48, 6: 54, 11: 53 },
@@ -451,7 +451,7 @@ export const FACTORY_PRESETS = [
   {
     index: 37, name: '38 // FRACTURED GLASS', category: 'ATONAL & IDM',
     bpm: 126, scale: 6, rootMidi: 48, kit: 9, patches: [3, 9, 8, 6],
-    verbMix: 0.52, delayMix: 0.38, masterCutoff: 0.92, masterFold: 0.14, atonality: 0.58, swing: 0.04,
+    verbMix: 0.52, delayMix: 0.38, masterCutoff: 0.92, masterFold: 0.14, atonality: 0.32, swing: 0.04,
     kick: [0, 6, 10], snare: [4, 13], hat: [0, 3, 6, 9, 12, 14], clap: [11],
     sub: { 0: 36, 6: 42, 12: 40 },
     chords: { 0: 48, 5: 54, 10: 52 },
@@ -461,7 +461,7 @@ export const FACTORY_PRESETS = [
   {
     index: 38, name: '39 // XENOMORPH IDM', category: 'ATONAL & IDM',
     bpm: 148, scale: 8, rootMidi: 45, kit: 9, patches: [11, 11, 11, 10],
-    verbMix: 0.36, delayMix: 0.42, masterCutoff: 0.95, masterFold: 0.28, atonality: 0.78, swing: 0.06,
+    verbMix: 0.36, delayMix: 0.42, masterCutoff: 0.95, masterFold: 0.28, atonality: 0.43, swing: 0.06,
     kick: [0, 5, 10, 14], snare: [3, 8, 13], hat: [1, 2, 6, 7, 9, 11, 12, 15], clap: [4, 11],
     sub: { 0: 33, 5: 39, 10: 36, 14: 42 },
     chords: { 0: 45, 7: 51, 12: 48 },
@@ -471,7 +471,7 @@ export const FACTORY_PRESETS = [
   {
     index: 39, name: '40 // TRITONE RITUAL', category: 'ATONAL & IDM',
     bpm: 118, scale: 2, rootMidi: 43, kit: 3, patches: [11, 4, 5, 11],
-    verbMix: 0.58, delayMix: 0.32, masterCutoff: 0.86, masterFold: 0.24, atonality: 0.65, swing: 0.00,
+    verbMix: 0.58, delayMix: 0.32, masterCutoff: 0.86, masterFold: 0.24, atonality: 0.36, swing: 0.00,
     kick: [0, 4, 8, 12], snare: [4, 12], hat: [2, 6, 10, 14], clap: [8, 15],
     sub: { 0: 31, 4: 37, 8: 31, 12: 38 },
     chords: { 0: 43, 8: 49 },
@@ -481,7 +481,7 @@ export const FACTORY_PRESETS = [
   {
     index: 40, name: '41 // BROKEN CLOCKWORK', category: 'ATONAL & IDM',
     bpm: 132, scale: 7, rootMidi: 50, kit: 2, patches: [6, 9, 7, 6],
-    verbMix: 0.34, delayMix: 0.40, masterCutoff: 0.90, masterFold: 0.12, atonality: 0.42, swing: 0.16,
+    verbMix: 0.34, delayMix: 0.40, masterCutoff: 0.90, masterFold: 0.12, atonality: 0.23, swing: 0.16,
     kick: [0, 3, 7, 10, 13], snare: [5, 11, 15], hat: [0, 2, 4, 6, 9, 12, 14], clap: [7],
     sub: { 0: 38, 7: 45, 13: 39 },
     chords: { 0: 50, 6: 57, 12: 51 },
@@ -491,7 +491,7 @@ export const FACTORY_PRESETS = [
   {
     index: 41, name: '42 // METALLIC SWARM', category: 'ATONAL & IDM',
     bpm: 154, scale: 9, rootMidi: 48, kit: 9, patches: [11, 11, 11, 11],
-    verbMix: 0.46, delayMix: 0.44, masterCutoff: 0.96, masterFold: 0.32, atonality: 0.92, swing: 0.04,
+    verbMix: 0.46, delayMix: 0.44, masterCutoff: 0.96, masterFold: 0.32, atonality: 0.48, swing: 0.04,
     kick: [0, 4, 9, 12], snare: [2, 7, 11, 14], hat: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], clap: [5, 13],
     sub: { 0: 36, 4: 41, 9: 37, 12: 43 },
     chords: { 0: 48, 4: 55, 9: 49, 12: 54 },
@@ -511,7 +511,7 @@ export const FACTORY_PRESETS = [
   {
     index: 43, name: '44 // BAILE BOUNCE', category: 'WORLD & GROOVE',
     bpm: 130, scale: 2, rootMidi: 45, kit: 7, patches: [8, 2, 4, 0],
-    verbMix: 0.22, delayMix: 0.20, masterCutoff: 0.94, masterFold: 0.18, atonality: 0.04, swing: 0.06,
+    verbMix: 0.22, delayMix: 0.20, masterCutoff: 0.94, masterFold: 0.18, atonality: 0.00, swing: 0.06,
     kick: [0, 3, 6, 8, 11, 14], snare: [4, 12], hat: [2, 6, 10, 14], clap: [3, 6, 11, 14],
     sub: { 0: 33, 3: 33, 6: 34, 8: 33, 11: 40, 14: 38 },
     chords: { 0: 45, 6: 46, 12: 52 },
@@ -541,7 +541,7 @@ export const FACTORY_PRESETS = [
   {
     index: 46, name: '47 // DUB SKANK', category: 'WORLD & GROOVE',
     bpm: 138, scale: 0, rootMidi: 45, kit: 10, patches: [9, 8, 7, 2],
-    verbMix: 0.52, delayMix: 0.56, masterCutoff: 0.80, masterFold: 0.08, atonality: 0.04, swing: 0.12,
+    verbMix: 0.52, delayMix: 0.56, masterCutoff: 0.80, masterFold: 0.08, atonality: 0.00, swing: 0.12,
     kick: [0, 8], snare: [4, 12], hat: [0, 2, 4, 6, 8, 10, 12, 14], clap: [4, 12],
     sub: { 0: 33, 6: 36, 8: 40, 14: 38 },
     chords: { 2: 45, 6: 48, 10: 52, 14: 50 },
@@ -551,7 +551,7 @@ export const FACTORY_PRESETS = [
   {
     index: 47, name: '48 // POLYRHYTHM 5/4', category: 'WORLD & GROOVE',
     bpm: 128, scale: 7, rootMidi: 48, kit: 2, patches: [7, 9, 7, 5],
-    verbMix: 0.40, delayMix: 0.34, masterCutoff: 0.92, masterFold: 0.10, atonality: 0.22, swing: 0.06,
+    verbMix: 0.40, delayMix: 0.34, masterCutoff: 0.92, masterFold: 0.10, atonality: 0.00, swing: 0.06,
     kick: [0, 5, 10, 15], snare: [3, 8, 13], hat: [0, 2, 4, 6, 8, 10, 12, 14], clap: [5, 10],
     sub: { 0: 36, 5: 43, 10: 37, 15: 41 },
     chords: { 0: 48, 5: 55, 10: 56 },
@@ -581,7 +581,7 @@ export const FACTORY_PRESETS = [
   {
     index: 50, name: '51 // BLOWN 808', category: 'TRAP & 808',
     bpm: 142, scale: 2, rootMidi: 43, kit: 15, patches: [19, 19, 15, 17],
-    verbMix: 0.34, delayMix: 0.24, masterCutoff: 0.92, masterFold: 0.28, atonality: 0.06, swing: 0.06,
+    verbMix: 0.34, delayMix: 0.24, masterCutoff: 0.92, masterFold: 0.28, atonality: 0.00, swing: 0.06,
     kick: [0, 6, 10, 14], snare: [8], hat: [0, 2, 4, 6, 8, 9, 10, 12, 14, 15], clap: [4, 8, 12],
     sub: { 0: 31, 6: 31, 10: 32, 14: 38 },
     chords: { 0: 43, 8: 44 },
@@ -601,7 +601,7 @@ export const FACTORY_PRESETS = [
   {
     index: 52, name: '53 // AMEN STEP', category: 'BASS & DNB',
     bpm: 174, scale: 0, rootMidi: 48, kit: 14, patches: [15, 15, 13, 19],
-    verbMix: 0.36, delayMix: 0.28, masterCutoff: 0.94, masterFold: 0.20, atonality: 0.04, swing: 0.14,
+    verbMix: 0.36, delayMix: 0.28, masterCutoff: 0.94, masterFold: 0.20, atonality: 0.00, swing: 0.14,
     kick: [0, 2, 10], snare: [4, 7, 9, 12, 15], hat: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], clap: [4, 12],
     sub: { 0: 36, 4: 39, 8: 41, 12: 43, 14: 46 },
     chords: { 0: 48, 10: 55 },
@@ -611,7 +611,7 @@ export const FACTORY_PRESETS = [
   {
     index: 53, name: '54 // SUB WOBBLE 2.0', category: 'BASS & DNB',
     bpm: 142, scale: 1, rootMidi: 45, kit: 14, patches: [14, 19, 16, 14],
-    verbMix: 0.30, delayMix: 0.26, masterCutoff: 0.90, masterFold: 0.22, atonality: 0.05, swing: 0.12,
+    verbMix: 0.30, delayMix: 0.26, masterCutoff: 0.90, masterFold: 0.22, atonality: 0.00, swing: 0.12,
     kick: [0, 10], snare: [8], hat: [2, 4, 6, 10, 12, 14], clap: [8, 15],
     sub: { 0: 33, 3: 36, 6: 38, 10: 40, 14: 45 },
     chords: { 0: 45, 8: 50 },
@@ -621,7 +621,7 @@ export const FACTORY_PRESETS = [
   {
     index: 54, name: '55 // GABBER 160', category: 'TECHNO & ACID',
     bpm: 160, scale: 2, rootMidi: 43, kit: 16, patches: [15, 19, 13, 17],
-    verbMix: 0.28, delayMix: 0.22, masterCutoff: 0.98, masterFold: 0.38, atonality: 0.12, swing: 0.00,
+    verbMix: 0.28, delayMix: 0.22, masterCutoff: 0.98, masterFold: 0.38, atonality: 0.00, swing: 0.00,
     kick: [0, 4, 8, 12], snare: [4, 12, 15], hat: [2, 6, 10, 14], clap: [4, 12],
     sub: { 0: 31, 4: 31, 8: 32, 12: 38 },
     chords: { 0: 43, 8: 44 },
@@ -631,7 +631,7 @@ export const FACTORY_PRESETS = [
   {
     index: 55, name: '56 // SYNC RAVE', category: 'TECHNO & ACID',
     bpm: 142, scale: 0, rootMidi: 45, kit: 16, patches: [12, 12, 13, 18],
-    verbMix: 0.34, delayMix: 0.30, masterCutoff: 0.95, masterFold: 0.26, atonality: 0.06, swing: 0.04,
+    verbMix: 0.34, delayMix: 0.30, masterCutoff: 0.95, masterFold: 0.26, atonality: 0.00, swing: 0.04,
     kick: [0, 4, 8, 12], snare: [4, 12], hat: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], clap: [7, 12],
     sub: { 0: 33, 2: 33, 6: 36, 10: 40, 14: 45 },
     chords: { 0: 45, 6: 48, 12: 52 },
@@ -661,7 +661,7 @@ export const FACTORY_PRESETS = [
   {
     index: 58, name: '59 // BOOM BAP COFFEE', category: 'AMBIENT & CHILL',
     bpm: 90, scale: 1, rootMidi: 48, kit: 12, patches: [17, 16, 16, 16],
-    verbMix: 0.46, delayMix: 0.28, masterCutoff: 0.78, masterFold: 0.06, atonality: 0.04, swing: 0.42,
+    verbMix: 0.46, delayMix: 0.28, masterCutoff: 0.78, masterFold: 0.06, atonality: 0.00, swing: 0.42,
     kick: [0, 7, 10], snare: [4, 12], hat: [0, 2, 4, 6, 8, 10, 12, 14], clap: [12],
     sub: { 0: 36, 7: 41, 10: 43, 14: 39 },
     chords: { 0: 48, 6: 51, 12: 55 },
@@ -671,7 +671,7 @@ export const FACTORY_PRESETS = [
   {
     index: 59, name: '60 // AQUATIC DREAM', category: 'AMBIENT & CHILL',
     bpm: 84, scale: 7, rootMidi: 48, kit: 17, patches: [17, 15, 19, 14],
-    verbMix: 0.68, delayMix: 0.44, masterCutoff: 0.80, masterFold: 0.02, atonality: 0.06, swing: 0.14,
+    verbMix: 0.68, delayMix: 0.44, masterCutoff: 0.80, masterFold: 0.02, atonality: 0.00, swing: 0.14,
     kick: [0, 10], snare: [], hat: [2, 6, 10, 14], clap: [8],
     sub: { 0: 36, 8: 43 },
     chords: { 0: 48, 8: 55 },
@@ -681,7 +681,7 @@ export const FACTORY_PRESETS = [
   {
     index: 60, name: '61 // QUANTUM LATTICE', category: 'ATONAL & IDM',
     bpm: 134, scale: 8, rootMidi: 48, kit: 18, patches: [16, 11, 19, 19],
-    verbMix: 0.48, delayMix: 0.40, masterCutoff: 0.94, masterFold: 0.22, atonality: 0.62, swing: 0.16,
+    verbMix: 0.48, delayMix: 0.40, masterCutoff: 0.94, masterFold: 0.22, atonality: 0.34, swing: 0.16,
     kick: [0, 3, 10, 13], snare: [5, 12], hat: [0, 1, 4, 6, 9, 11, 14, 15], clap: [7, 15],
     sub: { 0: 36, 3: 42, 8: 39, 13: 45 },
     chords: { 0: 48, 7: 54, 12: 51 },
@@ -691,7 +691,7 @@ export const FACTORY_PRESETS = [
   {
     index: 61, name: '62 // RAINY MATRIX', category: 'ATONAL & IDM',
     bpm: 122, scale: 6, rootMidi: 45, kit: 9, patches: [11, 14, 13, 17],
-    verbMix: 0.56, delayMix: 0.44, masterCutoff: 0.90, masterFold: 0.18, atonality: 0.70, swing: 0.20,
+    verbMix: 0.56, delayMix: 0.44, masterCutoff: 0.90, masterFold: 0.18, atonality: 0.39, swing: 0.20,
     kick: [0, 5, 11], snare: [4, 12], hat: [2, 5, 7, 10, 13, 15], clap: [9],
     sub: { 0: 33, 5: 39, 11: 37 },
     chords: { 0: 45, 6: 51, 12: 49 },
@@ -731,7 +731,7 @@ export const FACTORY_PRESETS = [
   {
     index: 65, name: '66 // DILLA DUST POCKET', category: 'UKG & SWING',
     bpm: 88, scale: 4, rootMidi: 50, kit: 12, patches: [17, 16, 16, 16],
-    verbMix: 0.38, delayMix: 0.24, masterCutoff: 0.80, masterFold: 0.08, atonality: 0.02, swing: 0.72,
+    verbMix: 0.38, delayMix: 0.24, masterCutoff: 0.80, masterFold: 0.08, atonality: 0.00, swing: 0.72,
     kick: [0, 3, 7, 10], snare: [4, 12], hat: [0, 2, 4, 6, 8, 10, 12, 14], clap: [12],
     sub: { 0: 38, 7: 42, 10: 45, 14: 43 },
     chords: { 0: 50, 6: 54, 12: 57 },
@@ -771,7 +771,7 @@ export const FACTORY_PRESETS = [
   {
     index: 69, name: '70 // FUTURE SWING HOP', category: 'UKG & SWING',
     bpm: 102, scale: 3, rootMidi: 48, kit: 12, patches: [12, 12, 16, 12],
-    verbMix: 0.40, delayMix: 0.30, masterCutoff: 0.88, masterFold: 0.10, atonality: 0.04, swing: 0.78,
+    verbMix: 0.40, delayMix: 0.30, masterCutoff: 0.88, masterFold: 0.10, atonality: 0.00, swing: 0.78,
     kick: [0, 3, 10], snare: [4, 12], hat: [0, 2, 4, 6, 9, 11, 14], clap: [12],
     sub: { 0: 36, 3: 39, 10: 43, 14: 41 },
     chords: { 0: 48, 6: 51, 11: 55 },
@@ -781,7 +781,7 @@ export const FACTORY_PRESETS = [
   {
     index: 70, name: '71 // BRIXTON SKIPPER', category: 'UKG & SWING',
     bpm: 136, scale: 2, rootMidi: 45, kit: 13, patches: [14, 12, 14, 18],
-    verbMix: 0.30, delayMix: 0.28, masterCutoff: 0.92, masterFold: 0.14, atonality: 0.04, swing: 0.54,
+    verbMix: 0.30, delayMix: 0.28, masterCutoff: 0.92, masterFold: 0.14, atonality: 0.00, swing: 0.54,
     kick: [0, 6, 11], snare: [4, 12], hat: [1, 2, 6, 9, 10, 14], clap: [4, 12],
     sub: { 0: 33, 6: 34, 10: 40, 14: 38 },
     chords: { 0: 45, 6: 46, 12: 52 },
@@ -801,7 +801,7 @@ export const FACTORY_PRESETS = [
   {
     index: 72, name: '73 // DRIFT COWBELL 132', category: 'PHONK & COWBELL',
     bpm: 132, scale: 2, rootMidi: 45, kit: 15, patches: [19, 19, 15, 17],
-    verbMix: 0.28, delayMix: 0.22, masterCutoff: 0.94, masterFold: 0.28, atonality: 0.06, swing: 0.06,
+    verbMix: 0.28, delayMix: 0.22, masterCutoff: 0.94, masterFold: 0.28, atonality: 0.00, swing: 0.06,
     kick: [0, 3, 6, 10], snare: [4, 12], hat: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], clap: [0, 3, 6, 8, 11, 14],
     sub: { 0: 33, 3: 33, 6: 34, 10: 33, 12: 40, 14: 38 },
     chords: { 0: 45, 8: 46 },
@@ -811,7 +811,7 @@ export const FACTORY_PRESETS = [
   {
     index: 73, name: '74 // MEMPHIS PHARAOH', category: 'PHONK & COWBELL',
     bpm: 126, scale: 5, rootMidi: 43, kit: 15, patches: [19, 19, 14, 17],
-    verbMix: 0.34, delayMix: 0.24, masterCutoff: 0.88, masterFold: 0.24, atonality: 0.04, swing: 0.10,
+    verbMix: 0.34, delayMix: 0.24, masterCutoff: 0.88, masterFold: 0.24, atonality: 0.00, swing: 0.10,
     kick: [0, 6, 10], snare: [8], hat: [0, 2, 4, 6, 8, 10, 12, 14], clap: [0, 3, 6, 11, 14],
     sub: { 0: 31, 6: 34, 10: 31, 14: 38 },
     chords: { 0: 43, 8: 46 },
@@ -821,7 +821,7 @@ export const FACTORY_PRESETS = [
   {
     index: 74, name: '75 // TOKYO NIGHT DRIFT', category: 'PHONK & COWBELL',
     bpm: 140, scale: 2, rootMidi: 45, kit: 15, patches: [19, 12, 15, 17],
-    verbMix: 0.26, delayMix: 0.22, masterCutoff: 0.96, masterFold: 0.30, atonality: 0.08, swing: 0.04,
+    verbMix: 0.26, delayMix: 0.22, masterCutoff: 0.96, masterFold: 0.30, atonality: 0.00, swing: 0.04,
     kick: [0, 4, 8, 12], snare: [4, 12], hat: [1, 3, 5, 7, 9, 11, 13, 15], clap: [0, 2, 6, 10, 14],
     sub: { 0: 33, 4: 33, 8: 34, 12: 40 },
     chords: { 0: 45, 8: 46 },
@@ -831,7 +831,7 @@ export const FACTORY_PRESETS = [
   {
     index: 75, name: '76 // HORROR TAPE 808', category: 'PHONK & COWBELL',
     bpm: 122, scale: 0, rootMidi: 43, kit: 11, patches: [19, 19, 16, 16],
-    verbMix: 0.40, delayMix: 0.28, masterCutoff: 0.78, masterFold: 0.22, atonality: 0.14, swing: 0.12,
+    verbMix: 0.40, delayMix: 0.28, masterCutoff: 0.78, masterFold: 0.22, atonality: 0.00, swing: 0.12,
     kick: [0, 7, 10], snare: [8], hat: [0, 2, 4, 6, 8, 10, 12, 14], clap: [0, 4, 10, 14],
     sub: { 0: 31, 7: 34, 10: 36, 14: 38 },
     chords: { 0: 43, 8: 50 },
@@ -841,7 +841,7 @@ export const FACTORY_PRESETS = [
   {
     index: 76, name: '77 // BRAZIL PHONK CRUSH', category: 'PHONK & COWBELL',
     bpm: 134, scale: 2, rootMidi: 45, kit: 15, patches: [19, 19, 13, 17],
-    verbMix: 0.24, delayMix: 0.20, masterCutoff: 0.96, masterFold: 0.34, atonality: 0.10, swing: 0.04,
+    verbMix: 0.24, delayMix: 0.20, masterCutoff: 0.96, masterFold: 0.34, atonality: 0.00, swing: 0.04,
     kick: [0, 3, 6, 8, 11, 14], snare: [4, 12], hat: [2, 6, 10, 14], clap: [0, 3, 6, 8, 11, 14],
     sub: { 0: 33, 3: 33, 6: 34, 8: 33, 11: 40, 14: 38 },
     chords: { 0: 45, 6: 46 },
@@ -871,7 +871,7 @@ export const FACTORY_PRESETS = [
   {
     index: 79, name: '80 // CRUSHER 808', category: 'PHONK & COWBELL',
     bpm: 138, scale: 2, rootMidi: 43, kit: 15, patches: [19, 19, 13, 17],
-    verbMix: 0.28, delayMix: 0.24, masterCutoff: 0.94, masterFold: 0.30, atonality: 0.08, swing: 0.02,
+    verbMix: 0.28, delayMix: 0.24, masterCutoff: 0.94, masterFold: 0.30, atonality: 0.00, swing: 0.02,
     kick: [0, 3, 10, 14], snare: [4, 12], hat: [0, 2, 4, 6, 8, 10, 12, 14], clap: [0, 6, 12],
     sub: { 0: 31, 3: 31, 10: 32, 14: 38 },
     chords: { 0: 43, 8: 44 },
@@ -961,7 +961,7 @@ export const FACTORY_PRESETS = [
   {
     index: 88, name: '89 // HYPERPOP GLITTER', category: 'HYPER & CINEMA',
     bpm: 152, scale: 4, rootMidi: 48, kit: 18, patches: [15, 18, 17, 19],
-    verbMix: 0.32, delayMix: 0.28, masterCutoff: 0.98, masterFold: 0.20, atonality: 0.06, swing: 0.02,
+    verbMix: 0.32, delayMix: 0.28, masterCutoff: 0.98, masterFold: 0.20, atonality: 0.00, swing: 0.02,
     kick: [0, 3, 8, 11, 14], snare: [4, 12], hat: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], clap: [4, 12, 15],
     sub: { 0: 36, 3: 41, 8: 43, 11: 48, 14: 43 },
     chords: { 0: 48, 4: 53, 8: 55, 12: 60 },
@@ -971,7 +971,7 @@ export const FACTORY_PRESETS = [
   {
     index: 89, name: '90 // CINEMA DARK SCORE', category: 'HYPER & CINEMA',
     bpm: 96, scale: 5, rootMidi: 45, kit: 3, patches: [15, 19, 14, 13],
-    verbMix: 0.64, delayMix: 0.42, masterCutoff: 0.86, masterFold: 0.14, atonality: 0.08, swing: 0.00,
+    verbMix: 0.64, delayMix: 0.42, masterCutoff: 0.86, masterFold: 0.14, atonality: 0.00, swing: 0.00,
     kick: [0, 6, 10], snare: [8], hat: [], clap: [8, 14],
     sub: { 0: 33, 8: 34, 12: 40 },
     chords: { 0: 45, 8: 46, 12: 52 },
@@ -991,7 +991,7 @@ export const FACTORY_PRESETS = [
   {
     index: 91, name: '92 // KYOTO KOTO BEAT', category: 'HYPER & CINEMA',
     bpm: 118, scale: 7, rootMidi: 48, kit: 17, patches: [17, 15, 14, 15],
-    verbMix: 0.46, delayMix: 0.34, masterCutoff: 0.90, masterFold: 0.06, atonality: 0.04, swing: 0.14,
+    verbMix: 0.46, delayMix: 0.34, masterCutoff: 0.90, masterFold: 0.06, atonality: 0.00, swing: 0.14,
     kick: [0, 5, 10], snare: [4, 12], hat: [0, 2, 4, 6, 8, 10, 12, 14], clap: [4, 12],
     sub: { 0: 36, 5: 43, 10: 37 },
     chords: { 0: 48, 8: 55 },
@@ -1001,7 +1001,7 @@ export const FACTORY_PRESETS = [
   {
     index: 92, name: '93 // BOSS FIGHT CHIP', category: 'HYPER & CINEMA',
     bpm: 164, scale: 2, rootMidi: 45, kit: 18, patches: [19, 18, 17, 19],
-    verbMix: 0.26, delayMix: 0.24, masterCutoff: 0.96, masterFold: 0.24, atonality: 0.08, swing: 0.00,
+    verbMix: 0.26, delayMix: 0.24, masterCutoff: 0.96, masterFold: 0.24, atonality: 0.00, swing: 0.00,
     kick: [0, 4, 8, 12], snare: [4, 12], hat: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], clap: [4, 12, 14, 15],
     sub: { 0: 33, 2: 34, 4: 33, 6: 40, 8: 33, 10: 34, 12: 40, 14: 45 },
     chords: { 0: 45, 6: 46, 12: 52 },
@@ -1011,7 +1011,7 @@ export const FACTORY_PRESETS = [
   {
     index: 93, name: '94 // SYNC SCREAM CYBER', category: 'HYPER & CINEMA',
     bpm: 144, scale: 0, rootMidi: 48, kit: 18, patches: [16, 19, 13, 17],
-    verbMix: 0.36, delayMix: 0.32, masterCutoff: 0.96, masterFold: 0.26, atonality: 0.12, swing: 0.04,
+    verbMix: 0.36, delayMix: 0.32, masterCutoff: 0.96, masterFold: 0.26, atonality: 0.00, swing: 0.04,
     kick: [0, 4, 10], snare: [4, 12], hat: [1, 3, 5, 7, 9, 11, 13, 15], clap: [12],
     sub: { 0: 36, 4: 39, 10: 43, 14: 41 },
     chords: { 0: 48, 8: 55 },
@@ -1031,7 +1031,7 @@ export const FACTORY_PRESETS = [
   {
     index: 95, name: '96 // QUANTUM HORIZON', category: 'HYPER & CINEMA',
     bpm: 128, scale: 0, rootMidi: 48, kit: 16, patches: [15, 19, 19, 19],
-    verbMix: 0.54, delayMix: 0.38, masterCutoff: 0.92, masterFold: 0.18, atonality: 0.16, swing: 0.08,
+    verbMix: 0.54, delayMix: 0.38, masterCutoff: 0.92, masterFold: 0.18, atonality: 0.00, swing: 0.08,
     kick: [0, 4, 8, 12], snare: [4, 12], hat: [2, 6, 10, 14], clap: [12],
     sub: { 0: 36, 6: 43, 10: 39, 14: 41 },
     chords: { 0: 48, 6: 55, 12: 51 },

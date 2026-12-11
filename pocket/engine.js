@@ -60,8 +60,11 @@ export class ChromaWebEngine {
     this.masterDrive = 0.30;
     this.masterWidth = 1.05;
     this.masterCutoff = 0.92;
+    this.masterResonance = 0.24;
     this.masterFold = 0.08;
     this.atonality = 0.0;
+    this.subPitchSemi = 0;
+    this.beatPitchSemi = 0;
 
     this.peakL = 0;
     this.peakR = 0;
@@ -71,7 +74,9 @@ export class ChromaWebEngine {
       volume: [0.86, 0.72, 0.50, 0.62, 0.78, 0.56, 0.54, 0.48][m.index],
       pan: [0, -0.10, 0.18, -0.18, 0, 0, 0.14, 0][m.index],
       cutoff: [0.62, 0.75, 0.88, 0.80, 0.36, 0.58, 0.64, 0.48][m.index],
+      resonance: [0.22, 0.24, 0.20, 0.24, 0.26, 0.24, 0.30, 0.22][m.index],
       toneOrFold: [0.42, 0.28, 0.28, 0.28, 0.36, 0.28, 0.58, 0.28][m.index],
+      atonality: 0.0,
       decay: [0.48, 0.36, 0.22, 0.34, 0.55, 0.52, 0.42, 0.76][m.index],
       reverbSend: [0.06, 0.30, 0.22, 0.38, 0.08, 0.38, 0.34, 0.58][m.index],
       delaySend: [0.0, 0.14, 0.16, 0.24, 0.06, 0.30, 0.42, 0.36][m.index],
@@ -224,7 +229,7 @@ export class ChromaWebEngine {
     const t = this.ctx.currentTime;
     const fc = 110 + this.masterCutoff * this.masterCutoff * 16500;
     this.masterFilter.frequency.setTargetAtTime(Math.min(18000, fc), t, 0.02);
-    this.masterFilter.Q.setTargetAtTime(0.6 + (1 - this.masterCutoff) * 3.5, t, 0.02);
+    this.masterFilter.Q.setTargetAtTime(0.6 + this.masterResonance * 11.0 + (1 - this.masterCutoff) * 1.4, t, 0.02);
 
     const fw = Math.min(0.75, this.masterFold * 0.7);
     this.masterDryGain.gain.setTargetAtTime(1 - fw * 0.55, t, 0.02);
@@ -336,59 +341,66 @@ export class ChromaWebEngine {
     return Math.min(96, note + (iv[wrapped] - iv[bestDeg]) + octShift);
   }
 
+  _pitchSplitMul(note, trackIdx, isDrum) {
+    const isSubBand = trackIdx === 0 || trackIdx === 4 || (!isDrum && note < 59);
+    const semis = isSubBand ? this.subPitchSemi : this.beatPitchSemi;
+    return semis === 0 ? 1.0 : Math.pow(2, semis / 12);
+  }
+
   _triggerTrackChordAware(t, note, vel, when) {
     const tr = this.tracks[t];
     if (tr.muted) return;
-    this._triggerVoice(tr, note, vel, when);
-    const at = this.atonality;
+    const at = Math.max(this.atonality, tr.atonality);
     if (t === 5) {
-      if (at <= 0.35) {
-        this._triggerVoice(tr, this._diatonicNoteAbove(note, 2), vel * 0.72, when);
-        this._triggerVoice(tr, this._diatonicNoteAbove(note, 4), vel * 0.72, when);
+      // Open studio chord voicing: lift muddy sub notes < 52 up +12 st and taper inner/top voices
+      const root = note < 52 ? Math.min(84, note + 12) : note;
+      this._triggerVoice(tr, root, vel * 0.72, when);
+      if (at <= 0.45) {
+        this._triggerVoice(tr, this._diatonicNoteAbove(root, 2), vel * 0.62, when);
+        this._triggerVoice(tr, this._diatonicNoteAbove(root, 4), vel * 0.58, when);
         const p = tr.soundVariant;
-        if (p === 1 || p === 5 || p === 6 || p === 10) {
-          this._triggerVoice(tr, this._diatonicNoteAbove(note, 6), vel * 0.52, when);
+        if (p === 1 || p === 5 || p === 6 || p === 10 || p === 13) {
+          this._triggerVoice(tr, this._diatonicNoteAbove(root, 6), vel * 0.42, when);
         }
-      } else if (at <= 0.75) {
-        this._triggerVoice(tr, Math.min(96, note + 1), vel * 0.70, when);
-        this._triggerVoice(tr, Math.min(96, note + 6), vel * 0.74, when);
+      } else if (at <= 0.78) {
+        this._triggerVoice(tr, Math.min(96, root + 3), vel * 0.60, when);
+        this._triggerVoice(tr, Math.min(96, root + 6), vel * 0.58, when);
       } else {
-        this._triggerVoice(tr, Math.min(96, note + 2), vel * 0.70, when);
-        this._triggerVoice(tr, Math.min(96, note + 6), vel * 0.74, when);
-        this._triggerVoice(tr, Math.min(96, note + 11), vel * 0.65, when);
+        this._triggerVoice(tr, Math.min(96, root + 2), vel * 0.58, when);
+        this._triggerVoice(tr, Math.min(96, root + 6), vel * 0.58, when);
+        this._triggerVoice(tr, Math.min(96, root + 11), vel * 0.45, when);
       }
     } else if (t === 7) {
-      if (at <= 0.35) {
-        this._triggerVoice(tr, this._diatonicNoteAbove(note, 2), vel * 0.65, when);
-        this._triggerVoice(tr, this._diatonicNoteAbove(note, 4), vel * 0.65, when);
-        this._triggerVoice(tr, this._diatonicNoteAbove(note, 6), vel * 0.56, when);
+      this._triggerVoice(tr, note, vel, when);
+      if (at <= 0.45) {
+        this._triggerVoice(tr, this._diatonicNoteAbove(note, 2), vel * 0.60, when);
+        this._triggerVoice(tr, this._diatonicNoteAbove(note, 4), vel * 0.56, when);
+        this._triggerVoice(tr, this._diatonicNoteAbove(note, 6), vel * 0.44, when);
       } else {
-        this._triggerVoice(tr, Math.min(96, note + 1), vel * 0.65, when);
-        this._triggerVoice(tr, Math.min(96, note + 6), vel * 0.65, when);
-        this._triggerVoice(tr, Math.min(96, note + 11), vel * 0.58, when);
+        this._triggerVoice(tr, Math.min(96, note + 1), vel * 0.56, when);
+        this._triggerVoice(tr, Math.min(96, note + 6), vel * 0.56, when);
+        this._triggerVoice(tr, Math.min(96, note + 11), vel * 0.44, when);
       }
+    } else {
+      this._triggerVoice(tr, note, vel, when);
     }
   }
 
-  _atonalFreqMul(note, trackIdx, isKick) {
-    const at = this.atonality;
+  _atonalFreqMul(note, trackIdx, isKick, trackAtonality = 0) {
+    const at = Math.max(0, Math.min(1, Math.max(this.atonality, trackAtonality)));
     if (at <= 0.005) return 1.0;
     const hash = noteHashFloat(note, trackIdx, this._salt++);
+    const bend = at * at;
     if (isKick) {
-      return 1 + hash * at * 0.04;
+      return 1 + hash * bend * 0.025;
     }
-    let semis = 0;
-    if (at <= 0.35) {
-      semis = hash * (at / 0.35) * 0.45;
-    } else if (at <= 0.75) {
-      const u = (at - 0.35) / 0.40;
-      semis = hash * (0.45 + u * 2.2) + ((note & 1) ? 0.5 * u : -0.35 * u);
-    } else {
-      const u = (at - 0.75) / 0.25;
-      const serial = (((note * 7 + trackIdx * 5) % 11) - 5) * 0.48 * u;
-      semis = hash * (2.65 + u * 2.0) + serial;
+    let semis = hash * (bend * 1.45);
+    if (at > 0.72) {
+      const u = (at - 0.72) / 0.28;
+      const serial = (((note * 7 + trackIdx * 5) % 9) - 4) * 0.35 * u;
+      semis += serial + hash * 1.15 * u;
     }
-    if (trackIdx === 4) semis *= 0.40;
+    if (trackIdx === 4) semis *= 0.25;
     return Math.pow(2, semis / 12);
   }
 
@@ -397,19 +409,21 @@ export class ChromaWebEngine {
     const tIdx = tr.meta.index;
     const kit = tr.soundVariant;
     const decScale = 0.45 + tr.decay * 1.15;
-    const at = this.atonality;
+    const at = Math.max(this.atonality, tr.atonality);
+    const atCurve = at * at;
     const hash = noteHashFloat(note, tIdx, this._salt);
+    const splitMul = this._pitchSplitMul(note, tIdx, tr.meta.isDrum);
 
     if (tr.meta.isDrum) {
       if (tIdx === 0) { // KICK (kits 0..19)
         const baseHz = [44, 52, 64, 48, 56, 42, 49, 60, 50, 54, 45, 46, 58, 53, 55, 44, 51, 62, 50, 57][kit] || 48;
-        const startHz = baseHz * Math.pow(2, (note - 36) / 24) * this._atonalFreqMul(note, 0, true);
+        const startHz = baseHz * Math.pow(2, (note - 36) / 24) * splitMul * this._atonalFreqMul(note, 0, true, tr.atonality);
         const tail = ([0.26, 0.18, 0.12, 0.19, 0.16, 0.30, 0.26, 0.14, 0.18, 0.15, 0.24, 0.28, 0.20, 0.14, 0.15, 0.25, 0.30, 0.12, 0.18, 0.19][kit] || 0.22) * decScale;
         const osc = c.createOscillator();
         const g = c.createGain();
         osc.type = (kit === 3 || kit === 9 || kit === 16) ? 'sawtooth' : (kit === 18 ? 'triangle' : 'sine');
         osc.frequency.setValueAtTime(startHz + 185 + tr.toneOrFold * 80, when);
-        osc.frequency.exponentialRampToValueAtTime(Math.max(28, startHz), when + 0.065);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(24, startHz), when + 0.065);
         g.gain.setValueAtTime(0.001, when);
         g.gain.linearRampToValueAtTime(vel * (kit === 16 ? 1.1 : 0.95), when + 0.004);
         g.gain.exponentialRampToValueAtTime(0.001, when + tail);
@@ -419,12 +433,12 @@ export class ChromaWebEngine {
         osc.stop(when + tail + 0.03);
       } else if (tIdx === 1) { // SNARE
         const tail = 0.16 * decScale;
-        const baseF = (185 + (kit % 5) * 18) * (1 + hash * (at > 0.7 ? at * 0.32 : at * 0.12));
+        const baseF = (185 + (kit % 5) * 18) * splitMul * (1 + hash * atCurve * 0.18);
         const osc = c.createOscillator();
         const og = c.createGain();
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(baseF * 1.45, when);
-        osc.frequency.exponentialRampToValueAtTime(baseF, when + 0.05);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(55, baseF), when + 0.05);
         og.gain.setValueAtTime(vel * 0.45, when);
         og.gain.exponentialRampToValueAtTime(0.001, when + tail * 0.7);
         osc.connect(og); og.connect(tr.gainNode);
@@ -434,7 +448,8 @@ export class ChromaWebEngine {
         nz.buffer = this.noiseBuffer;
         const hp = c.createBiquadFilter();
         hp.type = 'highpass';
-        hp.frequency.setValueAtTime(1100 + tr.cutoff * 1800, when);
+        hp.frequency.setValueAtTime(Math.max(250, Math.min(14000, (1100 + tr.cutoff * 1800) * splitMul)), when);
+        hp.Q.setValueAtTime(0.7 + tr.resonance * 4.5, when);
         const ng = c.createGain();
         ng.gain.setValueAtTime(vel * (0.45 + tr.toneOrFold * 0.35), when);
         ng.gain.exponentialRampToValueAtTime(0.001, when + tail);
@@ -446,7 +461,8 @@ export class ChromaWebEngine {
         nz.buffer = this.noiseBuffer;
         const bp = c.createBiquadFilter();
         bp.type = 'highpass';
-        bp.frequency.setValueAtTime((4200 + tr.cutoff * 4000) * (1 + hash * at * 0.25), when);
+        bp.frequency.setValueAtTime(Math.max(1200, Math.min(16000, (4200 + tr.cutoff * 4000) * splitMul * (1 + hash * atCurve * 0.18))), when);
+        bp.Q.setValueAtTime(0.7 + tr.resonance * 4.0, when);
         const ng = c.createGain();
         ng.gain.setValueAtTime(vel * 0.36, when);
         ng.gain.exponentialRampToValueAtTime(0.001, when + tail);
@@ -458,8 +474,8 @@ export class ChromaWebEngine {
         const o2 = c.createOscillator();
         const g = c.createGain();
         o1.type = 'square'; o2.type = 'square';
-        o1.frequency.setValueAtTime(540 * (1 + at * 0.18), when);
-        o2.frequency.setValueAtTime(805 * (1 + at * 0.25), when);
+        o1.frequency.setValueAtTime(540 * splitMul * (1 + atCurve * 0.14), when);
+        o2.frequency.setValueAtTime(805 * splitMul * (1 + atCurve * 0.18), when);
         g.gain.setValueAtTime(vel * 0.28, when);
         g.gain.exponentialRampToValueAtTime(0.001, when + tail);
         o1.connect(g); o2.connect(g); g.connect(tr.gainNode);
@@ -470,8 +486,8 @@ export class ChromaWebEngine {
           const po = c.createOscillator();
           const pg = c.createGain();
           po.type = kit === 17 ? 'triangle' : 'sine';
-          po.frequency.setValueAtTime(kit === 17 ? 920 : 320, when);
-          po.frequency.exponentialRampToValueAtTime(kit === 17 ? 880 : 190, when + 0.06);
+          po.frequency.setValueAtTime((kit === 17 ? 920 : 320) * splitMul, when);
+          po.frequency.exponentialRampToValueAtTime((kit === 17 ? 880 : 190) * splitMul, when + 0.06);
           pg.gain.setValueAtTime(vel * 0.55, when);
           pg.gain.exponentialRampToValueAtTime(0.001, when + tail);
           po.connect(pg); pg.connect(tr.gainNode);
@@ -481,8 +497,8 @@ export class ChromaWebEngine {
         nz.buffer = this.noiseBuffer;
         const bp = c.createBiquadFilter();
         bp.type = 'bandpass';
-        bp.frequency.setValueAtTime((1250 + kit * 75) * (1 + hash * at * 0.25), when);
-        bp.Q.setValueAtTime(1.4, when);
+        bp.frequency.setValueAtTime(Math.max(400, Math.min(9000, (1250 + kit * 75) * splitMul * (1 + hash * atCurve * 0.18))), when);
+        bp.Q.setValueAtTime(1.4 + tr.resonance * 4.5, when);
         const ng = c.createGain();
         ng.gain.setValueAtTime(0.001, when);
         ng.gain.linearRampToValueAtTime(vel * 0.55, when + 0.004);
@@ -495,16 +511,21 @@ export class ChromaWebEngine {
       return;
     }
 
-    // TRACK 6 (tIdx === 5): Dedicated 12-Patch Poly Synth Engine
+    // TRACK 6 (tIdx === 5): Dedicated 20-Patch Lush Poly Synth Engine (160Hz HPF + warm gain-compensated filter)
     if (tIdx === 5) {
-      const freq = Math.max(28, Math.min(7000, midiToHz(note) * this._atonalFreqMul(note, 5, false)));
+      const freq = Math.max(28, Math.min(7000, midiToHz(note) * splitMul * this._atonalFreqMul(note, 5, false, tr.atonality)));
       const flt = c.createBiquadFilter();
+      const hpf = c.createBiquadFilter();
+      hpf.type = 'highpass';
+      hpf.frequency.setValueAtTime(160, when);
+      hpf.Q.setValueAtTime(0.7, when);
       const g = c.createGain();
       const voicePan = c.createStereoPanner();
-      let atk = 0.006;
-      let dur = 0.24 + tr.decay * 0.75;
+      let atk = 0.010;
+      let dur = 0.28 + tr.decay * 0.85;
       const tone = tr.toneOrFold;
       const cut = tr.cutoff;
+      const resQ = 0.7 + tr.resonance * 10.5;
       const oscs = [];
       const addOsc = (type, f, gainVal, detuneCents = 0, panVal = 0) => {
         const o = c.createOscillator();
@@ -525,9 +546,9 @@ export class ChromaWebEngine {
       };
 
       flt.type = 'lowpass';
-      const fcPeak = 240 + cut * cut * 7600;
+      const fcPeak = 260 + cut * cut * 7200;
       flt.frequency.setValueAtTime(fcPeak, when);
-      flt.Q.setValueAtTime(1.1 + tone * 3.5, when);
+      flt.Q.setValueAtTime(resQ, when);
 
       if (kit === 0) { // SUPERSAW STAB
         dur = 0.22 + tr.decay * 0.62;
@@ -679,21 +700,22 @@ export class ChromaWebEngine {
         flt.Q.setValueAtTime(3.2 + tone * 4.5, when);
       }
 
-      const level = 0.24 * vel;
+      const level = 0.20 * vel;
       g.gain.setValueAtTime(0.0001, when);
       g.gain.linearRampToValueAtTime(level, when + atk);
-      g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+      g.gain.setTargetAtTime(0.0001, when + atk, Math.max(0.06, dur * 0.34));
 
-      flt.connect(g);
+      flt.connect(hpf);
+      hpf.connect(g);
       g.connect(voicePan);
       voicePan.connect(tr.gainNode);
 
-      oscs.forEach((o) => { o.start(when); o.stop(when + dur + 0.04); });
+      oscs.forEach((o) => { o.start(when); o.stop(when + dur + 0.08); });
       return;
     }
 
     // SYNTH TRACKS (4, 6, 7)
-    const freq = Math.max(28, Math.min(7000, midiToHz(note) * this._atonalFreqMul(note, tIdx, false)));
+    const freq = Math.max(28, Math.min(7000, midiToHz(note) * splitMul * this._atonalFreqMul(note, tIdx, false, tr.atonality)));
     const atk = tIdx === 7 ? 0.08 : 0.007;
     const dur = tIdx === 7 ? (0.65 + tr.decay * 1.4) : tIdx === 4 ? (0.22 + tr.decay * 0.65) : (0.18 + tr.decay * 0.75);
 
@@ -707,7 +729,7 @@ export class ChromaWebEngine {
     const fcPeak = fcBase + tr.cutoff * tr.cutoff * (tIdx === 4 ? 3400 : 7800);
     flt.frequency.setValueAtTime(fcPeak, when);
     flt.frequency.exponentialRampToValueAtTime(Math.max(70, fcBase + fcPeak * 0.22), when + dur * 0.85);
-    flt.Q.setValueAtTime((kit === 1 && tIdx === 4) ? 8.5 : (1.2 + tr.toneOrFold * 4.5), when);
+    flt.Q.setValueAtTime((kit === 1 && tIdx === 4) ? 7.5 : (0.8 + tr.resonance * 10.0 + tr.toneOrFold * 1.8), when);
 
     if (tIdx === 4) {
       osc1.type = kit === 1 || kit === 2 || kit === 4 ? 'sawtooth' : kit === 7 || kit === 9 ? 'sine' : 'triangle';
@@ -791,7 +813,7 @@ export class ChromaWebEngine {
     const p = FACTORY_PRESETS[idx];
     this.currentGrooveIdx = idx;
     this.clearPattern();
-    this.tracks.forEach((tr) => { tr.muted = false; });
+    this.tracks.forEach((tr) => { tr.muted = false; tr.atonality = 0.0; });
     this.patternVels.forEach((row) => row.fill(0.90));
 
     this.bpm = p.bpm;
@@ -800,9 +822,12 @@ export class ChromaWebEngine {
     this.verbMix = p.verbMix;
     this.delayMix = p.delayMix;
     this.masterCutoff = p.masterCutoff;
+    this.masterResonance = 0.24;
     this.masterFold = p.masterFold;
     this.atonality = p.atonality;
     this.swing = p.swing;
+    this.subPitchSemi = 0;
+    this.beatPitchSemi = 0;
 
     for (let d = 0; d < 4; d++) this.tracks[d].soundVariant = p.kit;
     for (let s = 0; s < 4; s++) this.tracks[4 + s].soundVariant = p.patches[s];
@@ -833,7 +858,10 @@ export class ChromaWebEngine {
     this.scaleIdx = Math.floor(Math.random() * MUSICAL_SCALES.length);
     const roots = [45, 48, 50, 51, 53, 55];
     this.rootMidi = roots[Math.floor(Math.random() * roots.length)];
-    this.atonality = Math.random() < 0.32 ? (0.18 + Math.random() * 0.58) : 0.0;
+    this.atonality = Math.random() < 0.20 ? (0.14 + Math.random() * 0.34) : 0.0;
+    this.subPitchSemi = 0;
+    this.beatPitchSemi = 0;
+    this.tracks.forEach((tr) => { tr.atonality = 0.0; });
 
     const kit = Math.floor(Math.random() * DRUM_KIT_NAMES.length);
     for (let t = 0; t < 4; t++) this.tracks[t].soundVariant = kit;
@@ -886,12 +914,17 @@ export class ChromaWebEngine {
       verbMix: this.verbMix,
       delayMix: this.delayMix,
       masterCutoff: this.masterCutoff,
+      masterResonance: this.masterResonance,
       masterFold: this.masterFold,
       atonality: this.atonality,
+      subPitchSemi: this.subPitchSemi,
+      beatPitchSemi: this.beatPitchSemi,
       variants: this.tracks.map((t) => t.soundVariant),
       volumes: this.tracks.map((t) => t.volume),
       cutoffs: this.tracks.map((t) => t.cutoff),
+      resonances: this.tracks.map((t) => t.resonance),
       tones: this.tracks.map((t) => t.toneOrFold),
+      atonalities: this.tracks.map((t) => t.atonality),
       decays: this.tracks.map((t) => t.decay),
       mutes: this.tracks.map((t) => t.muted),
       notes: this.patternNotes.map((r) => Array.from(r))
@@ -907,14 +940,19 @@ export class ChromaWebEngine {
     this.verbMix = Math.max(0, Math.min(1, +(obj.verbMix ?? 0.30)));
     this.delayMix = Math.max(0, Math.min(1, +(obj.delayMix ?? 0.25)));
     this.masterCutoff = Math.max(0, Math.min(1, +(obj.masterCutoff ?? 0.92)));
+    this.masterResonance = Math.max(0, Math.min(1, +(obj.masterResonance ?? 0.24)));
     this.masterFold = Math.max(0, Math.min(1, +(obj.masterFold ?? 0.08)));
     this.atonality = Math.max(0, Math.min(1, +(obj.atonality ?? 0.0)));
+    this.subPitchSemi = Math.max(-12, Math.min(12, Math.round(+(obj.subPitchSemi ?? 0))));
+    this.beatPitchSemi = Math.max(-12, Math.min(12, Math.round(+(obj.beatPitchSemi ?? 0))));
 
     this.tracks.forEach((tr, t) => {
       if (Array.isArray(obj.variants) && t < obj.variants.length) tr.soundVariant = Math.max(0, Math.min(19, obj.variants[t] | 0));
       if (Array.isArray(obj.volumes) && t < obj.volumes.length) tr.volume = Math.max(0, Math.min(1, +obj.volumes[t]));
       if (Array.isArray(obj.cutoffs) && t < obj.cutoffs.length) tr.cutoff = Math.max(0, Math.min(1, +obj.cutoffs[t]));
+      if (Array.isArray(obj.resonances) && t < obj.resonances.length) tr.resonance = Math.max(0, Math.min(1, +obj.resonances[t]));
       if (Array.isArray(obj.tones) && t < obj.tones.length) tr.toneOrFold = Math.max(0, Math.min(1, +obj.tones[t]));
+      if (Array.isArray(obj.atonalities) && t < obj.atonalities.length) tr.atonality = Math.max(0, Math.min(1, +obj.atonalities[t]));
       if (Array.isArray(obj.decays) && t < obj.decays.length) tr.decay = Math.max(0, Math.min(1, +obj.decays[t]));
       if (Array.isArray(obj.mutes) && t < obj.mutes.length) tr.muted = !!obj.mutes[t];
       this.patternNotes[t].fill(0);
