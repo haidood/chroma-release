@@ -27,10 +27,10 @@
       "notes": "ChromaPulse v3.5.1: Fixed mouse click routing inside the non-modal 2-pane PULSE VAULT so KITS (64), SAMPLES (135 CC0 WAVs), categories, and CLOSE work reliably."
     },
     "ChromaDeep": {
-      "version": "5.1.0",
-      "build": 20261215,
+      "version": "5.1.1",
+      "build": 20261222,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaDeep.dll",
-      "notes": "ChromaDeep v5.1.0 (Human Resonance Edition): Expands DEEP VAULT to 440 playable presets—adding 40 expressive Human Resonance patches (#401-#440) across Voice & Choir, Acoustic Guitar/Cello/Felt Keys, 432/528 Hz Heart-Coherence Sanctuaries, and Warm Cinematic Storytelling—alongside live knob mod rings, [A/B] compare, and Ctrl+Z undo."
+      "notes": "ChromaDeep v5.1.1: Your mod wheel and pitch wheel now stay exactly where you left them when you switch presets, and every sound generator gets its own OCT -3..+3 button on the SYNTH tab so you can drop a layer down an octave (or lift it up) in one click. Fully automatable and saved with your project."
     },
     "ChromaX": {
       "version": "3.1.0",

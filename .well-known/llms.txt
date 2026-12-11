@@ -28,7 +28,7 @@
 - [ChromaCore (v3.0.0, $39.99)](https://haidood.github.io/chroma-release/plugins/chromacore/): Hyper-Kinetic Wavetable, FM, Resampler & Performer Workstation (256 Presets)
 - [ChromaX (v3.1.0, $24.99)](https://haidood.github.io/chroma-release/plugins/chromax/): Flagship Synthesizer with 3D Keycaps & LED Jewels
 - [ChromaPulse (v3.5.1, $24.99)](https://haidood.github.io/chroma-release/plugins/chromapulse/): 16-Pad Drum & Step-Sequenced Ratchet Rhythm Workstation
-- [ChromaDeep (v5.1.0, $19.99)](https://haidood.github.io/chroma-release/plugins/chromadeep/): Analog, Acoustic & Human Resonance Synthesizer (440 Presets)
+- [ChromaDeep (v5.1.1, $19.99)](https://haidood.github.io/chroma-release/plugins/chromadeep/): Analog, Acoustic & Human Resonance Synthesizer (440 Presets)
 
 ### Reverb & Delay
 - [ChromaVerb (v3.6.0, $24.99)](https://haidood.github.io/chroma-release/plugins/chromaverb/): Architectural Multi-Room FDN Reverb, Grand Halls, Cathedrals & Shimmer
@@ -43,6 +43,8 @@
 - [ChromaDesigner (v3.0.0, $9.99)](https://haidood.github.io/chroma-release/plugins/chromadesigner/): Dual 500-Series Modular Analog Saturation & Tone Rack
 
 ### Modulation & Rhythm
+- [ChromaMirror (v1.0.0, $0.00)](https://haidood.github.io/chroma-release/plugins/chromamirror/): Negative Harmony & Modal Audio Mirror (96 Presets)
+- [ChromaPolygonal (v1.0.0, $0.00)](https://haidood.github.io/chroma-release/plugins/chromapolygonal/): Polygon Morphing Resonator & Waveguide Chamber (96 Presets)
 - [ChromaFhaser (v3.1.0, $9.99)](https://haidood.github.io/chroma-release/plugins/chromafhaser/): 40-Stage Harmonic Phaser, Dual BBD Chorus & Tri-Ensemble Processor
 - [ChromaScramble (v3.1.0, $9.99)](https://haidood.github.io/chroma-release/plugins/chromascramble/): 10-Module MSEG Rhythmic Glitch & Multi-FX Sequencer
 - [ChromaSlice (v3.0.0, $9.99)](https://haidood.github.io/chroma-release/plugins/chromaslice/): Rhythmic Chopper, Transient Gate & Noise Suppressor

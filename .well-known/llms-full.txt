@@ -45,7 +45,7 @@ Updated: 2026-12-11 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Summary**: 16-pad drum and groove workstation featuring 64 studio kits across 8 genres, 135 cleared CC0 WAV drum and world percussion samples, an in-canvas 2-pane PULSE VAULT, per-pad and master EQ, and 16-step ratchet splits.
 - **Page**: https://haidood.github.io/chroma-release/plugins/chromapulse/ | **Checkout**: https://buy.polar.sh/polar_cl_kDpbMd7vXcNUq4p0qAmKhnKuYttOHTbu5N0JW3fj5el
 
-### ChromaDeep (v5.1.0)
+### ChromaDeep (v5.1.1)
 - **Category**: Synthesizers | **Price**: $19.99 | **SKU**: `CHRM-SYNTH-DEEP`
 - **Tagline**: Analog, Acoustic & Human Resonance Synthesizer (440 Presets)
 - **Summary**: Flagship monochrome synthesizer built for emotional depth, organic warmth, and playable character. Explore 440 inspiring presets inside the distraction-free DEEP VAULT—spanning warm analog brass, velvety keys, expressive voice and choir formants, real-touch acoustic guitar and cello, deep cinema subs, and restorative 432/528 Hz soundscapes.
@@ -98,6 +98,18 @@ Updated: 2026-12-11 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Tagline**: Dual 500-Series Modular Analog Saturation & Tone Rack
 - **Summary**: Dual-slot 500-series hardware saturation processor modeling discrete console transformers, triode tubes, and harmonic exciter circuits.
 - **Page**: https://haidood.github.io/chroma-release/plugins/chromadesigner/ | **Checkout**: https://buy.polar.sh/polar_cl_XfxwYO1hh7JxY9dYhYIlFjolUVeP3gwUWtvdV0DIEvJ
+
+### ChromaMirror (v1.0.0)
+- **Category**: Modulation & Rhythm | **Price**: $0.00 | **SKU**: `N/A`
+- **Tagline**: Negative Harmony & Modal Audio Mirror (96 Presets)
+- **Summary**: Flip any melody, chord or full loop into its negative-harmony or modal mirror image in real time. Drums and transients stay untouched, vocals keep their natural tone, and 96 presets in MIRROR VAULT cover everything from dark film re-harmonization to bright counter-melodies.
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromamirror/ | **Checkout**: https://polar.sh/chromaaudio/portal
+
+### ChromaPolygonal (v1.0.0)
+- **Category**: Modulation & Rhythm | **Price**: $0.00 | **SKU**: `N/A`
+- **Tagline**: Polygon Morphing Resonator & Waveguide Chamber (96 Presets)
+- **Summary**: Push any sound through a living geometric resonance chamber - from triangles to 12-point stars - that morphs with your playing. Sub Lock keeps the low end solid, auto-gain keeps levels honest, and 96 presets in POLYGON VAULT go from shimmering metallic rooms to tuned tonal drones.
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromapolygonal/ | **Checkout**: https://polar.sh/chromaaudio/portal
 
 ### ChromaFhaser (v3.1.0)
 - **Category**: Modulation & Rhythm | **Price**: $9.99 | **SKU**: `CHRM-FX-FHASER`

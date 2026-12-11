@@ -98,7 +98,7 @@
     {
       "id": "chromadeep",
       "name": "ChromaDeep",
-      "version": "v5.1.0",
+      "version": "v5.1.1",
       "category": "Synthesizers",
       "type": "Analog, Acoustic & Human Resonance Synthesizer (440 Presets)",
       "summary": "Flagship monochrome synthesizer built for emotional depth, organic warmth, and playable character. Explore 440 inspiring presets inside the distraction-free DEEP VAULT\u2014spanning warm analog brass, velvety keys, expressive voice and choir formants, real-touch acoustic guitar and cello, deep cinema subs, and restorative 432/528 Hz soundscapes.",
@@ -220,6 +220,34 @@
       "url": "https://haidood.github.io/chroma-release/plugins/chromadesigner/",
       "checkout_url": "https://buy.polar.sh/polar_cl_XfxwYO1hh7JxY9dYhYIlFjolUVeP3gwUWtvdV0DIEvJ",
       "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaDesigner_Screen.png"
+    },
+    {
+      "id": "chromamirror",
+      "name": "ChromaMirror",
+      "version": "v1.0.0",
+      "category": "Modulation & Rhythm",
+      "type": "Negative Harmony & Modal Audio Mirror (96 Presets)",
+      "summary": "Flip any melody, chord or full loop into its negative-harmony or modal mirror image in real time. Drums and transients stay untouched, vocals keep their natural tone, and 96 presets in MIRROR VAULT cover everything from dark film re-harmonization to bright counter-melodies.",
+      "free": false,
+      "price_usd": 0.0,
+      "sku": "N/A",
+      "url": "https://haidood.github.io/chroma-release/plugins/chromamirror/",
+      "checkout_url": "https://polar.sh/chromaaudio/portal",
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaMirror_Screen.png"
+    },
+    {
+      "id": "chromapolygonal",
+      "name": "ChromaPolygonal",
+      "version": "v1.0.0",
+      "category": "Modulation & Rhythm",
+      "type": "Polygon Morphing Resonator & Waveguide Chamber (96 Presets)",
+      "summary": "Push any sound through a living geometric resonance chamber - from triangles to 12-point stars - that morphs with your playing. Sub Lock keeps the low end solid, auto-gain keeps levels honest, and 96 presets in POLYGON VAULT go from shimmering metallic rooms to tuned tonal drones.",
+      "free": false,
+      "price_usd": 0.0,
+      "sku": "N/A",
+      "url": "https://haidood.github.io/chroma-release/plugins/chromapolygonal/",
+      "checkout_url": "https://polar.sh/chromaaudio/portal",
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaPolygonal_Screen.png"
     },
     {
       "id": "chromafhaser",

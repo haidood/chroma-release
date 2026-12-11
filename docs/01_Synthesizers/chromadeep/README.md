@@ -1,9 +1,9 @@
-# ChromaDeep (`v5.1.0`)
+# ChromaDeep (`v5.1.1`)
 
 > **Analog, Acoustic & Human Resonance Synthesizer (440 Presets)**  
 > Flagship monochrome synthesizer built for emotional depth, organic warmth, and playable character. Explore 440 inspiring presets inside the distraction-free DEEP VAULT—spanning warm analog brass, velvety keys, expressive voice and choir formants, real-touch acoustic guitar and cello, deep cinema subs, and restorative 432/528 Hz soundscapes.
 
-### 🎛️ Plugin Interface (`v5.1.0`)
+### 🎛️ Plugin Interface (`v5.1.1`)
 
 ![ChromaDeep Live Interface](../../assets/ChromaDeep_Screen.png)
 
@@ -23,6 +23,17 @@ See modulation move live on the dials while you play, audition edits with one-cl
 ---
 
 ## 🗂️ Version & Patch History
+
+- **[`v5.1.1` (2026-12-11) — Producer Fixes: Wheels Stay Put + Per-Generator Octave](./v5.1.1_2026-12-11.md)**
+  - **Mod & Pitch Wheel Stay Put**: Switching presets no longer snaps your mod wheel back down - your controller position is respected instantly.
+  - **Per-Generator OCT Buttons**: Each of the 4 sound generators now has its own octave shift (-3..+3), so you can drop the wavetable an octave under the FM layer in one click.
+
+  **⌨️ Hotkeys & Gestures Quick Reference:**
+
+  | Key / Gesture | Action | Description |
+  |---|---|---|
+  | `SYNTH tab -> `- OCT 0 +`` | **Per-Generator Octave Shift** | Click the left half to drop a generator an octave, the right half to lift it (-3..+3). Automatable and saved with your project. |
+
 
 - **[`v5.1.0` (2026-12-15) — Human Resonance Edition: 440 Presets & 14 // HUMAN RESONANCE Vault](./v5.1.0_2026-12-15.md)**
   - **40 New Human Resonance Presets (`#401–#440`, 440 Total)**: Added 4 curated collections—*Voice & Choir* (`Warm Chest Hum`, `Whispered Alto Lullaby`, `Cathedral Breath Choir`), *Organic Acoustic & Wood* (`Porch Rhythm Guitar`, `Nylon Fingerstyle Warm`, `Cedar Chest Cello`, `Intimate Felt Lullaby`), *Heart-Coherence & Solfeggio Sanctuaries* (`528 Hz Heart Coherence`, `432 Hz Alpha Flow`, `174–963 Hz`), and *Emotional Storytelling* (`Homecoming Warm Brass`, `Ocean Breath Strings`).
@@ -186,7 +197,7 @@ See modulation move live on the dials while you play, audition edits with one-cl
 
 ## 🛠️ Known Issues & Bug Reporting
 
-- None currently open in v5.1.0.
+- None currently open in v5.1.1.
 
 **Found a bug or weird preset behavior?**  
 Click the **`[ FEEDBACK ]`** button in the top-right header of the plugin! It automatically snapshots your patch, EQ curve, and screenshot, copies a diagnostic summary to your Clipboard (`Ctrl+V` ready for Discord), or opens a pre-filled [GitHub Bug Report](https://github.com/haidood/chroma-release/issues/new).

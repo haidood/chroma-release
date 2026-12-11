@@ -119,7 +119,7 @@
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaDeep_Screen.png</image:loc>
-      <image:title>ChromaDeep (v5.1.0) — Analog, Acoustic &amp; Human Resonance Synthesizer (440 Presets)</image:title>
+      <image:title>ChromaDeep (v5.1.1) — Analog, Acoustic &amp; Human Resonance Synthesizer (440 Presets)</image:title>
     </image:image>
   </url>
   <url>
@@ -200,6 +200,26 @@
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaDesigner_Screen.png</image:loc>
       <image:title>ChromaDesigner (v3.0.0) — Dual 500-Series Modular Analog Saturation &amp; Tone Rack</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://haidood.github.io/chroma-release/plugins/chromamirror/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaMirror_Screen.png</image:loc>
+      <image:title>ChromaMirror (v1.0.0) — Negative Harmony &amp; Modal Audio Mirror (96 Presets)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://haidood.github.io/chroma-release/plugins/chromapolygonal/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaPolygonal_Screen.png</image:loc>
+      <image:title>ChromaPolygonal (v1.0.0) — Polygon Morphing Resonator &amp; Waveguide Chamber (96 Presets)</image:title>
     </image:image>
   </url>
   <url>
