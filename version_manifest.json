@@ -30,7 +30,7 @@
       "version": "5.1.0",
       "build": 20261215,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaDeep.dll",
-      "notes": "ChromaDeep v5.1.0 (2026.12.15 — MONOLITH + HUMAN RESONANCE EDITION): Expands DEEP VAULT to 440 Grammy & Human Resonance presets (A=440 Hz symmetry!) by adding 40 bespoke soul-stirring Human Resonance patches (#401-#440) across 4 pillars — Human Voice/Breath Formants & Choirs, Organic Acoustic/Mahogany Guitar/Cedar Cello/Felt Keys, Biophysical Heart-Coherence & Solfeggio Sanctuaries (528/174/285/396/432/639/741/852/963 Hz w/ HRV 0.10 Hz breath LFOs & Schumann/Delta/Theta/Alpha/Gamma binaurals), and Emotional Storytelling — plus dedicated 14 // HUMAN RESONANCE vault category, [HUMAN] badges, 2x oversampled Ladder & FM, sub-protected BBD Ensemble, 8x8 Hadamard Shimmer, live 60 FPS mod rings, [A/B], and Ctrl+Z/Y."
+      "notes": "ChromaDeep v5.1.0 (Human Resonance Edition): Expands DEEP VAULT to 440 playable presets—adding 40 expressive Human Resonance patches (#401-#440) across Voice & Choir, Acoustic Guitar/Cello/Felt Keys, 432/528 Hz Heart-Coherence Sanctuaries, and Warm Cinematic Storytelling—alongside live knob mod rings, [A/B] compare, and Ctrl+Z undo."
     },
     "ChromaX": {
       "version": "3.1.0",
