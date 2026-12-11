@@ -1,0 +1,62 @@
+name: Build Chroma Pocket iOS (Unsigned IPA)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ChromaPocketIOS/**'
+      - '.github/workflows/build_ios_pocket.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: ChromaPocketIOS
+        run: xcodegen generate
+
+      - name: Build unsigned iOS app bundle
+        working-directory: ChromaPocketIOS
+        run: |
+          xcodebuild \
+            -project ChromaPocket.xcodeproj \
+            -scheme ChromaPocket \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            AD_HOC_CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package unsigned IPA for AltStore / SideStore / Sideloadly
+        working-directory: ChromaPocketIOS
+        run: |
+          test -d build/Build/Products/Release-iphoneos/ChromaPocket.app
+          rm -rf Payload ChromaPocket_v0.2.0_iOS_unsigned.ipa
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/ChromaPocket.app Payload/
+          zip -r ChromaPocket_v0.2.0_iOS_unsigned.ipa Payload
+
+      - name: Upload unsigned IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ChromaPocket_v0.2.0_iOS_unsigned
+          path: ChromaPocketIOS/ChromaPocket_v0.2.0_iOS_unsigned.ipa
+
+      - name: Publish permanent GitHub Release IPA
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view pocket-v0.2.0 || gh release create pocket-v0.2.0 --title "Chroma Pocket v0.2.0" --notes "Free 8-track mobile companion (unsigned iOS .ipa for AltStore / SideStore / Sideloadly)"
+          gh release upload pocket-v0.2.0 ChromaPocketIOS/ChromaPocket_v0.2.0_iOS_unsigned.ipa --clobber
