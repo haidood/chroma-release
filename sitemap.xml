@@ -1,135 +1,225 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<?xml-stylesheet type="text/xsl" href="sitemap.xsl"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://haidood.github.io/chroma-release/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png</image:loc>
+      <image:title>Chroma Audio Suite — 19 Windows VST3 &amp; VST2 Plugins</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/pocket/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaPocket_Screen.png</image:loc>
+      <image:title>Chroma Pocket — Free 8-Track Mobile Synth &amp; Groovebox</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/free-vst-plugins/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaWidener_Screen.png</image:loc>
+      <image:title>Free VST3 Plugins for Windows — ChromaWidener &amp; ChromaTransientShaper</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromacore/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaCore_Screen.png</image:loc>
+      <image:title>ChromaCore (v3.0.0) — Hyper-Kinetic Wavetable, FM, Resampler &amp; Performer Workstation (256 Presets)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromax/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaX_Screen.png</image:loc>
+      <image:title>ChromaX (v3.1.0) — Flagship Synthesizer with 3D Keycaps &amp; LED Jewels</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromapulse/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaPulse_Screen.png</image:loc>
+      <image:title>ChromaPulse (v3.5.1) — 16-Pad Drum &amp; Step-Sequenced Ratchet Rhythm Workstation</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromadeep/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaDeep_Screen.png</image:loc>
+      <image:title>ChromaDeep (v5.1.0) — Analog, Acoustic &amp; Human Resonance Synthesizer (440 Presets)</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromaverb/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaVerb_Screen.png</image:loc>
+      <image:title>ChromaVerb (v3.6.0) — Architectural Multi-Room FDN Reverb, Grand Halls, Cathedrals &amp; Shimmer</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromadelay/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaDelay_Screen.png</image:loc>
+      <image:title>ChromaDelay (v3.1.0) — Bouncing Stereo Ping-Pong Tape &amp; BBD Delay</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromadrive/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaDrive_Screen.png</image:loc>
+      <image:title>ChromaDrive (v1.2.0) — Phase-Coherent 4-Band Multiband Distortion &amp; Filter-Drive Reactor</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromadarkheart/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaDarkHeart_Screen.png</image:loc>
+      <image:title>ChromaDarkHeart (v1.2.1) — Living Organ Bio-Analog &amp; Human-Engine Mandelbrot Bitcrusher / Dive</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromacrush/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaCrush_Screen.png</image:loc>
+      <image:title>ChromaCrush (v1.0.0) — Dual-Stage Spectral &amp; Analog Bitcrusher + ADAA Waveshaper</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromacomp/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaComp_Screen.png</image:loc>
+      <image:title>ChromaComp (v3.1.0) — Analog VCA / Opto Bus &amp; Mastering Compressor with 24-Band EQ</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromatransientshaper/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaTransientShaper_Screen.png</image:loc>
+      <image:title>ChromaTransientShaper (v3.0.0) — Differential Envelope Transient Designer</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromadesigner/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaDesigner_Screen.png</image:loc>
+      <image:title>ChromaDesigner (v3.0.0) — Dual 500-Series Modular Analog Saturation &amp; Tone Rack</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromafhaser/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaFhaser_Screen.png</image:loc>
+      <image:title>ChromaFhaser (v3.1.0) — 40-Stage Harmonic Phaser, Dual BBD Chorus &amp; Tri-Ensemble Processor</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromascramble/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaScramble_Screen.png</image:loc>
+      <image:title>ChromaScramble (v3.1.0) — 10-Module MSEG Rhythmic Glitch &amp; Multi-FX Sequencer</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromaslice/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaSlice_Screen.png</image:loc>
+      <image:title>ChromaSlice (v3.0.0) — Rhythmic Chopper, Transient Gate &amp; Noise Suppressor</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromavoice/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaVoice_Screen.png</image:loc>
+      <image:title>ChromaVoice (v4.3.1) — Astral Slate Zero-Crackle Live DSP, 5ms Live Tracking, Zero-Lag Hard-Tune &amp; Harmonies</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromawidener/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaWidener_Screen.png</image:loc>
+      <image:title>ChromaWidener (v3.1.0) — Phase-Safe Multiband Spatializer &amp; Stereo Widener</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromaeq/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaEQ_Screen.png</image:loc>
+      <image:title>ChromaEQ (v1.0.0) — 8-Band Parametric Mid/Side &amp; Dynamic Studio Equalizer</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromamaster/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaMaster_Screen.png</image:loc>
+      <image:title>ChromaMaster (v1.3.0) — Whole-Song Mastering Workstation (64 Categorized Presets, Reorderable 6-Slot Chain, Custom Ref Match, Lin-Phase EQ, Bark Tamer &amp; 4x TP)</image:title>
+    </image:image>
   </url>
 </urlset>
