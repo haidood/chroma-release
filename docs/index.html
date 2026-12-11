@@ -2823,6 +2823,52 @@ const DATA = [
     "icon": "MSTR",
     "plugins": [
       {
+        "id": "chromaeq",
+        "name": "ChromaEQ",
+        "latest": "v1.0.0",
+        "screen_image": "assets/ChromaEQ_Screen.png",
+        "type": "8-Band Parametric Mid/Side & Dynamic Studio Equalizer",
+        "summary": "A complete mixing and mastering parametric EQ built in monochrome basalt. Includes 8 interactive bands with Stereo/Mid/Side/Left/Right routing, Nyquist-accurate high bands, 12-48 dB/oct filters, per-band dynamics, analog console & tube warmth, loudness-matched [MATCH], live spectrum views, and a 64-preset Vault tailored for Master, Mix, Drum, Synth, Vocal, and Bass buses.",
+        "glossary": [
+          {
+            "term": "Per-Band Mid/Side, Left/Right & Stereo Routing",
+            "simple": "Shape any of the 8 bands in Stereo, Mid (center kick/snare/vocal), or Side (stereo air and width) cleanly without touching the opposite channel."
+          },
+          {
+            "term": "Per-Band Dynamic EQ & Loudness [MATCH]",
+            "simple": "Pull down harsh resonances or open up punch only when the signal peaks, while [MATCH] keeps volume calibrated when toggling your curve."
+          }
+        ],
+        "known_issues": [
+          "None currently open in v1.0.0."
+        ],
+        "versions": [
+          {
+            "version": "v1.0.0",
+            "date": "2026-12-10",
+            "title": "Launch Release: 8-Band M/S & Dynamic EQ + 64-Preset Bus Vault",
+            "card_image": "",
+            "highlights": [
+              "**8 Parametric M/S & Dynamic Bands**: Bell, Low/High Shelf, HPF/LPF (`12\u201348 dB/oct`), Notch, and Tilt shapes with instant `STEREO / MID / SIDE / L / R` routing.",
+              "**64 Studio Presets in 10 Categories**: Ready-made curves for Master Bus, Mix Bus, Drum Bus, Synth & Keys, Vocal Bus, Bass & 808, Kick & Snare, Guitars & Strings, Mid/Side, and Surgical.",
+              "**Studio Hardware Workflow**: Direct node dragging (`Shift` fine), wheel Q, double-click to add bands, `[MATCH]` loudness calibration, `A/B`, `Ctrl+Z`, Click-to-Type numbers, CrashVault, and VST 3.8.1 certification."
+            ],
+            "hotkeys": [
+              [
+                "Double-Click / Drag Node",
+                "Create & Sculpt Bands",
+                "Double-click empty canvas to activate a band, drag nodes (`Shift` fine), mousewheel Q, right-click node to cycle ST/MID/SIDE/L/R."
+              ],
+              [
+                "Click Knob -> Type + Enter",
+                "Exact Numeric Value Entry",
+                "Type `Hz`, `dB`, `Q`, or `%` on any dial (`Esc` cancels, `Spacebar` stays free for DAW transport)."
+              ]
+            ]
+          }
+        ]
+      },
+      {
         "id": "chromamaster",
         "name": "ChromaMaster",
         "latest": "v1.3.0",
@@ -3163,6 +3209,18 @@ const STORE = {
       "bundle": "MIX",
       "checkout_url": "https://buy.polar.sh/polar_cl_7zeEWtnUPGES1wtkFA7BYr3hXOsj0LfLJh2SF10Bze4",
       "screen_image": "assets/ChromaTransientShaper_Screen.png"
+    },
+    {
+      "sku": "CHRM-FX-EQ",
+      "id": "chromaeq",
+      "name": "ChromaEQ",
+      "tier": "hero",
+      "price_cents": 1999,
+      "msrp_cents": 3900,
+      "free": false,
+      "bundle": "MIX",
+      "checkout_url": "https://polar.sh/chromaaudio/portal",
+      "screen_image": "assets/ChromaEQ_Screen.png"
     }
   ],
   "bundles": [
@@ -3177,11 +3235,11 @@ const STORE = {
     },
     {
       "sku": "CHRM-BUNDLE-MIX",
-      "name": "Chroma Mixing & Mastering Bundle (6 Plugins)",
-      "description": "Includes ChromaMaster, ChromaVoice, ChromaComp, ChromaDesigner, plus free ChromaWidener and ChromaTransientShaper.",
+      "name": "Chroma Mixing & Mastering Bundle (7 Plugins)",
+      "description": "Includes ChromaMaster, ChromaEQ, ChromaVoice, ChromaComp, ChromaDesigner, plus free ChromaWidener and ChromaTransientShaper.",
       "price_cents": 4999,
-      "msrp_cents": 12900,
-      "count": 6,
+      "msrp_cents": 14900,
+      "count": 7,
       "checkout_url": "https://buy.polar.sh/polar_cl_pmNY5jMfqGDHRn2eKUOFBTpbWga1XE4KbD1xQ2usI9K"
     },
     {
@@ -3195,11 +3253,11 @@ const STORE = {
     },
     {
       "sku": "CHRM-BUNDLE-ALL",
-      "name": "Chroma Complete All-Access Suite (All 18 Plugins)",
-      "description": "Lifetime perpetual unlock for all 18 Windows VST3/VST2 plugins (Synths, Effects, Distortion, Vocals, and Mastering) on up to 3 workstations.",
+      "name": "Chroma Complete All-Access Suite (All 19 Plugins)",
+      "description": "Lifetime perpetual unlock for all 19 Windows VST3/VST2 plugins (Synths, EQ, Effects, Distortion, Vocals, and Mastering) on up to 3 workstations.",
       "price_cents": 9900,
-      "msrp_cents": 14900,
-      "count": 18,
+      "msrp_cents": 16900,
+      "count": 19,
       "checkout_url": "https://buy.polar.sh/polar_cl_s3fzAIR75o9R3uGODsMqNi4cmwHjQvWu2OWPm0sJydH"
     }
   ]
@@ -3601,7 +3659,7 @@ function selectPlugin(pid, subView) {
     if (latestHotkeys.length > 0) {
       html += `<div style="font-size:13px;font-weight:700;color:var(--ice-cyan);margin-bottom:8px;">Plugin-Specific Hotkeys &amp; Gestures (${p.latest})</div>`;
       html += renderHotkeyTable(latestHotkeys, "Key / Gesture", "Action", "Description");
-      html += `<div style="font-size:13px;font-weight:700;color:var(--text-titanium);margin:14px 0 8px 0;">Universal Controls (Active on All 18 Plugins)</div>`;
+  html += `<div style="font-size:13px;font-weight:700;color:var(--text-titanium);margin:14px 0 8px 0;">Universal Controls (Active on All 19 Plugins)</div>`;
     }
     html += renderHotkeyTable(univHotkeys, "Shortcut / Gesture", "Function", "Behavior");
     html += `</div></div>`;
@@ -3713,13 +3771,13 @@ function showHotkeysPortal() {
   ];
   c.innerHTML = `
     <div class="hero-box">
-      <div class="hero-type">2026.12.02 COMPLETE WORKFLOW GUIDE // ALL 18 PLUGINS (VST3 + VST2)</div>
+      <div class="hero-type">2026.12.10 COMPLETE WORKFLOW GUIDE // ALL 19 PLUGINS (VST3 + VST2)</div>
       <div class="hero-title">⌨️ Master Hotkeys, Mouse Gestures &amp; Shortcuts</div>
       <div class="hero-summary">
-        Every keyboard shortcut, Click-to-Type numeric entry gesture, sequencer modifier, and Circle-of-5ths control across Chroma Audio Suite v2026.12.02 — verified across both Native Steinberg VST 3.8.1 and VST2 builds.
+        Every keyboard shortcut, Click-to-Type numeric entry gesture, sequencer modifier, and Circle-of-5ths control across Chroma Audio Suite — verified across both Native Steinberg VST 3.8.1 and VST2 builds.
       </div>
     </div>
-    <div class="section-hdr">◆ Universal Hotkeys (Active Across All 18 Plugins)</div>
+    <div class="section-hdr">◆ Universal Hotkeys (Active Across All 19 Plugins)</div>
     <div class="version-card"><div class="version-card-body" style="padding:14px;">${renderHotkeyTable(universalRows, "Shortcut / Gesture", "Action", "How It Works")}</div></div>
     <div class="section-hdr">🎤 ChromaVoice v4.3.1 (Zero-Crackle Live DSP, 5ms Mode &amp; Hard-Tune)</div>
     <div class="version-card"><div class="version-card-body" style="padding:14px;">${renderHotkeyTable(voiceRows, "Control / Gesture", "Action", "How It Works")}</div></div>
@@ -3871,7 +3929,7 @@ function showStorePortal() {
     return `
       <div style="background:${bgGrad};border:1px solid ${borderCol};border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:10px;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span style="font-family:Consolas,monospace;font-size:11px;font-weight:700;color:${borderCol};">${isAll ? "★ BEST VALUE // ALL 18 PLUGINS" : `${b.count} PLUGINS BUNDLE`}</span>
+          <span style="font-family:Consolas,monospace;font-size:11px;font-weight:700;color:${borderCol};">${isAll ? "★ BEST VALUE // ALL 19 PLUGINS" : `${b.count} PLUGINS BUNDLE`}</span>
           <span style="font-family:Consolas,monospace;font-size:11px;color:#6cf0be;background:rgba(45,185,135,0.14);border:1px solid rgba(45,185,135,0.4);padding:2px 7px;border-radius:4px;">SAVE ${pct}%</span>
         </div>
         <div style="font-size:17px;font-weight:700;color:var(--text-platinum);">${b.name}</div>
@@ -3913,7 +3971,7 @@ function showStorePortal() {
         Every license is <strong>perpetual</strong> (no subscriptions), covers <strong>up to 3 workstations</strong>, activates online once via Polar.sh, and then runs <strong>100% offline forever</strong>. Every paid plugin also includes a built-in <strong>14-day free trial</strong>.
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
-        <a class="hw-btn" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;padding:8px 16px;" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe">⬇ Download Suite Updater (Win x64 — 18 Plugins)</a>
+        <a class="hw-btn" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;padding:8px 16px;" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe">⬇ Download Suite Updater (Win x64 — 19 Plugins)</a>
         <a class="hw-btn" style="background:linear-gradient(180deg,#2679a6,#195476);border-color:#5bb5dc;color:#fff;padding:8px 16px;" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.1.0_Android.apk">📱 Download Chroma Pocket (Free Android APK)</a>
         <a class="hw-btn" style="border-color:#d8b35a;color:#f4d482;padding:8px 16px;" href="${STORE.portal_url}" target="_blank" rel="noopener">🔑 Open Polar Customer Portal (Keys &amp; Downloads) →</a>
         <button class="hw-btn" style="padding:8px 14px;" onclick="showSuiteOverview()">🎧 Hear 6 Real Plugin Audio Demos</button>
@@ -3959,7 +4017,7 @@ function showSuiteOverview() {
   const heroPath = (window.location.pathname.includes("/docs/")) ? "assets/ChromaAudio_Suite_Hero.png" : "docs/assets/ChromaAudio_Suite_Hero.png";
   const suiteHotkeys = [
     ["Click Knob -> Type Number + Enter", "Exact Numeric Value Entry (VST3+VST2)", "Type integers or decimals (e.g. -5, 5, 1200, 75) directly into any dial or fader (`Esc` cancels; `Spacebar` stays free for DAW transport)."],
-    ["Double-Click / Right-Click Knob", "Reset to Factory Default", "Instantly snaps any dial, pan knob, or slider cleanly back to its factory default across all 18 plugins."],
+    ["Double-Click / Right-Click Knob", "Reset to Factory Default", "Instantly snaps any dial, pan knob, or slider cleanly back to its factory default across all 19 plugins."],
     ["Shift + Mouse Drag / Wheel", "Precision Fine Control", "Adjust parameters in ultra-fine steps (`0.1 st` Pitch on ChromaVoice, `0.1 dB` trim on ChromaMaster)."],
     ["ChromaVoice Circle of 5ths + Orbs", "Target Steering, Exclusion & 3D Pan", "Left-click wedge to set key / target; Right-click wedge to exclude passing notes (Right-click center resets); drag 3D orbs for L/R doubler & +5/+9 layers."],
     ["ChromaPulse F1 / Tab / 2-8+Click", "Pad Play, Ratchets & Pattern Keys", "`F1` opens hotkey sheet; `Tab` turns `1-4/Q-R/A-F/Z-V` into a 4x4 drum pad kit; `2-8` / `R` / `T` / `M` / `A` / `G` + Click edits step rolls; `Ctrl+Z` undoes."],
@@ -3993,23 +4051,23 @@ function showSuiteOverview() {
   c.innerHTML = `
     <img class="release-card-img" style="margin-top:0;" src="${heroPath}" alt="Chroma Audio Suite Overview">
     <div class="hero-box">
-      <div class="hero-type">SUITE v2026.12.16 RELEASE WAVE // 18/18 STEINBERG VST 3.8.1 CERTIFIED + VST2 + ANDROID</div>
+      <div class="hero-type">SUITE v2026.12.16 RELEASE WAVE // 19/19 STEINBERG VST 3.8.1 CERTIFIED + VST2 + ANDROID</div>
       <div class="hero-title"><span>Harmonic Color. Hardware Soul. Native Speed.</span></div>
       <div class="hero-summary">
-        "Chroma" comes from <em>khrōma</em> — tonal richness and harmonic color. All 18 plugins ship with <strong>Steinberg VST 3.8.1 certification</strong> + 64-bit VST2, including <strong>ChromaDeep v5.1.0</strong> (440 Presets &amp; Human Resonance), <strong>ChromaCore v3.0.0</strong> (256-Preset Hyper-Kinetic Workstation), <strong>ChromaX v3.1.0</strong>, <strong>ChromaVerb v3.5.0</strong>, <strong>ChromaDelay v3.1.0</strong>, <strong>ChromaWidener v3.1.0</strong>, built-in <strong>14-day free trials</strong>, and our free <strong>Chroma Pocket</strong> Android companion app.
+        "Chroma" comes from <em>khrōma</em> — tonal richness and harmonic color. All 19 plugins ship with <strong>Steinberg VST 3.8.1 certification</strong> + 64-bit VST2, including <strong>ChromaEQ v1.0.0</strong> (8-Band Parametric M/S &amp; Dynamic EQ), <strong>ChromaDeep v5.1.0</strong> (440 Presets &amp; Human Resonance), <strong>ChromaCore v3.0.0</strong> (256-Preset Hyper-Kinetic Workstation), <strong>ChromaX v3.1.0</strong>, <strong>ChromaVerb v3.5.0</strong>, <strong>ChromaDelay v3.1.0</strong>, <strong>ChromaWidener v3.1.0</strong>, built-in <strong>14-day free trials</strong>, and our free <strong>Chroma Pocket</strong> Android companion app.
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border-subtle);">
         <a class="hw-btn" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;padding:9px 18px;font-size:13px;" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe">⬇ Download Suite Updater (Win x64 — 2 Free + 14-Day Trials)</a>
         <a class="hw-btn" style="background:linear-gradient(180deg,#2679a6,#195476);border-color:#5bb5dc;color:#fff;padding:9px 18px;font-size:13px;" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.1.0_Android.apk">📱 Free Android App (APK)</a>
         <button class="hw-btn" style="padding:9px 16px;font-size:13px;" onclick="showStorePortal()">🛒 Store &amp; Bundles →</button>
-        <a class="hw-btn" style="background:linear-gradient(180deg,#d9a338,#9c6f19);border-color:#f6d379;color:#0b0d12;padding:9px 18px;font-size:13px;" href="${allBundleUrl}" target="_blank" rel="noopener">★ All 18 Plugins — $99 →</a>
+        <a class="hw-btn" style="background:linear-gradient(180deg,#d9a338,#9c6f19);border-color:#f6d379;color:#0b0d12;padding:9px 18px;font-size:13px;" href="${allBundleUrl}" target="_blank" rel="noopener">★ All 19 Plugins — $99 →</a>
         <a class="hw-btn" style="border-color:#d8b35a;color:#f4d482;padding:9px 14px;font-size:12.5px;" href="${STORE.portal_url}" target="_blank" rel="noopener">🔑 Customer Portal</a>
       </div>
     </div>
     ${renderAudioDemoDeck(AUDIO_DEMOS, "🎧 Listen Live — 6 Real Compiled Plugin Audio Demos (Bit-Exact DLL Audio)")}
     <div class="section-hdr" style="justify-content:space-between;">
       <span>⌨️ Suite-Wide Pro Workflow &amp; Hotkeys</span>
-      <button class="hw-btn" style="padding:4px 10px;font-size:11.5px;border-color:var(--ice-cyan);color:var(--ice-cyan);" onclick="showHotkeysPortal()">Open Full 18-Plugin Hotkeys Reference →</button>
+      <button class="hw-btn" style="padding:4px 10px;font-size:11.5px;border-color:var(--ice-cyan);color:var(--ice-cyan);" onclick="showHotkeysPortal()">Open Full 19-Plugin Hotkeys Reference →</button>
     </div>
     <div class="version-card" style="margin-bottom:24px;">
       <div class="version-card-body" style="padding:14px;">

@@ -121,6 +121,12 @@
       "build": 20261125,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaCrush.dll",
       "notes": "ChromaCrush v1.0.0 (2026.11.25): Dual-stage spectral & analog bitcrusher + ADAA waveshaper with 30 studio presets, group-delay matched Dry/Wet, Click-to-Type numeric entry, CrashVault [RECOVER], SEH HostShield, FeedbackShield, and safe SW_HIDE close."
+    },
+    "ChromaEQ": {
+      "version": "1.0.0",
+      "build": 20261217,
+      "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaEQ.dll",
+      "notes": "ChromaEQ v1.0.0 (2026.12.10): 8-band 64-bit studio parametric M/S & dynamic EQ featuring Nyquist-true highs, 12-48 dB/oct cuts, analog console & tube warmth, BS.1770 [MATCH], live FFT spectrum, and a 64-preset vault for Mix, Master, Drum, Synth, Vocal, and Bass buses."
     }
   }
 }

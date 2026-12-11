@@ -48,8 +48,8 @@ Every plugin across the suite now ships with **32-bit DIB offscreen caches**, **
 
 | Key / Gesture | Applies To | Action |
 |---|---|---|
-| **Click Knob → Type Number + Enter** | All 18 Plugins (VST3 & VST2) | Enter exact `st`, `Hz`, `dB`, `ms`, or `%` (`Esc` cancels, `Bksp` edits, `Spacebar` stays free for DAW transport) |
-| **Double-Click / Right-Click Knob** | All 18 Plugins | Reset dial or slider cleanly back to factory default |
+| **Click Knob → Type Number + Enter** | All 19 Plugins (VST3 & VST2) | Enter exact `st`, `Hz`, `dB`, `ms`, or `%` (`Esc` cancels, `Bksp` edits, `Spacebar` stays free for DAW transport) |
+| **Double-Click / Right-Click Knob** | All 19 Plugins | Reset dial or slider cleanly back to factory default |
 | **Shift + Mouse Drag / Wheel** | Precision Tweaks | Ultra-fine parameter control (`0.1 st` Pitch on ChromaVoice, `0.1 dB` trim on ChromaMaster) |
 | **Click `[ LIVE: 5ms ]` / `[ STUDIO HQ ]`** | ChromaVoice v4.3.1 | Toggle 5ms low-latency live monitoring vs full phase-locked Studio HQ (with DAW PDC update) |
 | **Right-Click Wedge / Center** | ChromaVoice v4.3.1 | Exclude passing notes from Circle-of-5ths scale (or reset all notes) |
@@ -100,6 +100,7 @@ Every plugin across the suite now ships with **32-bit DIB offscreen caches**, **
 ### 📁 [Mastering](docs/06_Mastering/README.md)
 | Plugin | Latest Build | UI Screen | Description | Release Notes & Guide |
 |---|---|---|---|---|
+| **[ChromaEQ](docs/06_Mastering/chromaeq/README.md)** | `v1.0.0` | [Screen](docs/assets/ChromaEQ_Screen.png) | 8-Band Parametric Mid/Side & Dynamic Studio Equalizer | [Overview & Glossary](docs/06_Mastering/chromaeq/README.md) ([`v1.0.0`](docs/06_Mastering/chromaeq/v1.0.0_2026-12-10.md)) |
 | **[ChromaMaster](docs/06_Mastering/chromamaster/README.md)** | `v1.3.0` | [Screen](docs/assets/ChromaMaster_Screen.png) | Whole-Song Mastering Workstation (64 Categorized Presets, Reorderable 6-Slot Chain, Custom Ref Match, Lin-Phase EQ, Bark Tamer & 4x TP) | [Overview & Glossary](docs/06_Mastering/chromamaster/README.md) ([`v1.3.0`](docs/06_Mastering/chromamaster/v1.3.0_2026-11-18.md) • [`v1.2.0`](docs/06_Mastering/chromamaster/v1.2.0_2026-11-17.md) • [`v1.1.2`](docs/06_Mastering/chromamaster/v1.1.2_2026-11-17.md)) |
 
 ---
@@ -107,7 +108,7 @@ Every plugin across the suite now ships with **32-bit DIB offscreen caches**, **
 ## ⚡ How to Update Any Plugin (Takes 10 Seconds)
 1. Look at the **top-right header bar** inside any Chroma plugin and click the **`[ v2.8.x / CHECK ]`** update button.
 2. Save your project, close your DAW, and click **`[ YES ]`** to launch `ChromaUpdater.exe`.
-3. Re-open your DAW — all 18 plugins are now synchronized to the latest release!
+3. Re-open your DAW — all 19 plugins are now synchronized to the latest release!
 
 ## 🛠️ How to Send a Bug Report or Feedback in 1 Click
 1. Click the **`[ FEEDBACK ]`** button in the top-right header bar of the plugin.
