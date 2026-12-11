@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chroma Audio Suite — 18 Native Windows VST3/VST2 Plugins, Free Plugins &amp; Store</title>
-<meta name="description" content="Chroma Audio Suite: 18 native 64-bit Windows VST3 &amp; VST2 audio plugins including free stereo widener &amp; transient shaper, 16-engine multiband distortion, architectural reverb, wavetable synths, and mastering tools.">
+<title>Chroma Audio Suite — 19 Native Windows VST3/VST2 Plugins, Free Plugins &amp; Store</title>
+<meta name="description" content="Chroma Audio Suite: 19 native 64-bit Windows VST3 &amp; VST2 audio plugins including free stereo widener &amp; transient shaper, 16-engine multiband distortion, architectural reverb, wavetable synths, EQ, and mastering tools.">
 <meta name="keywords" content="Chroma Audio, VST3 plugins Windows, free VST stereo widener, free transient shaper VST3, multiband distortion VST, architectural reverb plugin, wavetable synth VST, mastering limiter VST, Polar.sh audio plugins">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://haidood.github.io/chroma-release/">
@@ -12,13 +12,13 @@
 <link rel="apple-touch-icon" href="docs/assets/chroma_icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Chroma Audio">
-<meta property="og:title" content="Chroma Audio Suite — 18 Native VST3/VST2 Plugins &amp; 2 Free Plugins">
+<meta property="og:title" content="Chroma Audio Suite — 19 Native VST3/VST2 Plugins &amp; 2 Free Plugins">
 <meta property="og:description" content="Download 2 free plugins ($0), browse $9.99–$39.99 singles or the $99 All-Access Suite, and audition real bit-exact audio demos rendered straight from our compiled VSTs.">
 <meta property="og:url" content="https://haidood.github.io/chroma-release/">
 <meta property="og:image" content="https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Chroma Audio Suite — 18 Native Windows VST3/VST2 Plugins">
-<meta name="twitter:description" content="2 Free Plugins ($0), $9.99 FX, $39.99–$99 Bundles &amp; Real Bit-Exact Plugin Audio Demos. 18/18 Steinberg VST 3.8.1 validated.">
+<meta name="twitter:title" content="Chroma Audio Suite — 19 Native Windows VST3/VST2 Plugins">
+<meta name="twitter:description" content="2 Free Plugins ($0), $9.99 FX, $39.99–$99 Bundles &amp; Real Bit-Exact Plugin Audio Demos. 19/19 Steinberg VST 3.8.1 validated.">
 <meta name="twitter:image" content="https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png">
 <script type="application/ld+json">
 {
@@ -442,6 +442,119 @@
     border: 1px solid #3c4d66;
     box-shadow: 0 24px 64px rgba(0,0,0,0.85);
   }
+  /* Mobile Drawer & Responsive Portal Layout */
+  .mobile-menu-btn { display: none; }
+  .sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(4,6,10,0.72);
+    z-index: 1000;
+  }
+  .sidebar-mobile-hdr { display: none; }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  @media (max-width: 900px) {
+    body { height: auto; min-height: 100dvh; overflow-y: auto; overflow-x: hidden; }
+    .top-ribbon {
+      height: auto;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      z-index: 900;
+    }
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 34px;
+      font-size: 16px;
+      padding: 0;
+      flex-shrink: 0;
+    }
+    .brand-group { flex: 1; min-width: 0; gap: 8px; }
+    .brand-title {
+      font-size: 14.5px;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .suite-badge { display: none; }
+    .ribbon-actions {
+      width: 100%;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      -webkit-overflow-scrolling: touch;
+      gap: 6px;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .ribbon-actions::-webkit-scrollbar { display: none; }
+    .ribbon-actions .hw-btn {
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding: 7px 11px;
+      font-size: 11.5px;
+    }
+    .top-logo-link { display: none; }
+    .workspace { display: block; overflow: visible; }
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 292px;
+      max-width: 85vw;
+      z-index: 1001;
+      transform: translateX(-105%);
+      transition: transform 0.22s ease;
+      box-shadow: 12px 0 36px rgba(0,0,0,0.78);
+      padding-top: 12px;
+    }
+    .sidebar.open { transform: translateX(0); }
+    .sidebar-backdrop.open { display: block; }
+    .sidebar-mobile-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px 10px 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border-gunmetal);
+      font-family: Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ice-cyan);
+    }
+    .content { padding: 14px 14px 36px; max-width: 100%; overflow: visible; }
+    .hero-box { padding: 16px; margin-bottom: 16px; }
+    .hero-title { font-size: 20px; flex-wrap: wrap; gap: 8px; }
+    .hero-summary { font-size: 13.5px; line-height: 1.55; }
+    .section-hdr { font-size: 16px; flex-wrap: wrap; margin: 20px 0 12px 0; }
+    .gui-stage-toolbar { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .pin-tooltip { min-width: 170px; max-width: 72vw; font-size: 11px; }
+    .lightbox-overlay { padding: 12px; }
+    .lightbox-overlay img { max-width: 96vw; width: 100%; height: auto; }
+  }
+  @media (max-width: 600px) {
+    .content [style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
+    .hero-box .hw-btn {
+      flex: 1 1 140px;
+      text-align: center;
+      justify-content: center;
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .table-wrap table { font-size: 11.5px !important; }
+    .table-wrap td, .table-wrap th { padding: 6px 8px !important; white-space: normal !important; }
+  }
 </style>
 </head>
 <body>
@@ -454,11 +567,13 @@
   </div>
   <div class="top-ribbon">
     <div class="brand-group">
+      <button class="hw-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Browse Plugins" onclick="toggleMobileMenu()">☰</button>
       <div class="brand-title" style="cursor:pointer;" onclick="showSuiteOverview()">CHROMA // AUDIO SUITE</div>
       <div class="suite-badge">STORE, LANDING PAGES &amp; DSP GUIDE</div>
     </div>
     <div class="ribbon-actions">
       <button class="hw-btn" style="background:linear-gradient(180deg,rgba(45,185,135,0.28),rgba(20,90,68,0.35));border-color:#2db987;color:#a8f7da;" onclick="showStorePortal()">🛒 STORE &amp; BUNDLES</button>
+      <a class="hw-btn" style="border-color:var(--ice-cyan);color:#d6e8ff;" href="https://haidood.github.io/chroma-release/pocket/" target="_blank" rel="noopener">📱 POCKET APP</a>
       <a class="hw-btn" style="border-color:#d8b35a;color:#f4d482;" href="https://polar.sh/chromaaudio/portal" target="_blank" rel="noopener">🔑 MANAGE LICENSES</a>
       <button class="hw-btn" style="border-color:var(--ice-cyan);color:var(--ice-cyan);" onclick="showHotkeysPortal()">⌨️ HOTKEYS</button>
       <button class="hw-btn" onclick="showFeedbackPortal()">[ FEEDBACK ]</button>
@@ -469,6 +584,7 @@
     </div>
   </div>
 
+  <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeMobileMenu()"></div>
   <div class="workspace">
     <div class="sidebar" id="sidebar"></div>
     <div class="content" id="content"></div>
@@ -3496,8 +3612,22 @@ function closeLightbox() {
   if (lb) lb.classList.remove("open");
 }
 
+function toggleMobileMenu() {
+  const sb = document.getElementById("sidebar");
+  const bd = document.getElementById("sidebarBackdrop");
+  if (sb) sb.classList.toggle("open");
+  if (bd) bd.classList.toggle("open");
+}
+
+function closeMobileMenu() {
+  const sb = document.getElementById("sidebar");
+  const bd = document.getElementById("sidebarBackdrop");
+  if (sb) sb.classList.remove("open");
+  if (bd) bd.classList.remove("open");
+}
+
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") closeLightbox();
+  if (e.key === "Escape") { closeLightbox(); closeMobileMenu(); }
 });
 
 function copyPluginLink(pid) {
@@ -3585,7 +3715,11 @@ function formatMarkdownBold(text) {
 function renderSidebar() {
   const sb = document.getElementById("sidebar");
   let html = `
-    <div class="cat-header"><span>SUITE OVERVIEW</span><span>[18]</span></div>
+    <div class="sidebar-mobile-hdr">
+      <span>19 PLUGINS &amp; GUIDES</span>
+      <button class="hw-btn" style="padding:4px 10px;" onclick="closeMobileMenu()">✕</button>
+    </div>
+    <div class="cat-header"><span>SUITE OVERVIEW</span><span>[19]</span></div>
     <div class="plugin-group">
       <div class="plugin-row ${activePluginId === 'suite_overview' ? 'active' : ''}" onclick="showSuiteOverview()">
         <span>◆ Chroma // Audio Overview</span>
@@ -3640,6 +3774,8 @@ function findPlugin(pid) {
 }
 
 function selectPlugin(pid, subView) {
+  closeMobileMenu();
+  window.scrollTo(0, 0);
   activePluginId = pid;
   activeSubView = subView;
   if (window.location.hash !== "#" + pid) {
@@ -3750,6 +3886,7 @@ function selectPlugin(pid, subView) {
 function renderHotkeyTable(rows, h1, h2, h3) {
   const trs = rows.map(hk => `<tr><td style="font-family:Consolas,monospace;color:var(--ice-cyan);padding:7px 12px;border:1px solid var(--border-gunmetal);">${hk[0]}</td><td style="font-weight:700;padding:7px 12px;border:1px solid var(--border-gunmetal);">${hk[1]}</td><td style="padding:7px 12px;border:1px solid var(--border-gunmetal);color:var(--text-titanium);">${formatMarkdownBold(hk[2])}</td></tr>`).join('');
   return `
+    <div class="table-wrap">
     <table style="width:100%;border-collapse:collapse;font-size:12.5px;background:#0d1015;border-radius:6px;overflow:hidden;border:1px solid var(--border-gunmetal);">
       <thead>
         <tr style="background:var(--bg-header);color:var(--text-platinum);text-align:left;">
@@ -3760,6 +3897,7 @@ function renderHotkeyTable(rows, h1, h2, h3) {
       </thead>
       <tbody>${trs}</tbody>
     </table>
+    </div>
   `;
 }
 
@@ -3793,6 +3931,8 @@ function renderVersionBlock(p, v, showCardImg) {
 }
 
 function showHotkeysPortal() {
+  closeMobileMenu();
+  window.scrollTo(0, 0);
   activePluginId = "hotkeys_portal";
   activeSubView = "overview";
   renderSidebar();
@@ -3855,6 +3995,8 @@ function showHotkeysPortal() {
 }
 
 function showFeedbackPortal() {
+  closeMobileMenu();
+  window.scrollTo(0, 0);
   const c = document.getElementById("content");
   c.innerHTML = `
     <div class="hero-box">
@@ -3957,6 +4099,8 @@ function renderAudioDemoDeck(demos, heading) {
 }
 
 function showStorePortal() {
+  closeMobileMenu();
+  window.scrollTo(0, 0);
   activePluginId = "store_portal";
   activeSubView = "overview";
   renderSidebar();
@@ -4078,6 +4222,8 @@ function showStorePortal() {
 }
 
 function showSuiteOverview() {
+  closeMobileMenu();
+  window.scrollTo(0, 0);
   activePluginId = "suite_overview";
   activeSubView = "overview";
   renderSidebar();
@@ -4140,6 +4286,7 @@ function showSuiteOverview() {
     </div>
     <div class="version-card" style="margin-bottom:24px;">
       <div class="version-card-body" style="padding:14px;">
+        <div class="table-wrap">
         <table style="width:100%;border-collapse:collapse;font-size:12.5px;background:#0b0e14;border-radius:6px;overflow:hidden;border:1px solid var(--border-gunmetal);">
           <thead>
             <tr style="background:var(--bg-header);color:var(--text-platinum);text-align:left;">
@@ -4150,9 +4297,10 @@ function showSuiteOverview() {
           </thead>
           <tbody>${hkRows}</tbody>
         </table>
+        </div>
       </div>
     </div>
-    <div class="section-hdr">◆ All 18 Instruments, Effects &amp; Mastering</div>
+    <div class="section-hdr">◆ All 19 Instruments, Effects &amp; Mastering</div>
     ${gridHtml}
   `;
   c.scrollTop = 0;
