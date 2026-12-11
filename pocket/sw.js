@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chroma-pocket-v0.2.0';
+const CACHE_NAME = 'chroma-pocket-v0.2.1';
 const ASSETS = [
   './',
   './index.html',
@@ -27,16 +27,26 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  const url = event.request.url;
+  const isCodeOrManifest = /\.(html|js|json)(\?|$)/i.test(url) || url.endsWith('/');
+
+  // Network-first for HTML/JS/JSON so Home-Screen iOS PWAs auto-update cleanly when online
+  if (isCodeOrManifest) {
+    event.respondWith(
+      fetch(event.request, { cache: 'no-cache' })
+        .then((resp) => {
+          if (resp && resp.status === 200 && resp.type === 'basic') {
+            const clone = resp.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return resp;
+        })
+        .catch(() => caches.match(event.request).then((c) => c || caches.match('./index.html')))
+    );
+    return;
+  }
+
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((resp) => {
-        if (resp && resp.status === 200 && resp.type === 'basic') {
-          const clone = resp.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-        }
-        return resp;
-      }).catch(() => caches.match('./index.html'));
-    })
+    caches.match(event.request).then((cached) => cached || fetch(event.request))
   );
 });

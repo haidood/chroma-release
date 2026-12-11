@@ -6,10 +6,12 @@ private let kNoteNames = ["C","C#","D","Eb","E","F","F#","G","Ab","A","Bb","B"]
 
 struct ContentView: View {
     @EnvironmentObject var engine: ChromaAudioEngine
+    @StateObject private var updater = ChromaPocketUpdater()
     @State private var activeTab = 0
     @State private var showVault = false
     @State private var showSoundPicker = false
     @State private var showShareSheet = false
+    @State private var showUpdateSheet = false
 
     private var rootLabel: String {
         kNoteNames[((engine.rootMidi % 12) + 12) % 12]
@@ -33,7 +35,7 @@ struct ContentView: View {
                          Text("POCKET").foregroundColor(ChromaThemeIOS.titanium))
                             .font(.system(size: 12, weight: .light))
                             .tracking(2)
-                        Text("v0.2.0 // 8-TRACK ⓘ")
+                        Text("v\(updater.currentVersion) // 8-TRACK ⓘ")
                             .font(.system(size: 8.5, weight: .bold, design: .monospaced))
                             .foregroundColor(ChromaThemeIOS.muted)
                     }
@@ -48,6 +50,11 @@ struct ContentView: View {
                     engine.randomizeAll()
                 }
                 .buttonStyle(ChromaPillStyle(active: false))
+
+                if updater.updateAvailable {
+                    Button("↑ UPD") { showUpdateSheet = true }
+                        .buttonStyle(ChromaPillStyle(active: true))
+                }
 
                 ShareLink(item: kPocketWebURL) {
                     Text("SHARE")
@@ -136,6 +143,12 @@ struct ContentView: View {
         }
         .sheet(isPresented: $showShareSheet) {
             infoSheet
+        }
+        .sheet(isPresented: $showUpdateSheet) {
+            updateSheet
+        }
+        .task {
+            await updater.checkForUpdates(manual: false)
         }
     }
 
@@ -293,6 +306,37 @@ struct ContentView: View {
                 .background(ChromaThemeIOS.bgPanel)
                 .cornerRadius(8)
                 .overlay(RoundedRectangle(cornerRadius: 8).stroke(ChromaThemeIOS.borderSteel, lineWidth: 1))
+
+                // In-App Update & AltStore Auto-Update card
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("UPDATES // v\(updater.currentVersion) (BUILD \(updater.currentBuild))")
+                        .font(.system(size: 10, weight: .bold, design: .monospaced))
+                        .foregroundColor(ChromaThemeIOS.platinum)
+                    if !updater.statusText.isEmpty {
+                        Text(updater.statusText)
+                            .font(.system(size: 10.5, design: .monospaced))
+                            .foregroundColor(ChromaThemeIOS.iceCyan)
+                    }
+                    HStack(spacing: 8) {
+                        Button(updater.isChecking ? "CHECKING..." : "CHECK UPDATES") {
+                            Task {
+                                await updater.checkForUpdates(manual: true)
+                                if updater.updateAvailable { showUpdateSheet = true }
+                            }
+                        }
+                        .buttonStyle(ChromaPillStyle(active: updater.updateAvailable))
+                        if let alt = updater.altStoreAddUrl {
+                            Link("ALTSTORE SOURCE ↗", destination: alt)
+                                .font(.system(size: 10, weight: .bold, design: .monospaced))
+                                .foregroundColor(ChromaThemeIOS.iceCyan)
+                        }
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(10)
+                .background(ChromaThemeIOS.bgPanel)
+                .cornerRadius(8)
+                .overlay(RoundedRectangle(cornerRadius: 8).stroke(ChromaThemeIOS.borderSteel, lineWidth: 1))
             }
         }
     }
@@ -327,7 +371,7 @@ struct ContentView: View {
     private var infoSheet: some View {
         NavigationView {
             VStack(alignment: .leading, spacing: 12) {
-                Text("CHROMA POCKET v0.2.0")
+                Text("CHROMA POCKET v\(updater.currentVersion)")
                     .font(.system(size: 14, weight: .bold, design: .monospaced))
                     .foregroundColor(ChromaThemeIOS.platinum)
                 Text("48 Factory Presets · 12 Drum Kits · 48 Synth Patches · Real-Time Atonal Morph.\n\nShare the zero-fee iPhone & Android companion with friends:")
@@ -341,6 +385,14 @@ struct ContentView: View {
                         .foregroundColor(ChromaThemeIOS.bgObsidian)
                         .cornerRadius(8)
                 }
+                Button(updater.isChecking ? "Checking..." : "Check for iOS Updates") {
+                    Task {
+                        await updater.checkForUpdates(manual: true)
+                        showShareSheet = false
+                        showUpdateSheet = true
+                    }
+                }
+                .buttonStyle(ChromaPillStyle(active: updater.updateAvailable))
                 Link("Desktop Suite (19 VST3 Plugins) ↗", destination: kSuiteURL)
                     .font(.system(size: 12, weight: .bold, design: .monospaced))
                     .foregroundColor(ChromaThemeIOS.iceCyan)
@@ -351,6 +403,71 @@ struct ContentView: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Close") { showShareSheet = false }
+                }
+            }
+        }
+    }
+
+    private var updateSheet: some View {
+        NavigationView {
+            VStack(alignment: .leading, spacing: 12) {
+                Text(updater.updateAvailable ? "UPDATE AVAILABLE // v\(updater.latestVersion)" : "CHROMA POCKET // UP TO DATE")
+                    .font(.system(size: 13, weight: .bold, design: .monospaced))
+                    .foregroundColor(updater.updateAvailable ? ChromaThemeIOS.iceCyan : ChromaThemeIOS.platinum)
+
+                Text("Installed: v\(updater.currentVersion) (build \(updater.currentBuild))")
+                    .font(.system(size: 11, design: .monospaced))
+                    .foregroundColor(ChromaThemeIOS.titanium)
+
+                if updater.latestBuild > 0 {
+                    Text("Latest: v\(updater.latestVersion) (build \(updater.latestBuild))")
+                        .font(.system(size: 11, design: .monospaced))
+                        .foregroundColor(ChromaThemeIOS.platinum)
+                }
+
+                if !updater.releaseNotes.isEmpty {
+                    Text(updater.releaseNotes)
+                        .font(.system(size: 12))
+                        .foregroundColor(ChromaThemeIOS.titanium)
+                }
+
+                if let ipa = updater.ipaUrl {
+                    Link(destination: ipa) {
+                        Text(updater.updateAvailable ? "Download Latest .ipa Update ↗" : "Download .ipa Mirror ↗")
+                            .font(.system(size: 12, weight: .bold, design: .monospaced))
+                            .frame(maxWidth: .infinity)
+                            .padding(11)
+                            .background(ChromaThemeIOS.platinum)
+                            .foregroundColor(ChromaThemeIOS.bgObsidian)
+                            .cornerRadius(8)
+                    }
+                }
+
+                if let alt = updater.altStoreAddUrl {
+                    Link(destination: alt) {
+                        Text("Add AltStore / SideStore Auto-Update Source ↗")
+                            .font(.system(size: 11, weight: .bold, design: .monospaced))
+                            .frame(maxWidth: .infinity)
+                            .padding(10)
+                            .background(ChromaThemeIOS.bgPanel)
+                            .foregroundColor(ChromaThemeIOS.iceCyan)
+                            .cornerRadius(8)
+                            .overlay(RoundedRectangle(cornerRadius: 8).stroke(ChromaThemeIOS.borderSteel, lineWidth: 1))
+                    }
+                }
+
+                Button(updater.isChecking ? "Checking..." : "Re-Check Server Now") {
+                    Task { await updater.checkForUpdates(manual: true) }
+                }
+                .buttonStyle(ChromaPillStyle())
+
+                Spacer()
+            }
+            .padding(16)
+            .background(ChromaThemeIOS.bgObsidian.ignoresSafeArea())
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { showUpdateSheet = false }
                 }
             }
         }

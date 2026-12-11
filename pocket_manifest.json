@@ -1,0 +1,9 @@
+{
+  "version": "0.2.1",
+  "build": 3,
+  "notes": "Built-in iOS & Android in-app update checker, AltStore 1-tap auto-update source, 48 presets, 12 drum kits, 48 synth patches, and real-time Atonal warp.",
+  "android_apk_url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.2.1_Android.apk",
+  "ios_ipa_url": "https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.1/ChromaPocket_v0.2.1_iOS_unsigned.ipa",
+  "altstore_source_url": "https://haidood.github.io/chroma-release/altstore_source.json",
+  "pwa_url": "https://haidood.github.io/chroma-release/pocket/"
+}

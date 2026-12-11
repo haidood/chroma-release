@@ -1,0 +1,35 @@
+{
+  "name": "Chroma Audio Mobile Beta",
+  "identifier": "com.chromaaudio.source",
+  "subtitle": "Chroma Pocket — Free 8-Track Mobile Monolith",
+  "description": "Official zero-fee iOS AltStore / SideStore source for Chroma Pocket by Chroma Audio.",
+  "iconURL": "https://haidood.github.io/chroma-release/pocket/icons/icon-512.png",
+  "website": "https://haidood.github.io/chroma-release/",
+  "tintColor": "#D6E8FF",
+  "apps": [
+    {
+      "name": "Chroma Pocket",
+      "bundleIdentifier": "com.chromaaudio.pocket",
+      "developerName": "Chroma Audio",
+      "subtitle": "8-Track Synth, 48 Presets & Atonal Warp",
+      "localizedDescription": "Free 8-track beat sketchpad powered by ChromaDeep, ChromaCore, ChromaX, ChromaPulse, ChromaVerb, and ChromaDelay DSP. Includes 48 categorized presets, 12 drum kits, 48 synth patches, 10 scales, and real-time Atonal warp.",
+      "iconURL": "https://haidood.github.io/chroma-release/pocket/icons/icon-512.png",
+      "tintColor": "#040507",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "0.2.1",
+          "buildVersion": "3",
+          "date": "2026-12-11T06:30:00Z",
+          "localizedDescription": "Built-in in-app update checker, AltStore auto-update feed, 48 categorized presets, 12 drum kits, 48 synth patches, and real-time Atonal warp.",
+          "downloadURL": "https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.1/ChromaPocket_v0.2.1_iOS_unsigned.ipa",
+          "size": 575457
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    }
+  ]
+}
