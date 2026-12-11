@@ -1,13 +1,11 @@
-# ChromaVerb (`v3.4.0`)
+# ChromaVerb (`v3.5.0`)
 
 > **Architectural Multi-Room FDN Reverb, Grand Halls, Cathedrals & Shimmer**  
 > Lush, zero-metallic algorithmic studio reverb featuring 16 SpaceModels across 7 architectural reflection geometries (from Wood Room & Tiled Booth to Symphony Hall, Scoring Stage, Gothic Basilica, Crystal Cathedral, Deep Nebula & Abyssal Void), a 16-line unitary FDN with Jot damping, tempo-synced Pre-Delay & Pre-Reverb Echo, Pre-Tank Tone Lo/Hi-Cut filters, a 2x8 [ADVANCED] GPU studio cockpit, and 56 factory presets.
 
-### 🎛️ Plugin Interface (`v3.4.0`)
+### 🎛️ Plugin Interface (`v3.5.0`)
 
 ![ChromaVerb Live Interface](../../assets/ChromaVerb_Screen.png)
-
-![ChromaVerb v3.4.0 Release Card](../../assets/ChromaVerb_v3.4.0_Release_Card.png)
 
 ---
 
@@ -25,6 +23,11 @@ Shimmer reverb pitches your reverb tail up by +12 semitones (one octave) by slic
 ---
 
 ## 🗂️ Version & Patch History
+
+- **[`v3.5.0` (2026-12-16) — Living Acoustic Physics & Vocal-Smart Hall (16/16 Prime FDN & Woodworth 3D ER)](./v3.5.0_2026-12-16.md)**
+  - **Restored 16/16 Prime FWHT-16 Output Taps & Clean Hermite Interpolation**: Fixed legacy Hermite wrap-around clicks and inverted ER polarity, restoring all 16 prime FDN lines for 4× immediate echo density and `+30.3 dB` vocal plate bloom.
+  - **2-Torus Irrational FDN Spin, ADAA Tank Warmth & Physical Air Absorption**: Added golden/silver-ratio tank spin, factorized-Taylor ADAA analog tank warmth with DC blockers, and distance-scaled `>6 kHz` physical air absorption.
+  - **Woodworth 3D Binaural ER, Vocal-Smart Clarity & Bounded Chunks**: Adds transient/vocal clarity breathing, Rule-16 zero-leak presets, bounded `CHROMAVERB_V2/V1` chunks, and `5.63%` worst-case real-time CPU.
 
 - **[`v3.4.0` (2026-12-02) — Grand Halls, Cathedrals & Deep-Space Expansion (16 Spaces, 7 ER Geometries & 56 Presets)](./v3.4.0_2026-12-02.md)**
   - **6 New Monumental SpaceModels (`10 -> 16`) & `7` ER Geometries**: Added `Symphony Hall`, `Scoring Stage`, `Gothic Basilica`, `Crystal Cathedral`, `Deep Nebula`, and `Abyssal Void` with longer 11–162 ms architectural reflection schedules, crystal harmonic halos, and up to `2.15x` room scale.
@@ -102,7 +105,7 @@ Shimmer reverb pitches your reverb tail up by +12 semitones (one octave) by slic
 
 ## 🛠️ Known Issues & Bug Reporting
 
-- None currently open in v3.4.0.
+- None currently open in v3.5.0.
 
 **Found a bug or weird preset behavior?**  
 Click the **`[ FEEDBACK ]`** button in the top-right header of the plugin! It automatically snapshots your patch, EQ curve, and screenshot, copies a diagnostic summary to your Clipboard (`Ctrl+V` ready for Discord), or opens a pre-filled [GitHub Bug Report](https://github.com/haidood/chroma-release/issues/new).

@@ -33,10 +33,10 @@
       "notes": "ChromaDeep v5.1.0 (2026.12.15 — MONOLITH + HUMAN RESONANCE EDITION): Expands DEEP VAULT to 440 Grammy & Human Resonance presets (A=440 Hz symmetry!) by adding 40 bespoke soul-stirring Human Resonance patches (#401-#440) across 4 pillars — Human Voice/Breath Formants & Choirs, Organic Acoustic/Mahogany Guitar/Cedar Cello/Felt Keys, Biophysical Heart-Coherence & Solfeggio Sanctuaries (528/174/285/396/432/639/741/852/963 Hz w/ HRV 0.10 Hz breath LFOs & Schumann/Delta/Theta/Alpha/Gamma binaurals), and Emotional Storytelling — plus dedicated 14 // HUMAN RESONANCE vault category, [HUMAN] badges, 2x oversampled Ladder & FM, sub-protected BBD Ensemble, 8x8 Hadamard Shimmer, live 60 FPS mod rings, [A/B], and Ctrl+Z/Y."
     },
     "ChromaX": {
-      "version": "3.0.0",
-      "build": 20261121,
+      "version": "3.1.0",
+      "build": 20261216,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaX.dll",
-      "notes": "ChromaX v3.0.0 (2026.11.21): Full 2027 Astral Slate & Glacier Mist (P3) synthesizer overhaul; collapsible 8+8 macro strip, eliminated all 5 OSC/Filter/Performer label collisions, dedicated Filter frequency axis strip, docked Performer MOD TARGET, SEH HostShield, Click-to-Type numeric entry, CrashVault [RECOVER], FeedbackShield, and safe SW_HIDE close."
+      "notes": "ChromaX v3.1.0 (2026.12.16 — WEST-COAST WAVEFOLD & VECTOR SYNTH REBIRTH): Full DSP rebirth into a 3rd flagship synth: 2x oversampled nonlinear ZDF/TPT ModularFilter w/ Vactrol LPG optocoupler transient bloom across all 6 modes, 4x cubic-oversampled ADAA 2-stage West-Coast Wavefolder (+14.7 dB cleaner anti-aliasing), true 3-voice 120-degree quadrature cubic BBD Stereo Ensemble Chorus, cubic-interpolated Studio Tape Echo w/ wow/flutter & BIBO ADAA feedback, 4-channel Hadamard FDN Space Reverb, per-voice analog thermal drift, wired warp/TZPM/FilterFM/unison controls, Rule-16 zero-leak preset reset, Rule-20 release-tail retrigger safety, and 64 handcrafted flagship presets (21.6% mean 8v CPU)."
     },
     "ChromaComp": {
       "version": "3.0.0",
@@ -45,16 +45,16 @@
       "notes": "ChromaComp v3.0.0 (2026.11.21): Full 2027 Astral Slate & Glacier Mist (P3) overhaul; replaced legacy glossy buttons, eliminated all 4 header/meter/EQ overlaps, unified 4x SSAA dials + double-precision 64-bit EQ across 44.1-192 kHz, SEH HostShield, Click-to-Type numeric entry, CrashVault [RECOVER], FeedbackShield, and safe SW_HIDE close."
     },
     "ChromaVerb": {
-      "version": "3.4.0",
-      "build": 20261202,
+      "version": "3.5.0",
+      "build": 20261216,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaVerb.dll",
-      "notes": "ChromaVerb v3.4.0 (2026.12.02): Grand Halls, Cathedrals & Deep-Space Expansion! Expands ChromaVerb from 10 to 16 acoustic spaces (adding Symphony Hall, Scoring Stage, Gothic Basilica, Crystal Cathedral, Deep Nebula & Black Hole Void across 7 architectural ER geometries), introduces 16 grand ambient & cosmic presets (41-56, 56 total), upgrades the [ADVANCED] GPU cockpit to a 2x8 full-width room grid, and preserves 100% backward compatibility with CHROMAVERB_V1 DAW chunks via CHROMAVERB_V2."
+      "notes": "ChromaVerb v3.5.0 (2026.12.16 — LIVING ACOUSTIC PHYSICS & VOCAL-SMART HALL): Fixed legacy Hermite wrap-around clicks, inverted ER polarity, and collapsed FWHT-16 output taps (restoring all 16/16 prime FDN lines for 4x immediate echo density and +30.3 dB vocal plate bloom), added 2-torus irrational golden/silver-ratio FDN spin, factorized-Taylor ADAA analog tank warmth + DC blockers, distance-scaled >6 kHz physical air absorption, Woodworth 3D binaural early reflections, vocal/transient-smart clarity breathing, Rule-16 zero-leak presets, Rule-18 bounded CHROMAVERB_V2/V1 chunks, and 7.4% worst-case CPU."
     },
     "ChromaDelay": {
-      "version": "3.0.0",
-      "build": 20261121,
+      "version": "3.1.0",
+      "build": 20261216,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaDelay.dll",
-      "notes": "ChromaDelay v3.0.0 (2026.11.21): Full 2027 Astral Slate & Glacier Mist (P3) overhaul; eliminated all 67 static GDI+ teardown hazards, added live Ducking Attenuation + Stereo I/O meter well, fixed logarithmic MID FREQ readout, 7-zone P3 acoustic EQ backdrop, SEH HostShield, direct effEditKeyDown Click-to-Type, CrashVault [RECOVER], FeedbackShield, and safe SW_HIDE close."
+      "notes": "ChromaDelay v3.1.0 (2026.12.16 — HOLOGRAPHIC ANALOG & INFINITE SPACE DELAY): Complete 5-model physics overhaul: BBD Analog w/ delay-time-linked 4th-order clock darkening (+29.2 dB), 15 IPS Studio Tape w/ 70 Hz head-bump (+3.1 dB), dual wow+flutter, 0.45 ms azimuth & B-H ADAA hysteresis, 3-head smeared Oil-Can Echo, Studio Rack Digital w/ golden-ratio allpass sheen, and real dual-head Hann-windowed granular +12st/+7st Shimmer Cloud; adds double-precision Orfanidis BIBO feedback protection (110% feedback + +15 dB EQ safe), vocal-smart RMS/peak ducking (-23.4 dB GR w/ smooth bloom), Rule-16 zero-leak loading, and 40 gain-matched studio presets (4.4-5.6% CPU)."
     },
     "ChromaFhaser": {
       "version": "3.0.0",
@@ -81,10 +81,10 @@
       "notes": "ChromaVoice v4.3.1 — Zero-Crackle Live DSP & 1-Click LIVE 5ms Low-Latency Engine (2026.11.24): Upgraded live YIN pitch detector with pre-allocated memory, power-of-2 bitmasking, fast local-neighborhood tracking + coarse-to-fine stride-2 search (~5-7x faster, cuts 32/64-sample DAW buffer spikes); eliminated live-mic crackle from Auto Level Match (ALM) boosting room noise via smooth -44..-34 dBFS floor attenuation, 80 ms RMS stabilization, -60/-66 dBFS vocal gate, and sample-rate-invariant pitch/rate slew; added 1-click LIVE: 5ms vs STUDIO HQ toggle (~5.5 ms internal delay vs ~28-33 ms) with full DAW PDC latency reporting (VST2 audioMasterIOChanged + VST3 kLatencyChanged) and CHROMAVOICE_V4 chunk persistence."
     },
     "ChromaWidener": {
-      "version": "3.0.0",
-      "build": 20261121,
+      "version": "3.1.0",
+      "build": 20261216,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaWidener.dll",
-      "notes": "ChromaWidener v3.0.0 (2026.11.21): Full 2027 Astral Slate & Glacier Mist (P3) overhaul; exposed hidden DSP controls (Sub-Bass Mono Maker 20-300 Hz, Master Dry/Wet, per-band Solo/Mute, and live Phase Correlation meter -1.0..+1.0), fixed Output fader scale overlap, preserved 250ms safe sample-rate guard, zero static GDI+ objects, SEH HostShield, Click-to-Type, CrashVault [RECOVER], FeedbackShield, and safe SW_HIDE close."
+      "notes": "ChromaWidener v3.1.0 (2026.12.16 — COMB-FREE HOLOGRAPHIC 3D STAGE): Upgrades all delay reads to 4-point Cubic Hermite interpolation, rebuilds Mono Spread into a comb-free 4-stage prime modulated allpass diffuser + dual-voice opposite micro-pitch shifter (+29x wider mono vocals/guitars w/ +/-0.23 dB mono-sum flatness across 6 octaves), adds true binaural front-to-back Depth early reflections w/ head-shadow filtering, Side-only 1st-order ADAA Air Silk exciter (-139 dB mono rejection), 48 dB/oct phase-coherent Sub-Bass Mono Anchor (-31.8 dB <100 Hz side collapse), Pearson-covariance Phase Recovery, Rule-16 zero-leak presets, and 32 studio presets (4.98% worst-case CPU)."
     },
     "ChromaDesigner": {
       "version": "3.0.0",

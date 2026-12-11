@@ -1,13 +1,11 @@
-# ChromaX (`v3.0.0`)
+# ChromaX (`v3.1.0`)
 
 > **Flagship Synthesizer with 3D Keycaps & LED Jewels**  
 > High-headroom polyphonic synthesizer featuring tactile 3D hardware keycaps, analog stereo voice spread, inter-stage tube ladder filtering, and studio multi-effects.
 
-### 🎛️ Plugin Interface (`v3.0.0`)
+### 🎛️ Plugin Interface (`v3.1.0`)
 
 ![ChromaX Live Interface](../../assets/ChromaX_Screen.png)
-
-![ChromaX v3.0.0 Release Card](../../assets/ChromaX_v3.0.0_Release_Card.png)
 
 ---
 
@@ -25,6 +23,11 @@ When you play a 6-note chord, 6 oscillators add together and can easily clip you
 ---
 
 ## 🗂️ Version & Patch History
+
+- **[`v3.1.0` (2026-12-16) — West-Coast Wavefold & Vector Synth Rebirth (64 Flagship Presets & 4x ADAA)](./v3.1.0_2026-12-16.md)**
+  - **2× Oversampled ZDF/TPT ModularFilter & Vactrol LPG Bloom**: Nonlinear zero-delay-feedback filtering across all 6 modes with natural optocoupler transient bloom, per-voice analog thermal drift, and wired Warp/TZPM/FilterFM/Unison controls.
+  - **4× Cubic-Oversampled ADAA 2-Stage West-Coast Wavefolder**: Adds `+14.7 dB` cleaner anti-aliasing alongside a true 3-voice `120°` quadrature cubic BBD Stereo Ensemble Chorus, Studio Tape Echo with BIBO ADAA feedback, and 4-channel Hadamard FDN Space Reverb.
+  - **64 Handcrafted Flagship Presets & Rule-16/Rule-20 Safety**: Zero-leak preset reset, release-tail mono retrigger safety, and `21.6%` mean 8-voice CPU.
 
 - **[`v3.0.0` (2026-11-21) — Astral Slate & Glacier Mist (P3) Redesign, Collapsible 8+8 Macros & Zero Label Collisions](./v3.0.0_2026-11-21.md)**
   - **Unified 2027 Astral Slate & Glacier Mist (P3) Chassis**: Deep midnight obsidian finish, 4x supersampled machined titanium dials, and zero by-value static GDI+ objects for 100% safe DAW plugin removal.
@@ -46,7 +49,7 @@ When you play a 6-note chord, 6 oscillators add together and can easily clip you
 
 ## 🛠️ Known Issues & Bug Reporting
 
-- None currently open in v2.9.0.
+- None currently open in v3.1.0.
 
 **Found a bug or weird preset behavior?**  
 Click the **`[ FEEDBACK ]`** button in the top-right header of the plugin! It automatically snapshots your patch, EQ curve, and screenshot, copies a diagnostic summary to your Clipboard (`Ctrl+V` ready for Discord), or opens a pre-filled [GitHub Bug Report](https://github.com/haidood/chroma-release/issues/new).

@@ -1,13 +1,11 @@
-# ChromaDelay (`v3.0.0`)
+# ChromaDelay (`v3.1.0`)
 
 > **Bouncing Stereo Ping-Pong Tape & BBD Delay**  
 > Multi-character stereo delay modeling classic analog Bucket-Brigade chips, 15 IPS Studio Tape, Oil-Can Echo, Vintage 12-Bit Digital, and Shimmer Cascade.
 
-### 🎛️ Plugin Interface (`v3.0.0`)
+### 🎛️ Plugin Interface (`v3.1.0`)
 
 ![ChromaDelay Live Interface](../../assets/ChromaDelay_Screen.png)
-
-![ChromaDelay v3.0.0 Release Card](../../assets/ChromaDelay_v3.0.0_Release_Card.png)
 
 ---
 
@@ -19,6 +17,11 @@ Before digital memory existed, analog pedals passed audio through a chain of tho
 ---
 
 ## 🗂️ Version & Patch History
+
+- **[`v3.1.0` (2026-12-16) — Holographic Analog & Infinite Space Delay (5-Model Physics & 40 Studio Presets)](./v3.1.0_2026-12-16.md)**
+  - **Complete 5-Model Physics Overhaul**: Delay-time-linked 4th-order BBD clock darkening (`+29.2 dB`), 15 IPS Studio Tape (`70 Hz` `+3.1 dB` head-bump, dual wow+flutter, `0.45 ms` azimuth & B-H ADAA hysteresis), 3-head Oil-Can Echo, Studio Rack Digital with golden-ratio allpass sheen, and dual-head Hann granular `+12st/+7st` Shimmer Cloud.
+  - **Double-Precision Orfanidis BIBO Feedback Protection**: Self-oscillation safe at `110%` feedback + `+15 dB` EQ boost alongside vocal-smart RMS/peak ducking (`-23.4 dB` GR with smooth bloom).
+  - **40 Gain-Matched Studio Presets & Rule-16 Isolation**: Zero-leak preset loading running at `3.86–4.90%` real-time CPU.
 
 - **[`v3.0.0` (2026-11-21) — Astral Slate & Glacier Mist (P3) Overhaul, Live Ducking/I/O Meter Well & 67 Static GDI+ Fixes](./v3.0.0_2026-11-21.md)**
   - **Live Ducking Attenuation & Stereo I/O Meter Well**: Filled the empty right panel and retired solid neon bars with real-time ducking and stereo level telemetry, plus fixed logarithmic `MID FREQ` display (`1.2 kHz`).
@@ -38,7 +41,7 @@ Before digital memory existed, analog pedals passed audio through a chain of tho
 
 ## 🛠️ Known Issues & Bug Reporting
 
-- None currently open in v2.9.0.
+- None currently open in v3.1.0.
 
 **Found a bug or weird preset behavior?**  
 Click the **`[ FEEDBACK ]`** button in the top-right header of the plugin! It automatically snapshots your patch, EQ curve, and screenshot, copies a diagnostic summary to your Clipboard (`Ctrl+V` ready for Discord), or opens a pre-filled [GitHub Bug Report](https://github.com/haidood/chroma-release/issues/new).
