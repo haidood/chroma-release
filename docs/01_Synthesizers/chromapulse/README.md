@@ -1,13 +1,13 @@
-# ChromaPulse (`v3.5.1`)
+# ChromaPulse (`v3.6.0`)
 
 > **16-Pad Drum & Step-Sequenced Ratchet Rhythm Workstation**  
-> 16-pad drum and groove workstation featuring 64 studio kits across 8 genres, 135 cleared CC0 WAV drum and world percussion samples, an in-canvas 2-pane PULSE VAULT, per-pad and master EQ, and 16-step ratchet splits.
+> 16-pad drum and groove workstation featuring 320 factory kits, 539 cleared 24-bit/48 kHz WAV samples, 64 factory grooves, an in-canvas PULSE VAULT, waveform editing with per-pad undo/restore, per-pad and master EQ, and 16-step ratchet splits.
 
-### 🎛️ Plugin Interface (`v3.5.1`)
+### 🎛️ Plugin Interface (`v3.6.0`)
 
 ![ChromaPulse Live Interface](../../assets/ChromaPulse_Screen.png)
 
-![ChromaPulse v3.5.1 Release Card](../../assets/ChromaPulse_Screen.png)
+![ChromaPulse v3.6.0 Release Card](../../assets/ChromaPulse_Screen.png)
 
 ---
 
@@ -28,6 +28,11 @@ Analog drum machines decay like a draining capacitor—fast punch up front follo
 ---
 
 ## 🗂️ Version & Patch History
+
+- **[`v3.6.0` (2026-12-20) — Studio Expansion: 320 Kits, 539 Samples, 64 Grooves & Persistent Pad Editing](./v3.6.0_2026-12-20.md)**
+  - **320 Factory Kits + 64 Factory Grooves**: Added a deep, browsable factory library with paged groove navigation while keeping the live sequencer and playable 16-pad deck active.
+  - **539 Cleared 24-bit/48 kHz WAV Samples**: Expanded the organized default library with 404 new CC0 acoustic/percussion samples for immediate browsing, loading, and auditioning.
+  - **Studio Waveform Editing Workflow**: Added sample edit chips, per-pad waveform inspection, 32-step command undo, restore-original, and persistent edit history inside DAW project chunks.
 
 - **[`v3.5.1` (2026-12-19) — Responsive In-Canvas PULSE VAULT Kit & Sample Browser Click Routing](./v3.5.1_2026-12-19.md)**
   - **Fixed In-Canvas PULSE VAULT Click Routing**: Moved `pulseVaultOpen` category, preset/WAV row, `KITS`/`SAMPLES` toggle, and Close hit-testing out of the top header bounds so clicking any kit or CC0 sample loads and auditions immediately.

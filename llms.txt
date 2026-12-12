@@ -27,7 +27,7 @@
 ### Synthesizers
 - [ChromaCore (v3.0.0, $39.99)](https://haidood.github.io/chroma-release/plugins/chromacore/): Hyper-Kinetic Wavetable, FM, Resampler & Performer Workstation (256 Presets)
 - [ChromaX (v3.1.0, $24.99)](https://haidood.github.io/chroma-release/plugins/chromax/): Flagship Synthesizer with 3D Keycaps & LED Jewels
-- [ChromaPulse (v3.5.1, $24.99)](https://haidood.github.io/chroma-release/plugins/chromapulse/): 16-Pad Drum & Step-Sequenced Ratchet Rhythm Workstation
+- [ChromaPulse (v3.6.0, $24.99)](https://haidood.github.io/chroma-release/plugins/chromapulse/): 16-Pad Drum & Step-Sequenced Ratchet Rhythm Workstation
 - [ChromaDeep (v5.1.1, $19.99)](https://haidood.github.io/chroma-release/plugins/chromadeep/): Analog, Acoustic & Human Resonance Synthesizer (440 Presets)
 
 ### Reverb & Delay

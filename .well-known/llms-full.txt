@@ -1,6 +1,6 @@
 # Chroma Audio Suite — Complete Reference (`llms-full.txt`)
 
-Updated: 2026-12-11 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2) | Companion App: iOS / Android / Web PWA
+Updated: 2026-12-12 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2) | Companion App: iOS / Android / Web PWA
 
 ## HTML & JSON Entry Points
 - **AI & Crawler HTML Reference Hub**: https://haidood.github.io/chroma-release/ai-index/
@@ -39,10 +39,10 @@ Updated: 2026-12-11 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Summary**: High-headroom polyphonic synthesizer featuring tactile 3D hardware keycaps, analog stereo voice spread, inter-stage tube ladder filtering, and studio multi-effects.
 - **Page**: https://haidood.github.io/chroma-release/plugins/chromax/ | **Checkout**: https://buy.polar.sh/polar_cl_I3rqpdaiuqTYtAAMaw1FMhk4XV6GLbDR7bCdS3mzUyp
 
-### ChromaPulse (v3.5.1)
+### ChromaPulse (v3.6.0)
 - **Category**: Synthesizers | **Price**: $24.99 | **SKU**: `CHRM-SYNTH-PULSE`
 - **Tagline**: 16-Pad Drum & Step-Sequenced Ratchet Rhythm Workstation
-- **Summary**: 16-pad drum and groove workstation featuring 64 studio kits across 8 genres, 135 cleared CC0 WAV drum and world percussion samples, an in-canvas 2-pane PULSE VAULT, per-pad and master EQ, and 16-step ratchet splits.
+- **Summary**: 16-pad drum and groove workstation featuring 320 factory kits, 539 cleared 24-bit/48 kHz WAV samples, 64 factory grooves, an in-canvas PULSE VAULT, waveform editing with per-pad undo/restore, per-pad and master EQ, and 16-step ratchet splits.
 - **Page**: https://haidood.github.io/chroma-release/plugins/chromapulse/ | **Checkout**: https://buy.polar.sh/polar_cl_kDpbMd7vXcNUq4p0qAmKhnKuYttOHTbu5N0JW3fj5el
 
 ### ChromaDeep (v5.1.1)

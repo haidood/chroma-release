@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "organization": {
     "@type": "Organization",
     "@id": "https://haidood.github.io/chroma-release/#organization",
@@ -84,10 +84,10 @@
     {
       "id": "chromapulse",
       "name": "ChromaPulse",
-      "version": "v3.5.1",
+      "version": "v3.6.0",
       "category": "Synthesizers",
       "type": "16-Pad Drum & Step-Sequenced Ratchet Rhythm Workstation",
-      "summary": "16-pad drum and groove workstation featuring 64 studio kits across 8 genres, 135 cleared CC0 WAV drum and world percussion samples, an in-canvas 2-pane PULSE VAULT, per-pad and master EQ, and 16-step ratchet splits.",
+      "summary": "16-pad drum and groove workstation featuring 320 factory kits, 539 cleared 24-bit/48 kHz WAV samples, 64 factory grooves, an in-canvas PULSE VAULT, waveform editing with per-pad undo/restore, per-pad and master EQ, and 16-step ratchet splits.",
       "free": false,
       "price_usd": 24.99,
       "sku": "CHRM-SYNTH-PULSE",

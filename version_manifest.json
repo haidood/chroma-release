@@ -21,10 +21,10 @@
       "notes": "Unified into ChromaCoreVST v3.0.0 HYPER-KINETIC WORKSTATION: 256 presets (164 new Kinetic/Performer/HarmSeq/Neuro/OTT/Comb/Club/Grain flagships), 2x oversampled Ladder/Scream/Acid filters, named M1-M4 macros, in-canvas CORE VAULT browser, live 60 FPS mod rings, [A/B] compare, and Ctrl+Z/Y undo."
     },
     "ChromaPulse": {
-      "version": "3.5.1",
-      "build": 20261219,
+      "version": "3.6.0",
+      "build": 20261220,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPulse.dll",
-      "notes": "ChromaPulse v3.5.1: Fixed mouse click routing inside the non-modal 2-pane PULSE VAULT so KITS (64), SAMPLES (135 CC0 WAVs), categories, and CLOSE work reliably."
+      "notes": "ChromaPulse v3.6.0 Studio Expansion: 320 factory kits, 539 shipped 24-bit/48 kHz samples, 64 factory grooves with paged browsing, non-modal sample browsing/audition, waveform editing with 32-step per-pad undo/restore, and persistent sample edit state in project chunks."
     },
     "ChromaDeep": {
       "version": "5.1.1",
