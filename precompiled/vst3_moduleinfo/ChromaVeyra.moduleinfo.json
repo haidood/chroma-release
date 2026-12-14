@@ -1,0 +1,32 @@
+{
+  "Name": "ChromaVeyra",
+  "Version": "0.1.0",
+  "Factory Info": {
+    "Vendor": "Chroma Audio",
+    "URL": "https://haidood.github.io/chroma-release/",
+    "E-Mail": "mailto:support@chromaaudio.com",
+    "Flags": {
+      "Unicode": true,
+      "Classes Discardable": false,
+      "Component Non Discardable": false,
+    },
+  },
+  "Classes": [
+    {
+      "CID": "7442756C9B894C3D9D73E78B7788F8BD",
+      "Category": "Audio Module Class",
+      "Name": "ChromaVeyra",
+      "Vendor": "Chroma Audio",
+      "Version": "0.1.0",
+      "SDKVersion": "VST 3.8.1",
+      "Sub Categories": [
+        "Instrument",
+        "Sampler",
+      ],
+      "Class Flags": 0,
+      "Cardinality": 2147483647,
+      "Snapshots": [
+      ],
+    },
+  ],
+}

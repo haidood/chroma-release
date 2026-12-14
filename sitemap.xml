@@ -9,7 +9,7 @@
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png</image:loc>
-      <image:title>Chroma Audio Suite — 21 Windows VST3 &amp; VST2 Plugins</image:title>
+      <image:title>Chroma Audio Suite — 23 Windows VST3 &amp; VST2 Plugins</image:title>
     </image:image>
   </url>
   <url>
@@ -69,7 +69,7 @@
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png</image:loc>
-      <image:title>Chroma Audio AI &amp; Crawler Reference Hub — All 21 VST3 Plugins</image:title>
+      <image:title>Chroma Audio AI &amp; Crawler Reference Hub — All 23 VST3 Plugins</image:title>
     </image:image>
   </url>
   <url>
@@ -109,7 +109,17 @@
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaPulse_Screen.png</image:loc>
-      <image:title>ChromaPulse (v3.6.0) — 16-Pad Drum &amp; Step-Sequenced Ratchet Rhythm Workstation</image:title>
+      <image:title>ChromaPulse (v3.6.1) — 16-Pad Drum &amp; Step-Sequenced Ratchet Rhythm Workstation</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://haidood.github.io/chroma-release/plugins/chromaveyra/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaVeyra_Screen.png</image:loc>
+      <image:title>ChromaVeyra (v0.1.0) — Vocal &amp; Sample-Chop Sequencer Instrument (128 Rhythm Patterns, VST3)</image:title>
     </image:image>
   </url>
   <url>
@@ -129,7 +139,7 @@
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaVerb_Screen.png</image:loc>
-      <image:title>ChromaVerb (v3.6.0) — Architectural Multi-Room FDN Reverb, Grand Halls, Cathedrals &amp; Shimmer</image:title>
+      <image:title>ChromaVerb (v3.6.1) — Architectural Multi-Room FDN Reverb, Grand Halls, Cathedrals &amp; Shimmer</image:title>
     </image:image>
   </url>
   <url>
@@ -149,7 +159,7 @@
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaDrive_Screen.png</image:loc>
-      <image:title>ChromaDrive (v1.2.0) — Phase-Coherent 4-Band Multiband Distortion &amp; Filter-Drive Reactor</image:title>
+      <image:title>ChromaDrive (v1.2.1) — Phase-Coherent 4-Band Multiband Distortion &amp; Filter-Drive Reactor</image:title>
     </image:image>
   </url>
   <url>
@@ -159,7 +169,7 @@
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaDarkHeart_Screen.png</image:loc>
-      <image:title>ChromaDarkHeart (v1.2.1) — Living Organ Bio-Analog &amp; Human-Engine Mandelbrot Bitcrusher / Dive</image:title>
+      <image:title>ChromaDarkHeart (v1.2.2) — Living Organ Bio-Analog &amp; Human-Engine Mandelbrot Bitcrusher / Dive</image:title>
     </image:image>
   </url>
   <url>
@@ -170,6 +180,16 @@
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaCrush_Screen.png</image:loc>
       <image:title>ChromaCrush (v1.0.0) — Dual-Stage Spectral &amp; Analog Bitcrusher + ADAA Waveshaper</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://haidood.github.io/chroma-release/plugins/chromashave/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaShave_Screen.png</image:loc>
+      <image:title>ChromaShave (v0.1.1) — Clip-Residue Tuned Air &amp; Adaptive Sub-Bass Shaper (24 Presets)</image:title>
     </image:image>
   </url>
   <url>
@@ -279,7 +299,7 @@
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaEQ_Screen.png</image:loc>
-      <image:title>ChromaEQ (v1.0.0) — 8-Band Parametric Mid/Side &amp; Dynamic Studio Equalizer</image:title>
+      <image:title>ChromaEQ (v1.0.1) — 8-Band Parametric Mid/Side &amp; Dynamic Studio Equalizer</image:title>
     </image:image>
   </url>
   <url>

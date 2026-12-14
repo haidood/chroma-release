@@ -1,13 +1,13 @@
-# ChromaPulse (`v3.6.0`)
+# ChromaPulse (`v3.6.1`)
 
 > **16-Pad Drum & Step-Sequenced Ratchet Rhythm Workstation**  
 > 16-pad drum and groove workstation featuring 320 factory kits, 539 cleared 24-bit/48 kHz WAV samples, 64 factory grooves, an in-canvas PULSE VAULT, waveform editing with per-pad undo/restore, per-pad and master EQ, and 16-step ratchet splits.
 
-### 🎛️ Plugin Interface (`v3.6.0`)
+### 🎛️ Plugin Interface (`v3.6.1`)
 
 ![ChromaPulse Live Interface](../../assets/ChromaPulse_Screen.png)
 
-![ChromaPulse v3.6.0 Release Card](../../assets/ChromaPulse_Screen.png)
+![ChromaPulse v3.6.1 Release Card](../../assets/ChromaPulse_Screen.png)
 
 ---
 

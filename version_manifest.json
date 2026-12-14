@@ -21,10 +21,10 @@
       "notes": "Unified into ChromaCoreVST v3.0.0 HYPER-KINETIC WORKSTATION: 256 presets (164 new Kinetic/Performer/HarmSeq/Neuro/OTT/Comb/Club/Grain flagships), 2x oversampled Ladder/Scream/Acid filters, named M1-M4 macros, in-canvas CORE VAULT browser, live 60 FPS mod rings, [A/B] compare, and Ctrl+Z/Y undo."
     },
     "ChromaPulse": {
-      "version": "3.6.0",
-      "build": 20261220,
+      "version": "3.6.1",
+      "build": 20261223,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPulse.dll",
-      "notes": "ChromaPulse v3.6.0 Studio Expansion: 320 factory kits, 539 shipped 24-bit/48 kHz samples, 64 factory grooves with paged browsing, non-modal sample browsing/audition, waveform editing with 32-step per-pad undo/restore, and persistent sample edit state in project chunks."
+      "notes": "ChromaPulse v3.6.1: Loading a WAV onto an individual pad now keeps the rest of your drum kit intact (use CHOP TO PADS whenever you want to slice a loop across all 16 pads), plus synced VST2/VST3 version metadata and shared licensing updates."
     },
     "ChromaDeep": {
       "version": "5.1.1",
@@ -45,10 +45,10 @@
       "notes": "ChromaComp v3.1.0: Expanded from 30 to 96 curated studio compression presets across 8 categories (Vocals, Drum Loops, Kick & Snare, Bass & 808, Synths & Keys, Guitars, Mix Bus & Master, Parallel) and added the non-modal 2-pane COMP VAULT browser."
     },
     "ChromaVerb": {
-      "version": "3.6.0",
-      "build": 20261219,
+      "version": "3.6.1",
+      "build": 20261223,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaVerb.dll",
-      "notes": "ChromaVerb v3.6.0: Expanded to 112 studio presets across 10 categories (Vocals, Drums & Loops, Synths & Pads, Guitars & Keys, Bass Sub-Safe, Rooms, Halls, Plates & Springs, Shimmer, FX) and added the non-modal 2-pane VERB VAULT browser."
+      "notes": "ChromaVerb v3.6.1: Improved DAW session recall for EQ curve states with full backwards compatibility for legacy projects, plus cleaner VERB VAULT browser rendering."
     },
     "ChromaDelay": {
       "version": "3.1.0",
@@ -105,16 +105,16 @@
       "notes": "ChromaMaster v1.3.1: Smooth 4-band mastering limiter and true-peak guard for cleaner, distortion-free loud masters, focused sub punch without mid-range bleed, natural multiband bus glue, and recalibrated loudness presets with healthier headroom."
     },
     "ChromaDarkHeart": {
-      "version": "1.2.1",
-      "build": 20261128,
+      "version": "1.2.2",
+      "build": 20261223,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaDarkHeart.dll",
-      "notes": "ChromaDarkHeart v1.2.1 (2026.11.28): Air-Tight Complementary Sub-Crossover & Dual-Band Sub-Slam Compression! Strips distorted wet low-end mud below 110 Hz before re-injecting a 20-65 Hz mono fundamental core + 65-260 Hz saturated growl slammed through fast 2.5ms/42ms FET-style compression and oversampled ADAA bus clipping, alongside the [ORGANIC] Living Organ Engine, 40 studio presets (Air-Tight Crush OD & Air-Tight Sub Slam), BS.1770 [MATCH], Click-to-Type, CrashVault, FeedbackShield, and safe SW_HIDE close."
+      "notes": "ChromaDarkHeart v1.2.2: Maintenance release with shared DSP engine architecture updates, licensing compatibility, and updater improvements."
     },
     "ChromaDrive": {
-      "version": "1.2.0",
-      "build": 20261202,
+      "version": "1.2.1",
+      "build": 20261223,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaDrive.dll",
-      "notes": "ChromaDrive v1.2.0 (2026.12.02): Scarlet & Crimson Ride Weathered Chassis + Categorized 2-Pane Preset Browser + DSP Recon! Replaces the dark blood palette with brushed carbon-graphite panels, anodized hardware wear & rack screws framed in vivid scarlet/crimson, introduces a floating 2-pane categorized preset drawer (9 categories x 8 presets with per-band badges & Engineer's Notes), expands presets 52 -> 72 (+20 new Winding Grind, Extreme FX & Scarlet Studio patches), adds mode-switch resonator clearing, smoothed Bias control & DYN-modulated Sub Slam punch/glue, verified < -110 dBFS silence floor, V2/V1 chunk recall, Click-to-Type, CrashVault [RECOVER], HostShield, and safe SW_HIDE close."
+      "notes": "ChromaDrive v1.2.1: UI polish, reliable DAW preset/chunk recall, and updated licensing/updater compatibility."
     },
     "ChromaCrush": {
       "version": "1.0.0",
@@ -123,10 +123,10 @@
       "notes": "ChromaCrush v1.0.0 (2026.11.25): Dual-stage spectral & analog bitcrusher + ADAA waveshaper with 30 studio presets, group-delay matched Dry/Wet, Click-to-Type numeric entry, CrashVault [RECOVER], SEH HostShield, FeedbackShield, and safe SW_HIDE close."
     },
     "ChromaEQ": {
-      "version": "1.0.0",
-      "build": 20261217,
+      "version": "1.0.1",
+      "build": 20261223,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaEQ.dll",
-      "notes": "ChromaEQ v1.0.0 (2026.12.10): 8-band 64-bit studio parametric M/S & dynamic EQ featuring Nyquist-true highs, 12-48 dB/oct cuts, analog console & tube warmth, BS.1770 [MATCH], live FFT spectrum, and a 64-preset vault for Mix, Master, Drum, Synth, Vocal, and Bass buses."
+      "notes": "ChromaEQ v1.0.1: Locale-safe atomic DAW state recall, smooth Up/Down keyboard and scroll-wheel EQ Vault preset auditioning, and shared licensing updates."
     },
     "ChromaMirror": {
       "version": "1.0.0",
@@ -139,6 +139,18 @@
       "build": 20261220,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPolygonal.dll",
       "notes": "ChromaPolygonal v1.0.0: Real-time audio-to-polygon morphing resonator and 8-edge acoustic waveguide chamber with fractional star geometry (3 to 12 sides), dynamic envelope morphing, interactive live polar visualizer, recessed hardware chassis dials, Sub Lock, BS.1770 auto-gain, and 96 presets in POLYGON VAULT."
+    },
+    "ChromaShave": {
+      "version": "0.1.1",
+      "build": 20261223,
+      "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaShave.dll",
+      "notes": "ChromaShave v0.1.1: Clip-residue tuned air and adaptive sub-bass processor that turns shaved peak energy into pitched noise bursts for punchy drums and found sounds, featuring 24 presets in SHAVE VAULT and BS.1770 loudness matching."
+    },
+    "ChromaVeyra": {
+      "version": "0.1.0",
+      "build": 20261223,
+      "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaVeyra.vst3",
+      "notes": "ChromaVeyra v0.1.0: Native Windows VST3 vocal and sample-chop sequencer instrument with 100-WAV folder import, built-in vowel and wire kits, 128 rhythm patterns in VEYRA VAULT, and ChromaLicenseShield 14-day trial & suite licensing."
     }
   }
 }

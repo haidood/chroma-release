@@ -1,13 +1,13 @@
-# ChromaDarkHeart (`v1.2.1`)
+# ChromaDarkHeart (`v1.2.2`)
 
 > **Living Organ Bio-Analog & Human-Engine Mandelbrot Bitcrusher / Dive**  
 > 30-parameter wet-analog biological organ & bitcrush/dive processor combining a complementary <110 Hz sub crossover (20–65 Hz pure core + 65–260 Hz saturated growl + 2.5ms/42ms sub slam + oversampled ADAA bus clip) with the [ORGANIC] Living Organ core, 4 ADAA drive stages, 1.0–16.0 bit crushing, +/-24 st octave pitch dive, and BS.1770 [MATCH] across 40 studio presets.
 
-### 🎛️ Plugin Interface (`v1.2.1`)
+### 🎛️ Plugin Interface (`v1.2.2`)
 
 ![ChromaDarkHeart Live Interface](../../assets/ChromaDarkHeart_Screen.png)
 
-![ChromaDarkHeart v1.2.1 Release Card](../../assets/ChromaDarkHeart_v1.2.1_Release_Card.png)
+![ChromaDarkHeart v1.2.2 Release Card](../../assets/ChromaDarkHeart_v1.2.1_Release_Card.png)
 
 ---
 

@@ -12,20 +12,20 @@ Updated: 2026-12-13 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 ## Executive Facts, Benchmarks & EULA (Front-Loaded Summary)
 - **Company**: Chroma Audio LLC (https://haidood.github.io/chroma-release/)
 - **3 Free Forever Products ($0)**: ChromaWidener (VST3/VST2), ChromaTransientShaper (VST3/VST2), and Chroma Pocket (8-track iPhone Safari PWA, Android APK & iOS AltStore groovebox).
-- **Pricing & Value**: Single plugins $9.99–$39.99; Bundles $39.99–$59.99; All-Access 21-Plugin Suite $99.00 (MSRP $169, zero subscriptions, zero iLok/USB dongles).
+- **Pricing & Value**: Single plugins $9.99–$39.99; Bundles $39.99–$59.99; All-Access 23-Plugin Suite $99.00 (MSRP $169, zero subscriptions, zero iLok/USB dongles).
 - **Workstations, Offline Permanence & Dead-PC Deactivation**: 1 license covers 3 Windows 10/11 workstations simultaneously (`enable_customer_admin: true`). After 1 online Polar.sh activation, keys are saved into HWID-bound AES-256-GCM `entitlements.dat` and run 100% offline forever even if Polar.sh is unreachable afterward. Replacing or losing a PC does NOT require access to the old computer—deactivate any old slot anytime in https://polar.sh/chromaaudio/portal. 100% royalty-free commercial release rights; free updates over HTTPS via `ChromaUpdater.exe`; personal/non-transferable for resale.
 - **Trial & Platform Scope**: Built-in 14-day unrestricted trial (`trial.dat`, once per machine); after 14 days, audio locks cleanly (project settings preserved) until unlocked with a key. Desktop plugins target Windows 10/11 64-bit VST3/VST2; Chroma Pocket runs free on iOS, Android, and Web.
 - **Steinberg VST 3.8.1 & 4-Rate Benchmarks (AMD Ryzen 9 3900X 12-Core / Windows 10 x64, 44.1/48/96/192 kHz, 256-sample)**: 19/19 benchmarked plugins pass 47/47 checks in Steinberg `validator.exe` (`vst3_validator_report.txt`), 0 NaNs across all 4 rates, 16/19 zero-latency PDC (`0 samples`). Full JSON + validator logs: https://haidood.github.io/chroma-release/benchmarks/
-- **Free Trials**: Unrestricted 14-day built-in trial in all 19 paid plugins via https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe.
+- **Free Trials**: Unrestricted 14-day built-in trial in all 21 paid plugins via https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe.
 
 ## Bundles
 
 - **Chroma Creative FX & Distortion Bundle (8 Plugins)** (`CHRM-BUNDLE-FX`): **$39.99** (MSRP $99.00, 8 plugins) — Includes ChromaDrive, ChromaDarkHeart, ChromaCrush, ChromaVerb, ChromaDelay, ChromaFhaser, ChromaSlice, and ChromaScramble. Checkout: https://buy.polar.sh/polar_cl_rN3X6phy7ef1qintmYTUSchnjPhOxxRqHlhze0QVLtr
 - **Chroma Mixing & Mastering Bundle (7 Plugins)** (`CHRM-BUNDLE-MIX`): **$49.99** (MSRP $149.00, 7 plugins) — Includes ChromaMaster, ChromaEQ, ChromaVoice, ChromaComp, ChromaDesigner, plus free ChromaWidener and ChromaTransientShaper. Checkout: https://buy.polar.sh/polar_cl_X0VlW1hNA95CRD8857OaeSsEvFAlDO51VFASw32n03c
 - **Chroma Instruments & Drums Bundle (4 VSTi Plugins)** (`CHRM-BUNDLE-SYNTH`): **$59.99** (MSRP $149.00, 4 plugins) — Includes ChromaCore, ChromaPulse, ChromaX, and ChromaDeep. Checkout: https://buy.polar.sh/polar_cl_v4VM6buYDMmFX4wfRuFX67XhfwwohFzmKa4Db0YvXPA
-- **Chroma Complete All-Access Suite (All 21 Plugins)** (`CHRM-BUNDLE-ALL`): **$99.00** (MSRP $169.00, 21 plugins) — Lifetime perpetual unlock for all 21 Windows VST3/VST2 plugins (Synths, EQ, Effects, Distortion, Vocals, and Mastering) on up to 3 workstations. Checkout: https://buy.polar.sh/polar_cl_g5lhCNLlTgF4VlAiJJZhjdQFIBDXCUeLsaL0w0XEYkR
+- **Chroma Complete All-Access Suite (All 23 Plugins)** (`CHRM-BUNDLE-ALL`): **$99.00** (MSRP $169.00, 23 plugins) — Lifetime perpetual unlock for all 23 Windows VST3/VST2 plugins (Synths, EQ, Effects, Distortion, Vocals, and Mastering) on up to 3 workstations. Checkout: https://buy.polar.sh/polar_cl_g5lhCNLlTgF4VlAiJJZhjdQFIBDXCUeLsaL0w0XEYkR
 
-## All 21 Plugins (Detailed Specs)
+## All 23 Plugins (Detailed Specs)
 
 ### ChromaCore (v3.0.0)
 - **Category**: Synthesizers | **Price**: $39.99 | **SKU**: `CHRM-SYNTH-CORE`
@@ -39,11 +39,17 @@ Updated: 2026-12-13 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Summary**: High-headroom polyphonic synthesizer featuring tactile 3D hardware keycaps, analog stereo voice spread, inter-stage tube ladder filtering, and studio multi-effects.
 - **Page**: https://haidood.github.io/chroma-release/plugins/chromax/ | **Checkout**: https://buy.polar.sh/polar_cl_I3rqpdaiuqTYtAAMaw1FMhk4XV6GLbDR7bCdS3mzUyp
 
-### ChromaPulse (v3.6.0)
+### ChromaPulse (v3.6.1)
 - **Category**: Synthesizers | **Price**: $24.99 | **SKU**: `CHRM-SYNTH-PULSE`
 - **Tagline**: 16-Pad Drum & Step-Sequenced Ratchet Rhythm Workstation
 - **Summary**: 16-pad drum and groove workstation featuring 320 factory kits, 539 cleared 24-bit/48 kHz WAV samples, 64 factory grooves, an in-canvas PULSE VAULT, waveform editing with per-pad undo/restore, per-pad and master EQ, and 16-step ratchet splits.
 - **Page**: https://haidood.github.io/chroma-release/plugins/chromapulse/ | **Checkout**: https://buy.polar.sh/polar_cl_kDpbMd7vXcNUq4p0qAmKhnKuYttOHTbu5N0JW3fj5el
+
+### ChromaVeyra (v0.1.0)
+- **Category**: Synthesizers | **Price**: Price unavailable | **SKU**: `N/A`
+- **Tagline**: Vocal & Sample-Chop Sequencer Instrument (128 Rhythm Patterns, VST3)
+- **Summary**: Turn vocals, foley, or built-in vowel and wire kits into musical rhythms and harmonies. Import up to 100 WAV files straight from a folder, choose from 128 patterns in VEYRA VAULT, and sculpt chop smoothness, shuffle, pitch, warmth, and echo live.
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromaveyra/ | **Checkout**: Unavailable
 
 ### ChromaDeep (v5.1.1)
 - **Category**: Synthesizers | **Price**: $19.99 | **SKU**: `CHRM-SYNTH-DEEP`
@@ -51,7 +57,7 @@ Updated: 2026-12-13 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Summary**: Flagship monochrome synthesizer built for emotional depth, organic warmth, and playable character. Explore 440 inspiring presets inside the distraction-free DEEP VAULT—spanning warm analog brass, velvety keys, expressive voice and choir formants, real-touch acoustic guitar and cello, deep cinema subs, and restorative 432/528 Hz soundscapes.
 - **Page**: https://haidood.github.io/chroma-release/plugins/chromadeep/ | **Checkout**: https://buy.polar.sh/polar_cl_3rubQ6rahE3Z0RqXrXnlU5ncbkKL9khR8A38e3QZ0B1
 
-### ChromaVerb (v3.6.0)
+### ChromaVerb (v3.6.1)
 - **Category**: Reverb & Delay | **Price**: $24.99 | **SKU**: `CHRM-VERB`
 - **Tagline**: Architectural Multi-Room FDN Reverb, Grand Halls, Cathedrals & Shimmer
 - **Summary**: Lush, zero-metallic algorithmic studio reverb featuring 16 SpaceModels across 7 architectural reflection geometries (from Wood Room & Tiled Booth to Symphony Hall, Scoring Stage, Gothic Basilica, Crystal Cathedral, Deep Nebula & Abyssal Void), a 16-line unitary FDN with Jot damping, tempo-synced Pre-Delay & Pre-Reverb Echo, Pre-Tank Tone Lo/Hi-Cut filters, a 2x8 [ADVANCED] GPU cockpit, and a 112-preset 10-category VERB VAULT.
@@ -63,13 +69,13 @@ Updated: 2026-12-13 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Summary**: Multi-character stereo delay modeling classic analog Bucket-Brigade chips, 15 IPS Studio Tape, Oil-Can Echo, Vintage 12-Bit Digital, and Shimmer Cascade.
 - **Page**: https://haidood.github.io/chroma-release/plugins/chromadelay/ | **Checkout**: https://buy.polar.sh/polar_cl_4wyk0a8OhgNu5yEdMJLrsqGDuGqzWmcJb2Lvw25Icg4
 
-### ChromaDrive (v1.2.0)
+### ChromaDrive (v1.2.1)
 - **Category**: Dynamics & Saturation | **Price**: $19.99 | **SKU**: `CHRM-DRIVE`
 - **Tagline**: Phase-Coherent 4-Band Multiband Distortion & Filter-Drive Reactor
 - **Summary**: 47-parameter 4-band multiband reactor pairing exact double-precision Linkwitz-Riley (LR4) crossovers and phase-aligned parallel Dry/Wet with 16 non-redundant anti-aliased distortion & resonant filter-drive engines, a brushed carbon & scarlet weathered chassis, a categorized 2-pane preset browser (9 categories x 8 presets with Engineer's Notes), ITU-R BS.1770 [MATCH], strict Sub-Bass Mono Anchor, and 72 studio presets.
 - **Page**: https://haidood.github.io/chroma-release/plugins/chromadrive/ | **Checkout**: https://buy.polar.sh/polar_cl_QAUlB1cc3hBc4luGOfn44STfqHyzaMN6Y846x0yRhbc
 
-### ChromaDarkHeart (v1.2.1)
+### ChromaDarkHeart (v1.2.2)
 - **Category**: Dynamics & Saturation | **Price**: $19.99 | **SKU**: `CHRM-DARKHEART`
 - **Tagline**: Living Organ Bio-Analog & Human-Engine Mandelbrot Bitcrusher / Dive
 - **Summary**: 30-parameter wet-analog biological organ & bitcrush/dive processor combining a complementary <110 Hz sub crossover (20–65 Hz pure core + 65–260 Hz saturated growl + 2.5ms/42ms sub slam + oversampled ADAA bus clip) with the [ORGANIC] Living Organ core, 4 ADAA drive stages, 1.0–16.0 bit crushing, +/-24 st octave pitch dive, and BS.1770 [MATCH] across 40 studio presets.
@@ -80,6 +86,12 @@ Updated: 2026-12-13 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Tagline**: Dual-Stage Spectral & Analog Bitcrusher + ADAA Waveshaper
 - **Summary**: Precision dual-stage bitcrusher, sample-rate reducer, and oversampled ADAA waveshaper delivering everything from warm 12-bit vintage sampler character to surgical digital destruction with phase-matched parallel blend.
 - **Page**: https://haidood.github.io/chroma-release/plugins/chromacrush/ | **Checkout**: https://buy.polar.sh/polar_cl_AUO1jFDDEx1NlwS45zzYYWHifEAUyYwUxODu74dJYoM
+
+### ChromaShave (v0.1.1)
+- **Category**: Dynamics & Saturation | **Price**: Price unavailable | **SKU**: `N/A`
+- **Tagline**: Clip-Residue Tuned Air & Adaptive Sub-Bass Shaper (24 Presets)
+- **Summary**: Turn the clipped peak energy shaved off drums and found sounds into a pitch-tuned burst of crisp air, plus adaptive low-end body that automatically backs off when your source already hits hard in the sub.
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromashave/ | **Checkout**: Unavailable
 
 ### ChromaComp (v3.1.0)
 - **Category**: Dynamics & Saturation | **Price**: $9.99 | **SKU**: `CHRM-FX-COMP`
@@ -141,7 +153,7 @@ Updated: 2026-12-13 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Summary**: Expands stereo width across mid and high frequencies while keeping sub-bass anchored and 100% mono-compatible.
 - **Page**: https://haidood.github.io/chroma-release/plugins/chromawidener/ | **Checkout**: https://buy.polar.sh/polar_cl_8JHXYYnlVRFxjoWnzPAMrQkaW9Ig7ErrIg2P42UYlmF
 
-### ChromaEQ (v1.0.0)
+### ChromaEQ (v1.0.1)
 - **Category**: Mastering | **Price**: $19.99 | **SKU**: `CHRM-FX-EQ`
 - **Tagline**: 8-Band Parametric Mid/Side & Dynamic Studio Equalizer
 - **Summary**: A complete mixing and mastering parametric EQ built in monochrome basalt. Includes 8 interactive bands with Stereo/Mid/Side/Left/Right routing, Nyquist-accurate high bands, 12-48 dB/oct filters, per-band dynamics, analog console & tube warmth, loudness-matched [MATCH], live spectrum views, and a 64-preset Vault tailored for Master, Mix, Drum, Synth, Vocal, and Bass buses.
@@ -174,9 +186,9 @@ Updated: 2026-12-13 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Q: Which Chroma Audio plugins are free forever?**
   A: ChromaWidener (phase-safe multiband stereo widener & sub-bass mono maker), ChromaTransientShaper (dual-trace attack/sustain transient shaper), and Chroma Pocket (our 8-track mobile synth & groovebox on iPhone, Android & Web) are 100% free forever with no subscriptions.
 - **Q: How does the 14-day free trial work?**
-  A: Download ChromaUpdater.exe once—no credit card or account signup is required. All 19 paid VST3/VST2 plugins include a built-in 14-day unrestricted trial directly inside the plugin window.
+  A: Download ChromaUpdater.exe once—no credit card or account signup is required. All 21 paid VST3/VST2 plugins include a built-in 14-day unrestricted trial directly inside the plugin window.
 - **Q: Do Chroma Audio plugins require iLok, a USB dongle, or a subscription?**
-  A: Never. Every Chroma Audio license is a perpetual one-time purchase ($9.99–$39.99 single plugins, or $99 for the 21-plugin bundle). Each key covers up to 3 workstations, activates online once via Polar.sh, and then runs 100% offline forever.
+  A: Never. Every Chroma Audio license is a perpetual one-time purchase ($9.99–$39.99 single plugins, or $99 for the 23-plugin bundle). Each key covers up to 3 workstations, activates online once via Polar.sh, and then runs 100% offline forever.
 - **Q: How does Chroma Pocket connect to the desktop VST3 plugins?**
   A: Chroma Pocket shares DSP architecture with ChromaPulse (drums), ChromaDeep (sub 808), ChromaCore (chords), ChromaX (wavefolder), ChromaVerb, and ChromaDelay. Export any Pocket beat as a multi-track .mid file in one tap and drop it straight into your DAW.
 - **Q: Where do I download my purchased installers and manage my license keys?**

@@ -1,13 +1,13 @@
-# ChromaVerb (`v3.6.0`)
+# ChromaVerb (`v3.6.1`)
 
 > **Architectural Multi-Room FDN Reverb, Grand Halls, Cathedrals & Shimmer**  
 > Lush, zero-metallic algorithmic studio reverb featuring 16 SpaceModels across 7 architectural reflection geometries (from Wood Room & Tiled Booth to Symphony Hall, Scoring Stage, Gothic Basilica, Crystal Cathedral, Deep Nebula & Abyssal Void), a 16-line unitary FDN with Jot damping, tempo-synced Pre-Delay & Pre-Reverb Echo, Pre-Tank Tone Lo/Hi-Cut filters, a 2x8 [ADVANCED] GPU cockpit, and a 112-preset 10-category VERB VAULT.
 
-### 🎛️ Plugin Interface (`v3.6.0`)
+### 🎛️ Plugin Interface (`v3.6.1`)
 
 ![ChromaVerb Live Interface](../../assets/ChromaVerb_Screen.png)
 
-![ChromaVerb v3.6.0 Release Card](../../assets/ChromaVerb_Screen.png)
+![ChromaVerb v3.6.1 Release Card](../../assets/ChromaVerb_Screen.png)
 
 ---
 

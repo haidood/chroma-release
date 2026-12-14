@@ -1,9 +1,9 @@
-# ChromaEQ (`v1.0.0`)
+# ChromaEQ (`v1.0.1`)
 
 > **8-Band Parametric Mid/Side & Dynamic Studio Equalizer**  
 > A complete mixing and mastering parametric EQ built in monochrome basalt. Includes 8 interactive bands with Stereo/Mid/Side/Left/Right routing, Nyquist-accurate high bands, 12-48 dB/oct filters, per-band dynamics, analog console & tube warmth, loudness-matched [MATCH], live spectrum views, and a 64-preset Vault tailored for Master, Mix, Drum, Synth, Vocal, and Bass buses.
 
-### 🎛️ Plugin Interface (`v1.0.0`)
+### 🎛️ Plugin Interface (`v1.0.1`)
 
 ![ChromaEQ Live Interface](../../assets/ChromaEQ_Screen.png)
 

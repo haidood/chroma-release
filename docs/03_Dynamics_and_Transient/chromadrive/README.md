@@ -1,13 +1,13 @@
-# ChromaDrive (`v1.2.0`)
+# ChromaDrive (`v1.2.1`)
 
 > **Phase-Coherent 4-Band Multiband Distortion & Filter-Drive Reactor**  
 > 47-parameter 4-band multiband reactor pairing exact double-precision Linkwitz-Riley (LR4) crossovers and phase-aligned parallel Dry/Wet with 16 non-redundant anti-aliased distortion & resonant filter-drive engines, a brushed carbon & scarlet weathered chassis, a categorized 2-pane preset browser (9 categories x 8 presets with Engineer's Notes), ITU-R BS.1770 [MATCH], strict Sub-Bass Mono Anchor, and 72 studio presets.
 
-### 🎛️ Plugin Interface (`v1.2.0`)
+### 🎛️ Plugin Interface (`v1.2.1`)
 
 ![ChromaDrive Live Interface](../../assets/ChromaDrive_Screen.png)
 
-![ChromaDrive v1.2.0 Release Card](../../assets/ChromaDrive_v1.2.0_Release_Card.png)
+![ChromaDrive v1.2.1 Release Card](../../assets/ChromaDrive_v1.2.0_Release_Card.png)
 
 ---
 

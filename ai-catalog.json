@@ -44,11 +44,11 @@
     },
     {
       "sku": "CHRM-BUNDLE-ALL",
-      "name": "Chroma Complete All-Access Suite (All 21 Plugins)",
-      "description": "Lifetime perpetual unlock for all 21 Windows VST3/VST2 plugins (Synths, EQ, Effects, Distortion, Vocals, and Mastering) on up to 3 workstations.",
+      "name": "Chroma Complete All-Access Suite (All 23 Plugins)",
+      "description": "Lifetime perpetual unlock for all 23 Windows VST3/VST2 plugins (Synths, EQ, Effects, Distortion, Vocals, and Mastering) on up to 3 workstations.",
       "price_usd": 99.0,
       "msrp_usd": 169.0,
-      "count": 21,
+      "count": 23,
       "checkout_url": "https://buy.polar.sh/polar_cl_g5lhCNLlTgF4VlAiJJZhjdQFIBDXCUeLsaL0w0XEYkR"
     }
   ],
@@ -84,7 +84,7 @@
     {
       "id": "chromapulse",
       "name": "ChromaPulse",
-      "version": "v3.6.0",
+      "version": "v3.6.1",
       "category": "Synthesizers",
       "type": "16-Pad Drum & Step-Sequenced Ratchet Rhythm Workstation",
       "summary": "16-pad drum and groove workstation featuring 320 factory kits, 539 cleared 24-bit/48 kHz WAV samples, 64 factory grooves, an in-canvas PULSE VAULT, waveform editing with per-pad undo/restore, per-pad and master EQ, and 16-step ratchet splits.",
@@ -94,6 +94,20 @@
       "url": "https://haidood.github.io/chroma-release/plugins/chromapulse/",
       "checkout_url": "https://buy.polar.sh/polar_cl_kDpbMd7vXcNUq4p0qAmKhnKuYttOHTbu5N0JW3fj5el",
       "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaPulse_Screen.png"
+    },
+    {
+      "id": "chromaveyra",
+      "name": "ChromaVeyra",
+      "version": "v0.1.0",
+      "category": "Synthesizers",
+      "type": "Vocal & Sample-Chop Sequencer Instrument (128 Rhythm Patterns, VST3)",
+      "summary": "Turn vocals, foley, or built-in vowel and wire kits into musical rhythms and harmonies. Import up to 100 WAV files straight from a folder, choose from 128 patterns in VEYRA VAULT, and sculpt chop smoothness, shuffle, pitch, warmth, and echo live.",
+      "free": false,
+      "price_usd": null,
+      "sku": "N/A",
+      "url": "https://haidood.github.io/chroma-release/plugins/chromaveyra/",
+      "checkout_url": null,
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaVeyra_Screen.png"
     },
     {
       "id": "chromadeep",
@@ -112,7 +126,7 @@
     {
       "id": "chromaverb",
       "name": "ChromaVerb",
-      "version": "v3.6.0",
+      "version": "v3.6.1",
       "category": "Reverb & Delay",
       "type": "Architectural Multi-Room FDN Reverb, Grand Halls, Cathedrals & Shimmer",
       "summary": "Lush, zero-metallic algorithmic studio reverb featuring 16 SpaceModels across 7 architectural reflection geometries (from Wood Room & Tiled Booth to Symphony Hall, Scoring Stage, Gothic Basilica, Crystal Cathedral, Deep Nebula & Abyssal Void), a 16-line unitary FDN with Jot damping, tempo-synced Pre-Delay & Pre-Reverb Echo, Pre-Tank Tone Lo/Hi-Cut filters, a 2x8 [ADVANCED] GPU cockpit, and a 112-preset 10-category VERB VAULT.",
@@ -140,7 +154,7 @@
     {
       "id": "chromadrive",
       "name": "ChromaDrive",
-      "version": "v1.2.0",
+      "version": "v1.2.1",
       "category": "Dynamics & Saturation",
       "type": "Phase-Coherent 4-Band Multiband Distortion & Filter-Drive Reactor",
       "summary": "47-parameter 4-band multiband reactor pairing exact double-precision Linkwitz-Riley (LR4) crossovers and phase-aligned parallel Dry/Wet with 16 non-redundant anti-aliased distortion & resonant filter-drive engines, a brushed carbon & scarlet weathered chassis, a categorized 2-pane preset browser (9 categories x 8 presets with Engineer's Notes), ITU-R BS.1770 [MATCH], strict Sub-Bass Mono Anchor, and 72 studio presets.",
@@ -154,7 +168,7 @@
     {
       "id": "chromadarkheart",
       "name": "ChromaDarkHeart",
-      "version": "v1.2.1",
+      "version": "v1.2.2",
       "category": "Dynamics & Saturation",
       "type": "Living Organ Bio-Analog & Human-Engine Mandelbrot Bitcrusher / Dive",
       "summary": "30-parameter wet-analog biological organ & bitcrush/dive processor combining a complementary <110 Hz sub crossover (20\u201365 Hz pure core + 65\u2013260 Hz saturated growl + 2.5ms/42ms sub slam + oversampled ADAA bus clip) with the [ORGANIC] Living Organ core, 4 ADAA drive stages, 1.0\u201316.0 bit crushing, +/-24 st octave pitch dive, and BS.1770 [MATCH] across 40 studio presets.",
@@ -178,6 +192,20 @@
       "url": "https://haidood.github.io/chroma-release/plugins/chromacrush/",
       "checkout_url": "https://buy.polar.sh/polar_cl_AUO1jFDDEx1NlwS45zzYYWHifEAUyYwUxODu74dJYoM",
       "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaCrush_Screen.png"
+    },
+    {
+      "id": "chromashave",
+      "name": "ChromaShave",
+      "version": "v0.1.1",
+      "category": "Dynamics & Saturation",
+      "type": "Clip-Residue Tuned Air & Adaptive Sub-Bass Shaper (24 Presets)",
+      "summary": "Turn the clipped peak energy shaved off drums and found sounds into a pitch-tuned burst of crisp air, plus adaptive low-end body that automatically backs off when your source already hits hard in the sub.",
+      "free": false,
+      "price_usd": null,
+      "sku": "N/A",
+      "url": "https://haidood.github.io/chroma-release/plugins/chromashave/",
+      "checkout_url": null,
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaShave_Screen.png"
     },
     {
       "id": "chromacomp",
@@ -322,7 +350,7 @@
     {
       "id": "chromaeq",
       "name": "ChromaEQ",
-      "version": "v1.0.0",
+      "version": "v1.0.1",
       "category": "Mastering",
       "type": "8-Band Parametric Mid/Side & Dynamic Studio Equalizer",
       "summary": "A complete mixing and mastering parametric EQ built in monochrome basalt. Includes 8 interactive bands with Stereo/Mid/Side/Left/Right routing, Nyquist-accurate high bands, 12-48 dB/oct filters, per-band dynamics, analog console & tube warmth, loudness-matched [MATCH], live spectrum views, and a 64-preset Vault tailored for Master, Mix, Drum, Synth, Vocal, and Bass buses.",
