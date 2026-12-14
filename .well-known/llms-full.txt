@@ -23,7 +23,7 @@ Updated: 2026-12-13 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Chroma Creative FX & Distortion Bundle (8 Plugins)** (`CHRM-BUNDLE-FX`): **$39.99** (MSRP $99.00, 8 plugins) — Includes ChromaDrive, ChromaDarkHeart, ChromaCrush, ChromaVerb, ChromaDelay, ChromaFhaser, ChromaSlice, and ChromaScramble. Checkout: https://buy.polar.sh/polar_cl_rN3X6phy7ef1qintmYTUSchnjPhOxxRqHlhze0QVLtr
 - **Chroma Mixing & Mastering Bundle (7 Plugins)** (`CHRM-BUNDLE-MIX`): **$49.99** (MSRP $149.00, 7 plugins) — Includes ChromaMaster, ChromaEQ, ChromaVoice, ChromaComp, ChromaDesigner, plus free ChromaWidener and ChromaTransientShaper. Checkout: https://buy.polar.sh/polar_cl_X0VlW1hNA95CRD8857OaeSsEvFAlDO51VFASw32n03c
 - **Chroma Instruments & Drums Bundle (4 VSTi Plugins)** (`CHRM-BUNDLE-SYNTH`): **$59.99** (MSRP $149.00, 4 plugins) — Includes ChromaCore, ChromaPulse, ChromaX, and ChromaDeep. Checkout: https://buy.polar.sh/polar_cl_v4VM6buYDMmFX4wfRuFX67XhfwwohFzmKa4Db0YvXPA
-- **Chroma Complete All-Access Suite (All 23 Plugins)** (`CHRM-BUNDLE-ALL`): **$99.00** (MSRP $169.00, 24 plugins) — Lifetime perpetual unlock for all 23 Windows VST3/VST2 plugins (Synths, EQ, Effects, Distortion, Vocals, and Mastering) on up to 3 workstations. Checkout: https://buy.polar.sh/polar_cl_g5lhCNLlTgF4VlAiJJZhjdQFIBDXCUeLsaL0w0XEYkR
+- **Chroma Complete All-Access Suite (All 24 Plugins)** (`CHRM-BUNDLE-ALL`): **$99.00** (MSRP $169.00, 24 plugins) — Lifetime perpetual unlock for all 24 Windows VST3/VST2 plugins (Synths, MIDI Arp, EQ, Effects, Distortion, Vocals, and Mastering) on up to 3 workstations. Checkout: https://buy.polar.sh/polar_cl_g5lhCNLlTgF4VlAiJJZhjdQFIBDXCUeLsaL0w0XEYkR
 
 ## All 24 Plugins (Detailed Specs)
 
