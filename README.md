@@ -1,6 +1,10 @@
 # Chroma Audio Suite — Official Release Hub, Version History & Audio Guide
 
+[![R2 CDN Downloads](https://chroma-cdn.chromaaudio.workers.dev/badge/downloads.svg)](https://chroma-cdn.chromaaudio.workers.dev/dashboard) [![Suite](https://chroma-cdn.chromaaudio.workers.dev/badge/suite.svg)](https://haidood.github.io/chroma-release/) [![MCP + A2A Live](https://chroma-cdn.chromaaudio.workers.dev/badge/mcp.svg)](https://chroma-cdn.chromaaudio.workers.dev/.well-known/mcp.json)
+
 ![Chroma Audio Suite Overview](docs/assets/ChromaAudio_Suite_Hero.png)
+
+**AI Agents, MCP Clients & LLMs**: Connect read-only via Streamable HTTP MCP at `https://chroma-cdn.chromaaudio.workers.dev/mcp` · [Agent Card (`agent.json`)](https://chroma-cdn.chromaaudio.workers.dev/.well-known/agent.json) · [OpenAPI 3.1](https://chroma-cdn.chromaaudio.workers.dev/openapi.json) · [NLWeb `/ask`](https://chroma-cdn.chromaaudio.workers.dev/ask?query=free+plugins).
 
 **Harmonic Color. Hardware Soul. Native Speed.** — Pure native 64-bit C++ synthesizers and studio effects built for analog weight, sub-2 ms UI responsiveness, and near-zero idle CPU. **24/24 plugins pass 47/47 checks in Steinberg's official VST 3.8.1 `validator.exe`.** See the full [**📊 Live Benchmarks & Engineering Report**](https://haidood.github.io/chroma-release/benchmarks/).
 

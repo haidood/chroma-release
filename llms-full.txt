@@ -7,6 +7,7 @@ Updated: 2026-12-14 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Measured CPU Benchmarks & PDC Latency Report (19 Tested Plugins)**: https://haidood.github.io/chroma-release/benchmarks/
 - **Structured JSON Catalog**: https://haidood.github.io/chroma-release/ai-catalog.json
 - **Global Cloudflare R2 Edge CDN**: https://chroma-cdn.chromaaudio.workers.dev/ (`catalog.json`, `llms.txt`, live `/stats` & `/dashboard`, `X-Chroma-SHA256`, byte-range resume)
+- **Live MCP Server & A2A Discovery**: POST https://chroma-cdn.chromaaudio.workers.dev/mcp | https://chroma-cdn.chromaaudio.workers.dev/.well-known/mcp.json | https://chroma-cdn.chromaaudio.workers.dev/.well-known/agent.json | https://chroma-cdn.chromaaudio.workers.dev/openapi.json | https://chroma-cdn.chromaaudio.workers.dev/ask
 - **Agent Playbook**: https://haidood.github.io/chroma-release/AGENTS.md
 - **Raw Fast-Fetch Text Mirror**: https://raw.githubusercontent.com/haidood/chroma-release/main/llms-full.txt
 

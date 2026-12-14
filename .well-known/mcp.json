@@ -1,0 +1,17 @@
+{
+  "schema_version": "2025-03-26",
+  "name": "Chroma Audio MCP Server",
+  "description": "Read-only Model Context Protocol server for searching 24 Chroma Audio VST3/VST2 plugins, recommending chains, calculating $99 bundle savings, fetching free downloads, and inspecting live CDN telemetry.",
+  "endpoint": "https://chroma-cdn.chromaaudio.workers.dev/mcp",
+  "transport": "streamable-http",
+  "auth": {
+    "type": "none"
+  },
+  "tools": [
+    "search_chroma_plugins",
+    "recommend_plugin_chain",
+    "calculate_bundle_quote",
+    "get_free_downloads",
+    "get_live_traction_stats"
+  ]
+}

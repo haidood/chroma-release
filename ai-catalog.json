@@ -519,6 +519,12 @@
     "stats_url": "https://chroma-cdn.chromaaudio.workers.dev/stats",
     "dashboard_url": "https://chroma-cdn.chromaaudio.workers.dev/dashboard",
     "manifest_url": "https://chroma-cdn.chromaaudio.workers.dev/version_manifest.json",
-    "android_apk_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaPocket_v0.2.6_Android.apk"
+    "android_apk_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaPocket_v0.2.6_Android.apk",
+    "mcp_endpoint": "https://chroma-cdn.chromaaudio.workers.dev/mcp",
+    "mcp_discovery": "https://chroma-cdn.chromaaudio.workers.dev/.well-known/mcp.json",
+    "a2a_agent_card": "https://chroma-cdn.chromaaudio.workers.dev/.well-known/agent.json",
+    "openapi_url": "https://chroma-cdn.chromaaudio.workers.dev/openapi.json",
+    "nlweb_ask_url": "https://chroma-cdn.chromaaudio.workers.dev/ask",
+    "api_quote_url": "https://chroma-cdn.chromaaudio.workers.dev/api/quote"
   }
 }

@@ -1,0 +1,47 @@
+{
+  "name": "Chroma Audio Studio Concierge",
+  "description": "Autonomous agent interface for Chroma Audio Suite (24 Windows VST3/VST2 plugins + Chroma Pocket free mobile synth), bundle pricing optimization, and direct Cloudflare R2 downloads.",
+  "url": "https://chroma-cdn.chromaaudio.workers.dev/",
+  "version": "2026.12.14",
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text",
+    "application/json"
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "mcp_endpoint": "https://chroma-cdn.chromaaudio.workers.dev/mcp",
+  "openapi_url": "https://chroma-cdn.chromaaudio.workers.dev/openapi.json",
+  "nlweb_url": "https://chroma-cdn.chromaaudio.workers.dev/ask",
+  "skills": [
+    {
+      "id": "search_chroma_plugins",
+      "name": "Search Chroma Plugins",
+      "description": "Search plugins by category, price, free tier, or multilingual audio terms."
+    },
+    {
+      "id": "recommend_plugin_chain",
+      "name": "Recommend Signal Chain",
+      "description": "Build a signal chain for drums, vocals, mastering, synths, bass, or space with Polar checkout & CDN links."
+    },
+    {
+      "id": "calculate_bundle_quote",
+      "name": "Optimize Bundle Quote",
+      "description": "Compare selected singles against specialist bundles and the $99 All-Access Suite."
+    },
+    {
+      "id": "get_free_downloads",
+      "name": "Get Free Downloads & 14-Day Trials",
+      "description": "Return direct Cloudflare R2 links for ChromaWidener, ChromaTransientShaper, and Chroma Pocket APK."
+    },
+    {
+      "id": "get_live_traction_stats",
+      "name": "Live CDN Telemetry",
+      "description": "Read real-time D1 download & AI agent traffic stats."
+    }
+  ]
+}

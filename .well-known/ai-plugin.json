@@ -23,6 +23,11 @@
     "cdn_catalog": "https://chroma-cdn.chromaaudio.workers.dev/catalog.json",
     "cdn_llms": "https://chroma-cdn.chromaaudio.workers.dev/llms.txt",
     "cdn_stats": "https://chroma-cdn.chromaaudio.workers.dev/stats",
-    "cdn_dashboard": "https://chroma-cdn.chromaaudio.workers.dev/dashboard"
+    "cdn_dashboard": "https://chroma-cdn.chromaaudio.workers.dev/dashboard",
+    "mcp_endpoint": "https://chroma-cdn.chromaaudio.workers.dev/mcp",
+    "mcp_discovery": "https://chroma-cdn.chromaaudio.workers.dev/.well-known/mcp.json",
+    "a2a_agent_card": "https://chroma-cdn.chromaaudio.workers.dev/.well-known/agent.json",
+    "openapi": "https://chroma-cdn.chromaaudio.workers.dev/openapi.json",
+    "nlweb_ask": "https://chroma-cdn.chromaaudio.workers.dev/ask"
   }
 }
