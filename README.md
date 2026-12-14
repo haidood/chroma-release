@@ -2,13 +2,13 @@
 
 ![Chroma Audio Suite Overview](docs/assets/ChromaAudio_Suite_Hero.png)
 
-**Harmonic Color. Hardware Soul. Native Speed.** — Pure native 64-bit C++ synthesizers and studio effects built for analog weight, sub-2 ms UI responsiveness, and near-zero idle CPU. **23/23 plugins pass 47/47 checks in Steinberg's official VST 3.8.1 `validator.exe`.** See the full [**📊 Live Benchmarks & Engineering Report**](https://haidood.github.io/chroma-release/benchmarks/).
+**Harmonic Color. Hardware Soul. Native Speed.** — Pure native 64-bit C++ synthesizers and studio effects built for analog weight, sub-2 ms UI responsiveness, and near-zero idle CPU. **24/24 plugins pass 47/47 checks in Steinberg's official VST 3.8.1 `validator.exe`.** See the full [**📊 Live Benchmarks & Engineering Report**](https://haidood.github.io/chroma-release/benchmarks/).
 
 ## ⬇️ Downloads — 14-Day Free Desktop Trials & Free-Forever Mobile App
 
 | Platform | Edition | Direct Link | Notes |
 |---|---|---|---|
-| **Windows x64 (VST3 / VST2)** | **Desktop Suite** | [**⬇ Download `ChromaUpdater.exe`**](https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe) | 2 plugins free forever (`ChromaWidener`, `ChromaTransientShaper`) + built-in **14-day free trial** on all 21 paid plugins (no signup needed) |
+| **Windows x64 (VST3 / VST2)** | **Desktop Suite** | [**⬇ Download `ChromaUpdater.exe`**](https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe) | 2 plugins free forever (`ChromaWidener`, `ChromaTransientShaper`) + built-in **14-day free trial** on all 22 paid plugins (no signup needed) |
 | **macOS (Apple Silicon & Intel AU Beta)** | **Logic Pro / GarageBand** | [**⬇ Download `Chroma-Logic-Voice-Deep.zip`**](https://haidood.github.io/chroma-release/download/macos/Chroma-Logic-Voice-Deep.zip) | Universal AUv2 beta pack (`ChromaVoice FX`, `ChromaVoice MIDI`, `ChromaDeep` — ad-hoc signed) |
 | **Store, Audio Demos & Guides** | **Web Portal** | [**🌐 haidood.github.io/chroma-release**](https://haidood.github.io/chroma-release/) | Audition bit-exact audio demos, compare bundles, or manage licenses |
 | **iPhone / iPad / Web** | **Chroma Pocket v0.2.6 (Free Forever)** | [**📱 Launch Pocket App**](https://haidood.github.io/chroma-release/pocket/) | Zero App Store fee: open in Safari → **Share → Add to Home Screen** (offline audio + Sub-Slam) |
@@ -105,6 +105,7 @@ Every plugin across the suite now ships with **32-bit DIB offscreen caches**, **
 | **[ChromaFhaser](docs/04_Modulation_and_Rhythm/chromafhaser/README.md)** | `v3.2.0` | [Screen](docs/assets/ChromaFhaser_Screen.png) | 40-Stage Phaser, BBD Chorus, Tri-Ensemble & Formant Processor (160 Presets) | [Overview & Glossary](docs/04_Modulation_and_Rhythm/chromafhaser/README.md) ([`v3.2.0`](docs/04_Modulation_and_Rhythm/chromafhaser/v3.2.0_2026-12-24.md) • [`v3.1.0`](docs/04_Modulation_and_Rhythm/chromafhaser/v3.1.0_2026-12-19.md) • [`v3.0.0`](docs/04_Modulation_and_Rhythm/chromafhaser/v3.0.0_2026-11-21.md)) |
 | **[ChromaScramble](docs/04_Modulation_and_Rhythm/chromascramble/README.md)** | `v3.1.0` | [Screen](docs/assets/ChromaScramble_Screen.png) | 10-Module MSEG Rhythmic Glitch & Multi-FX Sequencer | [Overview & Glossary](docs/04_Modulation_and_Rhythm/chromascramble/README.md) ([`v3.1.0`](docs/04_Modulation_and_Rhythm/chromascramble/v3.1.0_2026-12-10.md) • [`v3.0.0`](docs/04_Modulation_and_Rhythm/chromascramble/v3.0.0_2026-11-21.md) • [`v2.9.0`](docs/04_Modulation_and_Rhythm/chromascramble/v2.9.0_2026-11-10.md)) |
 | **[ChromaSlice](docs/04_Modulation_and_Rhythm/chromaslice/README.md)** | `v3.0.0` | [Screen](docs/assets/ChromaSlice_Screen.png) | Rhythmic Chopper, Transient Gate & Noise Suppressor | [Overview & Glossary](docs/04_Modulation_and_Rhythm/chromaslice/README.md) ([`v3.0.0`](docs/04_Modulation_and_Rhythm/chromaslice/v3.0.0_2026-11-21.md) • [`v2.9.0`](docs/04_Modulation_and_Rhythm/chromaslice/v2.9.0_2026-11-05.md) • [`v2.8.0`](docs/04_Modulation_and_Rhythm/chromaslice/v2.8.0_2026-10-21.md)) |
+| **[ChromaLattice](docs/04_Modulation_and_Rhythm/chromalattice/README.md)** | `v1.0.0` | [Screen](docs/assets/ChromaLattice_Screen.png) | Generative Mathematical MIDI Arpeggiator (8 Formulas, 96 Presets) | [Overview & Glossary](docs/04_Modulation_and_Rhythm/chromalattice/README.md) ([`v1.0.0`](docs/04_Modulation_and_Rhythm/chromalattice/v1.0.0_2026-12-25.md)) |
 
 ### 📁 [Vocal & Stereo Field](docs/05_Vocal_and_Stereo_Imaging/README.md)
 | Plugin | Latest Build | UI Screen | Description | Release Notes & Guide |

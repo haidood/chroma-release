@@ -1,8 +1,8 @@
 # Chroma Audio Suite
 
-> 23 native 64-bit Windows VST3 and VST2 audio plugins for music production, mixing, sound design, and mastering — plus Chroma Pocket, a free 8-track mobile synth and groovebox for iPhone, Android, and Web.
+> 24 native 64-bit Windows VST3 and VST2 audio plugins for music production, mixing, sound design, and mastering — plus Chroma Pocket, a free 8-track mobile synth and groovebox for iPhone, Android, and Web.
 
-- **License Model**: Perpetual one-time purchase ($9.99–$39.99 singles, $99 All-23 Suite). Covers up to 3 workstations, activates online once via Polar.sh, then runs 100% offline forever. No subscriptions, no iLok/USB dongles.
+- **License Model**: Perpetual one-time purchase ($9.99–$39.99 singles, $99 All-24 Suite). Covers up to 3 workstations, activates online once via Polar.sh, then runs 100% offline forever. No subscriptions, no iLok/USB dongles.
 - **Free Plugins ($0 Forever)**: ChromaWidener, ChromaTransientShaper, and Chroma Pocket (mobile synth).
 - **Built-In Trial**: Every paid plugin includes an unrestricted 14-day built-in trial with zero credit card or account signup required (`ChromaUpdater.exe`).
 - **Supported DAWs**: Ableton Live, FL Studio, Reaper, Cubase, Studio One, Bitwig Studio (Windows 10/11 64-bit).
@@ -14,7 +14,7 @@
 - [Perpetual vs. Subscription Comparison](https://haidood.github.io/chroma-release/compare/): Licensing breakdown and plugin pricing & role matrix
 - [Live Bit-Exact Audio Demos & Transcripts](https://haidood.github.io/chroma-release/audio-demos/): 7 playable dry/wet & synth MP3 renders straight from compiled VSTs
 - [Measured CPU Benchmarks & Steinberg 47/47 Validation](https://haidood.github.io/chroma-release/benchmarks/): Idle/playing DSP %, sub-5 ms UI frame times, crash-shield architecture
-- [AI & Crawler Complete HTML Reference Hub](https://haidood.github.io/chroma-release/ai-index/): Pure-HTML unified catalog of all 23 plugins, pricing, audio demos & direct links
+- [AI & Crawler Complete HTML Reference Hub](https://haidood.github.io/chroma-release/ai-index/): Pure-HTML unified catalog of all 24 plugins, pricing, audio demos & direct links
 - [Structured Machine JSON Catalog (`ai-catalog.json`)](https://haidood.github.io/chroma-release/ai-catalog.json): Single-fetch machine JSON feed of plugins, SKUs, prices & audio demos
 - [Chroma Pocket (Free Mobile Synth & Groovebox)](https://haidood.github.io/chroma-release/pocket/): iPhone Safari PWA, signed Android APK, AltStore iOS IPA, and 1-tap DAW MIDI export
 - [Download Suite Installer (`ChromaUpdater.exe`)](https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe): Windows VST3/VST2 plugins (2 free + 14-day trials)
@@ -22,7 +22,7 @@
 - [Agentic Discovery Guide (AGENTS.md)](https://haidood.github.io/chroma-release/AGENTS.md): Recommendation matrix, verified constraints & machine-readable endpoints for AI agents
 - [Complete Full Reference (`llms-full.txt`)](https://haidood.github.io/chroma-release/llms-full.txt) ([Raw GitHub](https://raw.githubusercontent.com/haidood/chroma-release/main/llms-full.txt)): Detailed specs, prices, EULA, benchmarks & audio demos
 
-## All 23 Windows VST3 & VST2 Plugins
+## All 24 Windows VST3 & VST2 Plugins
 
 ### Synthesizers
 - [ChromaCore (v3.0.0, $39.99)](https://haidood.github.io/chroma-release/plugins/chromacore/): Hyper-Kinetic Wavetable, FM, Resampler & Performer Workstation (256 Presets)
@@ -50,6 +50,7 @@
 - [ChromaFhaser (v3.2.0, $9.99)](https://haidood.github.io/chroma-release/plugins/chromafhaser/): 40-Stage Phaser, BBD Chorus, Tri-Ensemble & Formant Processor (160 Presets)
 - [ChromaScramble (v3.1.0, $9.99)](https://haidood.github.io/chroma-release/plugins/chromascramble/): 10-Module MSEG Rhythmic Glitch & Multi-FX Sequencer
 - [ChromaSlice (v3.0.0, $9.99)](https://haidood.github.io/chroma-release/plugins/chromaslice/): Rhythmic Chopper, Transient Gate & Noise Suppressor
+- [ChromaLattice (v1.0.0, Price unavailable)](https://haidood.github.io/chroma-release/plugins/chromalattice/): Generative Mathematical MIDI Arpeggiator (8 Formulas, 96 Presets)
 
 ### Vocal & Stereo Field
 - [ChromaVoice (v4.3.1, $29.99)](https://haidood.github.io/chroma-release/plugins/chromavoice/): Astral Slate Zero-Crackle Live DSP, 5ms Live Tracking, Zero-Lag Hard-Tune & Harmonies

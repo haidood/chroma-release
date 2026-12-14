@@ -48,7 +48,7 @@
       "description": "Lifetime perpetual unlock for all 23 Windows VST3/VST2 plugins (Synths, EQ, Effects, Distortion, Vocals, and Mastering) on up to 3 workstations.",
       "price_usd": 99.0,
       "msrp_usd": 169.0,
-      "count": 23,
+      "count": 24,
       "checkout_url": "https://buy.polar.sh/polar_cl_g5lhCNLlTgF4VlAiJJZhjdQFIBDXCUeLsaL0w0XEYkR"
     }
   ],
@@ -318,6 +318,20 @@
       "url": "https://haidood.github.io/chroma-release/plugins/chromaslice/",
       "checkout_url": "https://buy.polar.sh/polar_cl_Yh0TXb8qDJxfYFI47hA9hyN2nfzThQFNsfNsg1op30w",
       "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaSlice_Screen.png"
+    },
+    {
+      "id": "chromalattice",
+      "name": "ChromaLattice",
+      "version": "v1.0.0",
+      "category": "Modulation & Rhythm",
+      "type": "Generative Mathematical MIDI Arpeggiator (8 Formulas, 96 Presets)",
+      "summary": "Standalone ChromaDeep-style MIDI effect that grows incoming chords into musical arpeggios, polyrhythms, and expressive controller modulation using Crystal Lattice, Golden Spiral, Fibonacci Bloom, Euclidean Polygon, Lorenz Attractor, Lissajous Knot, Cellular Tree, and Collatz Orbit mathematics.",
+      "free": false,
+      "price_usd": null,
+      "sku": "N/A",
+      "url": "https://haidood.github.io/chroma-release/plugins/chromalattice/",
+      "checkout_url": null,
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaLattice_Screen.png"
     },
     {
       "id": "chromavoice",

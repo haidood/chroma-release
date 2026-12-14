@@ -9,7 +9,7 @@
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png</image:loc>
-      <image:title>Chroma Audio Suite — 23 Windows VST3 &amp; VST2 Plugins</image:title>
+      <image:title>Chroma Audio Suite — 24 Windows VST3 &amp; VST2 Plugins</image:title>
     </image:image>
   </url>
   <url>
@@ -69,7 +69,7 @@
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png</image:loc>
-      <image:title>Chroma Audio AI &amp; Crawler Reference Hub — All 23 VST3 Plugins</image:title>
+      <image:title>Chroma Audio AI &amp; Crawler Reference Hub — All 24 VST3 Plugins</image:title>
     </image:image>
   </url>
   <url>
@@ -270,6 +270,16 @@
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaSlice_Screen.png</image:loc>
       <image:title>ChromaSlice (v3.0.0) — Rhythmic Chopper, Transient Gate &amp; Noise Suppressor</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://haidood.github.io/chroma-release/plugins/chromalattice/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaLattice_Screen.png</image:loc>
+      <image:title>ChromaLattice (v1.0.0) — Generative Mathematical MIDI Arpeggiator (8 Formulas, 96 Presets)</image:title>
     </image:image>
   </url>
   <url>

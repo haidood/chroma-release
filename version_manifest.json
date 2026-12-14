@@ -151,6 +151,12 @@
       "build": 20261224,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaVeyra.vst3",
       "notes": "ChromaVeyra v0.2.0: Monolith hardware UI upgrade with machined counterbore dials, live stereo output metering in the header ribbon, updated chop slot indicators, and full VST3 integration alongside 128 rhythm patterns in VEYRA VAULT."
+    },
+    "ChromaLattice": {
+      "version": "1.0.0",
+      "build": 20261225,
+      "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaLattice.dll",
+      "notes": "ChromaLattice v1.0.0: Standalone ChromaDeep-style generative MIDI arpeggiator FX powered by 8 mathematical growth formulas (Crystal Lattice, Golden Spiral, Fibonacci Bloom, Euclidean Polygon, Lorenz Attractor, Lissajous Knot, Cellular Tree, and Collatz Orbit), 96 presets in LATTICE VAULT, scale quantization, interactive keyboard, and optional internal crystal pluck audition."
     }
   }
 }
