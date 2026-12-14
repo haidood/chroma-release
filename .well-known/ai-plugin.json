@@ -18,6 +18,11 @@
     "llms": "https://haidood.github.io/chroma-release/llms.txt",
     "llms_full": "https://haidood.github.io/chroma-release/llms-full.txt",
     "agents": "https://haidood.github.io/chroma-release/AGENTS.md",
-    "sitemap": "https://haidood.github.io/chroma-release/sitemap.xml"
+    "sitemap": "https://haidood.github.io/chroma-release/sitemap.xml",
+    "cdn_base": "https://chroma-cdn.chromaaudio.workers.dev/",
+    "cdn_catalog": "https://chroma-cdn.chromaaudio.workers.dev/catalog.json",
+    "cdn_llms": "https://chroma-cdn.chromaaudio.workers.dev/llms.txt",
+    "cdn_stats": "https://chroma-cdn.chromaaudio.workers.dev/stats",
+    "cdn_dashboard": "https://chroma-cdn.chromaaudio.workers.dev/dashboard"
   }
 }

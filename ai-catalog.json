@@ -65,7 +65,9 @@
       "sku": "CHRM-SYNTH-CORE",
       "url": "https://haidood.github.io/chroma-release/plugins/chromacore/",
       "checkout_url": "https://buy.polar.sh/polar_cl_QkXhaHwXcwG1YH72gcFi3TfE1CyCvA8QC6wdd1vy70F",
-      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaCore_Screen.png"
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaCore_Screen.png",
+      "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaCoreVST.vst3",
+      "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaCoreVST.dll"
     },
     {
       "id": "chromax",
@@ -79,7 +81,9 @@
       "sku": "CHRM-SYNTH-X",
       "url": "https://haidood.github.io/chroma-release/plugins/chromax/",
       "checkout_url": "https://buy.polar.sh/polar_cl_I3rqpdaiuqTYtAAMaw1FMhk4XV6GLbDR7bCdS3mzUyp",
-      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaX_Screen.png"
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaX_Screen.png",
+      "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaX.vst3",
+      "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaX.dll"
     },
     {
       "id": "chromapulse",
@@ -93,7 +97,9 @@
       "sku": "CHRM-SYNTH-PULSE",
       "url": "https://haidood.github.io/chroma-release/plugins/chromapulse/",
       "checkout_url": "https://buy.polar.sh/polar_cl_kDpbMd7vXcNUq4p0qAmKhnKuYttOHTbu5N0JW3fj5el",
-      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaPulse_Screen.png"
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaPulse_Screen.png",
+      "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaPulse.vst3",
+      "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaPulse.dll"
     },
     {
       "id": "chromaveyra",
@@ -107,7 +113,9 @@
       "sku": "N/A",
       "url": "https://haidood.github.io/chroma-release/plugins/chromaveyra/",
       "checkout_url": null,
-      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaVeyra_Screen.png"
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaVeyra_Screen.png",
+      "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaVeyra.vst3",
+      "cdn_vst2_url": null
     },
     {
       "id": "chromadeep",
@@ -121,7 +129,9 @@
       "sku": "CHRM-SYNTH-DEEP",
       "url": "https://haidood.github.io/chroma-release/plugins/chromadeep/",
       "checkout_url": "https://buy.polar.sh/polar_cl_3rubQ6rahE3Z0RqXrXnlU5ncbkKL9khR8A38e3QZ0B1",
-      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaDeep_Screen.png"
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaDeep_Screen.png",
+      "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDeep.vst3",
+      "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDeep.dll"
     },
     {
       "id": "chromaverb",
@@ -135,7 +145,9 @@
       "sku": "CHRM-VERB",
       "url": "https://haidood.github.io/chroma-release/plugins/chromaverb/",
       "checkout_url": "https://buy.polar.sh/polar_cl_tkQ5qWZfR1THtY6jpGA8dGlRi5lugnvDOUEII096YQ6",
-      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaVerb_Screen.png"
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaVerb_Screen.png",
+      "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaVerb.vst3",
+      "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaVerb.dll"
     },
     {
       "id": "chromadelay",
@@ -149,7 +161,9 @@
       "sku": "CHRM-FX-DELAY",
       "url": "https://haidood.github.io/chroma-release/plugins/chromadelay/",
       "checkout_url": "https://buy.polar.sh/polar_cl_4wyk0a8OhgNu5yEdMJLrsqGDuGqzWmcJb2Lvw25Icg4",
-      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaDelay_Screen.png"
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaDelay_Screen.png",
+      "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDelay.vst3",
+      "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDelay.dll"
     },
     {
       "id": "chromadrive",
@@ -163,7 +177,9 @@
       "sku": "CHRM-DRIVE",
       "url": "https://haidood.github.io/chroma-release/plugins/chromadrive/",
       "checkout_url": "https://buy.polar.sh/polar_cl_QAUlB1cc3hBc4luGOfn44STfqHyzaMN6Y846x0yRhbc",
-      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaDrive_Screen.png"
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaDrive_Screen.png",
+      "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDrive.vst3",
+      "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDrive.dll"
     },
     {
       "id": "chromadarkheart",
@@ -177,7 +193,9 @@
       "sku": "CHRM-DARKHEART",
       "url": "https://haidood.github.io/chroma-release/plugins/chromadarkheart/",
       "checkout_url": "https://buy.polar.sh/polar_cl_IB2Hf6fgffk7uI9MappIFFFUNbF4bSokSn4R61iS9hB",
-      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaDarkHeart_Screen.png"
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaDarkHeart_Screen.png",
+      "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDarkHeart.vst3",
+      "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDarkHeart.dll"
     },
     {
       "id": "chromacrush",
@@ -191,7 +209,9 @@
       "sku": "CHRM-FX-CRUSH",
       "url": "https://haidood.github.io/chroma-release/plugins/chromacrush/",
       "checkout_url": "https://buy.polar.sh/polar_cl_AUO1jFDDEx1NlwS45zzYYWHifEAUyYwUxODu74dJYoM",
-      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaCrush_Screen.png"
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaCrush_Screen.png",
+      "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaCrush.vst3",
+      "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaCrush.dll"
     },
     {
       "id": "chromashave",
@@ -205,7 +225,9 @@
       "sku": "N/A",
       "url": "https://haidood.github.io/chroma-release/plugins/chromashave/",
       "checkout_url": null,
-      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaShave_Screen.png"
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaShave_Screen.png",
+      "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaShave.vst3",
+      "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaShave.dll"
     },
     {
       "id": "chromacomp",
@@ -219,7 +241,9 @@
       "sku": "CHRM-FX-COMP",
       "url": "https://haidood.github.io/chroma-release/plugins/chromacomp/",
       "checkout_url": "https://buy.polar.sh/polar_cl_2ebEjrlWMzljqJUybfoOwiNqtLCJ6ZIpCoixm03khre",
-      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaComp_Screen.png"
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaComp_Screen.png",
+      "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaComp.vst3",
+      "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaComp.dll"
     },
     {
       "id": "chromatransientshaper",
@@ -233,7 +257,9 @@
       "sku": "CHRM-FREE-TRANSIENT",
       "url": "https://haidood.github.io/chroma-release/plugins/chromatransientshaper/",
       "checkout_url": "https://buy.polar.sh/polar_cl_7zeEWtnUPGES1wtkFA7BYr3hXOsj0LfLJh2SF10Bze4",
-      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaTransientShaper_Screen.png"
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaTransientShaper_Screen.png",
+      "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaTransientShaper.vst3",
+      "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaTransientShaper.dll"
     },
     {
       "id": "chromadesigner",
@@ -247,7 +273,9 @@
       "sku": "CHRM-FX-DESIGNER",
       "url": "https://haidood.github.io/chroma-release/plugins/chromadesigner/",
       "checkout_url": "https://buy.polar.sh/polar_cl_XfxwYO1hh7JxY9dYhYIlFjolUVeP3gwUWtvdV0DIEvJ",
-      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaDesigner_Screen.png"
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaDesigner_Screen.png",
+      "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDesigner.vst3",
+      "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDesigner.dll"
     },
     {
       "id": "chromamirror",
@@ -261,7 +289,9 @@
       "sku": "N/A",
       "url": "https://haidood.github.io/chroma-release/plugins/chromamirror/",
       "checkout_url": null,
-      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaMirror_Screen.png"
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaMirror_Screen.png",
+      "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaMirror.vst3",
+      "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaMirror.dll"
     },
     {
       "id": "chromapolygonal",
@@ -275,7 +305,9 @@
       "sku": "N/A",
       "url": "https://haidood.github.io/chroma-release/plugins/chromapolygonal/",
       "checkout_url": null,
-      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaPolygonal_Screen.png"
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaPolygonal_Screen.png",
+      "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaPolygonal.vst3",
+      "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaPolygonal.dll"
     },
     {
       "id": "chromafhaser",
@@ -289,7 +321,9 @@
       "sku": "CHRM-FX-FHASER",
       "url": "https://haidood.github.io/chroma-release/plugins/chromafhaser/",
       "checkout_url": "https://buy.polar.sh/polar_cl_fD4DgP9nIVi8RIrLayNmbRdqHfV9yVlTeX8wA1pzLNo",
-      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaFhaser_Screen.png"
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaFhaser_Screen.png",
+      "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaFhaser.vst3",
+      "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaFhaser.dll"
     },
     {
       "id": "chromascramble",
@@ -303,7 +337,9 @@
       "sku": "CHRM-FX-SCRAMBLE",
       "url": "https://haidood.github.io/chroma-release/plugins/chromascramble/",
       "checkout_url": "https://buy.polar.sh/polar_cl_N5hkBKcu2Kg79gZ02EG3hj3ODp8ob07lEPSwR2EGkND",
-      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaScramble_Screen.png"
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaScramble_Screen.png",
+      "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaScramble.vst3",
+      "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaScramble.dll"
     },
     {
       "id": "chromaslice",
@@ -317,7 +353,9 @@
       "sku": "CHRM-FX-SLICE",
       "url": "https://haidood.github.io/chroma-release/plugins/chromaslice/",
       "checkout_url": "https://buy.polar.sh/polar_cl_Yh0TXb8qDJxfYFI47hA9hyN2nfzThQFNsfNsg1op30w",
-      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaSlice_Screen.png"
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaSlice_Screen.png",
+      "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaSlice.vst3",
+      "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaSlice.dll"
     },
     {
       "id": "chromalattice",
@@ -331,7 +369,9 @@
       "sku": "N/A",
       "url": "https://haidood.github.io/chroma-release/plugins/chromalattice/",
       "checkout_url": null,
-      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaLattice_Screen.png"
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaLattice_Screen.png",
+      "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaLattice.vst3",
+      "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaLattice.dll"
     },
     {
       "id": "chromavoice",
@@ -345,7 +385,9 @@
       "sku": "CHRM-VOICE",
       "url": "https://haidood.github.io/chroma-release/plugins/chromavoice/",
       "checkout_url": "https://buy.polar.sh/polar_cl_a80KzPXEconiYFLzcG79nmNyofcl8X1ZAk2HW09u9Qx",
-      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaVoice_Screen.png"
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaVoice_Screen.png",
+      "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaVoice.vst3",
+      "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaVoice.dll"
     },
     {
       "id": "chromawidener",
@@ -359,7 +401,9 @@
       "sku": "CHRM-FREE-WIDENER",
       "url": "https://haidood.github.io/chroma-release/plugins/chromawidener/",
       "checkout_url": "https://buy.polar.sh/polar_cl_8JHXYYnlVRFxjoWnzPAMrQkaW9Ig7ErrIg2P42UYlmF",
-      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaWidener_Screen.png"
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaWidener_Screen.png",
+      "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaWidener.vst3",
+      "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaWidener.dll"
     },
     {
       "id": "chromaeq",
@@ -373,7 +417,9 @@
       "sku": "CHRM-FX-EQ",
       "url": "https://haidood.github.io/chroma-release/plugins/chromaeq/",
       "checkout_url": "https://buy.polar.sh/polar_cl_I9yM4uC4iAp4hjkAmBcVhpoXfqWUACrD8XvnJ0S5W9b",
-      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaEQ_Screen.png"
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaEQ_Screen.png",
+      "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaEQ.vst3",
+      "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaEQ.dll"
     },
     {
       "id": "chromamaster",
@@ -387,7 +433,9 @@
       "sku": "CHRM-MASTER",
       "url": "https://haidood.github.io/chroma-release/plugins/chromamaster/",
       "checkout_url": "https://buy.polar.sh/polar_cl_rN7E1pUvqMuRy3ae1GlihTD5BtjS4sw9cLem20GsThA",
-      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaMaster_Screen.png"
+      "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaMaster_Screen.png",
+      "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaMaster.vst3",
+      "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaMaster.dll"
     }
   ],
   "audio_demos": [
@@ -463,5 +511,14 @@
     "agents": "https://haidood.github.io/chroma-release/AGENTS.md",
     "ai_index": "https://haidood.github.io/chroma-release/ai-index/",
     "benchmarks": "https://haidood.github.io/chroma-release/benchmarks/"
+  },
+  "cdn": {
+    "base_url": "https://chroma-cdn.chromaaudio.workers.dev",
+    "llms_url": "https://chroma-cdn.chromaaudio.workers.dev/llms.txt",
+    "catalog_url": "https://chroma-cdn.chromaaudio.workers.dev/catalog.json",
+    "stats_url": "https://chroma-cdn.chromaaudio.workers.dev/stats",
+    "dashboard_url": "https://chroma-cdn.chromaaudio.workers.dev/dashboard",
+    "manifest_url": "https://chroma-cdn.chromaaudio.workers.dev/version_manifest.json",
+    "android_apk_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaPocket_v0.2.6_Android.apk"
   }
 }
