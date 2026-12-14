@@ -31,6 +31,10 @@ final class ChromaTrackRuntime {
     var decay: Float
     var reverbSend: Float
     var delaySend: Float
+    var delayTimeDiv: Int = 2
+    var delayFb: Float = 0.42
+    var drive: Float = 0.0
+    var pitchSemi: Int = 0
     var muted = false
     var soundVariant = 0
 
@@ -66,6 +70,7 @@ final class ChromaTrackRuntime {
 
     private let voices: [SynthVoice] = (0..<8).map { _ in SynthVoice() }
     private var voiceCounter: UInt64 = 0
+    private let trackDelay = ChromaDelayLite(bufSize: 65536)
 
     init(meta: ChromaTrackMeta) {
         self.meta = meta
@@ -91,6 +96,7 @@ final class ChromaTrackRuntime {
         drumLastOut = 0
         hpfPrevXL = 0; hpfPrevYL = 0; hpfPrevXR = 0; hpfPrevYR = 0
         drumFilter.reset()
+        trackDelay.clear()
         for v in voices {
             v.active = false; v.env = 0; v.stage = 0; v.filter.reset()
         }
@@ -114,7 +120,8 @@ final class ChromaTrackRuntime {
         let kit = min(19, max(0, soundVariant))
         let at = min(1.0, max(0.0, max(atonality, self.atonality)))
         let atBend = at * at
-        let pitchMul = pitchSemi == 0 ? 1.0 : powf(2.0, Float(pitchSemi) / 12.0)
+        let effPitch = min(24, max(-24, pitchSemi + self.pitchSemi))
+        let pitchMul = effPitch == 0 ? 1.0 : powf(2.0, Float(effPitch) / 12.0)
 
         if meta.isDrum {
             drumActive = true
@@ -247,8 +254,27 @@ final class ChromaTrackRuntime {
                 l = hl; r = hr
             }
         }
+        let drv = min(1.0, max(0.0, drive))
+        if drv > 0.01 {
+            let k = 1.0 + drv * 4.5
+            let norm = 1.0 / (1.0 + drv * 0.52)
+            l = fastTanh(l * k) * norm
+            r = fastTanh(r * k) * norm
+        }
         let p = min(1.0, max(-1.0, pan))
         return (l * smVol * sqrtf(0.5 * (1.0 - p)), r * smVol * sqrtf(0.5 * (1.0 + p)))
+    }
+
+    func processTrackDelay(_ inL: Float, _ inR: Float, bpm: Float, tone: Float) -> (Float, Float) {
+        let ds = min(1.0, max(0.0, delaySend))
+        let divMul: Float
+        switch min(3, max(0, delayTimeDiv)) {
+        case 0: divMul = 0.25
+        case 1: divMul = 0.50
+        case 2: divMul = 0.75
+        default: divMul = 1.0
+        }
+        return trackDelay.processStereo(inL * ds, inR * ds, bpm: bpm, feedback: delayFb, tone: tone, divMul: divMul)
     }
 
     private func renderDrumSample(atonality: Float) -> Float {
@@ -756,13 +782,14 @@ final class ChromaAudioEngine: ObservableObject {
 
             var dryL: Float = 0, dryR: Float = 0
             var vSendL: Float = 0, vSendR: Float = 0
-            var dSendL: Float = 0, dSendR: Float = 0
+            var dOutL: Float = 0, dOutR: Float = 0
 
             for tr in tracks {
                 let (tl, trr) = tr.renderSample(atonality: smAtonal)
                 dryL += tl; dryR += trr
                 vSendL += tl * tr.reverbSend; vSendR += trr * tr.reverbSend
-                dSendL += tl * tr.delaySend;  dSendR += trr * tr.delaySend
+                let (tdl, tdr) = tr.processTrackDelay(tl, trr, bpm: curBpm, tone: delayTone)
+                dOutL += tdl; dOutR += tdr
             }
 
             if smFold > 0.01 {
@@ -771,12 +798,11 @@ final class ChromaAudioEngine: ObservableObject {
                 dryR = dryR * (1.0 - fw) + wavefold2Stage(dryR, foldAmt: smFold * 0.85) * fw
             }
 
-            let (dlL, dlR) = delay.processStereo(dSendL, dSendR, bpm: curBpm, feedback: delayFb, tone: delayTone)
-            let (vbL, vbR) = verb.processStereo(vSendL + dryL * (0.28 + vMix * 0.65) + dlL * 0.2,
-                                                vSendR + dryR * (0.28 + vMix * 0.65) + dlR * 0.2,
+            let (vbL, vbR) = verb.processStereo(vSendL + dryL * (0.28 + vMix * 0.65) + dOutL * 0.2,
+                                                vSendR + dryR * (0.28 + vMix * 0.65) + dOutR * 0.2,
                                                 size: effVerbSize, damping: verbDamp)
-            let (outL, outR) = master.processSample(dryL * dryGain + dlL * dMix + vbL * verbWetGain,
-                                                    dryR * dryGain + dlR * dMix + vbR * verbWetGain,
+            let (outL, outR) = master.processSample(dryL * dryGain + dOutL * dMix + vbL * verbWetGain,
+                                                    dryR * dryGain + dOutR * dMix + vbR * verbWetGain,
                                                     drive: masterDrive, width: masterWidth, masterCutoff: masterCutoff, masterResonance: masterResonance, subSlam: masterSubSlam)
             bufL[f] = outL
             bufR[f] = outR
@@ -895,6 +921,8 @@ final class ChromaAudioEngine: ObservableObject {
             patternVels[t] = Array(repeating: 0.90, count: 16)
             tracks[t].muted = false
             tracks[t].atonality = 0.0
+            tracks[t].drive = 0.0
+            tracks[t].pitchSemi = 0
         }
         bpm = p.bpm; currentScale = p.scale; rootMidi = p.rootMidi
         verbMix = p.verbMix; delayMix = p.delayMix
@@ -926,7 +954,7 @@ final class ChromaAudioEngine: ObservableObject {
         rootMidi = [45, 48, 50, 51, 53, 55].randomElement() ?? 48
         atonality = Float.random(in: 0...1) < 0.20 ? Float.random(in: 0.14...0.48) : 0.0
         subPitchSemi = 0; beatPitchSemi = 0
-        for t in 0..<8 { tracks[t].atonality = 0.0 }
+        for t in 0..<8 { tracks[t].atonality = 0.0; tracks[t].drive = 0.0; tracks[t].pitchSemi = 0 }
         let kit = Int.random(in: 0..<kDrumKitNames.count)
         for t in 0..<4 { tracks[t].soundVariant = kit }
         for t in 4..<8 { tracks[t].soundVariant = Int.random(in: 0..<20) }
@@ -973,11 +1001,18 @@ final class ChromaAudioEngine: ObservableObject {
             beatPitchSemi: beatPitchSemi,
             variants: tracks.map { $0.soundVariant },
             volumes: tracks.map { Double($0.volume) },
+            pans: tracks.map { Double($0.pan) },
             cutoffs: tracks.map { Double($0.cutoff) },
             resonances: tracks.map { Double($0.resonance) },
             tones: tracks.map { Double($0.toneOrFold) },
             atonalities: tracks.map { Double($0.atonality) },
             decays: tracks.map { Double($0.decay) },
+            reverbSends: tracks.map { Double($0.reverbSend) },
+            delaySends: tracks.map { Double($0.delaySend) },
+            delayDivs: tracks.map { $0.delayTimeDiv },
+            delayFbs: tracks.map { Double($0.delayFb) },
+            drives: tracks.map { Double($0.drive) },
+            pitches: tracks.map { $0.pitchSemi },
             mutes: tracks.map { $0.muted },
             notes: patternNotes.map { Array($0) }
         )
@@ -1004,12 +1039,19 @@ final class ChromaAudioEngine: ObservableObject {
             let tr = tracks[t]
             if t < data.variants.count { tr.soundVariant = min(19, max(0, data.variants[t])) }
             if t < data.volumes.count { tr.volume = Float(min(1.0, max(0.0, data.volumes[t]))) }
+            if let panArr = data.pans, t < panArr.count { tr.pan = Float(min(1.0, max(-1.0, panArr[t]))) }
             if t < data.cutoffs.count { tr.cutoff = Float(min(1.0, max(0.0, data.cutoffs[t]))) }
             if let res = data.resonances, t < res.count { tr.resonance = Float(min(1.0, max(0.0, res[t]))) }
             if t < data.tones.count { tr.toneOrFold = Float(min(1.0, max(0.0, data.tones[t]))) }
             if let atArr = data.atonalities, t < atArr.count { tr.atonality = Float(min(1.0, max(0.0, atArr[t]))) }
             else { tr.atonality = 0.0 }
             if t < data.decays.count { tr.decay = Float(min(1.0, max(0.0, data.decays[t]))) }
+            if let vrbs = data.reverbSends, t < vrbs.count { tr.reverbSend = Float(min(1.0, max(0.0, vrbs[t]))) }
+            if let dlys = data.delaySends, t < dlys.count { tr.delaySend = Float(min(1.0, max(0.0, dlys[t]))) }
+            if let divs = data.delayDivs, t < divs.count { tr.delayTimeDiv = min(3, max(0, divs[t])) }
+            if let fbs = data.delayFbs, t < fbs.count { tr.delayFb = Float(min(1.0, max(0.0, fbs[t]))) }
+            if let drvs = data.drives, t < drvs.count { tr.drive = Float(min(1.0, max(0.0, drvs[t]))) }
+            if let pits = data.pitches, t < pits.count { tr.pitchSemi = min(12, max(-12, pits[t])) }
             if t < data.mutes.count { tr.muted = data.mutes[t] }
 
             patternNotes[t] = Array(repeating: 0, count: 16)
@@ -1042,11 +1084,18 @@ struct PocketBeatData: Codable {
     var beatPitchSemi: Int?
     var variants: [Int]
     var volumes: [Double]
+    var pans: [Double]?
     var cutoffs: [Double]
     var resonances: [Double]?
     var tones: [Double]
     var atonalities: [Double]?
     var decays: [Double]
+    var reverbSends: [Double]?
+    var delaySends: [Double]?
+    var delayDivs: [Int]?
+    var delayFbs: [Double]?
+    var drives: [Double]?
+    var pitches: [Int]?
     var mutes: [Bool]
     var notes: [[Int]]
 
@@ -1066,11 +1115,18 @@ struct PocketBeatData: Codable {
         beatPitchSemi: Int? = 0,
         variants: [Int] = Array(repeating: 0, count: 8),
         volumes: [Double] = Array(repeating: 0.75, count: 8),
+        pans: [Double]? = nil,
         cutoffs: [Double] = Array(repeating: 0.75, count: 8),
         resonances: [Double]? = Array(repeating: 0.24, count: 8),
         tones: [Double] = Array(repeating: 0.35, count: 8),
         atonalities: [Double]? = Array(repeating: 0.0, count: 8),
         decays: [Double] = Array(repeating: 0.50, count: 8),
+        reverbSends: [Double]? = nil,
+        delaySends: [Double]? = nil,
+        delayDivs: [Int]? = nil,
+        delayFbs: [Double]? = nil,
+        drives: [Double]? = nil,
+        pitches: [Int]? = nil,
         mutes: [Bool] = Array(repeating: false, count: 8),
         notes: [[Int]] = Array(repeating: Array(repeating: 0, count: 16), count: 8)
     ) {
@@ -1089,11 +1145,18 @@ struct PocketBeatData: Codable {
         self.beatPitchSemi = beatPitchSemi
         self.variants = variants
         self.volumes = volumes
+        self.pans = pans
         self.cutoffs = cutoffs
         self.resonances = resonances
         self.tones = tones
         self.atonalities = atonalities
         self.decays = decays
+        self.reverbSends = reverbSends
+        self.delaySends = delaySends
+        self.delayDivs = delayDivs
+        self.delayFbs = delayFbs
+        self.drives = drives
+        self.pitches = pitches
         self.mutes = mutes
         self.notes = notes
     }
@@ -1115,11 +1178,18 @@ struct PocketBeatData: Codable {
         beatPitchSemi = try c.decodeIfPresent(Int.self, forKey: .beatPitchSemi) ?? 0
         variants = try c.decodeIfPresent([Int].self, forKey: .variants) ?? Array(repeating: 0, count: 8)
         volumes = try c.decodeIfPresent([Double].self, forKey: .volumes) ?? Array(repeating: 0.75, count: 8)
+        pans = try c.decodeIfPresent([Double].self, forKey: .pans)
         cutoffs = try c.decodeIfPresent([Double].self, forKey: .cutoffs) ?? Array(repeating: 0.75, count: 8)
         resonances = try c.decodeIfPresent([Double].self, forKey: .resonances)
         tones = try c.decodeIfPresent([Double].self, forKey: .tones) ?? Array(repeating: 0.35, count: 8)
         atonalities = try c.decodeIfPresent([Double].self, forKey: .atonalities)
         decays = try c.decodeIfPresent([Double].self, forKey: .decays) ?? Array(repeating: 0.50, count: 8)
+        reverbSends = try c.decodeIfPresent([Double].self, forKey: .reverbSends)
+        delaySends = try c.decodeIfPresent([Double].self, forKey: .delaySends)
+        delayDivs = try c.decodeIfPresent([Int].self, forKey: .delayDivs)
+        delayFbs = try c.decodeIfPresent([Double].self, forKey: .delayFbs)
+        drives = try c.decodeIfPresent([Double].self, forKey: .drives)
+        pitches = try c.decodeIfPresent([Int].self, forKey: .pitches)
         mutes = try c.decodeIfPresent([Bool].self, forKey: .mutes) ?? Array(repeating: false, count: 8)
         notes = try c.decodeIfPresent([[Int]].self, forKey: .notes) ?? Array(repeating: Array(repeating: 0, count: 16), count: 8)
     }

@@ -199,23 +199,31 @@ final class ChromaVerbLite {
 }
 
 final class ChromaDelayLite {
-    private let mask = 131071
-    private var bufL = [Float](repeating: 0, count: 131072)
-    private var bufR = [Float](repeating: 0, count: 131072)
+    private let mask: Int
+    private let maxDelay: Float
+    private var bufL: [Float]
+    private var bufR: [Float]
     private var writeIdx = 0
     private var lpL: Float = 0
     private var lpR: Float = 0
     private var curDelayL: Float = 16000
     private var curDelayR: Float = 11000
 
+    init(bufSize: Int = 131072) {
+        self.mask = bufSize - 1
+        self.maxDelay = Float(bufSize - 256)
+        self.bufL = [Float](repeating: 0, count: bufSize)
+        self.bufR = [Float](repeating: 0, count: bufSize)
+    }
+
     func clear() {
-        for i in 0..<131072 { bufL[i] = 0; bufR[i] = 0 }
+        for i in 0..<bufL.count { bufL[i] = 0; bufR[i] = 0 }
         lpL = 0; lpR = 0
     }
 
     @inline(__always)
     private func readFrac(_ buf: [Float], _ delaySamples: Float) -> Float {
-        let d = min(128000.0, max(128.0, delaySamples))
+        let d = min(maxDelay, max(128.0, delaySamples))
         let intD = Int(d)
         let frac = d - Float(intD)
         let i0 = (writeIdx - intD) & mask
@@ -223,10 +231,11 @@ final class ChromaDelayLite {
         return buf[i0] + (buf[i1] - buf[i0]) * frac
     }
 
-    func processStereo(_ inL: Float, _ inR: Float, bpm: Float, feedback: Float, tone: Float) -> (Float, Float) {
+    func processStereo(_ inL: Float, _ inR: Float, bpm: Float, feedback: Float, tone: Float, divMul: Float = 0.75) -> (Float, Float) {
         let beatSec = 60.0 / min(185.0, max(60.0, bpm))
-        let targetL = min(120000.0, max(256.0, beatSec * 0.75 * kChromaSampleRate))
-        let targetR = min(120000.0, max(256.0, beatSec * 0.50 * kChromaSampleRate))
+        let mul = min(1.25, max(0.125, divMul))
+        let targetL = min(maxDelay - 256.0, max(256.0, beatSec * mul * kChromaSampleRate))
+        let targetR = min(maxDelay - 256.0, max(256.0, beatSec * mul * 0.667 * kChromaSampleRate))
         curDelayL += 0.0012 * (targetL - curDelayL)
         curDelayR += 0.0012 * (targetR - curDelayR)
 

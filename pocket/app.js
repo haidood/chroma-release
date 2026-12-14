@@ -477,7 +477,7 @@ function buildTrackStrip() {
   const mBtn = document.createElement('button');
   mBtn.className = `pill-btn track-btn ${masterKnobMode ? 'active' : ''}`;
   mBtn.textContent = '★ MASTER';
-  mBtn.onclick = () => { masterKnobMode = true; buildTrackStrip(); syncKnobs(); refreshUi(); };
+  mBtn.onclick = () => { masterKnobMode = true; buildTrackStrip(); syncKnobs(); refreshUi(); if (activeTab === 4) buildFxPane(); };
   trackStrip.appendChild(mBtn);
 
   CHROMA_TRACK_META.forEach((m) => {
@@ -486,7 +486,7 @@ function buildTrackStrip() {
     const sel = !masterKnobMode && engine.activeTrackIdx === m.index;
     b.className = `pill-btn track-btn ${sel ? 'active' : ''} ${tr.muted ? 'muted' : ''}`;
     b.textContent = `${m.index + 1} ${m.name}`;
-    b.onclick = () => { masterKnobMode = false; engine.activeTrackIdx = m.index; buildTrackStrip(); buildPads(); syncKnobs(); refreshUi(); };
+    b.onclick = () => { masterKnobMode = false; engine.activeTrackIdx = m.index; buildTrackStrip(); buildPads(); syncKnobs(); refreshUi(); if (activeTab === 4) buildFxPane(); };
     b.oncontextmenu = (e) => { e.preventDefault(); tr.muted = !tr.muted; engine.syncAudioParams(); buildTrackStrip(); };
     trackStrip.appendChild(b);
   });
@@ -575,33 +575,51 @@ function buildMix() {
       engine.syncAudioParams();
       buildTrackStrip();
     };
-    hdr.append(title, muteBtn);
-
-    const s1 = document.createElement('div');
-    s1.className = 'slider-row';
-    s1.innerHTML = `<span>LEVEL ${Math.round(tr.volume * 100)}%</span>`;
-    const r1 = document.createElement('input');
-    r1.type = 'range'; r1.min = 0; r1.max = 100; r1.value = Math.round(tr.volume * 100);
-    r1.oninput = () => {
-      tr.volume = r1.value / 100;
-      s1.querySelector('span').textContent = `LEVEL ${r1.value}%`;
-      engine.syncAudioParams();
+    const fxBtn = document.createElement('button');
+    fxBtn.className = 'pill-btn';
+    fxBtn.style.height = '22px';
+    fxBtn.textContent = 'FX';
+    fxBtn.onclick = () => {
+      masterKnobMode = false;
+      engine.activeTrackIdx = tr.meta.index;
+      buildTrackStrip();
+      syncKnobs();
+      refreshUi();
+      activeTab = 4;
+      document.querySelectorAll('#navBar .nav-btn').forEach((b, i) => b.classList.toggle('active', i === 4));
+      document.querySelectorAll('.tab-view').forEach((v, i) => v.classList.toggle('active', i === 4));
+      buildFxPane();
     };
-    s1.appendChild(r1);
+    hdr.append(title, fxBtn, muteBtn);
 
-    const s2 = document.createElement('div');
-    s2.className = 'slider-row';
-    s2.innerHTML = `<span>DELAY ${Math.round(tr.delaySend * 100)}%</span>`;
-    const r2 = document.createElement('input');
-    r2.type = 'range'; r2.min = 0; r2.max = 100; r2.value = Math.round(tr.delaySend * 100);
-    r2.oninput = () => {
-      tr.delaySend = r2.value / 100;
-      s2.querySelector('span').textContent = `DELAY ${r2.value}%`;
-      engine.syncAudioParams();
+    const makeRow = (lbl, normVal, onChg, fmt) => {
+      const box = document.createElement('div');
+      box.className = 'slider-row';
+      const span = document.createElement('span');
+      const format = fmt || ((v) => `${Math.round(v * 100)}%`);
+      span.textContent = `${lbl} ${format(normVal)}`;
+      const inp = document.createElement('input');
+      inp.type = 'range'; inp.min = 0; inp.max = 100; inp.value = Math.round(normVal * 100);
+      inp.oninput = () => {
+        const nv = inp.value / 100;
+        onChg(nv);
+        span.textContent = `${lbl} ${format(nv)}`;
+        engine.syncAudioParams();
+      };
+      box.append(span, inp);
+      return box;
     };
-    s2.appendChild(r2);
 
-    card.append(hdr, s1, s2);
+    const s1 = makeRow('LEVEL', tr.volume, (v) => { tr.volume = v; });
+    const sPan = makeRow('PAN', (tr.pan + 1) * 0.5, (v) => { tr.pan = v * 2 - 1; }, (v) => {
+      const p = Math.round((v * 2 - 1) * 50);
+      return p === 0 ? 'C' : (p < 0 ? `L${-p}` : `R${p}`);
+    });
+    const s2 = makeRow('DELAY', tr.delaySend, (v) => { tr.delaySend = v; });
+    const sVerb = makeRow('VERB', tr.reverbSend, (v) => { tr.reverbSend = v; syncKnobs(); });
+    const sDrv = makeRow('DRIVE', tr.drive, (v) => { tr.drive = v; });
+
+    card.append(hdr, s1, sPan, s2, sVerb, sDrv);
     mixGrid.appendChild(card);
   });
 }
@@ -638,34 +656,90 @@ function buildFxPane() {
     return card;
   };
 
-  fxPane.appendChild(makeSliderCard('PITCH & FILTER // SUB <250Hz + BEAT', [
-    ['SUB ST', (engine.subPitchSemi + 12) / 24, (v) => {
-      engine.subPitchSemi = Math.max(-12, Math.min(12, Math.round(v * 24 - 12)));
-    }, () => `${engine.subPitchSemi >= 0 ? '+' : ''}${engine.subPitchSemi}st`],
-    ['BEAT ST', (engine.beatPitchSemi + 12) / 24, (v) => {
-      engine.beatPitchSemi = Math.max(-12, Math.min(12, Math.round(v * 24 - 12)));
-    }, () => `${engine.beatPitchSemi >= 0 ? '+' : ''}${engine.beatPitchSemi}st`],
-    ['RESO', engine.masterResonance, (v) => { engine.masterResonance = v; syncKnobs(); }]
-  ]));
+  // Scope switcher right inside FX tab (MASTER vs individual sample/track)
+  const scopeCard = document.createElement('div');
+  scopeCard.className = 'card';
+  scopeCard.innerHTML = `<div class="card-hdr"><span>FX SCOPE // ${masterKnobMode ? 'MASTER BUS' : `${engine.activeTrackIdx + 1} ${CHROMA_TRACK_META[engine.activeTrackIdx].name}`}</span></div>`;
+  const scopeRow = document.createElement('div');
+  scopeRow.style.display = 'flex';
+  scopeRow.style.flexWrap = 'wrap';
+  scopeRow.style.gap = '4px';
+  const mPill = document.createElement('button');
+  mPill.className = `pill-btn ${masterKnobMode ? 'active' : ''}`;
+  mPill.style.height = '24px';
+  mPill.textContent = '★ MASTER';
+  mPill.onclick = () => { masterKnobMode = true; buildTrackStrip(); syncKnobs(); refreshUi(); buildFxPane(); };
+  scopeRow.appendChild(mPill);
+  CHROMA_TRACK_META.forEach((m) => {
+    const b = document.createElement('button');
+    const sel = !masterKnobMode && engine.activeTrackIdx === m.index;
+    b.className = `pill-btn ${sel ? 'active' : ''}`;
+    b.style.height = '24px';
+    b.textContent = `${m.index + 1} ${m.name}`;
+    b.onclick = () => { masterKnobMode = false; engine.activeTrackIdx = m.index; buildTrackStrip(); buildPads(); syncKnobs(); refreshUi(); buildFxPane(); };
+    scopeRow.appendChild(b);
+  });
+  scopeCard.appendChild(scopeRow);
+  fxPane.appendChild(scopeCard);
 
-  fxPane.appendChild(makeSliderCard('CHROMAVERB LITE // STEREO DIFFUSION', [
-    ['MIX', engine.verbMix, (v) => { engine.verbMix = v; syncKnobs(); }],
-    ['SIZE', engine.verbSize, (v) => { engine.verbSize = v; }],
-    ['DAMP', engine.verbDamp, (v) => { engine.verbDamp = v; }]
-  ]));
+  if (!masterKnobMode) {
+    const tr = engine.tracks[engine.activeTrackIdx];
+    const divLabels = ['1/16', '1/8', '3/16', '1/4'];
+    fxPane.appendChild(makeSliderCard(`PER-SAMPLE DELAY // ${tr.meta.index + 1} ${tr.meta.name}`, [
+      ['SEND', tr.delaySend, (v) => { tr.delaySend = v; }],
+      ['TIME', tr.delayTimeDiv / 3, (v) => {
+        tr.delayTimeDiv = Math.max(0, Math.min(3, Math.round(v * 3)));
+      }, () => divLabels[Math.max(0, Math.min(3, tr.delayTimeDiv | 0))]],
+      ['FDBK', tr.delayFb, (v) => { tr.delayFb = v; }]
+    ]));
 
-  fxPane.appendChild(makeSliderCard('CHROMADELAY LITE // PING-PONG TAPE', [
-    ['MIX', engine.delayMix, (v) => { engine.delayMix = v; syncKnobs(); }],
-    ['FDBK', engine.delayFb, (v) => { engine.delayFb = v; }],
-    ['TONE', engine.delayTone, (v) => { engine.delayTone = v; }]
-  ]));
+    fxPane.appendChild(makeSliderCard(`PER-SAMPLE PITCH & FILTER // ${tr.meta.name}`, [
+      ['PITCH', (tr.pitchSemi + 12) / 24, (v) => {
+        tr.pitchSemi = Math.max(-12, Math.min(12, Math.round(v * 24 - 12)));
+      }, () => `${tr.pitchSemi >= 0 ? '+' : ''}${tr.pitchSemi}st`],
+      ['CUTOFF', tr.cutoff, (v) => { tr.cutoff = v; syncKnobs(); }, (v) => `${Math.round(110 + v * v * 16500)}Hz`],
+      ['RESO', tr.resonance, (v) => { tr.resonance = v; syncKnobs(); }],
+      ['DECAY', tr.decay, (v) => { tr.decay = v; }]
+    ]));
 
-  fxPane.appendChild(makeSliderCard('CHROMAMASTER + DARKHEART // SUB <220Hz SLAM', [
-    ['SUB SLAM', engine.masterSubSlam, (v) => { engine.masterSubSlam = v; engine.syncAudioParams(); }],
-    ['DRIVE', engine.masterDrive, (v) => { engine.masterDrive = v; }],
-    ['SWING', engine.swing, (v) => { engine.swing = v; syncKnobs(); }],
-    ['ATONAL', engine.atonality, (v) => { engine.atonality = v; syncKnobs(); }]
-  ]));
+    fxPane.appendChild(makeSliderCard(`PER-SAMPLE SPACE, DRIVE & STEREO // ${tr.meta.name}`, [
+      ['VERB SEND', tr.reverbSend, (v) => { tr.reverbSend = v; syncKnobs(); }],
+      ['DRIVE', tr.drive, (v) => { tr.drive = v; }],
+      ['PAN', (tr.pan + 1) * 0.5, (v) => { tr.pan = v * 2 - 1; }, (v) => {
+        const p = Math.round((v * 2 - 1) * 50);
+        return p === 0 ? 'C' : (p < 0 ? `L${-p}` : `R${p}`);
+      }],
+      ['ATONAL', tr.atonality, (v) => { tr.atonality = v; syncKnobs(); }]
+    ]));
+  } else {
+    fxPane.appendChild(makeSliderCard('PITCH & FILTER // SUB <250Hz + BEAT', [
+      ['SUB ST', (engine.subPitchSemi + 12) / 24, (v) => {
+        engine.subPitchSemi = Math.max(-12, Math.min(12, Math.round(v * 24 - 12)));
+      }, () => `${engine.subPitchSemi >= 0 ? '+' : ''}${engine.subPitchSemi}st`],
+      ['BEAT ST', (engine.beatPitchSemi + 12) / 24, (v) => {
+        engine.beatPitchSemi = Math.max(-12, Math.min(12, Math.round(v * 24 - 12)));
+      }, () => `${engine.beatPitchSemi >= 0 ? '+' : ''}${engine.beatPitchSemi}st`],
+      ['RESO', engine.masterResonance, (v) => { engine.masterResonance = v; syncKnobs(); }]
+    ]));
+
+    fxPane.appendChild(makeSliderCard('CHROMAVERB LITE // STEREO DIFFUSION', [
+      ['MIX', engine.verbMix, (v) => { engine.verbMix = v; syncKnobs(); }],
+      ['SIZE', engine.verbSize, (v) => { engine.verbSize = v; }],
+      ['DAMP', engine.verbDamp, (v) => { engine.verbDamp = v; }]
+    ]));
+
+    fxPane.appendChild(makeSliderCard('CHROMADELAY LITE // MASTER BUS RETURN', [
+      ['MIX', engine.delayMix, (v) => { engine.delayMix = v; syncKnobs(); }],
+      ['TONE', engine.delayTone, (v) => { engine.delayTone = v; }]
+    ]));
+
+    fxPane.appendChild(makeSliderCard('CHROMAMASTER + DARKHEART // SUB <220Hz SLAM', [
+      ['SUB SLAM', engine.masterSubSlam, (v) => { engine.masterSubSlam = v; engine.syncAudioParams(); }],
+      ['DRIVE', engine.masterDrive, (v) => { engine.masterDrive = v; }],
+      ['SWING', engine.swing, (v) => { engine.swing = v; syncKnobs(); }],
+      ['ATONAL', engine.atonality, (v) => { engine.atonality = v; syncKnobs(); }]
+    ]));
+  }
 
   // Zero-Fee Friend Distribution Card
   const distCard = document.createElement('div');

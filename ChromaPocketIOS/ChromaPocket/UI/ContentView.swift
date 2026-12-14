@@ -460,9 +460,95 @@ struct ContentView: View {
         )
     }
 
+    private var trkDlySendBinding: Binding<Float> {
+        Binding(
+            get: { engine.tracks[engine.activeTrackIdx].delaySend },
+            set: { engine.tracks[engine.activeTrackIdx].delaySend = $0; engine.objectWillChange.send() }
+        )
+    }
+
+    private var trkDlyTimeBinding: Binding<Float> {
+        Binding(
+            get: { Float(engine.tracks[engine.activeTrackIdx].delayTimeDiv) / 3.0 },
+            set: {
+                engine.tracks[engine.activeTrackIdx].delayTimeDiv = min(3, max(0, Int(($0 * 3.0).rounded())))
+                engine.objectWillChange.send()
+            }
+        )
+    }
+
+    private var trkDlyFbBinding: Binding<Float> {
+        Binding(
+            get: { engine.tracks[engine.activeTrackIdx].delayFb },
+            set: { engine.tracks[engine.activeTrackIdx].delayFb = $0; engine.objectWillChange.send() }
+        )
+    }
+
+    private var trkVerbSendBinding: Binding<Float> {
+        Binding(
+            get: { engine.tracks[engine.activeTrackIdx].reverbSend },
+            set: { engine.tracks[engine.activeTrackIdx].reverbSend = $0; engine.objectWillChange.send() }
+        )
+    }
+
+    private var trkPitchBinding: Binding<Float> {
+        Binding(
+            get: { Float(engine.tracks[engine.activeTrackIdx].pitchSemi + 12) / 24.0 },
+            set: {
+                engine.tracks[engine.activeTrackIdx].pitchSemi = max(-12, min(12, Int(($0 * 24.0 - 12.0).rounded())))
+                engine.objectWillChange.send()
+            }
+        )
+    }
+
+    private var trkDriveBinding: Binding<Float> {
+        Binding(
+            get: { engine.tracks[engine.activeTrackIdx].drive },
+            set: { engine.tracks[engine.activeTrackIdx].drive = $0; engine.objectWillChange.send() }
+        )
+    }
+
+    private var trkPanBinding: Binding<Float> {
+        Binding(
+            get: { (engine.tracks[engine.activeTrackIdx].pan + 1.0) * 0.5 },
+            set: { engine.tracks[engine.activeTrackIdx].pan = max(-1, min(1, $0 * 2.0 - 1.0)); engine.objectWillChange.send() }
+        )
+    }
+
+    private var trkDecayBinding: Binding<Float> {
+        Binding(
+            get: { engine.tracks[engine.activeTrackIdx].decay },
+            set: { engine.tracks[engine.activeTrackIdx].decay = $0; engine.objectWillChange.send() }
+        )
+    }
+
     private var fxTab: some View {
-        ScrollView {
+        let divNames = ["1/16", "1/8", "3/16", "1/4"]
+        let selMeta = kChromaTrackMeta[engine.activeTrackIdx]
+        return ScrollView {
             VStack(spacing: 8) {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("PER-SAMPLE DELAY & FX // \(selMeta.index + 1) \(selMeta.name)")
+                        .font(.system(size: 10, weight: .bold, design: .monospaced))
+                        .foregroundColor(ChromaThemeIOS.iceCyan)
+                    HStack {
+                        RotaryKnobView(label: "DLY SEND", value: trkDlySendBinding, defaultVal: 0.25, accent: ChromaThemeIOS.iceCyan)
+                        RotaryKnobView(label: "DLY TIME", value: trkDlyTimeBinding, defaultVal: 0.67, accent: ChromaThemeIOS.iceCyan,
+                                       formatter: { divNames[min(3, max(0, Int(($0 * 3.0).rounded())))] })
+                        RotaryKnobView(label: "DLY FDBK", value: trkDlyFbBinding, defaultVal: 0.42, accent: ChromaThemeIOS.iceCyan)
+                        RotaryKnobView(label: "VERB SND", value: trkVerbSendBinding, defaultVal: 0.30)
+                    }
+                    HStack {
+                        RotaryKnobView(label: "PITCH", value: trkPitchBinding, defaultVal: 0.5,
+                                       formatter: { let st = Int(($0 * 24 - 12).rounded()); return st >= 0 ? "+\(st)st" : "\(st)st" })
+                        RotaryKnobView(label: "DRIVE", value: trkDriveBinding, defaultVal: 0.0)
+                        RotaryKnobView(label: "PAN", value: trkPanBinding, defaultVal: 0.5,
+                                       formatter: { let p = Int((($0 * 2 - 1) * 50).rounded()); return p == 0 ? "C" : (p < 0 ? "L\(-p)" : "R\(p)") })
+                        RotaryKnobView(label: "DECAY", value: trkDecayBinding, defaultVal: 0.5)
+                    }
+                }
+                .padding(10).background(ChromaThemeIOS.bgPanel).cornerRadius(8)
+
                 VStack(alignment: .leading, spacing: 6) {
                     Text("PITCH & FILTER // SUB <250Hz + BEAT")
                         .font(.system(size: 10, weight: .bold, design: .monospaced))

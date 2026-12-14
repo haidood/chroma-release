@@ -33,13 +33,7 @@ export class ChromaWebEngine {
 
     this.verbSendNode = null;
     this.verbWet = null;
-    this.delaySendNode = null;
     this.delayWet = null;
-    this.delayNodeL = null;
-    this.delayNodeR = null;
-    this.delayFbL = null;
-    this.delayFbR = null;
-    this.delayFilter = null;
     this.noiseBuffer = null;
 
     this.isPlaying = false;
@@ -83,12 +77,22 @@ export class ChromaWebEngine {
       decay: [0.48, 0.36, 0.22, 0.34, 0.55, 0.52, 0.42, 0.76][m.index],
       reverbSend: [0.06, 0.30, 0.22, 0.38, 0.08, 0.38, 0.34, 0.58][m.index],
       delaySend: [0.0, 0.14, 0.16, 0.24, 0.06, 0.30, 0.42, 0.36][m.index],
+      delayTimeDiv: 2,
+      delayFb: 0.42,
+      drive: 0.0,
+      pitchSemi: 0,
       muted: false,
       soundVariant: 0,
+      driveShaper: null,
       gainNode: null,
       panNode: null,
       vSendNode: null,
-      dSendNode: null
+      dSendNode: null,
+      dlyL: null,
+      dlyR: null,
+      dlyFbL: null,
+      dlyFbR: null,
+      dlyFilter: null
     }));
 
     this.patternNotes = Array.from({ length: 8 }, () => new Int32Array(16));
@@ -175,27 +179,8 @@ export class ChromaWebEngine {
     conv.connect(this.verbWet);
     this.verbWet.connect(this.masterFilter);
 
-    // Ping-Pong Stereo Delay
-    this.delaySendNode = c.createGain();
+    // Per-sample Ping-Pong Stereo Delay bus return (each track owns independent delay L/R/Fb)
     this.delayWet = c.createGain();
-    this.delayNodeL = c.createDelay(2.0);
-    this.delayNodeR = c.createDelay(2.0);
-    this.delayFbL = c.createGain();
-    this.delayFbR = c.createGain();
-    this.delayFilter = c.createBiquadFilter();
-    this.delayFilter.type = 'lowpass';
-    const merger = c.createChannelMerger(2);
-
-    this.delaySendNode.connect(this.delayNodeL);
-    this.delayNodeL.connect(this.delayFbL);
-    this.delayFbL.connect(this.delayFilter);
-    this.delayFilter.connect(this.delayNodeR);
-    this.delayNodeR.connect(this.delayFbR);
-    this.delayFbR.connect(this.delayNodeL);
-
-    this.delayNodeL.connect(merger, 0, 0);
-    this.delayNodeR.connect(merger, 0, 1);
-    merger.connect(this.delayWet);
     this.delayWet.connect(this.masterFilter);
 
     // Noise buffer
@@ -203,18 +188,38 @@ export class ChromaWebEngine {
     const ch = this.noiseBuffer.getChannelData(0);
     for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
 
-    // Per-track busses
+    // Per-track busses + dedicated per-sample drive & ping-pong delay
     this.tracks.forEach((tr) => {
       tr.gainNode = c.createGain();
+      tr.driveShaper = c.createWaveShaper();
+      tr.driveShaper.oversample = '2x';
       tr.panNode = c.createStereoPanner();
       tr.vSendNode = c.createGain();
       tr.dSendNode = c.createGain();
-      tr.gainNode.connect(tr.panNode);
+      tr.dlyL = c.createDelay(2.0);
+      tr.dlyR = c.createDelay(2.0);
+      tr.dlyFbL = c.createGain();
+      tr.dlyFbR = c.createGain();
+      tr.dlyFilter = c.createBiquadFilter();
+      tr.dlyFilter.type = 'lowpass';
+      const merger = c.createChannelMerger(2);
+
+      tr.gainNode.connect(tr.driveShaper);
+      tr.driveShaper.connect(tr.panNode);
       tr.panNode.connect(this.masterIn);
       tr.panNode.connect(tr.vSendNode);
       tr.panNode.connect(tr.dSendNode);
       tr.vSendNode.connect(this.verbSendNode);
-      tr.dSendNode.connect(this.delaySendNode);
+
+      tr.dSendNode.connect(tr.dlyL);
+      tr.dlyL.connect(tr.dlyFbL);
+      tr.dlyFbL.connect(tr.dlyFilter);
+      tr.dlyFilter.connect(tr.dlyR);
+      tr.dlyR.connect(tr.dlyFbR);
+      tr.dlyFbR.connect(tr.dlyL);
+      tr.dlyL.connect(merger, 0, 0);
+      tr.dlyR.connect(merger, 0, 1);
+      merger.connect(this.delayWet);
     });
 
     this.syncAudioParams();
@@ -233,6 +238,24 @@ export class ChromaWebEngine {
       curve[i] = (Math.tanh(x * sDrv + bias) - dcBias) * 0.78 - x * 0.42;
     }
     this.subSlamShaper.curve = curve;
+  }
+
+  _updateTrackDriveCurve(tr) {
+    if (!tr.driveShaper) return;
+    const drv = Math.max(0, Math.min(1, tr.drive || 0));
+    const n = 256;
+    const curve = new Float32Array(n);
+    if (drv < 0.01) {
+      for (let i = 0; i < n; i++) curve[i] = (i / (n - 1)) * 2 - 1;
+    } else {
+      const k = 1 + drv * 4.5;
+      const norm = 1 / (1 + drv * 0.52);
+      for (let i = 0; i < n; i++) {
+        const x = (i / (n - 1)) * 2 - 1;
+        curve[i] = Math.tanh(x * k) * norm;
+      }
+    }
+    tr.driveShaper.curve = curve;
   }
 
   _updateFoldCurve() {
@@ -285,19 +308,23 @@ export class ChromaWebEngine {
     this.verbWet.gain.setTargetAtTime(vMix * 0.72, t, 0.02);
 
     const beatSec = 60 / Math.max(60, Math.min(185, this.bpm));
-    this.delayNodeL.delayTime.setTargetAtTime(beatSec * 0.75, t, 0.04);
-    this.delayNodeR.delayTime.setTargetAtTime(beatSec * 0.50, t, 0.04);
-    const fb = Math.min(0.68, this.delayFb * 0.68);
-    this.delayFbL.gain.setTargetAtTime(fb, t, 0.02);
-    this.delayFbR.gain.setTargetAtTime(fb, t, 0.02);
-    this.delayFilter.frequency.setTargetAtTime(450 + this.delayTone * 5500, t, 0.02);
     this.delayWet.gain.setTargetAtTime(this.delayMix * 0.85, t, 0.02);
+    const divMuls = [0.25, 0.50, 0.75, 1.0];
 
     this.tracks.forEach((tr) => {
       tr.gainNode.gain.setTargetAtTime(tr.muted ? 0 : tr.volume * 0.72, t, 0.015);
       tr.panNode.pan.setTargetAtTime(tr.pan, t, 0.015);
       tr.vSendNode.gain.setTargetAtTime(tr.reverbSend * 0.65, t, 0.02);
       tr.dSendNode.gain.setTargetAtTime(tr.delaySend * 0.65, t, 0.02);
+      this._updateTrackDriveCurve(tr);
+
+      const dMul = divMuls[Math.max(0, Math.min(3, tr.delayTimeDiv | 0))] || 0.75;
+      tr.dlyL.delayTime.setTargetAtTime(beatSec * dMul, t, 0.04);
+      tr.dlyR.delayTime.setTargetAtTime(beatSec * dMul * 0.667, t, 0.04);
+      const tfb = Math.min(0.74, Math.max(0, tr.delayFb) * 0.74);
+      tr.dlyFbL.gain.setTargetAtTime(tfb, t, 0.02);
+      tr.dlyFbR.gain.setTargetAtTime(tfb, t, 0.02);
+      tr.dlyFilter.frequency.setTargetAtTime(450 + this.delayTone * 5500, t, 0.02);
     });
   }
 
@@ -396,7 +423,8 @@ export class ChromaWebEngine {
 
   _pitchSplitMul(note, trackIdx, isDrum) {
     const isSubBand = trackIdx === 0 || trackIdx === 4 || (!isDrum && note < 59);
-    const semis = isSubBand ? this.subPitchSemi : this.beatPitchSemi;
+    const trPitch = this.tracks[trackIdx]?.pitchSemi || 0;
+    const semis = (isSubBand ? this.subPitchSemi : this.beatPitchSemi) + trPitch;
     return semis === 0 ? 1.0 : Math.pow(2, semis / 12);
   }
 
@@ -866,7 +894,12 @@ export class ChromaWebEngine {
     const p = FACTORY_PRESETS[idx];
     this.currentGrooveIdx = idx;
     this.clearPattern();
-    this.tracks.forEach((tr) => { tr.muted = false; tr.atonality = 0.0; });
+    this.tracks.forEach((tr) => {
+      tr.muted = false;
+      tr.atonality = 0.0;
+      tr.drive = 0.0;
+      tr.pitchSemi = 0;
+    });
     this.patternVels.forEach((row) => row.fill(0.90));
 
     this.bpm = p.bpm;
@@ -914,7 +947,7 @@ export class ChromaWebEngine {
     this.atonality = Math.random() < 0.20 ? (0.14 + Math.random() * 0.34) : 0.0;
     this.subPitchSemi = 0;
     this.beatPitchSemi = 0;
-    this.tracks.forEach((tr) => { tr.atonality = 0.0; });
+    this.tracks.forEach((tr) => { tr.atonality = 0.0; tr.drive = 0.0; tr.pitchSemi = 0; });
 
     const kit = Math.floor(Math.random() * DRUM_KIT_NAMES.length);
     for (let t = 0; t < 4; t++) this.tracks[t].soundVariant = kit;
@@ -975,11 +1008,18 @@ export class ChromaWebEngine {
       beatPitchSemi: this.beatPitchSemi,
       variants: this.tracks.map((t) => t.soundVariant),
       volumes: this.tracks.map((t) => t.volume),
+      pans: this.tracks.map((t) => t.pan),
       cutoffs: this.tracks.map((t) => t.cutoff),
       resonances: this.tracks.map((t) => t.resonance),
       tones: this.tracks.map((t) => t.toneOrFold),
       atonalities: this.tracks.map((t) => t.atonality),
       decays: this.tracks.map((t) => t.decay),
+      reverbSends: this.tracks.map((t) => t.reverbSend),
+      delaySends: this.tracks.map((t) => t.delaySend),
+      delayDivs: this.tracks.map((t) => t.delayTimeDiv),
+      delayFbs: this.tracks.map((t) => t.delayFb),
+      drives: this.tracks.map((t) => t.drive),
+      pitches: this.tracks.map((t) => t.pitchSemi),
       mutes: this.tracks.map((t) => t.muted),
       notes: this.patternNotes.map((r) => Array.from(r))
     };
@@ -1004,11 +1044,18 @@ export class ChromaWebEngine {
     this.tracks.forEach((tr, t) => {
       if (Array.isArray(obj.variants) && t < obj.variants.length) tr.soundVariant = Math.max(0, Math.min(19, obj.variants[t] | 0));
       if (Array.isArray(obj.volumes) && t < obj.volumes.length) tr.volume = Math.max(0, Math.min(1, +obj.volumes[t]));
+      if (Array.isArray(obj.pans) && t < obj.pans.length) tr.pan = Math.max(-1, Math.min(1, +obj.pans[t]));
       if (Array.isArray(obj.cutoffs) && t < obj.cutoffs.length) tr.cutoff = Math.max(0, Math.min(1, +obj.cutoffs[t]));
       if (Array.isArray(obj.resonances) && t < obj.resonances.length) tr.resonance = Math.max(0, Math.min(1, +obj.resonances[t]));
       if (Array.isArray(obj.tones) && t < obj.tones.length) tr.toneOrFold = Math.max(0, Math.min(1, +obj.tones[t]));
       if (Array.isArray(obj.atonalities) && t < obj.atonalities.length) tr.atonality = Math.max(0, Math.min(1, +obj.atonalities[t]));
       if (Array.isArray(obj.decays) && t < obj.decays.length) tr.decay = Math.max(0, Math.min(1, +obj.decays[t]));
+      if (Array.isArray(obj.reverbSends) && t < obj.reverbSends.length) tr.reverbSend = Math.max(0, Math.min(1, +obj.reverbSends[t]));
+      if (Array.isArray(obj.delaySends) && t < obj.delaySends.length) tr.delaySend = Math.max(0, Math.min(1, +obj.delaySends[t]));
+      if (Array.isArray(obj.delayDivs) && t < obj.delayDivs.length) tr.delayTimeDiv = Math.max(0, Math.min(3, obj.delayDivs[t] | 0));
+      if (Array.isArray(obj.delayFbs) && t < obj.delayFbs.length) tr.delayFb = Math.max(0, Math.min(1, +obj.delayFbs[t]));
+      if (Array.isArray(obj.drives) && t < obj.drives.length) tr.drive = Math.max(0, Math.min(1, +obj.drives[t]));
+      if (Array.isArray(obj.pitches) && t < obj.pitches.length) tr.pitchSemi = Math.max(-12, Math.min(12, Math.round(+obj.pitches[t])));
       if (Array.isArray(obj.mutes) && t < obj.mutes.length) tr.muted = !!obj.mutes[t];
       this.patternNotes[t].fill(0);
       if (Array.isArray(obj.notes) && Array.isArray(obj.notes[t])) {
