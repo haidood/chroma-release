@@ -2,13 +2,13 @@
 
 ![Chroma Audio Suite Overview](docs/assets/ChromaAudio_Suite_Hero.png)
 
-**Harmonic Color. Hardware Soul. Native Speed.** — Pure native 64-bit C++ synthesizers and studio effects built for analog weight, sub-2 ms UI responsiveness, and near-zero idle CPU. **19/19 plugins pass 47/47 checks in Steinberg's official VST 3.8.1 `validator.exe`.** See the full [**📊 Live Benchmarks & Engineering Report**](https://haidood.github.io/chroma-release/benchmarks/).
+**Harmonic Color. Hardware Soul. Native Speed.** — Pure native 64-bit C++ synthesizers and studio effects built for analog weight, sub-2 ms UI responsiveness, and near-zero idle CPU. **21/21 plugins pass 47/47 checks in Steinberg's official VST 3.8.1 `validator.exe`.** See the full [**📊 Live Benchmarks & Engineering Report**](https://haidood.github.io/chroma-release/benchmarks/).
 
 ## ⬇️ Downloads — 14-Day Free Desktop Trials & Free-Forever Mobile App
 
 | Platform | Edition | Direct Link | Notes |
 |---|---|---|---|
-| **Windows x64 (VST3 / VST2)** | **Desktop Suite (19 Plugins)** | [**⬇ Download `ChromaUpdater.exe`**](https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe) | 2 plugins free forever (`ChromaWidener`, `ChromaTransientShaper`) + built-in **14-day free trial** on all 17 paid plugins (no signup needed) |
+| **Windows x64 (VST3 / VST2)** | **Desktop Suite** | [**⬇ Download `ChromaUpdater.exe`**](https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe) | 2 plugins free forever (`ChromaWidener`, `ChromaTransientShaper`) + built-in **14-day free trial** on all 19 paid plugins (no signup needed) |
 | **Store, Audio Demos & Guides** | **Web Portal** | [**🌐 haidood.github.io/chroma-release**](https://haidood.github.io/chroma-release/) | Audition bit-exact audio demos, compare bundles, or manage licenses |
 | **iPhone / iPad / Web** | **Chroma Pocket v0.2.6 (Free Forever)** | [**📱 Launch Pocket App**](https://haidood.github.io/chroma-release/pocket/) | Zero App Store fee: open in Safari → **Share → Add to Home Screen** (offline audio + Sub-Slam) |
 | **Android Phone / Tablet** | **Chroma Pocket v0.2.6 (Free Forever)** | [**⬇ Download Signed APK**](https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.2.6_Android.apk) | 8-track synth, 96 presets, Sub-Slam saturation, Sub/Beat pitch split, reactor stage |
@@ -58,8 +58,8 @@ Every plugin across the suite now ships with **32-bit DIB offscreen caches**, **
 
 | Key / Gesture | Applies To | Action |
 |---|---|---|
-| **Click Knob → Type Number + Enter** | All 19 Plugins (VST3 & VST2) | Enter exact `st`, `Hz`, `dB`, `ms`, or `%` (`Esc` cancels, `Bksp` edits, `Spacebar` stays free for DAW transport) |
-| **Double-Click / Right-Click Knob** | All 19 Plugins | Reset dial or slider cleanly back to factory default |
+| **Click Knob → Type Number + Enter** | Suite Plugins (VST3 & VST2) | Enter exact `st`, `Hz`, `dB`, `ms`, or `%` (`Esc` cancels, `Bksp` edits, `Spacebar` stays free for DAW transport) |
+| **Double-Click / Right-Click Knob** | Suite Plugins | Reset dial or slider cleanly back to factory default |
 | **Shift + Mouse Drag / Wheel** | Precision Tweaks | Ultra-fine parameter control (`0.1 st` Pitch on ChromaVoice, `0.1 dB` trim on ChromaMaster) |
 | **Click `[ LIVE: 5ms ]` / `[ STUDIO HQ ]`** | ChromaVoice v4.3.1 | Toggle 5ms low-latency live monitoring vs full phase-locked Studio HQ (with DAW PDC update) |
 | **Right-Click Wedge / Center** | ChromaVoice v4.3.1 | Exclude passing notes from Circle-of-5ths scale (or reset all notes) |
@@ -120,7 +120,7 @@ Every plugin across the suite now ships with **32-bit DIB offscreen caches**, **
 ## ⚡ How to Update Any Plugin (Takes 10 Seconds)
 1. Look at the **top-right header bar** inside any Chroma plugin and click the **`[ v2.8.x / CHECK ]`** update button.
 2. Save your project, close your DAW, and click **`[ YES ]`** to launch `ChromaUpdater.exe`.
-3. Re-open your DAW — all 19 plugins are now synchronized to the latest release!
+3. Re-open your DAW — installed plugins are now synchronized to the latest release!
 
 ## 🛠️ How to Send a Bug Report or Feedback in 1 Click
 1. Click the **`[ FEEDBACK ]`** button in the top-right header bar of the plugin.

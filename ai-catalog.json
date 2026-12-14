@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "organization": {
     "@type": "Organization",
     "@id": "https://haidood.github.io/chroma-release/#organization",
@@ -44,11 +44,11 @@
     },
     {
       "sku": "CHRM-BUNDLE-ALL",
-      "name": "Chroma Complete All-Access Suite (All 19 Plugins)",
-      "description": "Lifetime perpetual unlock for all 19 Windows VST3/VST2 plugins (Synths, EQ, Effects, Distortion, Vocals, and Mastering) on up to 3 workstations.",
+      "name": "Chroma Complete All-Access Suite (All 21 Plugins)",
+      "description": "Lifetime perpetual unlock for all 21 Windows VST3/VST2 plugins (Synths, EQ, Effects, Distortion, Vocals, and Mastering) on up to 3 workstations.",
       "price_usd": 99.0,
       "msrp_usd": 169.0,
-      "count": 19,
+      "count": 21,
       "checkout_url": "https://buy.polar.sh/polar_cl_g5lhCNLlTgF4VlAiJJZhjdQFIBDXCUeLsaL0w0XEYkR"
     }
   ],
@@ -229,10 +229,10 @@
       "type": "Negative Harmony & Modal Audio Mirror (96 Presets)",
       "summary": "Flip any melody, chord or full loop into its negative-harmony or modal mirror image in real time. Drums and transients stay untouched, vocals keep their natural tone, and 96 presets in MIRROR VAULT cover everything from dark film re-harmonization to bright counter-melodies.",
       "free": false,
-      "price_usd": 0.0,
+      "price_usd": null,
       "sku": "N/A",
       "url": "https://haidood.github.io/chroma-release/plugins/chromamirror/",
-      "checkout_url": "https://polar.sh/chromaaudio/portal",
+      "checkout_url": null,
       "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaMirror_Screen.png"
     },
     {
@@ -243,10 +243,10 @@
       "type": "Polygon Morphing Resonator & Waveguide Chamber (96 Presets)",
       "summary": "Push any sound through a living geometric resonance chamber - from triangles to 12-point stars - that morphs with your playing. Sub Lock keeps the low end solid, auto-gain keeps levels honest, and 96 presets in POLYGON VAULT go from shimmering metallic rooms to tuned tonal drones.",
       "free": false,
-      "price_usd": 0.0,
+      "price_usd": null,
       "sku": "N/A",
       "url": "https://haidood.github.io/chroma-release/plugins/chromapolygonal/",
-      "checkout_url": "https://polar.sh/chromaaudio/portal",
+      "checkout_url": null,
       "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaPolygonal_Screen.png"
     },
     {
