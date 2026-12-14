@@ -4,6 +4,6 @@
 |---|---|---|---|
 | **ChromaMirror** | `v1.0.0` | Negative Harmony & Modal Audio Mirror (96 Presets) | [Open Folder](./chromamirror/README.md) |
 | **ChromaPolygonal** | `v1.0.0` | Polygon Morphing Resonator & Waveguide Chamber (96 Presets) | [Open Folder](./chromapolygonal/README.md) |
-| **ChromaFhaser** | `v3.1.0` | 40-Stage Harmonic Phaser, Dual BBD Chorus & Tri-Ensemble Processor | [Open Folder](./chromafhaser/README.md) |
+| **ChromaFhaser** | `v3.2.0` | 40-Stage Phaser, BBD Chorus, Tri-Ensemble & Formant Processor (160 Presets) | [Open Folder](./chromafhaser/README.md) |
 | **ChromaScramble** | `v3.1.0` | 10-Module MSEG Rhythmic Glitch & Multi-FX Sequencer | [Open Folder](./chromascramble/README.md) |
 | **ChromaSlice** | `v3.0.0` | Rhythmic Chopper, Transient Gate & Noise Suppressor | [Open Folder](./chromaslice/README.md) |

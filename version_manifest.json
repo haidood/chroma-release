@@ -51,16 +51,16 @@
       "notes": "ChromaVerb v3.6.1: Improved DAW session recall for EQ curve states with full backwards compatibility for legacy projects, plus cleaner VERB VAULT browser rendering."
     },
     "ChromaDelay": {
-      "version": "3.1.0",
-      "build": 20261216,
+      "version": "3.2.0",
+      "build": 20261224,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaDelay.dll",
-      "notes": "ChromaDelay v3.1.0 (2026.12.16 — HOLOGRAPHIC ANALOG & INFINITE SPACE DELAY): Complete 5-model physics overhaul: BBD Analog w/ delay-time-linked 4th-order clock darkening (+29.2 dB), 15 IPS Studio Tape w/ 70 Hz head-bump (+3.1 dB), dual wow+flutter, 0.45 ms azimuth & B-H ADAA hysteresis, 3-head smeared Oil-Can Echo, Studio Rack Digital w/ golden-ratio allpass sheen, and real dual-head Hann-windowed granular +12st/+7st Shimmer Cloud; adds double-precision Orfanidis BIBO feedback protection (110% feedback + +15 dB EQ safe), vocal-smart RMS/peak ducking (-23.4 dB GR w/ smooth bloom), Rule-16 zero-leak loading, and 40 gain-matched studio presets (4.4-5.6% CPU)."
+      "notes": "ChromaDelay v3.2.0: Expands from 5 to 8 echo engines (adding Dual-Grain Reverse Mirror, 4-Stage Diffuse Halo, and Resonant Dub Echo), adds instant Infinite Freeze Hold, L/R Stereo Offset, Allpass Diffusion, Drift Modulation, upgraded Echo Orbit telemetry, and 128 studio presets in the non-modal 2-pane DELAY VAULT."
     },
     "ChromaFhaser": {
-      "version": "3.1.0",
-      "build": 20261219,
+      "version": "3.2.0",
+      "build": 20261224,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaFhaser.dll",
-      "notes": "ChromaFhaser v3.1.0: Added 2-Voice BBD Stereo Chorus and 3-Voice Tri-Chorus Ensemble DSP modes, expanded factory presets from 56 to 108 across 8 banks (24 Chorus & Ensemble + 28 Producer Showcase), and added the non-modal 2-pane FHASER VAULT browser."
+      "notes": "ChromaFhaser v3.2.0: Expands from 108 to 160 studio presets across 10 Vault categories (adding 26 Vocal & Formant and 26 Mix & Bass Glue presets), plus Vowel Formant Morph, Quadrature Prism 3D stereo shimmer, 140 Hz mono Sub Safe bass locking, and BS.1770 loudness matching."
     },
     "ChromaSlice": {
       "version": "3.0.0",
@@ -147,10 +147,10 @@
       "notes": "ChromaShave v0.1.1: Clip-residue tuned air and adaptive sub-bass processor that turns shaved peak energy into pitched noise bursts for punchy drums and found sounds, featuring 24 presets in SHAVE VAULT and BS.1770 loudness matching."
     },
     "ChromaVeyra": {
-      "version": "0.1.0",
-      "build": 20261223,
+      "version": "0.2.0",
+      "build": 20261224,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaVeyra.vst3",
-      "notes": "ChromaVeyra v0.1.0: Native Windows VST3 vocal and sample-chop sequencer instrument with 100-WAV folder import, built-in vowel and wire kits, 128 rhythm patterns in VEYRA VAULT, and ChromaLicenseShield 14-day trial & suite licensing."
+      "notes": "ChromaVeyra v0.2.0: Monolith hardware UI upgrade with machined counterbore dials, live stereo output metering in the header ribbon, updated chop slot indicators, and full VST3 integration alongside 128 rhythm patterns in VEYRA VAULT."
     }
   }
 }

@@ -45,7 +45,7 @@ Updated: 2026-12-13 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Summary**: 16-pad drum and groove workstation featuring 320 factory kits, 539 cleared 24-bit/48 kHz WAV samples, 64 factory grooves, an in-canvas PULSE VAULT, waveform editing with per-pad undo/restore, per-pad and master EQ, and 16-step ratchet splits.
 - **Page**: https://haidood.github.io/chroma-release/plugins/chromapulse/ | **Checkout**: https://buy.polar.sh/polar_cl_kDpbMd7vXcNUq4p0qAmKhnKuYttOHTbu5N0JW3fj5el
 
-### ChromaVeyra (v0.1.0)
+### ChromaVeyra (v0.2.0)
 - **Category**: Synthesizers | **Price**: Price unavailable | **SKU**: `N/A`
 - **Tagline**: Vocal & Sample-Chop Sequencer Instrument (128 Rhythm Patterns, VST3)
 - **Summary**: Turn vocals, foley, or built-in vowel and wire kits into musical rhythms and harmonies. Import up to 100 WAV files straight from a folder, choose from 128 patterns in VEYRA VAULT, and sculpt chop smoothness, shuffle, pitch, warmth, and echo live.
@@ -63,10 +63,10 @@ Updated: 2026-12-13 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Summary**: Lush, zero-metallic algorithmic studio reverb featuring 16 SpaceModels across 7 architectural reflection geometries (from Wood Room & Tiled Booth to Symphony Hall, Scoring Stage, Gothic Basilica, Crystal Cathedral, Deep Nebula & Abyssal Void), a 16-line unitary FDN with Jot damping, tempo-synced Pre-Delay & Pre-Reverb Echo, Pre-Tank Tone Lo/Hi-Cut filters, a 2x8 [ADVANCED] GPU cockpit, and a 112-preset 10-category VERB VAULT.
 - **Page**: https://haidood.github.io/chroma-release/plugins/chromaverb/ | **Checkout**: https://buy.polar.sh/polar_cl_tkQ5qWZfR1THtY6jpGA8dGlRi5lugnvDOUEII096YQ6
 
-### ChromaDelay (v3.1.0)
+### ChromaDelay (v3.2.0)
 - **Category**: Reverb & Delay | **Price**: $9.99 | **SKU**: `CHRM-FX-DELAY`
-- **Tagline**: Bouncing Stereo Ping-Pong Tape & BBD Delay
-- **Summary**: Multi-character stereo delay modeling classic analog Bucket-Brigade chips, 15 IPS Studio Tape, Oil-Can Echo, Vintage 12-Bit Digital, and Shimmer Cascade.
+- **Tagline**: 8-Engine Spatial, Reverse & Freeze Stereo Delay (128 Presets)
+- **Summary**: Eight-model stereo delay studio spanning warm BBD, 15 IPS Tape, Oil-Can, Digital, Octave Shimmer, Dual-Grain Reverse Mirror, Diffuse Halo, and Dub Resonator—paired with infinite Freeze Hold, independent L/R Offset, Diffusion, Drift Modulation, Echo Orbit display, 8-band Feedback EQ, and a 128-preset DELAY VAULT.
 - **Page**: https://haidood.github.io/chroma-release/plugins/chromadelay/ | **Checkout**: https://buy.polar.sh/polar_cl_4wyk0a8OhgNu5yEdMJLrsqGDuGqzWmcJb2Lvw25Icg4
 
 ### ChromaDrive (v1.2.1)
@@ -123,10 +123,10 @@ Updated: 2026-12-13 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Summary**: Push any sound through a living geometric resonance chamber - from triangles to 12-point stars - that morphs with your playing. Sub Lock keeps the low end solid, auto-gain keeps levels honest, and 96 presets in POLYGON VAULT go from shimmering metallic rooms to tuned tonal drones.
 - **Page**: https://haidood.github.io/chroma-release/plugins/chromapolygonal/ | **Checkout**: Unavailable
 
-### ChromaFhaser (v3.1.0)
+### ChromaFhaser (v3.2.0)
 - **Category**: Modulation & Rhythm | **Price**: $9.99 | **SKU**: `CHRM-FX-FHASER`
-- **Tagline**: 40-Stage Harmonic Phaser, Dual BBD Chorus & Tri-Ensemble Processor
-- **Summary**: Deep analog-modeled phaser with up to 40 all-pass stages, Thru-Zero Flanger, 2-Voice BBD Stereo Chorus, 3-Voice Ensemble, 3D waterfall spectrum, 24-band EQ, and a 108-preset 8-category FHASER VAULT.
+- **Tagline**: 40-Stage Phaser, BBD Chorus, Tri-Ensemble & Formant Processor (160 Presets)
+- **Summary**: Analog-modeled phaser, thru-zero flanger, 2-voice BBD chorus, and 3-voice ensemble with A-E-I-O-U vowel Formant Morphing, Prism 3D stereo sheen, Sub Safe mono low-end protection, Auto Gain matching, 24-band EQ, and a 160-preset 10-category FHASER VAULT.
 - **Page**: https://haidood.github.io/chroma-release/plugins/chromafhaser/ | **Checkout**: https://buy.polar.sh/polar_cl_fD4DgP9nIVi8RIrLayNmbRdqHfV9yVlTeX8wA1pzLNo
 
 ### ChromaScramble (v3.1.0)

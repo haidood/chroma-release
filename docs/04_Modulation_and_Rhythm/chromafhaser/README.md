@@ -1,13 +1,13 @@
-# ChromaFhaser (`v3.1.0`)
+# ChromaFhaser (`v3.2.0`)
 
-> **40-Stage Harmonic Phaser, Dual BBD Chorus & Tri-Ensemble Processor**  
-> Deep analog-modeled phaser with up to 40 all-pass stages, Thru-Zero Flanger, 2-Voice BBD Stereo Chorus, 3-Voice Ensemble, 3D waterfall spectrum, 24-band EQ, and a 108-preset 8-category FHASER VAULT.
+> **40-Stage Phaser, BBD Chorus, Tri-Ensemble & Formant Processor (160 Presets)**  
+> Analog-modeled phaser, thru-zero flanger, 2-voice BBD chorus, and 3-voice ensemble with A-E-I-O-U vowel Formant Morphing, Prism 3D stereo sheen, Sub Safe mono low-end protection, Auto Gain matching, 24-band EQ, and a 160-preset 10-category FHASER VAULT.
 
-### 🎛️ Plugin Interface (`v3.1.0`)
+### 🎛️ Plugin Interface (`v3.2.0`)
 
 ![ChromaFhaser Live Interface](../../assets/ChromaFhaser_Screen.png)
 
-![ChromaFhaser v3.1.0 Release Card](../../assets/ChromaFhaser_Screen.png)
+![ChromaFhaser v3.2.0 Release Card](../../assets/ChromaFhaser_Screen.png)
 
 ---
 
@@ -19,6 +19,11 @@ A phaser doesn't delay the whole sound like a flanger; instead, it pushes specif
 ---
 
 ## 🗂️ Version & Patch History
+
+- **[`v3.2.0` (2026-12-24) — Formant Vowel Morph, Prism 3D Sheen, Sub Safe, Auto Gain & 160-Preset FHASER VAULT](./v3.2.0_2026-12-24.md)**
+  - **160 Producer Presets Across 10 Categories (108 -> 160)**: Added 52 new mix-ready presets across Vocal & Formant and Mix & Bass Glue banks inside the 10-category non-modal FHASER VAULT.
+  - **A-E-I-O-U Formant Morph & Prism 3D Stereo Sheen**: Turn sweeps into expressive talking synth and vocal textures with live vowel morphing, and expand stereo top-end width without comb harshness.
+  - **[SUB SAFE] Low-End Clarity & [MATCH] Auto Gain**: Keeps kick and bass frequencies under 140 Hz tightly centered while loudness-matching processed output levels automatically.
 
 - **[`v3.1.0` (2026-12-19) — BBD Stereo Chorus & Tri-Ensemble Engines + 108-Preset FHASER VAULT](./v3.1.0_2026-12-19.md)**
   - **2-Voice BBD Stereo Chorus & 3-Voice Tri-Ensemble Modes**: Extended `ChromaFhaserEngine` to a 16K delay buffer with lush quadrature BBD chorus (`CHORUS`) and 3-phase lush ensemble (`ENSMB`) plus pure-chorus static allpass bypass.
@@ -52,7 +57,7 @@ A phaser doesn't delay the whole sound like a flanger; instead, it pushes specif
 
 ## 🛠️ Known Issues & Bug Reporting
 
-- None currently open in v3.1.0.
+- None currently open in v3.2.0.
 
 **Found a bug or weird preset behavior?**  
 Click the **`[ FEEDBACK ]`** button in the top-right header of the plugin! It automatically snapshots your patch, EQ curve, and screenshot, copies a diagnostic summary to your Clipboard (`Ctrl+V` ready for Discord), or opens a pre-filled [GitHub Bug Report](https://github.com/haidood/chroma-release/issues/new).

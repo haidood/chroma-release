@@ -1,11 +1,13 @@
-# ChromaDelay (`v3.1.0`)
+# ChromaDelay (`v3.2.0`)
 
-> **Bouncing Stereo Ping-Pong Tape & BBD Delay**  
-> Multi-character stereo delay modeling classic analog Bucket-Brigade chips, 15 IPS Studio Tape, Oil-Can Echo, Vintage 12-Bit Digital, and Shimmer Cascade.
+> **8-Engine Spatial, Reverse & Freeze Stereo Delay (128 Presets)**  
+> Eight-model stereo delay studio spanning warm BBD, 15 IPS Tape, Oil-Can, Digital, Octave Shimmer, Dual-Grain Reverse Mirror, Diffuse Halo, and Dub Resonator—paired with infinite Freeze Hold, independent L/R Offset, Diffusion, Drift Modulation, Echo Orbit display, 8-band Feedback EQ, and a 128-preset DELAY VAULT.
 
-### 🎛️ Plugin Interface (`v3.1.0`)
+### 🎛️ Plugin Interface (`v3.2.0`)
 
 ![ChromaDelay Live Interface](../../assets/ChromaDelay_Screen.png)
+
+![ChromaDelay v3.2.0 Release Card](../../assets/ChromaDelay_Screen.png)
 
 ---
 
@@ -17,6 +19,11 @@ Before digital memory existed, analog pedals passed audio through a chain of tho
 ---
 
 ## 🗂️ Version & Patch History
+
+- **[`v3.2.0` (2026-12-24) — 8 Delay Engines, Infinite [FREEZE], Echo Orbit & 128-Preset DELAY VAULT](./v3.2.0_2026-12-24.md)**
+  - **Three New Spatial & Character Engines (5 -> 8 Models)**: Added Reverse Mirror (smooth backwards echoes), Diffuse Halo (lush smeared cloud echoes), and Dub Resonator (spring-inspired dub echo with warm tape body) alongside BBD, 15 IPS Tape, Oil-Can, Digital, and Shimmer.
+  - **Infinite [FREEZE] Hold, L/R Offset, Diffusion & Drift Mod**: Lock any echo tail in place forever without runaway distortion, shift left/right timing apart for instant stereo groove, smear repeats into atmospheric pads, and dial in tape/ensemble drift.
+  - **128-Preset DELAY VAULT & Live Echo Orbit**: Replaced OS popup menus with a searchable 8-category visual Vault browser and added a live stereo Echo Orbit bounce indicator.
 
 - **[`v3.1.0` (2026-12-16) — Holographic Analog & Infinite Space Delay (5-Model Physics & 40 Studio Presets)](./v3.1.0_2026-12-16.md)**
   - **Complete 5-Model Physics Overhaul**: Delay-time-linked 4th-order BBD clock darkening (`+29.2 dB`), 15 IPS Studio Tape (`70 Hz` `+3.1 dB` head-bump, dual wow+flutter, `0.45 ms` azimuth & B-H ADAA hysteresis), 3-head Oil-Can Echo, Studio Rack Digital with golden-ratio allpass sheen, and dual-head Hann granular `+12st/+7st` Shimmer Cloud.
@@ -41,7 +48,7 @@ Before digital memory existed, analog pedals passed audio through a chain of tho
 
 ## 🛠️ Known Issues & Bug Reporting
 
-- None currently open in v3.1.0.
+- None currently open in v3.2.0.
 
 **Found a bug or weird preset behavior?**  
 Click the **`[ FEEDBACK ]`** button in the top-right header of the plugin! It automatically snapshots your patch, EQ curve, and screenshot, copies a diagnostic summary to your Clipboard (`Ctrl+V` ready for Discord), or opens a pre-filled [GitHub Bug Report](https://github.com/haidood/chroma-release/issues/new).

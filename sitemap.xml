@@ -119,7 +119,7 @@
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaVeyra_Screen.png</image:loc>
-      <image:title>ChromaVeyra (v0.1.0) — Vocal &amp; Sample-Chop Sequencer Instrument (128 Rhythm Patterns, VST3)</image:title>
+      <image:title>ChromaVeyra (v0.2.0) — Vocal &amp; Sample-Chop Sequencer Instrument (128 Rhythm Patterns, VST3)</image:title>
     </image:image>
   </url>
   <url>
@@ -149,7 +149,7 @@
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaDelay_Screen.png</image:loc>
-      <image:title>ChromaDelay (v3.1.0) — Bouncing Stereo Ping-Pong Tape &amp; BBD Delay</image:title>
+      <image:title>ChromaDelay (v3.2.0) — 8-Engine Spatial, Reverse &amp; Freeze Stereo Delay (128 Presets)</image:title>
     </image:image>
   </url>
   <url>
@@ -249,7 +249,7 @@
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaFhaser_Screen.png</image:loc>
-      <image:title>ChromaFhaser (v3.1.0) — 40-Stage Harmonic Phaser, Dual BBD Chorus &amp; Tri-Ensemble Processor</image:title>
+      <image:title>ChromaFhaser (v3.2.0) — 40-Stage Phaser, BBD Chorus, Tri-Ensemble &amp; Formant Processor (160 Presets)</image:title>
     </image:image>
   </url>
   <url>
