@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "organization": {
     "@type": "Organization",
     "@id": "https://haidood.github.io/chroma-release/#organization",
@@ -266,10 +266,10 @@
     {
       "id": "chromapolygonal",
       "name": "ChromaPolygonal",
-      "version": "v1.1.0",
+      "version": "v1.1.1",
       "category": "Modulation & Rhythm",
       "type": "Playable Polygon Morphing Resonator & Waveguide Chamber (96 Presets)",
-      "summary": "Push any sound through a living geometric resonance chamber - from triangles to 12-point stars - that morphs with your playing and tracks MIDI notes live. Sub Lock keeps the low end solid, auto-gain keeps levels honest, and 96 presets in POLYGON VAULT go from shimmering metallic rooms to tuned tonal drones.",
+      "summary": "Push any sound through a living geometric resonance chamber - from triangles to 12-point stars - housed in a bead-blasted anodized aluminum chassis with physical knurled knobs, Signal Amber LED switches, Sub Lock, BS.1770 auto-gain, live MIDI pitch tracking, and 96 presets in POLYGON VAULT.",
       "free": false,
       "price_usd": null,
       "sku": "N/A",
@@ -322,9 +322,9 @@
     {
       "id": "chromalattice",
       "name": "ChromaLattice",
-      "version": "v1.1.0",
+      "version": "v1.1.1",
       "category": "Modulation & Rhythm",
-      "type": "Generative Mathematical MIDI Arpeggiator (8 Formulas, 96 Presets)",
+      "type": "Generative Mathematical MIDI Sequencer & Instrument FX (8 Formulas, 96 Presets)",
       "summary": "Standalone ChromaDeep-style MIDI effect that grows incoming chords into musical arpeggios, expressive strummed harmonies, polyrhythms, and controller modulation using Crystal Lattice, Golden Spiral, Fibonacci Bloom, Euclidean Polygon, Lorenz Attractor, Lissajous Knot, Cellular Tree, and Collatz Orbit mathematics.",
       "free": false,
       "price_usd": null,
@@ -364,10 +364,10 @@
     {
       "id": "chromaeq",
       "name": "ChromaEQ",
-      "version": "v1.1.0",
+      "version": "v1.1.1",
       "category": "Mastering",
       "type": "8-Band Surgical & Natural-Phase M/S Dynamic Studio Equalizer",
-      "summary": "A complete mixing and mastering parametric EQ built in monochrome basalt. Features Natural Analog Air (NAT 2X) for crisp, uncramped high-shelf and presence boosts, TIGHT adaptive dynamic carving, 6-96 dB/oct brickwall slopes, Stereo/Mid/Side/Left/Right routing & true stereo soloing, Q up to 36, loudness-matched [MATCH], 2048-pt live FFT peak hold, and a 64-preset Vault.",
+      "summary": "A complete mixing and mastering parametric EQ housed in bead-blasted anodized aluminum with knurled metal dials, 1-swipe plot band creation, forgiving node targets, Natural Analog Air (NAT 2X), TIGHT adaptive dynamic carving, 6-96 dB/oct brickwall slopes, Stereo/Mid/Side/Left/Right routing & soloing, [MATCH], 2048-pt FFT peak hold, and 64 studio presets.",
       "free": false,
       "price_usd": 19.99,
       "sku": "CHRM-FX-EQ",

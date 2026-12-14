@@ -1,6 +1,6 @@
 # Chroma Audio Suite — Complete Reference (`llms-full.txt`)
 
-Updated: 2026-12-13 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2) | Companion App: iOS / Android / Web PWA
+Updated: 2026-12-14 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2) | Companion App: iOS / Android / Web PWA
 
 ## HTML & JSON Entry Points
 - **AI & Crawler HTML Reference Hub**: https://haidood.github.io/chroma-release/ai-index/
@@ -117,10 +117,10 @@ Updated: 2026-12-13 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Summary**: Flip any melody, chord or full loop into its negative-harmony or modal mirror image in real time. Drums and transients stay untouched, vocals keep their natural tone, and 96 presets in MIRROR VAULT cover everything from dark film re-harmonization to bright counter-melodies.
 - **Page**: https://haidood.github.io/chroma-release/plugins/chromamirror/ | **Checkout**: Unavailable
 
-### ChromaPolygonal (v1.1.0)
+### ChromaPolygonal (v1.1.1)
 - **Category**: Modulation & Rhythm | **Price**: Price unavailable | **SKU**: `N/A`
 - **Tagline**: Playable Polygon Morphing Resonator & Waveguide Chamber (96 Presets)
-- **Summary**: Push any sound through a living geometric resonance chamber - from triangles to 12-point stars - that morphs with your playing and tracks MIDI notes live. Sub Lock keeps the low end solid, auto-gain keeps levels honest, and 96 presets in POLYGON VAULT go from shimmering metallic rooms to tuned tonal drones.
+- **Summary**: Push any sound through a living geometric resonance chamber - from triangles to 12-point stars - housed in a bead-blasted anodized aluminum chassis with physical knurled knobs, Signal Amber LED switches, Sub Lock, BS.1770 auto-gain, live MIDI pitch tracking, and 96 presets in POLYGON VAULT.
 - **Page**: https://haidood.github.io/chroma-release/plugins/chromapolygonal/ | **Checkout**: Unavailable
 
 ### ChromaFhaser (v3.2.0)
@@ -141,9 +141,9 @@ Updated: 2026-12-13 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Summary**: Precision rhythmic trance-gate, chopper, and smart transient noise suppressor.
 - **Page**: https://haidood.github.io/chroma-release/plugins/chromaslice/ | **Checkout**: https://buy.polar.sh/polar_cl_Yh0TXb8qDJxfYFI47hA9hyN2nfzThQFNsfNsg1op30w
 
-### ChromaLattice (v1.1.0)
+### ChromaLattice (v1.1.1)
 - **Category**: Modulation & Rhythm | **Price**: Price unavailable | **SKU**: `N/A`
-- **Tagline**: Generative Mathematical MIDI Arpeggiator (8 Formulas, 96 Presets)
+- **Tagline**: Generative Mathematical MIDI Sequencer & Instrument FX (8 Formulas, 96 Presets)
 - **Summary**: Standalone ChromaDeep-style MIDI effect that grows incoming chords into musical arpeggios, expressive strummed harmonies, polyrhythms, and controller modulation using Crystal Lattice, Golden Spiral, Fibonacci Bloom, Euclidean Polygon, Lorenz Attractor, Lissajous Knot, Cellular Tree, and Collatz Orbit mathematics.
 - **Page**: https://haidood.github.io/chroma-release/plugins/chromalattice/ | **Checkout**: Unavailable
 
@@ -159,10 +159,10 @@ Updated: 2026-12-13 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Summary**: Expands stereo width across mid and high frequencies while keeping sub-bass anchored and 100% mono-compatible.
 - **Page**: https://haidood.github.io/chroma-release/plugins/chromawidener/ | **Checkout**: https://buy.polar.sh/polar_cl_8JHXYYnlVRFxjoWnzPAMrQkaW9Ig7ErrIg2P42UYlmF
 
-### ChromaEQ (v1.1.0)
+### ChromaEQ (v1.1.1)
 - **Category**: Mastering | **Price**: $19.99 | **SKU**: `CHRM-FX-EQ`
 - **Tagline**: 8-Band Surgical & Natural-Phase M/S Dynamic Studio Equalizer
-- **Summary**: A complete mixing and mastering parametric EQ built in monochrome basalt. Features Natural Analog Air (NAT 2X) for crisp, uncramped high-shelf and presence boosts, TIGHT adaptive dynamic carving, 6-96 dB/oct brickwall slopes, Stereo/Mid/Side/Left/Right routing & true stereo soloing, Q up to 36, loudness-matched [MATCH], 2048-pt live FFT peak hold, and a 64-preset Vault.
+- **Summary**: A complete mixing and mastering parametric EQ housed in bead-blasted anodized aluminum with knurled metal dials, 1-swipe plot band creation, forgiving node targets, Natural Analog Air (NAT 2X), TIGHT adaptive dynamic carving, 6-96 dB/oct brickwall slopes, Stereo/Mid/Side/Left/Right routing & soloing, [MATCH], 2048-pt FFT peak hold, and 64 studio presets.
 - **Page**: https://haidood.github.io/chroma-release/plugins/chromaeq/ | **Checkout**: https://buy.polar.sh/polar_cl_I9yM4uC4iAp4hjkAmBcVhpoXfqWUACrD8XvnJ0S5W9b
 
 ### ChromaMaster (v1.3.0)

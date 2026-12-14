@@ -1,13 +1,13 @@
-# ChromaEQ (`v1.1.0`)
+# ChromaEQ (`v1.1.1`)
 
 > **8-Band Surgical & Natural-Phase M/S Dynamic Studio Equalizer**  
-> A complete mixing and mastering parametric EQ built in monochrome basalt. Features Natural Analog Air (NAT 2X) for crisp, uncramped high-shelf and presence boosts, TIGHT adaptive dynamic carving, 6-96 dB/oct brickwall slopes, Stereo/Mid/Side/Left/Right routing & true stereo soloing, Q up to 36, loudness-matched [MATCH], 2048-pt live FFT peak hold, and a 64-preset Vault.
+> A complete mixing and mastering parametric EQ housed in bead-blasted anodized aluminum with knurled metal dials, 1-swipe plot band creation, forgiving node targets, Natural Analog Air (NAT 2X), TIGHT adaptive dynamic carving, 6-96 dB/oct brickwall slopes, Stereo/Mid/Side/Left/Right routing & soloing, [MATCH], 2048-pt FFT peak hold, and 64 studio presets.
 
-### 🎛️ Plugin Interface (`v1.1.0`)
+### 🎛️ Plugin Interface (`v1.1.1`)
 
 ![ChromaEQ Live Interface](../../assets/ChromaEQ_Screen.png)
 
-![ChromaEQ v1.1.0 Release Card](../../assets/ChromaEQ_Screen.png)
+![ChromaEQ v1.1.1 Release Card](../../assets/ChromaEQ_Screen.png)
 
 ---
 
@@ -22,6 +22,10 @@ Pull down harsh resonances or open up punch only when the signal peaks, while [M
 ---
 
 ## 🗂️ Version & Patch History
+
+- **[`v1.1.1` (2026-12-27) — Anodized Aluminum Hardware Skin & Effortless Clicking Ergonomics](./v1.1.1_2026-12-27.md)**
+  - **Fluid EQ Graph & Button Clicking**: Added 1-swipe click-drag band creation on empty space, enlarged 24px node hitboxes, disabled-selected band click-to-enable, vertical Q dragging on HPF/LPF/Notch nodes, zero dropped rapid clicks, and live hover highlights on every button.
+  - **Machined Aluminum Rack Chassis & Knurled Dials**: Neutralized UI to dark brushed aluminum with tactile LED switches, 24-flute knurled knobs in counterbore wells, sunken value slots, and restrained Signal Amber & Brushed Silver curves.
 
 - **[`v1.1.0` (2026-12-26) — Natural Analog Air (NAT 2X), TIGHT Dynamic Carving, 6–96 dB/oct Slopes & Stereo Solo](./v1.1.0_2026-12-26.md)**
   - **Natural Analog High-End (`[NAT 2X]`)**: Adds silky, uncramped analog curves up past 20 kHz so top-end shelves and air bells open up cleanly without harsh digital squeezing.
@@ -45,7 +49,7 @@ Pull down harsh resonances or open up punch only when the signal peaks, while [M
 
 ## 🛠️ Known Issues & Bug Reporting
 
-- None currently open in v1.1.0.
+- None currently open in v1.1.1.
 
 **Found a bug or weird preset behavior?**  
 Click the **`[ FEEDBACK ]`** button in the top-right header of the plugin! It automatically snapshots your patch, EQ curve, and screenshot, copies a diagnostic summary to your Clipboard (`Ctrl+V` ready for Discord), or opens a pre-filled [GitHub Bug Report](https://github.com/haidood/chroma-release/issues/new).

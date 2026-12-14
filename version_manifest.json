@@ -1,12 +1,12 @@
 {
   "suite_name": "Chroma Audio Suite",
-  "suite_version": "2026.12.26",
-  "release_date": "2026-12-26",
+  "suite_version": "2026.12.27",
+  "release_date": "2026-12-27",
   "formats": [
     "VST3 (Steinberg VST 3.8.1 Official Validator Verified)",
     "VST2 (64-bit Windows)"
   ],
-  "notes": "Chroma Audio Suite 2026.12.26 — 24/24 Native Steinberg VST 3.8.1 Validated + VST2: upgrades ChromaEQ v1.1.0 (Natural Analog High-End Mode, Tight Adaptive Cuts, 6 to 96 dB/oct Slopes & Stereo Solo), ChromaLattice v1.1.0 (Expressive Poly Strum & 1-Click MIDI Clip Export), and ChromaPolygonal v1.1.0 (Playable MIDI Pitch Tracking).",
+  "notes": "Chroma Audio Suite 2026.12.27 — Machined Anodized Aluminum Hardware UI & Workflow Update: upgrades ChromaEQ v1.1.1 (anodized aluminum chassis, knurled dials & smoother one-swipe node/button clicking), ChromaLattice v1.1.1 (Instrument/MIDI Synth DAW categorization & dark hardware skin), and ChromaPolygonal v1.1.1 (unified brushed metal & Signal Amber hardware look).",
   "plugins": {
     "ChromaCore": {
       "version": "3.0.0",
@@ -123,10 +123,10 @@
       "notes": "ChromaCrush v1.0.0 (2026.11.25): Dual-stage spectral & analog bitcrusher + ADAA waveshaper with 30 studio presets, group-delay matched Dry/Wet, Click-to-Type numeric entry, CrashVault [RECOVER], SEH HostShield, FeedbackShield, and safe SW_HIDE close."
     },
     "ChromaEQ": {
-      "version": "1.1.0",
-      "build": 20261226,
+      "version": "1.1.1",
+      "build": 20261227,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaEQ.dll",
-      "notes": "ChromaEQ v1.1.0: Surgical Flagship Upgrade adding Natural Analog Air (NAT 2X) for crisp, uncramped high-shelf and presence boosts, TIGHT adaptive dynamic carving, 6 to 96 dB/oct brickwall filter slopes, Q up to 36, high-res 2048-pt spectrum peak hold, stereo band soloing, and 64 studio presets."
+      "notes": "ChromaEQ v1.1.1: Bead-blasted anodized aluminum hardware skin with knurled metal dials and sunken readouts, plus smoother clicking (one-swipe click-drag band creation, 24px node hit targets, vertical Q drag on filters/notches, rapid click response, and live button hover)."
     },
     "ChromaMirror": {
       "version": "1.0.0",
@@ -135,10 +135,10 @@
       "notes": "ChromaMirror v1.0.0: Real-time polyphonic Negative Harmony and modal audio mirror with transient protection, formant lock, live Circle-of-Fifths reflection axis, recessed hardware chassis dials, auto-key detection, M/S counterpoint routing, and 96 studio presets in MIRROR VAULT."
     },
     "ChromaPolygonal": {
-      "version": "1.1.0",
-      "build": 20261226,
+      "version": "1.1.1",
+      "build": 20261227,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPolygonal.dll",
-      "notes": "ChromaPolygonal v1.1.0: Adds playable live MIDI pitch tracking to play chamber resonances directly from keyboard or MIDI clips alongside smooth pitch glide, 8-edge waveguide geometry (3 to 12 sides), Sub Lock, BS.1770 auto-gain, and 96 presets in POLYGON VAULT."
+      "notes": "ChromaPolygonal v1.1.1: Unified bead-blasted aluminum hardware chassis, tactile LED switches, 24-flute knurled metal knobs, and disciplined brushed silver & Signal Amber studio colorways alongside playable live MIDI pitch tracking."
     },
     "ChromaShave": {
       "version": "0.1.1",
@@ -153,10 +153,10 @@
       "notes": "ChromaVeyra v0.2.0: Monolith hardware UI upgrade with machined counterbore dials, live stereo output metering in the header ribbon, updated chop slot indicators, and full VST3 integration alongside 128 rhythm patterns in VEYRA VAULT."
     },
     "ChromaLattice": {
-      "version": "1.1.0",
-      "build": 20261226,
+      "version": "1.1.1",
+      "build": 20261227,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaLattice.dll",
-      "notes": "ChromaLattice v1.1.0: Adds expressive organic chord strumming on Poly Bloom and 1-click Standard MIDI file (.mid) capture to Desktop & Clipboard alongside 8 mathematical arpeggiator formulas, 96 LATTICE VAULT presets, scale lock, and internal crystal pluck audition."
+      "notes": "ChromaLattice v1.1.1: Now properly categorized as a VST Instrument/MIDI Generator (so DAWs load it cleanly on MIDI/Instrument tracks for MIDI Out routing) with an authentic dark anodized aluminum chassis, knurled knobs, and Signal Amber accents."
     }
   }
 }
