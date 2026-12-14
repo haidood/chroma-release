@@ -46,16 +46,16 @@
 
 ### Modulation & Rhythm
 - [ChromaMirror (v1.0.0, Price unavailable)](https://haidood.github.io/chroma-release/plugins/chromamirror/): Negative Harmony & Modal Audio Mirror (96 Presets)
-- [ChromaPolygonal (v1.0.0, Price unavailable)](https://haidood.github.io/chroma-release/plugins/chromapolygonal/): Polygon Morphing Resonator & Waveguide Chamber (96 Presets)
+- [ChromaPolygonal (v1.1.0, Price unavailable)](https://haidood.github.io/chroma-release/plugins/chromapolygonal/): Playable Polygon Morphing Resonator & Waveguide Chamber (96 Presets)
 - [ChromaFhaser (v3.2.0, $9.99)](https://haidood.github.io/chroma-release/plugins/chromafhaser/): 40-Stage Phaser, BBD Chorus, Tri-Ensemble & Formant Processor (160 Presets)
 - [ChromaScramble (v3.1.0, $9.99)](https://haidood.github.io/chroma-release/plugins/chromascramble/): 10-Module MSEG Rhythmic Glitch & Multi-FX Sequencer
 - [ChromaSlice (v3.0.0, $9.99)](https://haidood.github.io/chroma-release/plugins/chromaslice/): Rhythmic Chopper, Transient Gate & Noise Suppressor
-- [ChromaLattice (v1.0.0, Price unavailable)](https://haidood.github.io/chroma-release/plugins/chromalattice/): Generative Mathematical MIDI Arpeggiator (8 Formulas, 96 Presets)
+- [ChromaLattice (v1.1.0, Price unavailable)](https://haidood.github.io/chroma-release/plugins/chromalattice/): Generative Mathematical MIDI Arpeggiator (8 Formulas, 96 Presets)
 
 ### Vocal & Stereo Field
 - [ChromaVoice (v4.3.1, $29.99)](https://haidood.github.io/chroma-release/plugins/chromavoice/): Astral Slate Zero-Crackle Live DSP, 5ms Live Tracking, Zero-Lag Hard-Tune & Harmonies
 - [ChromaWidener (v3.1.0, FREE ($0))](https://haidood.github.io/chroma-release/plugins/chromawidener/): Phase-Safe Multiband Spatializer & Stereo Widener
 
 ### Mastering
-- [ChromaEQ (v1.0.1, $19.99)](https://haidood.github.io/chroma-release/plugins/chromaeq/): 8-Band Parametric Mid/Side & Dynamic Studio Equalizer
+- [ChromaEQ (v1.1.0, $19.99)](https://haidood.github.io/chroma-release/plugins/chromaeq/): 8-Band Surgical & Natural-Phase M/S Dynamic Studio Equalizer
 - [ChromaMaster (v1.3.0, $39.99)](https://haidood.github.io/chroma-release/plugins/chromamaster/): Whole-Song Mastering Workstation (64 Categorized Presets, Reorderable 6-Slot Chain, Custom Ref Match, Lin-Phase EQ, Bark Tamer & 4x TP)

@@ -1,11 +1,13 @@
-# ChromaEQ (`v1.0.1`)
+# ChromaEQ (`v1.1.0`)
 
-> **8-Band Parametric Mid/Side & Dynamic Studio Equalizer**  
-> A complete mixing and mastering parametric EQ built in monochrome basalt. Includes 8 interactive bands with Stereo/Mid/Side/Left/Right routing, Nyquist-accurate high bands, 12-48 dB/oct filters, per-band dynamics, analog console & tube warmth, loudness-matched [MATCH], live spectrum views, and a 64-preset Vault tailored for Master, Mix, Drum, Synth, Vocal, and Bass buses.
+> **8-Band Surgical & Natural-Phase M/S Dynamic Studio Equalizer**  
+> A complete mixing and mastering parametric EQ built in monochrome basalt. Features Natural Analog Air (NAT 2X) for crisp, uncramped high-shelf and presence boosts, TIGHT adaptive dynamic carving, 6-96 dB/oct brickwall slopes, Stereo/Mid/Side/Left/Right routing & true stereo soloing, Q up to 36, loudness-matched [MATCH], 2048-pt live FFT peak hold, and a 64-preset Vault.
 
-### 🎛️ Plugin Interface (`v1.0.1`)
+### 🎛️ Plugin Interface (`v1.1.0`)
 
 ![ChromaEQ Live Interface](../../assets/ChromaEQ_Screen.png)
+
+![ChromaEQ v1.1.0 Release Card](../../assets/ChromaEQ_Screen.png)
 
 ---
 
@@ -20,6 +22,11 @@ Pull down harsh resonances or open up punch only when the signal peaks, while [M
 ---
 
 ## 🗂️ Version & Patch History
+
+- **[`v1.1.0` (2026-12-26) — Natural Analog Air (NAT 2X), TIGHT Dynamic Carving, 6–96 dB/oct Slopes & Stereo Solo](./v1.1.0_2026-12-26.md)**
+  - **Natural Analog High-End (`[NAT 2X]`)**: Adds silky, uncramped analog curves up past 20 kHz so top-end shelves and air bells open up cleanly without harsh digital squeezing.
+  - **TIGHT Adaptive Curves & `6–96 dB/oct` Brickwall Slopes**: `[TIGHT]` automatically focuses resonance on boosts and dynamic cuts to isolate resonant spikes without scooping neighboring body; expands cut slopes from gentle `6 dB/oct` up to razor-sharp `96 dB/oct` and Q up to `36`.
+  - **Stereo Band Solo + High-Res 2048-pt Analyzer**: Audition isolated stereo image cleanly on any band, backed by a sharp 2048-point live FFT analyzer with peak-hold trace and full backwards project compatibility.
 
 - **[`v1.0.0` (2026-12-10) — Launch Release: 8-Band M/S & Dynamic EQ + 64-Preset Bus Vault](./v1.0.0_2026-12-10.md)**
   - **8 Parametric M/S & Dynamic Bands**: Bell, Low/High Shelf, HPF/LPF (`12–48 dB/oct`), Notch, and Tilt shapes with instant `STEREO / MID / SIDE / L / R` routing.
@@ -38,7 +45,7 @@ Pull down harsh resonances or open up punch only when the signal peaks, while [M
 
 ## 🛠️ Known Issues & Bug Reporting
 
-- None currently open in v1.0.0.
+- None currently open in v1.1.0.
 
 **Found a bug or weird preset behavior?**  
 Click the **`[ FEEDBACK ]`** button in the top-right header of the plugin! It automatically snapshots your patch, EQ curve, and screenshot, copies a diagnostic summary to your Clipboard (`Ctrl+V` ready for Discord), or opens a pre-filled [GitHub Bug Report](https://github.com/haidood/chroma-release/issues/new).

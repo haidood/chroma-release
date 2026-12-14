@@ -239,7 +239,7 @@
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaPolygonal_Screen.png</image:loc>
-      <image:title>ChromaPolygonal (v1.0.0) — Polygon Morphing Resonator &amp; Waveguide Chamber (96 Presets)</image:title>
+      <image:title>ChromaPolygonal (v1.1.0) — Playable Polygon Morphing Resonator &amp; Waveguide Chamber (96 Presets)</image:title>
     </image:image>
   </url>
   <url>
@@ -279,7 +279,7 @@
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaLattice_Screen.png</image:loc>
-      <image:title>ChromaLattice (v1.0.0) — Generative Mathematical MIDI Arpeggiator (8 Formulas, 96 Presets)</image:title>
+      <image:title>ChromaLattice (v1.1.0) — Generative Mathematical MIDI Arpeggiator (8 Formulas, 96 Presets)</image:title>
     </image:image>
   </url>
   <url>
@@ -309,7 +309,7 @@
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaEQ_Screen.png</image:loc>
-      <image:title>ChromaEQ (v1.0.1) — 8-Band Parametric Mid/Side &amp; Dynamic Studio Equalizer</image:title>
+      <image:title>ChromaEQ (v1.1.0) — 8-Band Surgical &amp; Natural-Phase M/S Dynamic Studio Equalizer</image:title>
     </image:image>
   </url>
   <url>
