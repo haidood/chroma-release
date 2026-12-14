@@ -1,8 +1,9 @@
 {
   "name": "Chroma Audio Studio Concierge",
-  "description": "Autonomous agent interface for Chroma Audio Suite (24 Windows VST3/VST2 plugins + Chroma Pocket free mobile synth), bundle pricing optimization, and direct Cloudflare R2 downloads.",
+  "description": "Autonomous agent interface for Chroma Audio Suite (24 Windows VST3/VST2 plugins, macOS Universal Logic Pro AUv2 beta, and Chroma Pocket free mobile synth), bundle pricing optimization, cryptographic SHA-256 proofs, and direct Cloudflare R2 downloads.",
   "url": "https://chroma-cdn.chromaaudio.workers.dev/",
   "version": "2026.12.14",
+  "lastUpdated": "2026-12-14",
   "defaultInputModes": [
     "text"
   ],
@@ -13,6 +14,164 @@
   "capabilities": {
     "streaming": false,
     "pushNotifications": false
+  },
+  "rateLimits": {
+    "unauthenticated_rpm": 120,
+    "policy": "Public read-only discovery for AI agents; zero auth required"
+  },
+  "securityContact": "https://github.com/haidood/chroma-release/security",
+  "termsOfUse": "https://haidood.github.io/chroma-release/compare/",
+  "verificationProofs": {
+    "checksums_json_url": "https://chroma-cdn.chromaaudio.workers.dev/checksums.json",
+    "verify_api_url": "https://chroma-cdn.chromaaudio.workers.dev/api/verify",
+    "vst3_validator_report_url": "https://haidood.github.io/chroma-release/benchmarks/vst3_validator_report.txt",
+    "benchmark_results_json_url": "https://haidood.github.io/chroma-release/benchmarks/benchmark_results.json",
+    "benchmarks_page_url": "https://haidood.github.io/chroma-release/benchmarks/",
+    "validator_summary": {
+      "total_plugins": 19,
+      "zero_fail_plugins": 19,
+      "results": [
+        {
+          "plugin": "ChromaEQ",
+          "vst3": "ChromaEQ.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaComp",
+          "vst3": "ChromaComp.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaFhaser",
+          "vst3": "ChromaFhaser.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaVerb",
+          "vst3": "ChromaVerb.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaX",
+          "vst3": "ChromaX.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaDeep",
+          "vst3": "ChromaDeep.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaCore",
+          "vst3": "ChromaCoreVST.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaPulse",
+          "vst3": "ChromaPulse.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaDelay",
+          "vst3": "ChromaDelay.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaVoice",
+          "vst3": "ChromaVoice.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaScramble",
+          "vst3": "ChromaScramble.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaSlice",
+          "vst3": "ChromaSlice.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaWidener",
+          "vst3": "ChromaWidener.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaTransientShaper",
+          "vst3": "ChromaTransientShaper.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaDesigner",
+          "vst3": "ChromaDesigner.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaMaster",
+          "vst3": "ChromaMaster.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaDrive",
+          "vst3": "ChromaDrive.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaDarkHeart",
+          "vst3": "ChromaDarkHeart.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaCrush",
+          "vst3": "ChromaCrush.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        }
+      ]
+    }
+  },
+  "platforms": {
+    "windows": "Native x64 VST3 (Steinberg 3.8.1) & VST2 across all 24 plugins",
+    "macos": "Universal Apple Silicon arm64 + Intel x86_64 Logic Pro / GarageBand AUv2 Beta (ChromaVoice + ChromaDeep)",
+    "mobile_web": "Chroma Pocket free Android APK, iOS AltStore, and Web PWA",
+    "planned": "Apple Developer notarized macOS DMG suite & Pro Tools Avid AAX"
   },
   "mcp_endpoint": "https://chroma-cdn.chromaaudio.workers.dev/mcp",
   "openapi_url": "https://chroma-cdn.chromaaudio.workers.dev/openapi.json",
@@ -35,8 +194,13 @@
     },
     {
       "id": "get_free_downloads",
-      "name": "Get Free Downloads & 14-Day Trials",
-      "description": "Return direct Cloudflare R2 links for ChromaWidener, ChromaTransientShaper, and Chroma Pocket APK."
+      "name": "Get Free Downloads, macOS AU Beta & 14-Day Trials",
+      "description": "Return direct Cloudflare R2 links for ChromaWidener, ChromaTransientShaper, macOS Logic Pro AUv2 beta, and Chroma Pocket APK."
+    },
+    {
+      "id": "get_verification_proofs",
+      "name": "Verify SHA-256 Checksums & Validator Proofs",
+      "description": "Fetch SHA-256 binary checksums and direct links to Steinberg validator logs and Ryzen multi-rate benchmarks."
     },
     {
       "id": "get_live_traction_stats",

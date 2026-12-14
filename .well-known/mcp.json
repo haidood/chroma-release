@@ -1,17 +1,176 @@
 {
   "schema_version": "2025-03-26",
   "name": "Chroma Audio MCP Server",
-  "description": "Read-only Model Context Protocol server for searching 24 Chroma Audio VST3/VST2 plugins, recommending chains, calculating $99 bundle savings, fetching free downloads, and inspecting live CDN telemetry.",
+  "description": "Read-only Model Context Protocol server for searching 24 Chroma Audio VST3/VST2 plugins, recommending chains, calculating $99 bundle savings, fetching free downloads (including macOS Logic Pro AUv2 beta), verifying SHA-256 & Steinberg validator evidence, and inspecting live CDN telemetry.",
   "endpoint": "https://chroma-cdn.chromaaudio.workers.dev/mcp",
   "transport": "streamable-http",
   "auth": {
     "type": "none"
+  },
+  "lastUpdated": "2026-12-14",
+  "rateLimits": {
+    "unauthenticated_rpm": 120,
+    "policy": "Public read-only discovery for AI agents; zero auth required"
+  },
+  "securityContact": "https://github.com/haidood/chroma-release/security",
+  "termsOfUse": "https://haidood.github.io/chroma-release/compare/",
+  "verificationProofs": {
+    "checksums_json_url": "https://chroma-cdn.chromaaudio.workers.dev/checksums.json",
+    "verify_api_url": "https://chroma-cdn.chromaaudio.workers.dev/api/verify",
+    "vst3_validator_report_url": "https://haidood.github.io/chroma-release/benchmarks/vst3_validator_report.txt",
+    "benchmark_results_json_url": "https://haidood.github.io/chroma-release/benchmarks/benchmark_results.json",
+    "benchmarks_page_url": "https://haidood.github.io/chroma-release/benchmarks/",
+    "validator_summary": {
+      "total_plugins": 19,
+      "zero_fail_plugins": 19,
+      "results": [
+        {
+          "plugin": "ChromaEQ",
+          "vst3": "ChromaEQ.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaComp",
+          "vst3": "ChromaComp.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaFhaser",
+          "vst3": "ChromaFhaser.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaVerb",
+          "vst3": "ChromaVerb.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaX",
+          "vst3": "ChromaX.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaDeep",
+          "vst3": "ChromaDeep.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaCore",
+          "vst3": "ChromaCoreVST.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaPulse",
+          "vst3": "ChromaPulse.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaDelay",
+          "vst3": "ChromaDelay.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaVoice",
+          "vst3": "ChromaVoice.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaScramble",
+          "vst3": "ChromaScramble.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaSlice",
+          "vst3": "ChromaSlice.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaWidener",
+          "vst3": "ChromaWidener.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaTransientShaper",
+          "vst3": "ChromaTransientShaper.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaDesigner",
+          "vst3": "ChromaDesigner.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaMaster",
+          "vst3": "ChromaMaster.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaDrive",
+          "vst3": "ChromaDrive.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaDarkHeart",
+          "vst3": "ChromaDarkHeart.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        },
+        {
+          "plugin": "ChromaCrush",
+          "vst3": "ChromaCrush.vst3",
+          "passed": 47,
+          "failed": 0,
+          "exit_code": 0
+        }
+      ]
+    }
   },
   "tools": [
     "search_chroma_plugins",
     "recommend_plugin_chain",
     "calculate_bundle_quote",
     "get_free_downloads",
+    "get_verification_proofs",
     "get_live_traction_stats"
+  ],
+  "resources": [
+    "chroma://catalog",
+    "chroma://checksums",
+    "chroma://llms"
   ]
 }
