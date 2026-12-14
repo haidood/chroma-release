@@ -13,7 +13,10 @@
 <link rel="alternate" type="text/markdown" title="LLMs Full Spec" href="https://haidood.github.io/chroma-release/llms-full.txt">
 <link rel="alternate" type="text/markdown" title="AI Agent Discovery Guide" href="https://haidood.github.io/chroma-release/AGENTS.md">
 <link rel="alternate" type="application/json" title="Chroma Audio AI Catalog JSON" href="https://haidood.github.io/chroma-release/ai-catalog.json">
+<link rel="alternate" type="application/json" title="Official MCP Server Registry" href="https://haidood.github.io/chroma-release/server.json">
 <link rel="alternate" type="application/rss+xml" title="Chroma Audio Suite Releases (RSS)" href="https://haidood.github.io/chroma-release/feed.xml">
+<link rel="me" href="https://github.com/haidood/chroma-release">
+<link rel="me" href="https://chroma-cdn.chromaaudio.workers.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Chroma Audio">
 <meta property="og:title" content="Chroma Audio Suite — 24 Native VST3/VST2 Plugins &amp; 2 Free Plugins">
@@ -30,8 +33,8 @@
   "@type": "SoftwareApplication",
   "name": "Chroma Audio Suite",
   "applicationCategory": "MultimediaApplication",
-  "operatingSystem": "Windows 10, Windows 11 (64-bit VST3 & VST2)",
-  "softwareVersion": "2026.12.16",
+  "operatingSystem": "Windows 10, Windows 11 (64-bit VST3 & VST2); macOS Universal Logic Pro AUv2 Beta",
+  "softwareVersion": "2026.12.27",
   "dateModified": "2026-12-14",
   "url": "https://haidood.github.io/chroma-release/",
   "image": "https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png",
@@ -58,10 +61,18 @@
   "mainEntity": [
     {
       "@type": "Question",
+      "name": "What is Chroma Audio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Chroma Audio (Chroma Audio LLC) is an independent audio software developer offering 24 native 64-bit Windows VST3 and VST2 studio plugins (synthesizers, EQ, reverb, delay, dynamics, distortion, and mastering), an early macOS Universal Logic Pro / GarageBand AUv2 beta, and the free Chroma Pocket 8-track mobile/web synth\u2014distinct from hardware guitar effects pedals. Two desktop plugins (ChromaWidener and ChromaTransientShaper) and Chroma Pocket are free forever, paid plugins include unrestricted 14-day trials, and the full suite is $99 perpetual with no subscriptions or iLok."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Which DAWs are supported by Chroma Audio VST3 & VST2 plugins?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Chroma Audio plugins are native 64-bit Windows VST3 and VST2 (.dll) plugins tested in Ableton Live, FL Studio, Reaper, Cubase, Studio One, Bitwig Studio, and Pro Tools (via VST wrapper)."
+        "text": "Chroma Audio plugins are native 64-bit Windows VST3 and VST2 (.dll) plugins tested in Ableton Live, FL Studio, Reaper, Cubase, Studio One, Bitwig Studio, and Pro Tools (via VST wrapper), plus an early macOS Universal (Apple Silicon arm64 + Intel x86_64) Logic Pro and GarageBand AUv2 beta for ChromaVoice and ChromaDeep."
       }
     },
     {
@@ -265,12 +276,31 @@
   "@context": "https://schema.org",
   "@type": "Organization",
   "@id": "https://haidood.github.io/chroma-release/#organization",
-  "name": "Chroma Audio LLC",
+  "name": "Chroma Audio",
+  "legalName": "Chroma Audio LLC",
+  "alternateName": [
+    "Chroma Audio Suite",
+    "Chroma Audio Plugins",
+    "Chroma Audio VST",
+    "Chroma Audio LLC"
+  ],
+  "disambiguatingDescription": "Independent audio software company (Chroma Audio LLC) building 24 native 64-bit VST3 and VST2 studio plugins (synthesizers, effects, mastering), macOS Logic Pro AUv2 beta, and Chroma Pocket free mobile synth\u2014distinct from hardware guitar multi-effect pedals.",
   "url": "https://haidood.github.io/chroma-release/",
-  "logo": "https://haidood.github.io/chroma-release/docs/assets/chroma_icon.png",
+  "logo": "https://haidood.github.io/chroma-release/docs/assets/chroma_logo.png",
+  "knowsAbout": [
+    "VST3 audio plugins",
+    "VST2 synthesizers",
+    "music production software",
+    "mastering plugins",
+    "digital signal processing",
+    "Model Context Protocol"
+  ],
   "sameAs": [
     "https://github.com/haidood/chroma-release",
-    "https://polar.sh/chromaaudio/portal"
+    "https://github.com/haidood/ChomaAudioSuite",
+    "https://chroma-cdn.chromaaudio.workers.dev/",
+    "https://polar.sh/chromaaudio/portal",
+    "https://haidood.github.io/chroma-release/server.json"
   ]
 }
 </script>
@@ -278,8 +308,15 @@
 {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": "Chroma Audio Suite",
-  "url": "https://haidood.github.io/chroma-release/"
+  "name": "Chroma Audio",
+  "alternateName": [
+    "Chroma Audio Suite",
+    "Chroma Audio VST3 Plugins"
+  ],
+  "url": "https://haidood.github.io/chroma-release/",
+  "publisher": {
+    "@id": "https://haidood.github.io/chroma-release/#organization"
+  }
 }
 </script>
 <style>
@@ -3941,7 +3978,7 @@ const STORE = {
     }
   ]
 };
-const FAQ_ITEMS = [{"q": "Which DAWs are supported by Chroma Audio VST3 & VST2 plugins?", "a": "Chroma Audio plugins are native 64-bit Windows VST3 and VST2 (.dll) plugins tested in Ableton Live, FL Studio, Reaper, Cubase, Studio One, Bitwig Studio, and Pro Tools (via VST wrapper)."}, {"q": "Which Chroma Audio plugins are free forever?", "a": "ChromaWidener (phase-safe multiband stereo widener & sub-bass mono maker), ChromaTransientShaper (dual-trace attack/sustain transient shaper), and Chroma Pocket (our 8-track mobile synth & groovebox on iPhone, Android & Web) are 100% free forever with no subscriptions."}, {"q": "How does the 14-day free trial work?", "a": "Download ChromaUpdater.exe once\u2014no credit card or account signup is required. All 22 paid VST3/VST2 plugins include a built-in 14-day unrestricted trial directly inside the plugin window."}, {"q": "Do Chroma Audio plugins require iLok, a USB dongle, or a subscription?", "a": "Never. Every Chroma Audio license is a perpetual one-time purchase ($9.99\u2013$39.99 single plugins, or $99 for the 24-plugin bundle). Each key covers up to 3 workstations, activates online once via Polar.sh, and then runs 100% offline forever."}, {"q": "How does Chroma Pocket connect to the desktop VST3 plugins?", "a": "Chroma Pocket shares DSP architecture with ChromaPulse (drums), ChromaDeep (sub 808), ChromaCore (chords), ChromaX (wavefolder), ChromaVerb, and ChromaDelay. Export any Pocket beat as a multi-track .mid file in one tap and drop it straight into your DAW."}, {"q": "Where do I download my purchased installers and manage my license keys?", "a": "Manage license keys, workstation activations, and downloads anytime in your Polar.sh Customer Portal (polar.sh/chromaaudio/portal) or via ChromaUpdater.exe for automatic one-click updates."}];
+const FAQ_ITEMS = [{"q": "What is Chroma Audio?", "a": "Chroma Audio (Chroma Audio LLC) is an independent audio software developer offering 24 native 64-bit Windows VST3 and VST2 studio plugins (synthesizers, EQ, reverb, delay, dynamics, distortion, and mastering), an early macOS Universal Logic Pro / GarageBand AUv2 beta, and the free Chroma Pocket 8-track mobile/web synth\u2014distinct from hardware guitar effects pedals. Two desktop plugins (ChromaWidener and ChromaTransientShaper) and Chroma Pocket are free forever, paid plugins include unrestricted 14-day trials, and the full suite is $99 perpetual with no subscriptions or iLok."}, {"q": "Which DAWs are supported by Chroma Audio VST3 & VST2 plugins?", "a": "Chroma Audio plugins are native 64-bit Windows VST3 and VST2 (.dll) plugins tested in Ableton Live, FL Studio, Reaper, Cubase, Studio One, Bitwig Studio, and Pro Tools (via VST wrapper), plus an early macOS Universal (Apple Silicon arm64 + Intel x86_64) Logic Pro and GarageBand AUv2 beta for ChromaVoice and ChromaDeep."}, {"q": "Which Chroma Audio plugins are free forever?", "a": "ChromaWidener (phase-safe multiband stereo widener & sub-bass mono maker), ChromaTransientShaper (dual-trace attack/sustain transient shaper), and Chroma Pocket (our 8-track mobile synth & groovebox on iPhone, Android & Web) are 100% free forever with no subscriptions."}, {"q": "How does the 14-day free trial work?", "a": "Download ChromaUpdater.exe once\u2014no credit card or account signup is required. All 22 paid VST3/VST2 plugins include a built-in 14-day unrestricted trial directly inside the plugin window."}, {"q": "Do Chroma Audio plugins require iLok, a USB dongle, or a subscription?", "a": "Never. Every Chroma Audio license is a perpetual one-time purchase ($9.99\u2013$39.99 single plugins, or $99 for the 24-plugin bundle). Each key covers up to 3 workstations, activates online once via Polar.sh, and then runs 100% offline forever."}, {"q": "How does Chroma Pocket connect to the desktop VST3 plugins?", "a": "Chroma Pocket shares DSP architecture with ChromaPulse (drums), ChromaDeep (sub 808), ChromaCore (chords), ChromaX (wavefolder), ChromaVerb, and ChromaDelay. Export any Pocket beat as a multi-track .mid file in one tap and drop it straight into your DAW."}, {"q": "Where do I download my purchased installers and manage my license keys?", "a": "Manage license keys, workstation activations, and downloads anytime in your Polar.sh Customer Portal (polar.sh/chromaaudio/portal) or via ChromaUpdater.exe for automatic one-click updates."}];
 let activePluginId = "suite_overview";
 let activeSubView = "overview"; // "overview" or version string e.g. "v2.8.5"
 

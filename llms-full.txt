@@ -189,8 +189,10 @@ Updated: 2026-12-14 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 
 ## Frequently Asked Questions
 
+- **Q: What is Chroma Audio?**
+  A: Chroma Audio (Chroma Audio LLC) is an independent audio software developer offering 24 native 64-bit Windows VST3 and VST2 studio plugins (synthesizers, EQ, reverb, delay, dynamics, distortion, and mastering), an early macOS Universal Logic Pro / GarageBand AUv2 beta, and the free Chroma Pocket 8-track mobile/web synth—distinct from hardware guitar effects pedals. Two desktop plugins (ChromaWidener and ChromaTransientShaper) and Chroma Pocket are free forever, paid plugins include unrestricted 14-day trials, and the full suite is $99 perpetual with no subscriptions or iLok.
 - **Q: Which DAWs are supported by Chroma Audio VST3 & VST2 plugins?**
-  A: Chroma Audio plugins are native 64-bit Windows VST3 and VST2 (.dll) plugins tested in Ableton Live, FL Studio, Reaper, Cubase, Studio One, Bitwig Studio, and Pro Tools (via VST wrapper).
+  A: Chroma Audio plugins are native 64-bit Windows VST3 and VST2 (.dll) plugins tested in Ableton Live, FL Studio, Reaper, Cubase, Studio One, Bitwig Studio, and Pro Tools (via VST wrapper), plus an early macOS Universal (Apple Silicon arm64 + Intel x86_64) Logic Pro and GarageBand AUv2 beta for ChromaVoice and ChromaDeep.
 - **Q: Which Chroma Audio plugins are free forever?**
   A: ChromaWidener (phase-safe multiband stereo widener & sub-bass mono maker), ChromaTransientShaper (dual-trace attack/sustain transient shaper), and Chroma Pocket (our 8-track mobile synth & groovebox on iPhone, Android & Web) are 100% free forever with no subscriptions.
 - **Q: How does the 14-day free trial work?**
