@@ -839,7 +839,7 @@
     "ai_index": "https://haidood.github.io/chroma-release/ai-index/",
     "benchmarks": "https://haidood.github.io/chroma-release/benchmarks/",
     "soundcloud_profile": "https://soundcloud.com/chromaaudiosuite",
-    "soundcloud_showcase": "https://soundcloud.com/chromaaudiosuite/free-vst3-24-plugin-showcase"
+    "soundcloud_showcase": "https://soundcloud.com/chromaaudiosuite/chroma-audio-vst3-showcase"
   },
   "cdn": {
     "base_url": "https://chroma-cdn.chromaaudio.workers.dev",
