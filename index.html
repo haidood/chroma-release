@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free VST3 Plugins &amp; No-Subscription 24-Plugin Synth, EQ &amp; Mastering Suite | Chroma Audio</title>
-<meta name="description" content="Download free VST3 stereo widener &amp; transient shaper plugins for Windows ($0 forever, no signup), free mobile synth with MIDI export, or get 24 perpetual synths, EQ, reverb, delay &amp; mastering plugins for $99—no iLok, no subscription.">
+<title>Free VST3 Plugins &amp; 24-Plugin Studio Suite | Chroma Audio</title>
+<meta name="description" content="2 free Windows VST3 plugins, free Pocket Beat Arena, and 24 perpetual synths, EQ &amp; mastering tools for $99 — zero subscriptions, zero iLok, 14-day trials.">
 <link rel="canonical" href="https://haidood.github.io/chroma-release/">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="docs/assets/chroma_icon.png">
@@ -517,6 +517,79 @@
     .studio-pulse { border-radius: 8px; min-height: 42px; }
     .studio-pulse-text { white-space: normal; }
   }
+  .founder-bar {
+    margin-top: 14px;
+    padding: 13px 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(246, 211, 121, 0.42);
+    border-left: 4px solid #f6d379;
+    background: linear-gradient(90deg, rgba(36, 29, 16, 0.92), rgba(14, 17, 24, 0.96));
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .founder-bar-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .founder-headline {
+    font-size: 13.5px;
+    color: var(--text-platinum);
+    line-height: 1.45;
+  }
+  .founder-code-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: #f6d379;
+    background: rgba(246, 211, 121, 0.12);
+    border: 1px dashed rgba(246, 211, 121, 0.65);
+    border-radius: 5px;
+    padding: 3px 9px;
+    cursor: pointer;
+  }
+  .founder-code-pill:hover {
+    background: rgba(246, 211, 121, 0.22);
+  }
+  .founder-bar-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .founder-trust-row {
+    font-family: Consolas, monospace;
+    font-size: 11.5px;
+    color: var(--text-titanium);
+    letter-spacing: 0.2px;
+  }
+  .pocket-tiktok-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(38, 121, 166, 0.34), rgba(45, 185, 135, 0.28));
+    border: 1px solid #5bb5dc;
+    color: #eaf7ff;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .pocket-tiktok-pill:hover {
+    border-color: #3ce0a8;
+    transform: translateY(-1px);
+  }
   .release-card-img {
     width: 100%;
     border-radius: 10px;
@@ -889,7 +962,7 @@
     <div class="content" id="content">
       <div class="hero-box">
         <h1>Chroma Audio Suite — 24 Native 64-Bit Windows VST3 &amp; VST2 Plugins</h1>
-        <p class="hero-summary">Perpetual one-time licenses ($9.99–$39.99 singles, $99 All-24 Suite), 3 workstations offline forever, zero iLok or subscriptions, plus 2 free plugins forever (ChromaWidener &amp; ChromaTransientShaper) and 14-day unrestricted trials.</p>
+        <p class="hero-summary">Perpetual one-time licenses ($9.99–$39.99 singles, $99 All-24 Suite — or 50% off with code <strong>FOUNDER50</strong> for the first 25 Founding Producers: All-24 Suite $49.50, singles from $4.99). Zero Subscriptions · Zero iLok · 14-Day Free Trials, plus 2 free plugins forever (ChromaWidener &amp; ChromaTransientShaper) and <a href="https://haidood.github.io/chroma-release/pocket/">Free Beat Arena + 1-Click 9:16 TikTok Video</a>.</p>
         <ul>
           <li><a href="download/">Download Chroma Audio Suite (ChromaUpdater.exe &amp; Direct VST3/VST2 Files)</a></li>
           <li><a href="free-vst-plugins/">Free VST3 Plugins &amp; 14-Day Suite Trials</a></li>
@@ -4018,6 +4091,48 @@ function assetPrefix() {
   return (window.location.pathname.includes("/docs/")) ? "" : "docs/";
 }
 
+function copyFounderCode(btn) {
+  const code = "FOUNDER50";
+  const done = () => {
+    if (!btn) return;
+    const orig = btn.getAttribute("data-orig") || btn.textContent;
+    btn.setAttribute("data-orig", orig);
+    btn.textContent = "✓ Copied FOUNDER50";
+    setTimeout(() => { btn.textContent = orig; }, 2200);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(code).then(done).catch(done);
+  } else {
+    const ta = document.createElement("textarea");
+    ta.value = code;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (_) {}
+    document.body.removeChild(ta);
+    done();
+  }
+}
+
+function renderFoundingLaunchBar(bundleHref) {
+  const href = bundleHref || STORE.portal_url;
+  return `
+    <div class="founder-bar" role="region" aria-label="Founding Producer Launch Offer">
+      <div class="founder-bar-top">
+        <div class="founder-headline">
+          <strong style="color:#f6d379;">FOUNDING PRODUCER LAUNCH:</strong>
+          Use <button type="button" class="founder-code-pill" onclick="copyFounderCode(this)" title="Click to copy FOUNDER50">FOUNDER50 ⧉</button>
+          for <strong>50% off</strong> (first 25 producers · 72h) — <strong>All-24 Suite $49.50</strong> <span style="color:var(--text-steel);text-decoration:line-through;">$99</span>, singles from <strong>$4.99</strong> <span style="color:var(--text-steel);text-decoration:line-through;">$9.99</span>.
+        </div>
+        <a class="hw-btn" style="background:linear-gradient(180deg,#d9a338,#9c6f19);border-color:#f6d379;color:#0b0d12;padding:7px 14px;font-size:12.5px;white-space:nowrap;" href="${href}" target="_blank" rel="noopener">★ Claim All-24 ($49.50) →</a>
+      </div>
+      <div class="founder-bar-bottom">
+        <span class="founder-trust-row">Zero Subscriptions · Zero iLok · 14-Day Free Trials</span>
+        <a class="pocket-tiktok-pill" href="https://haidood.github.io/chroma-release/pocket/" target="_blank" rel="noopener">🎬 Free Beat Arena + 1-Click 9:16 TikTok Video →</a>
+      </div>
+    </div>
+  `;
+}
+
 (function syncTopLogoPath() {
   const el = document.getElementById("topBrandLogo");
   if (el) el.src = assetPrefix() + "assets/chroma_logo.svg";
@@ -4789,6 +4904,7 @@ function showStorePortal(queryStr = "") {
       <div class="hero-summary">
         Every license is <strong>perpetual</strong> (no subscriptions), covers <strong>up to 3 workstations</strong>, activates online once via Polar.sh, and then runs <strong>100% offline forever</strong>. Every paid plugin also includes a built-in <strong>14-day free trial</strong>.
       </div>
+      ${renderFoundingLaunchBar(allBundleHref)}
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
         <a class="hw-btn" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;padding:8px 16px;" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe">⬇ Download Suite Updater (Win x64 — VST3 + VST2)</a>
         <a class="hw-btn" style="background:linear-gradient(180deg,#2679a6,#195476);border-color:#5bb5dc;color:#fff;padding:8px 16px;" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.3.0_Android.apk">📱 Android APK v0.2.6</a>
@@ -4899,6 +5015,7 @@ function showSuiteOverview() {
         <span class="studio-pulse-dot" aria-hidden="true"></span>
         <span class="studio-pulse-text" id="chroma-studio-pulse-text">${window.__chromaPulseText || "Free Native VST3/VST2 · Zero iLok · 47/47 Steinberg Validated"}</span>
       </div>
+      ${renderFoundingLaunchBar(allBundleUrl)}
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border-subtle);">
         <a class="hw-btn" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;padding:9px 18px;font-size:13px;" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe">⬇ Download Suite Updater (Win x64 — 2 Free + 14-Day Trials)</a>
         <a class="hw-btn" style="background:linear-gradient(180deg,#2679a6,#195476);border-color:#5bb5dc;color:#fff;padding:9px 18px;font-size:13px;" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.3.0_Android.apk">📱 Android App (APK v0.2.6)</a>
