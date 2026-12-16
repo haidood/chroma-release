@@ -93,6 +93,16 @@
     </image:image>
   </url>
   <url>
+    <loc>https://haidood.github.io/chroma-release/esports-music/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png</image:loc>
+      <image:title>CURSED BELL — Free DMCA-Free Esports Broadcast Music Pack by Chroma Audio</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromacore/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
