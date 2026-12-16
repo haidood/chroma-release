@@ -1400,6 +1400,29 @@ buildFxPane();
 renderBeatHub();
 syncKnobs();
 refreshUi();
+window.__chromaPocket = {
+  engine,
+  syncKnobs,
+  buildSeq,
+  buildPads,
+  refreshUi,
+  grooveBtn,
+  FACTORY_PRESETS,
+  MUSICAL_SCALES,
+  loadSeedChallenge(seedNum) {
+    const s = Math.max(100, Math.min(999, parseInt(seedNum, 10) || 404));
+    const presetIdx = s % FACTORY_PRESETS.length;
+    grooveIdx = presetIdx;
+    engine.loadFactoryGroove(presetIdx);
+    const bpms = [92, 108, 120, 124, 128, 134, 140, 150, 162];
+    engine.bpm = bpms[(s * 7) % bpms.length];
+    engine.scaleIdx = (s * 3) % MUSICAL_SCALES.length;
+    engine.syncAudioParams();
+    syncKnobs(); buildSeq(); buildPads(); refreshUi();
+    grooveBtn.textContent = 'SEED #' + s;
+    return { seed: s, bpm: engine.bpm, scale: MUSICAL_SCALES[engine.scaleIdx]?.name || 'Minor' };
+  }
+};
 checkForPocketUpdates(false);
 requestAnimationFrame(drawCrystalAndScope);
 
@@ -1420,7 +1443,7 @@ setInterval(() => {
       <div class="card">
         <div class="muted-copy" style="margin-bottom:12px;">
           You've been jamming for 20 minutes — thanks for making beats with Chroma Pocket!<br><br>
-          Chroma Pocket stays free forever. If you want to finish beats in your DAW, unlock <b>2 free desktop VST3 plugins forever</b>, or check out the <b>$99 All-19 Suite</b>, swing by the store anytime.
+          Chroma Pocket stays free forever. If you want to finish beats in your DAW, unlock <b>2 free desktop VST3 plugins forever</b>, or check out the <b>$99 All-24 Suite</b>, swing by the store anytime.
         </div>
         <div style="display:flex;flex-direction:column;gap:7px;">
           <a class="suite-link" style="background:linear-gradient(180deg,#d9a338,#9c6f19);border-color:#f6d379;color:#0b0d12;" href="${SUITE_URL}#store?from=pocket" target="_blank" rel="noopener">Check Out the Store (Free Plugins &amp; Bundles) ↗</a>
