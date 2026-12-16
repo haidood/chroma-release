@@ -148,7 +148,7 @@
       ]
     }
   },
-  "file_count": 62,
+  "file_count": 63,
   "files": [
     {
       "key": "precompiled/ChromaComp.dll",
@@ -401,6 +401,13 @@
       "bytes": 1851344,
       "sha256": "544b058cbfbae94946daefb2d982e06c2dcf43183a6b0ea4d00a454e01626a1b",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaPocket_v0.2.6_Android.apk"
+    },
+    {
+      "key": "precompiled/ChromaPocket_v0.3.0_Android.apk",
+      "filename": "ChromaPocket_v0.3.0_Android.apk",
+      "bytes": 1876500,
+      "sha256": "e6ee828bc7bd21d01f95560de0293771f6d31eb2762fa4c8506cf6288dea633c",
+      "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaPocket_v0.3.0_Android.apk"
     },
     {
       "key": "precompiled/ChromaPolygonal.dll",

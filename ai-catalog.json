@@ -828,7 +828,7 @@
     "version": "v0.2.6",
     "price_usd": 0.0,
     "web_url": "https://haidood.github.io/chroma-release/pocket/",
-    "android_apk_url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.2.6_Android.apk",
+    "android_apk_url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.3.0_Android.apk",
     "ios_altstore_url": "https://haidood.github.io/chroma-release/altstore_source.json"
   },
   "feeds": {
@@ -850,7 +850,7 @@
     "stats_url": "https://chroma-cdn.chromaaudio.workers.dev/stats",
     "dashboard_url": "https://chroma-cdn.chromaaudio.workers.dev/dashboard",
     "manifest_url": "https://chroma-cdn.chromaaudio.workers.dev/version_manifest.json",
-    "android_apk_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaPocket_v0.2.6_Android.apk",
+    "android_apk_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaPocket_v0.3.0_Android.apk",
     "mcp_endpoint": "https://chroma-cdn.chromaaudio.workers.dev/mcp",
     "mcp_discovery": "https://chroma-cdn.chromaaudio.workers.dev/.well-known/mcp.json",
     "a2a_agent_card": "https://chroma-cdn.chromaaudio.workers.dev/.well-known/agent.json",

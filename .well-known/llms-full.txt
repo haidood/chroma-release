@@ -184,7 +184,7 @@ Updated: 2026-12-16 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Unmastered Synth Mix -> Club & Festival Master** (`chromamaster`): https://haidood.github.io/chroma-release/docs/assets/audio/ChromaMaster_Mix_Dry_vs_Wet.mp3 — 0:00–0:04.0 Dry Pad+Bass Mix -> 0:04.0+ Preset #5: Club & Festival Heavy (4x True-Peak ISP Limiter + Mono Sub)
 
 ## Chroma Pocket v0.2.6 (Free Forever Mobile Groovebox)
-- **Platforms**: iPhone/iPad Safari PWA (https://haidood.github.io/chroma-release/pocket/), Android signed APK ([Cloudflare R2 CDN](https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaPocket_v0.2.6_Android.apk) | [GitHub](https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.2.6_Android.apk)), iOS AltStore IPA.
+- **Platforms**: iPhone/iPad Safari PWA (https://haidood.github.io/chroma-release/pocket/), Android signed APK ([Cloudflare R2 CDN](https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaPocket_v0.3.0_Android.apk) | [GitHub](https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.3.0_Android.apk)), iOS AltStore IPA.
 - **Capabilities**: 8 tracks powered by ChromaPulse/ChromaDeep/ChromaCore/ChromaX/ChromaVerb/ChromaDelay DSP + DarkHeart/Drive Sub-Slam (<220 Hz triode saturation), dedicated per-sample Delay/Drive/Pitch/Pan/Verb FX, 96 categorized presets, 20 drum kits, 80 synth patches, separate Sub (<250 Hz) & Beat pitch controls, Resonance, Atonal warp, global beat leaderboard, and 1-tap Type-1 `.mid` DAW export.
 
 ## Frequently Asked Questions
