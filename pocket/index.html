@@ -498,13 +498,13 @@
   <div class="header panel">
     <div class="brand" id="brandBtn" title="Share & App Info">
       <div class="brand-title">CHROMA <span>POCKET</span></div>
-      <div class="brand-sub">v0.2.6 // 8-TRACK ⓘ</div>
+      <div class="brand-sub">v0.3.0 // 8-TRACK ⓘ</div>
     </div>
     <canvas id="scopeCanvas"></canvas>
     <button class="pill-btn" id="playBtn" style="min-width:62px;">▶ PLAY</button>
     <button class="pill-btn" id="rndBtn" style="min-width:40px;">RND</button>
     <button class="pill-btn" id="chalBtn" title="30-Second TikTok Beat Roulette Challenge" style="min-width:46px;color:#3ce0a8;border-color:#266d56;">🎲 30s</button>
-    <button class="pill-btn" id="recBtn" title="Record 9:16 TikTok Video + Audio Clip" style="min-width:46px;color:#ff7b8a;border-color:#6b2633;">● REC</button>
+    <button class="pill-btn" id="recBtn" title="Export 15s 9:16 TikTok / Reels / Shorts MP4 Clip" style="min-width:62px;color:#ff7b8a;border-color:#6b2633;">🎬 TIKTOK</button>
     <button class="pill-btn" id="updBtn" style="display:none;background:#D6E8FF;color:#040507;border-color:#FFFFFF;min-width:44px;">↑ UPD</button>
     <button class="pill-btn" id="dashBtn" title="Car / Tesla 15-inch Landscape Mode" style="min-width:46px;">DASH</button>
     <button class="pill-btn dash-only" id="qrBtn" title="Roadshow QR Code" style="min-width:38px;">QR</button>
@@ -801,14 +801,14 @@
     }
     if (recBtn) {
       recBtn.classList.remove('recording');
-      recBtn.textContent = '● REC';
+      recBtn.textContent = '🎬 TIKTOK';
     }
   }
 
   function startVideoRec() {
     const api = window.__chromaPocket;
     if (!api || typeof MediaRecorder === 'undefined') {
-      alert('Video recording requires a modern desktop/Android Chrome or Edge browser.');
+      alert('Video recording requires a modern desktop/Android Chrome, Edge, or Safari browser.');
       return;
     }
     api.engine.initAudio();
@@ -826,39 +826,49 @@
     let phase = 0;
 
     function drawFrame() {
-      phase += 0.03;
+      phase += 0.035;
       api.engine.analyser.getFloatTimeDomainData(buf);
       let rms = 0;
       for (let i = 0; i < buf.length; i++) rms += buf[i] * buf[i];
       rms = Math.sqrt(rms / buf.length);
 
-      vCtx.fillStyle = '#06080C';
+      vCtx.fillStyle = '#05070B';
       vCtx.fillRect(0, 0, 720, 1280);
-      const grad = vCtx.createRadialGradient(360, 560, 20, 360, 560, 420);
-      grad.addColorStop(0, 'rgba(110, 195, 228, ' + (0.14 + Math.min(0.35, rms * 1.6)) + ')');
-      grad.addColorStop(1, 'rgba(6, 8, 12, 0)');
+      const grad = vCtx.createRadialGradient(360, 460, 20, 360, 460, 440);
+      grad.addColorStop(0, 'rgba(56, 232, 255, ' + (0.16 + Math.min(0.42, rms * 1.9)) + ')');
+      grad.addColorStop(0.55, 'rgba(255, 200, 87, ' + (0.04 + Math.min(0.14, rms * 0.7)) + ')');
+      grad.addColorStop(1, 'rgba(5, 7, 11, 0)');
       vCtx.fillStyle = grad;
       vCtx.fillRect(0, 0, 720, 1280);
 
-      // Top Title
-      vCtx.fillStyle = '#F2F6FC';
-      vCtx.font = 'bold 42px Consolas, monospace';
+      // Viral TikTok Top Hook
       vCtx.textAlign = 'center';
-      vCtx.fillText('CHROMA POCKET', 360, 130);
-      vCtx.fillStyle = '#3CE0A8';
-      vCtx.font = 'bold 24px Consolas, monospace';
+      vCtx.fillStyle = '#FFC857';
+      vCtx.font = 'bold 28px Consolas, monospace';
+      vCtx.fillText('CAN YOU BEAT THIS BEAT?', 360, 96);
+      vCtx.fillStyle = '#F2F6FC';
+      vCtx.font = 'bold 46px Consolas, monospace';
+      vCtx.fillText('CHROMA POCKET', 360, 152);
+      vCtx.fillStyle = '#38E8FF';
+      vCtx.font = 'bold 22px Consolas, monospace';
       const subTxt = activeSeed
-        ? ('30s CHALLENGE · SEED #' + activeSeed + ' · ' + api.engine.bpm + ' BPM')
-        : ('FREE 8-TRACK WEB SYNTH · ' + api.engine.bpm + ' BPM');
-      vCtx.fillText(subTxt, 360, 178);
+        ? ('BEAT ARENA · SEED #' + activeSeed + ' · ' + Math.round(api.engine.bpm) + ' BPM')
+        : ('1v1 ELO BEAT ARENA · ' + Math.round(api.engine.bpm) + ' BPM');
+      vCtx.fillText(subTxt, 360, 196);
 
-      // Reactive 12-point crystal
-      const rad = 145 + Math.min(110, rms * 420);
+      // Reactive 12-point obsidian crystal + sub pulse ring
+      const rad = 135 + Math.min(105, rms * 420);
       vCtx.save();
-      vCtx.translate(360, 540);
-      vCtx.rotate(phase * 0.4);
-      vCtx.strokeStyle = '#6EC3E4';
+      vCtx.translate(360, 445);
+      vCtx.strokeStyle = 'rgba(255, 94, 153, ' + (0.25 + Math.min(0.65, rms * 2.2)) + ')';
       vCtx.lineWidth = 3;
+      vCtx.beginPath();
+      vCtx.arc(0, 0, rad * 1.15, 0, Math.PI * 2);
+      vCtx.stroke();
+
+      vCtx.rotate(phase * 0.45);
+      vCtx.strokeStyle = '#38E8FF';
+      vCtx.lineWidth = 3.5;
       vCtx.beginPath();
       for (let i = 0; i <= 24; i++) {
         const a = (i / 24) * Math.PI * 2;
@@ -871,24 +881,50 @@
       vCtx.stroke();
       vCtx.restore();
 
-      // Waveform scope
+      // Live 8x16 Step Sequencer Matrix with Playhead Scanline
+      const gridX = 48, gridY = 665, gridW = 624, gridH = 176;
+      vCtx.fillStyle = 'rgba(11, 13, 18, 0.88)';
+      vCtx.fillRect(gridX - 6, gridY - 6, gridW + 12, gridH + 12);
+      vCtx.strokeStyle = '#282E3A';
+      vCtx.lineWidth = 2;
+      vCtx.strokeRect(gridX - 6, gridY - 6, gridW + 12, gridH + 12);
+      const cellW = gridW / 16, cellH = gridH / 8;
+      const curStep = (api.engine.currentStep || 0) % 16;
+      vCtx.fillStyle = 'rgba(56, 232, 255, 0.22)';
+      vCtx.fillRect(gridX + curStep * cellW, gridY, cellW - 2, gridH);
+      const pat = api.engine.patternNotes || [];
+      for (let t = 0; t < 8; t++) {
+        const row = pat[t] || [];
+        for (let s = 0; s < 16; s++) {
+          const on = (row[s] || 0) > 0;
+          vCtx.fillStyle = on
+            ? (t < 4 ? (s === curStep ? '#FFFFFF' : '#FFC857') : (s === curStep ? '#FFFFFF' : '#38E8FF'))
+            : 'rgba(40, 46, 58, 0.45)';
+          vCtx.fillRect(gridX + s * cellW + 2, gridY + t * cellH + 2, cellW - 5, cellH - 5);
+        }
+      }
+
+      // Live Waveform Horizon
       vCtx.strokeStyle = '#3CE0A8';
       vCtx.lineWidth = 4;
       vCtx.beginPath();
       for (let i = 0; i < buf.length; i++) {
         const x = (i / (buf.length - 1)) * 640 + 40;
-        const y = 890 + buf[i] * 260;
+        const y = 960 + buf[i] * 210;
         if (i === 0) vCtx.moveTo(x, y); else vCtx.lineTo(x, y);
       }
       vCtx.stroke();
 
-      // Bottom viral watermark
+      // Bottom Viral Prize & URL Watermark
+      vCtx.fillStyle = '#FFC857';
+      vCtx.font = 'bold 21px Consolas, monospace';
+      vCtx.fillText('WEEKLY #1 ELO WINS FREE ALL-24 VST SUITE ($99)', 360, 1110);
       vCtx.fillStyle = '#98A3B6';
-      vCtx.font = '22px Consolas, monospace';
-      vCtx.fillText('FREE IN BROWSER · ZERO SIGNUP', 360, 1140);
-      vCtx.fillStyle = '#F0CA6E';
+      vCtx.font = '20px Consolas, monospace';
+      vCtx.fillText('PLAY FREE IN BROWSER · ZERO SIGNUP · ZERO DOWNLOAD', 360, 1152);
+      vCtx.fillStyle = '#38E8FF';
       vCtx.font = 'bold 24px Consolas, monospace';
-      vCtx.fillText('haidood.github.io/chroma-release/pocket', 360, 1185);
+      vCtx.fillText('haidood.github.io/chroma-release/pocket', 360, 1196);
 
       recRaf = requestAnimationFrame(drawFrame);
     }
@@ -899,28 +935,39 @@
       ...vStream.getVideoTracks(),
       ...recDestNode.stream.getAudioTracks()
     ]);
-    const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')
-      ? 'video/webm;codecs=vp9,opus'
-      : (MediaRecorder.isTypeSupported('video/webm') ? 'video/webm' : '');
+    const candidates = [
+      'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+      'video/mp4;codecs=avc1,mp4a.40.2',
+      'video/mp4',
+      'video/webm;codecs=vp9,opus',
+      'video/webm;codecs=vp8,opus',
+      'video/webm'
+    ];
+    const mime = candidates.find((m) => MediaRecorder.isTypeSupported(m)) || '';
+    const isMp4 = mime.startsWith('video/mp4');
     recChunks = [];
-    mediaRec = mime ? new MediaRecorder(mixed, { mimeType: mime }) : new MediaRecorder(mixed);
+    mediaRec = mime ? new MediaRecorder(mixed, { mimeType: mime, videoBitsPerSecond: 4500000 }) : new MediaRecorder(mixed);
     mediaRec.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) recChunks.push(ev.data); };
     mediaRec.onstop = () => {
-      const blob = new Blob(recChunks, { type: mime || 'video/webm' });
+      const ext = isMp4 ? 'mp4' : 'webm';
+      const blob = new Blob(recChunks, { type: mime || (isMp4 ? 'video/mp4' : 'video/webm') });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'ChromaPocket_TikTok_' + (activeSeed ? 'Seed' + activeSeed : 'Clip') + '.webm';
+      a.download = 'ChromaPocket_TikTok_' + (activeSeed ? 'Seed' + activeSeed : 'Arena') + '.' + ext;
       document.body.appendChild(a);
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 5000);
+      if (typeof showToast === 'function') {
+        showToast('🎬 Saved 9:16 .' + ext.toUpperCase() + ' TikTok clip — ready to upload!');
+      }
     };
     mediaRec.start(250);
     recStartMs = Date.now();
     if (recBtn) {
       recBtn.classList.add('recording');
-      recBtn.textContent = '■ 0s';
+      recBtn.textContent = '■ 15s';
     }
     if (!api.engine.isPlaying) {
       api.engine.setPlaying(true);
@@ -928,10 +975,12 @@
     }
     recTimerIv = setInterval(() => {
       const sec = Math.floor((Date.now() - recStartMs) / 1000);
-      if (recBtn) recBtn.textContent = '■ ' + sec + 's';
-      if (sec >= 60) stopVideoRec();
-    }, 500);
+      const left = Math.max(0, 15 - sec);
+      if (recBtn) recBtn.textContent = '■ ' + left + 's';
+      if (sec >= 15) stopVideoRec();
+    }, 300);
   }
+  window.__chromaRecordTikTokClip = startVideoRec;
 
   if (recBtn) {
     recBtn.addEventListener('click', () => {

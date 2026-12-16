@@ -10,13 +10,13 @@ import {
 } from './presets.js';
 import { ChromaWebEngine } from './engine.js';
 
-const POCKET_VERSION = '0.2.6';
-const POCKET_BUILD = 8;
+const POCKET_VERSION = '0.3.0';
+const POCKET_BUILD = 9;
 const CLOUD_API_BASE = 'https://chroma-pocket-beats.chromaaudio.workers.dev';
 const CLIENT_PLATFORM = /iPad|iPhone|iPod/i.test(navigator.userAgent) ? 'IOS' : 'WEB';
 const SUITE_URL = 'https://haidood.github.io/chroma-release/';
 const POCKET_WEB_URL = 'https://haidood.github.io/chroma-release/pocket/';
-const APK_URL = 'https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.2.6_Android.apk';
+const APK_URL = 'https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.3.0_Android.apk';
 const IPA_URL = 'https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.6/ChromaPocket_v0.2.6_iOS_unsigned.ipa';
 const ALTSTORE_URL = 'altstore://source?url=https://haidood.github.io/chroma-release/altstore_source.json';
 const MANIFEST_URLS = [
@@ -754,7 +754,7 @@ function buildFxPane() {
         : '<b>Android & iPhone Free Beta:</b> Send friends this URL for instant iPhone/browser play, or grab the native signed Android APK directly.'}
     </div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;">
-      <a class="suite-link" style="flex:1;min-width:140px;color:#EDF2F8;border-color:#566073;" href="${APK_URL}">⬇ Android APK v0.2.6</a>
+      <a class="suite-link" style="flex:1;min-width:140px;color:#EDF2F8;border-color:#566073;" href="${APK_URL}">⬇ Android APK v${POCKET_VERSION}</a>
       <a class="suite-link" style="flex:1;min-width:140px;color:#D6E8FF;border-color:#566073;" href="${IPA_URL}">⬇ iOS .ipa v0.2.6</a>
       <a class="suite-link" style="flex:1;min-width:160px;color:#D6E8FF;" href="${ALTSTORE_URL}">★ Add AltStore Source</a>
       <button class="pill-btn" id="copyPocketUrlBtn" style="flex:1;min-width:120px;height:34px;">📋 Copy App Link</button>
@@ -1688,16 +1688,21 @@ function openShareSheet() {
         Unsigned iOS builds are compiled automatically via AltStore / SideStore / GitHub Actions.
       </div>
       <div style="display:flex;flex-direction:column;gap:7px;">
+        <button class="pill-btn active" id="mTikTokRecBtn" style="height:36px;border-color:#ff7b8a;color:#040507;background:#ff7b8a;">🎬 EXPORT 15s TIKTOK / REELS MP4 (9:16)</button>
         <button class="pill-btn active" id="mShareBtn" style="height:36px;">SHARE LINK WITH FRIENDS ↗</button>
         <button class="pill-btn" id="mExportMidBtn" style="height:34px;border-color:#3ce0a8;color:#3ce0a8;">⬇ EXPORT .MID BEAT TO DAW</button>
-        <a class="suite-link" href="${APK_URL}">⬇ Download Android APK v0.2.5</a>
-        <a class="suite-link" href="${IPA_URL}">⬇ Download iOS Unsigned .ipa v0.2.5</a>
+        <a class="suite-link" href="${APK_URL}">⬇ Download Android APK v${POCKET_VERSION}</a>
+        <a class="suite-link" href="${IPA_URL}">⬇ Download iOS Unsigned .ipa v0.2.6</a>
         <a class="suite-link" href="${ALTSTORE_URL}">★ Add AltStore Auto-Update Source</a>
         <button class="pill-btn" id="mCheckUpdBtn" style="height:34px;">↻ Check for Updates (v${POCKET_VERSION})</button>
         <a class="suite-link" style="color:#D6E8FF;" href="${SUITE_URL}#store?from=pocket" target="_blank" rel="noopener">Explore Desktop VST3 Suite (2 Free + Trials) ↗</a>
       </div>
     </div>
   `;
+  modalBody.querySelector('#mTikTokRecBtn').onclick = () => {
+    modalBack.classList.remove('open');
+    if (typeof window.__chromaRecordTikTokClip === 'function') window.__chromaRecordTikTokClip();
+  };
   modalBody.querySelector('#mShareBtn').onclick = () => copyShareLink(POCKET_WEB_URL, 'Copied Chroma Pocket URL!');
   modalBody.querySelector('#mExportMidBtn').onclick = () => downloadBeatMidi();
   modalBody.querySelector('#mCheckUpdBtn').onclick = () => checkForPocketUpdates(true);
