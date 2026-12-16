@@ -1689,6 +1689,7 @@ function openShareSheet() {
       </div>
       <div style="display:flex;flex-direction:column;gap:7px;">
         <button class="pill-btn active" id="mTikTokRecBtn" style="height:36px;border-color:#ff7b8a;color:#040507;background:#ff7b8a;">🎬 EXPORT 15s TIKTOK / REELS MP4 (9:16)</button>
+        <a class="suite-link" style="color:#FFC857;border-color:rgba(255,200,87,0.55);" href="${SUITE_URL}creators/" target="_blank" rel="noopener">💰 Earn $39.60/sale — Mint 40% Creator Link (1s) ↗</a>
         <button class="pill-btn active" id="mShareBtn" style="height:36px;">SHARE LINK WITH FRIENDS ↗</button>
         <button class="pill-btn" id="mExportMidBtn" style="height:34px;border-color:#3ce0a8;color:#3ce0a8;">⬇ EXPORT .MID BEAT TO DAW</button>
         <a class="suite-link" href="${APK_URL}">⬇ Download Android APK v${POCKET_VERSION}</a>

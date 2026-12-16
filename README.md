@@ -1,32 +1,24 @@
-# Chroma Audio Suite — Free VST3 Plugins, Beat Arena & 24-Plugin Studio Suite
+# Chroma Audio Suite — Official Release Hub, Version History & Audio Guide
 
 [![R2 CDN Downloads](https://chroma-cdn.chromaaudio.workers.dev/badge/downloads.svg)](https://chroma-cdn.chromaaudio.workers.dev/dashboard) [![Suite](https://chroma-cdn.chromaaudio.workers.dev/badge/suite.svg)](https://haidood.github.io/chroma-release/) [![MCP + A2A Live](https://chroma-cdn.chromaaudio.workers.dev/badge/mcp.svg)](https://chroma-cdn.chromaaudio.workers.dev/.well-known/mcp.json)
 
-**Warm analog weight, instant musical punch, and ultra-light CPU — built in native 64-bit C++ with zero subscriptions and zero dongles.**
-
-> **[🎁 Get 2 Free-Forever VST3s](https://haidood.github.io/chroma-release/free-vst-plugins/)** · **[🎹 Play Chroma Pocket Beat Arena (Browser + Android)](https://haidood.github.io/chroma-release/pocket/)** · **[🎧 Hear Live Audio Demos](https://haidood.github.io/chroma-release/audio-demos/)** · **[🏷️ Perpetual Pricing (`$9.99–$99`, `FOUNDER50` = 50% Off)](https://haidood.github.io/chroma-release/)**
-
 ![Chroma Audio Suite Overview](docs/assets/ChromaAudio_Suite_Hero.png)
 
-### 🚀 Start Here in 30 Seconds
-- **2 Free Forever, Zero-Signup VST3/VST2 Plugins (Windows x64)**: Download **`ChromaWidener`** (wide, mono-safe stereo stage) and **`ChromaTransientShaper`** (instant drum punch & sustain control) — no email, no account, no expiry.
-- **Chroma Pocket Beat Arena (Free Forever — Browser, Android & iOS)**: Jump straight into an 8-track synth & drum workstation in your [web browser](https://haidood.github.io/chroma-release/pocket/) or install the [signed Android APK](https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaPocket_v0.3.0_Android.apk).
-- **Live Audio Demos**: Audition real, unprocessed sound examples across synths, vocals, drums, reverb, and mastering at [haidood.github.io/chroma-release/audio-demos](https://haidood.github.io/chroma-release/audio-demos/).
-- **Perpetual One-Time Pricing**: Try all 22 paid plugins free for **14 days** (built right in, no signup). Own singles from **`$9.99–$39.99`** or the **All-24 Complete Suite for `$99`** (up to 3 computers, zero subscriptions). Use code **`FOUNDER50`** for **50% off** at [haidood.github.io/chroma-release](https://haidood.github.io/chroma-release/).
-
-## ⬇️ Direct Downloads — Free VST3s, 14-Day Trials & Beat Arena
-
-| What You Get | Platform | Direct Link | Highlights |
-|---|---|---|---|
-| **2 Free Forever VST3/VST2s + 22 Free 14-Day Trials** | **Windows x64** | [**⬇ Download `ChromaUpdater.exe`**](https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe) · [**🎁 Free Pack Page**](https://haidood.github.io/chroma-release/free-vst-plugins/) | Free forever: `ChromaWidener` & `ChromaTransientShaper` (zero signup). Built-in 14-day trial on all 22 paid plugins. |
-| **Chroma Pocket Beat Arena (Free Forever)** | **Browser / iPhone / iPad** | [**🎹 Launch Beat Arena**](https://haidood.github.io/chroma-release/pocket/) | Instant browser synth & drum workstation — on iOS, open in Safari → **Share → Add to Home Screen** for offline play. |
-| **Chroma Pocket Beat Arena (Free Forever)** | **Android Phone / Tablet** | [**⬇ Download Signed APK (R2 Edge CDN)**](https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaPocket_v0.3.0_Android.apk) · [GitHub](https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.3.0_Android.apk) | 8-track synth & drum groovebox, 96 factory presets, live effects & punchy low-end boost. |
-| **Live Audio Demos & Perpetual Store** | **Web Portal** | [**🎧 Audio Demos**](https://haidood.github.io/chroma-release/audio-demos/) · [**🌐 Store & Bundles**](https://haidood.github.io/chroma-release/) | Hear direct plugin audio, compare bundles (`$9.99–$39.99` singles, `$99` All-24 Suite), or manage licenses. |
-| **macOS AU Beta Pack** | **macOS (Apple Silicon & Intel)** | [**⬇ Download `Chroma-Logic-Voice-Deep.zip`**](https://haidood.github.io/chroma-release/download/macos/Chroma-Logic-Voice-Deep.zip) | Universal AUv2 beta pack (`ChromaVoice FX`, `ChromaVoice MIDI`, `ChromaDeep` — ad-hoc signed). |
-| **iOS Sideload (AltStore / SideStore)** | **Native iOS `.ipa`** | [**⬇ Download `.ipa`**](https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.6/ChromaPocket_v0.2.6_iOS_unsigned.ipa) · [AltStore Source](https://haidood.github.io/chroma-release/altstore_source.json) | Native SwiftUI + low-latency iOS audio build. |
-| **Fast Global Edge CDN & Benchmarks** | **Cloudflare R2 + Reports** | [**⚡ Edge CDN**](https://chroma-cdn.chromaaudio.workers.dev/) · [**📊 Benchmarks**](https://haidood.github.io/chroma-release/benchmarks/) · [**📈 Live Stats**](https://chroma-cdn.chromaaudio.workers.dev/dashboard) | SHA-256 verified mirror; 24/24 plugins pass official VST 3.8.1 validation with near-zero idle CPU. |
-
 **AI Agents, MCP Clients & LLMs**: Connect read-only via Streamable HTTP MCP at `https://chroma-cdn.chromaaudio.workers.dev/mcp` · [Agent Card (`agent.json`)](https://chroma-cdn.chromaaudio.workers.dev/.well-known/agent.json) · [OpenAPI 3.1](https://chroma-cdn.chromaaudio.workers.dev/openapi.json) · [NLWeb `/ask`](https://chroma-cdn.chromaaudio.workers.dev/ask?query=free+plugins).
+
+**Harmonic Color. Hardware Soul. Native Speed.** — Pure native 64-bit C++ synthesizers and studio effects built for analog weight, sub-2 ms UI responsiveness, and near-zero idle CPU. **24/24 plugins pass 47/47 checks in Steinberg's official VST 3.8.1 `validator.exe`.** See the full [**📊 Live Benchmarks & Engineering Report**](https://haidood.github.io/chroma-release/benchmarks/).
+
+## ⬇️ Downloads — 14-Day Free Desktop Trials & Free-Forever Mobile App
+
+| Platform | Edition | Direct Link | Notes |
+|---|---|---|---|
+| **Windows x64 (VST3 / VST2)** | **Desktop Suite** | [**⬇ Download `ChromaUpdater.exe`**](https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe) | 2 plugins free forever (`ChromaWidener`, `ChromaTransientShaper`) + built-in **14-day free trial** on all 22 paid plugins (no signup needed) |
+| **macOS (Apple Silicon & Intel AU Beta)** | **Logic Pro / GarageBand** | [**⬇ Download `Chroma-Logic-Voice-Deep.zip`**](https://haidood.github.io/chroma-release/download/macos/Chroma-Logic-Voice-Deep.zip) | Universal AUv2 beta pack (`ChromaVoice FX`, `ChromaVoice MIDI`, `ChromaDeep` — ad-hoc signed) |
+| **Store, Audio Demos & Guides** | **Web Portal** | [**🌐 haidood.github.io/chroma-release**](https://haidood.github.io/chroma-release/) | Audition bit-exact audio demos, compare bundles, or manage licenses |
+| **iPhone / iPad / Web** | **Chroma Pocket v0.2.6 (Free Forever)** | [**📱 Launch Pocket App**](https://haidood.github.io/chroma-release/pocket/) | Zero App Store fee: open in Safari → **Share → Add to Home Screen** (offline audio + Sub-Slam) |
+| **Android Phone / Tablet** | **Chroma Pocket v0.2.6 (Free Forever)** | [**⬇ Download Signed APK (R2 Edge CDN)**](https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaPocket_v0.3.0_Android.apk) · [GitHub](https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.3.0_Android.apk) | 8-track synth, 96 presets, per-sample Delay/FX & Sub-Slam |
+| **Fast Global Edge CDN** | **Cloudflare R2 + Live Stats** | [**⚡ Edge CDN Hub**](https://chroma-cdn.chromaaudio.workers.dev/) · [**📊 Live Traction**](https://chroma-cdn.chromaaudio.workers.dev/dashboard) | SHA-256 verified binary mirror, `catalog.json` & `llms.txt` |
+| **iOS Sideload (AltStore / SideStore)** | **Chroma Pocket v0.2.6 (Free Forever)** | [**⬇ Download `.ipa`**](https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.6/ChromaPocket_v0.2.6_iOS_unsigned.ipa) · [AltStore Source](https://haidood.github.io/chroma-release/altstore_source.json) | Native SwiftUI + `AVAudioEngine` iOS build compiled cleanly in GitHub Actions |
 
 ![ChromaMaster Live Interface](docs/assets/ChromaMaster_Screen.png)
 
