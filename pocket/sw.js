@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chroma-pocket-v0.2.9-tiktok';
+const CACHE_NAME = 'chroma-pocket-v0.2.10-creators';
 const ASSETS = [
   './',
   './index.html',
