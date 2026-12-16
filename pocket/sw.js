@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chroma-pocket-v0.2.10-creators';
+const CACHE_NAME = 'chroma-pocket-v0.3.0-arena';
 const ASSETS = [
   './',
   './index.html',

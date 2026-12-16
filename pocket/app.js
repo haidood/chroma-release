@@ -784,16 +784,62 @@ function buildFxPane() {
   suiteCard.querySelector('#fxEnginesBtn').onclick = () => openDawHandoffModal('');
 }
 
-// ==================== GLOBAL SOCIAL BEAT HUB + SHAREABLE URL HASH ====================
+// ==================== CHROMA BEAT ARENA v2.0 + SHAREABLE URL HASH ====================
 const HUB_KEY = 'chroma_pocket_web_beats_v2';
 const HUB_DEV_KEY = 'chroma_pocket_device_id_v1';
 const HUB_HANDLE_KEY = 'chroma_pocket_handle_v1';
+const arenaCrownCard = document.getElementById('arenaCrownCard');
+const hubTabDuelBtn = document.getElementById('hubTabDuelBtn');
 const hubSortTopBtn = document.getElementById('hubSortTopBtn');
 const hubSortNewBtn = document.getElementById('hubSortNewBtn');
+const hubSortPlaysBtn = document.getElementById('hubSortPlaysBtn');
 const hubRefreshBtn = document.getElementById('hubRefreshBtn');
 const beatHubStatus = document.getElementById('beatHubStatus');
-let hubSort = 'top';
+const arenaToastEl = document.getElementById('arenaToast');
+
+let hubSort = 'duel'; // 'duel' | 'elo' | 'new' | 'plays'
 let hubBeatsCache = [];
+let arenaDailyData = null;
+let arenaDailyFetchedAt = 0;
+let currentDuel = null;
+let challengingBeatId = null;
+let challengingAuthor = null;
+let activeDailySeed = null;
+let toastTimer = null;
+
+function showArenaToast(msg, tone = 'gold') {
+  if (!arenaToastEl) return;
+  arenaToastEl.textContent = msg;
+  arenaToastEl.className = `arena-toast show${tone === 'cyan' ? ' cyan' : tone === 'green' ? ' green' : ''}`;
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    arenaToastEl.classList.remove('show');
+  }, 3800);
+}
+
+function switchToTab(idx) {
+  activeTab = idx;
+  document.querySelectorAll('#navBar .nav-btn').forEach((b, i) => b.classList.toggle('active', i === activeTab));
+  document.querySelectorAll('.tab-view').forEach((v, i) => v.classList.toggle('active', i === activeTab));
+  if (activeTab === 3) renderBeatHub(true);
+  if (activeTab === 4) buildFxPane();
+}
+
+function formatArenaCountdown(ms) {
+  const sec = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = sec % 60;
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function computeClientTier(elo, rank) {
+  if (rank === 1) return 'MYTHIC';
+  if (elo >= 1350) return 'DIAMOND';
+  if (elo >= 1280) return 'GOLD';
+  if (elo >= 1220) return 'SILVER';
+  return 'BRONZE';
+}
 
 function escHtml(s) {
   return String(s ?? '')
@@ -828,16 +874,19 @@ function loadHubBeats() {
     if (raw) return JSON.parse(raw);
   } catch (_) {}
   const seeds = [
-    { id: 's0', title: 'Astral Lattice House', author: 'CHROMA_DEV', platform: 'IOS', votes: 42, plays: 128, idx: 0 },
-    { id: 's1', title: 'Microtonal Glitch', author: 'ATONAL_LAB', platform: 'WEB', votes: 34, plays: 89, idx: 36 },
-    { id: 's2', title: 'Amapiano Log Drift', author: 'KAI_DSP', platform: 'AND', votes: 27, plays: 64, idx: 42 },
-    { id: 's3', title: 'Acid 303 Monolith', author: 'ANON', platform: 'AND', votes: 19, plays: 45, idx: 18 }
+    { id: 's0', title: 'Astral Lattice House', author: 'CHROMA_DEV', platform: 'IOS', votes: 42, plays: 128, elo: 1340, wins: 14, losses: 3, streak: 4, idx: 0 },
+    { id: 's1', title: 'Microtonal Glitch', author: 'ATONAL_LAB', platform: 'WEB', votes: 34, plays: 89, elo: 1305, wins: 11, losses: 4, streak: 2, idx: 36 },
+    { id: 's2', title: 'Amapiano Log Drift', author: 'KAI_DSP', platform: 'AND', votes: 27, plays: 64, elo: 1272, wins: 9, losses: 5, streak: 1, idx: 42 },
+    { id: 's3', title: 'Acid 303 Monolith', author: 'ANON', platform: 'AND', votes: 19, plays: 45, elo: 1245, wins: 7, losses: 5, streak: 0, idx: 18 }
   ];
   const engTmp = new ChromaWebEngine();
-  const out = seeds.map((s) => {
+  const out = seeds.map((s, i) => {
     engTmp.loadFactoryGroove(s.idx);
     return {
-      id: s.id, title: s.title, author: s.author, platform: s.platform, votes: s.votes, plays: s.plays, upvoted: false,
+      id: s.id, title: s.title, author: s.author, platform: s.platform,
+      votes: s.votes, plays: s.plays, upvoted: false,
+      elo: s.elo, wins: s.wins, losses: s.losses, streak: s.streak,
+      rank: i + 1, tier: computeClientTier(s.elo, i + 1), hypeActive: false,
       bpm: Math.round(engTmp.bpm),
       scale: `${NOTE_NAMES[engTmp.rootMidi % 12]} ${MUSICAL_SCALES[engTmp.scaleIdx].label}`,
       kit: DRUM_KIT_NAMES[engTmp.tracks[0].soundVariant],
@@ -849,26 +898,350 @@ function loadHubBeats() {
   return out;
 }
 
+function applyDethroneChallenge(king) {
+  const dailySeed = arenaDailyData?.dailySeed || 404;
+  if (king && king.beatData) {
+    const bd = king.beatData;
+    if (typeof bd.bpm === 'number') engine.bpm = Math.min(185, Math.max(60, bd.bpm));
+    if (typeof bd.rootMidi === 'number') engine.rootMidi = bd.rootMidi;
+    if (typeof bd.scale === 'number' && bd.scale >= 0 && bd.scale < MUSICAL_SCALES.length) {
+      engine.scaleIdx = bd.scale;
+    }
+    if (Array.isArray(bd.variants)) {
+      bd.variants.forEach((v, i) => {
+        if (engine.tracks[i] && typeof v === 'number') engine.tracks[i].soundVariant = v;
+      });
+    }
+    engine.syncAudioParams();
+    grooveBtn.textContent = `VS ${(king.author || 'KING').slice(0, 11).toUpperCase()}`;
+    syncKnobs(); buildSeq(); buildPads(); refreshUi();
+  } else if (window.__chromaPocket?.loadSeedChallenge) {
+    window.__chromaPocket.loadSeedChallenge(dailySeed);
+  }
+  challengingBeatId = king?.id || 'king';
+  challengingAuthor = king?.author || '#1 KING';
+  modalBack.classList.remove('open');
+  switchToTab(0);
+  showArenaToast(`⚔️ DETHRONE MODE: Out-produce ${challengingAuthor} & submit!`, 'gold');
+}
+
+function startDailySeedBrawl() {
+  const seed = arenaDailyData?.dailySeed || 404;
+  activeDailySeed = seed;
+  modalBack.classList.remove('open');
+  switchToTab(0);
+  if (typeof window.__startPocketChallenge === 'function') {
+    window.__startPocketChallenge(seed);
+  } else if (window.__chromaPocket?.loadSeedChallenge) {
+    window.__chromaPocket.loadSeedChallenge(seed);
+    engine.setPlaying(true);
+    refreshUi();
+  }
+  showArenaToast(`🎲 DAILY BRAWL · SEED #${seed} LIVE — 30s on the clock!`, 'green');
+}
+
+function renderCrownCard() {
+  if (!arenaCrownCard) return;
+  const d = arenaDailyData;
+  const king = d?.king || hubBeatsCache[0] || null;
+  const dailySeed = d?.dailySeed || 404;
+  const remMs = d ? Math.max(0, (d.resetsInMs || 0) - (Date.now() - arenaDailyFetchedAt)) : 0;
+  const countdownTxt = d ? formatArenaCountdown(remMs) : '--:--:--';
+  const kTitle = king ? king.title : 'Awaiting Challenger';
+  const kAuthor = king ? (king.author || 'ANON') : 'NONE';
+  const kPlat = king ? (king.platform || 'WEB').toUpperCase() : 'WEB';
+  const kElo = king ? (Number(king.elo) || 1200) : 1200;
+  const kWins = king ? (Number(king.wins) || 0) : 0;
+  const kLosses = king ? (Number(king.losses) || 0) : 0;
+  const kStreak = king ? (Number(king.streak) || 0) : 0;
+
+  arenaCrownCard.innerHTML = `
+    <div class="arena-crown-top">
+      <div style="display:flex;align-items:center;gap:5px;min-width:0;">
+        <span style="color:#F6D887;font-weight:800;">👑 #1 MYTHIC CROWN</span>
+        <span class="tier-pill tier-MYTHIC">MYTHIC</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+        <span style="color:#EDF2F8;font-weight:800;">${kElo} ELO</span>
+        <span style="color:var(--text-titanium);">${kWins}W-${kLosses}L${kStreak > 0 ? ` 🔥${kStreak}` : ''}</span>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <div style="flex:1;min-width:0;">
+        <div style="font-family:var(--mono);font-size:11.5px;font-weight:800;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(kTitle)}</div>
+        <div style="font-family:var(--mono);font-size:9px;color:var(--text-titanium);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">by <b style="color:#D6E8FF;">${escHtml(kAuthor)}</b> [${escHtml(kPlat)}]${king?.bpm ? ` • ${Math.round(king.bpm)} BPM` : ''}${king?.scale ? ` • ${escHtml(king.scale)}` : ''}</div>
+      </div>
+      ${king?.beatData ? `<button class="pill-btn" id="arenaKingPlayBtn" style="height:26px;padding:0 8px;border-color:#F0CA6E;color:#F6D887;">▶ KING</button>` : ''}
+    </div>
+    <div class="arena-prize-banner">
+      <span>🏆 Weekly #1 ELO wins FREE All-24 Chroma Audio Suite ($99)</span>
+      <span style="color:#3CE0A8;font-weight:800;">SEED #${dailySeed} · <span id="arenaSeedCountdown">${countdownTxt}</span></span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+      <button class="pill-btn" id="arenaDethroneBtn" style="height:29px;background:linear-gradient(180deg,rgba(240,202,110,0.22),rgba(140,94,20,0.24));border-color:#F0CA6E;color:#F6D887;font-size:10px;">⚔️ DETHRONE #1</button>
+      <button class="pill-btn" id="arenaDailyBrawlBtn" style="height:29px;background:linear-gradient(180deg,rgba(60,224,168,0.18),rgba(20,90,70,0.22));border-color:#3CE0A8;color:#3CE0A8;font-size:10px;">🎲 DAILY BRAWL</button>
+    </div>
+  `;
+
+  const kingPlayBtn = document.getElementById('arenaKingPlayBtn');
+  if (kingPlayBtn && king?.beatData) {
+    kingPlayBtn.onclick = () => {
+      engine.importBeatJson(king.beatData);
+      engine.setPlaying(true);
+      grooveBtn.textContent = String(king.title || 'KING').toUpperCase().slice(0, 16);
+      syncKnobs(); buildSeq(); buildPads(); refreshUi();
+      showArenaToast(`👑 Playing #1 Reigning King: ${king.title} (${kElo} ELO)`, 'gold');
+    };
+  }
+  const dethroneBtn = document.getElementById('arenaDethroneBtn');
+  if (dethroneBtn) dethroneBtn.onclick = () => applyDethroneChallenge(king);
+  const brawlBtn = document.getElementById('arenaDailyBrawlBtn');
+  if (brawlBtn) brawlBtn.onclick = () => startDailySeedBrawl();
+}
+
+setInterval(() => {
+  if (!arenaDailyData) return;
+  const el = document.getElementById('arenaSeedCountdown');
+  if (!el) return;
+  const remMs = Math.max(0, (arenaDailyData.resetsInMs || 0) - (Date.now() - arenaDailyFetchedAt));
+  el.textContent = formatArenaCountdown(remMs);
+}, 1000);
+
+async function loadArenaDaily() {
+  try {
+    const r = await fetch(`${CLOUD_API_BASE}/arena/daily?t=${Date.now()}`, { cache: 'no-store' });
+    if (r.ok) {
+      const d = await r.json();
+      if (d.ok) {
+        arenaDailyData = d;
+        arenaDailyFetchedAt = Date.now();
+        renderCrownCard();
+        return d;
+      }
+    }
+  } catch (_) {}
+  renderCrownCard();
+  return null;
+}
+
+function playDuelSide(side) {
+  if (!currentDuel) return;
+  const beat = side === 'A' ? currentDuel.beatA : currentDuel.beatB;
+  if (!beat || !beat.beatData) return;
+  engine.importBeatJson(beat.beatData);
+  engine.setPlaying(true);
+  grooveBtn.textContent = currentDuel.result
+    ? String((side === 'A' ? currentDuel.revealA?.title : currentDuel.revealB?.title) || `BEAT ${side}`).toUpperCase().slice(0, 16)
+    : `⚔️ BLIND BEAT ${side}`;
+  currentDuel.playingSide = side;
+  syncKnobs(); buildSeq(); buildPads(); refreshUi();
+  renderDuelView();
+}
+
+async function submitDuelVote(winnerSide) {
+  if (!currentDuel || currentDuel.voting || currentDuel.result) return;
+  const winnerBeat = winnerSide === 'A' ? currentDuel.beatA : currentDuel.beatB;
+  const loserBeat = winnerSide === 'A' ? currentDuel.beatB : currentDuel.beatA;
+  currentDuel.voting = true;
+  renderDuelView();
+
+  try {
+    const r = await fetch(`${CLOUD_API_BASE}/arena/duel/vote`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        winnerId: winnerBeat.id,
+        loserId: loserBeat.id,
+        deviceId: getDeviceId()
+      })
+    });
+    const data = await r.json();
+    if (r.ok && data.ok) {
+      const prevBoost = currentDuel.boostActive;
+      currentDuel.voting = false;
+      currentDuel.result = data;
+      currentDuel.winnerSide = winnerSide;
+      currentDuel.judgedToday = data.judgedToday;
+      currentDuel.boostActive = data.boostActive;
+      currentDuel.revealA = winnerSide === 'A' ? data.winner : data.loser;
+      currentDuel.revealB = winnerSide === 'B' ? data.winner : data.loser;
+      renderDuelView();
+      loadArenaDaily();
+      if (!prevBoost && data.boostActive) {
+        showArenaToast('⚡ HYPE BOOST UNLOCKED! Your beat gets 24h priority in 1v1 duels!', 'green');
+      } else {
+        showArenaToast(`⚔️ ${data.winner.author} +${data.deltaWin} ELO ↑ · ${data.loser.author} ${data.deltaLose} ELO ↓`, 'cyan');
+      }
+      return;
+    }
+    if (r.status === 429) {
+      showArenaToast('Already judged this pair this hour — loading fresh duel!', 'cyan');
+      await loadArenaDuel();
+      return;
+    }
+    currentDuel.voting = false;
+    showArenaToast(data.error || `Duel vote error (HTTP ${r.status})`, 'gold');
+    renderDuelView();
+  } catch (_) {
+    currentDuel.voting = false;
+    showArenaToast('Offline — reconnect to judge live ELO duels.', 'gold');
+    renderDuelView();
+  }
+}
+
+function renderDuelView() {
+  if (hubSort !== 'duel') return;
+  beatHubList.innerHTML = '';
+
+  if (!currentDuel) {
+    beatHubList.innerHTML = `<div class="card" style="text-align:center;font-family:var(--mono);font-size:10.5px;color:var(--text-titanium);padding:18px;">⚔️ MATCHING TWO BLIND BEATS FOR EAR-TEST DUEL...</div>`;
+    return;
+  }
+
+  const judged = Number(currentDuel.judgedToday) || 0;
+  const thresh = Number(currentDuel.boostThreshold) || 3;
+  const boostOn = !!currentDuel.boostActive;
+  const pipsHtml = Array.from({ length: thresh }, (_, i) => `<div class="duel-pip ${i < Math.min(judged, thresh) ? 'lit' : ''}"></div>`).join('');
+
+  const hypeBar = document.createElement('div');
+  hypeBar.className = `duel-hype-bar${boostOn ? ' boosted' : ''}`;
+  hypeBar.innerHTML = `
+    <div style="color:${boostOn ? '#3CE0A8' : '#D6E8FF'};font-weight:700;">
+      ${boostOn ? `⚡ HYPE BOOST ACTIVE (${judged}/${thresh}) — 24h Priority Queue!` : `⚡ HYPE BOOST (${judged}/${thresh} Duels) · Judge ${Math.max(0, thresh - judged)} more to boost your beat`}
+    </div>
+    <div class="duel-pips">${pipsHtml}</div>
+  `;
+  beatHubList.appendChild(hypeBar);
+
+  const grid = document.createElement('div');
+  grid.className = 'duel-grid';
+
+  const res = currentDuel.result;
+  ['A', 'B'].forEach((side) => {
+    const beat = side === 'A' ? currentDuel.beatA : currentDuel.beatB;
+    const isPlayingSide = currentDuel.playingSide === side && engine.isPlaying;
+    const reveal = res ? (side === 'A' ? currentDuel.revealA : currentDuel.revealB) : null;
+    const isWinner = res && currentDuel.winnerSide === side;
+    const isLoser = res && currentDuel.winnerSide !== side;
+
+    const card = document.createElement('div');
+    card.className = `duel-card side-${side.toLowerCase()}${isPlayingSide ? ' playing' : ''}${isWinner ? ' winner' : ''}${isLoser ? ' loser' : ''}`;
+
+    if (!res) {
+      const accent = side === 'A' ? '#7CE8FF' : '#F6D887';
+      card.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10px;">
+          <span style="color:${accent};font-weight:800;">BEAT ${side}</span>
+          <span style="color:var(--text-titanium);font-size:8.5px;">BLIND EAR-TEST</span>
+        </div>
+        <div style="font-family:var(--mono);font-size:12px;font-weight:800;color:#EDF2F8;">MYSTERY PRODUCER ${side}</div>
+        <div style="font-family:var(--mono);font-size:9.5px;color:var(--text-titanium);">${Math.round(beat.bpm || 124)} BPM • ${escHtml(beat.scale || 'C Minor')}<br>${escHtml(beat.kit || '808 CLUB')}</div>
+        <button class="pill-btn duel-play-btn" style="height:32px;border-color:${accent};color:${isPlayingSide ? '#040507' : accent};background:${isPlayingSide ? accent : 'var(--bg-well)'};">${isPlayingSide ? `🔊 PLAYING ${side}` : `▶ LISTEN ${side}`}</button>
+        <button class="pill-btn duel-win-btn" ${currentDuel.voting ? 'disabled' : ''} style="height:34px;background:${side === 'A' ? 'linear-gradient(180deg,rgba(124,232,255,0.22),rgba(32,96,128,0.28))' : 'linear-gradient(180deg,rgba(240,202,110,0.24),rgba(138,94,20,0.30))'};border-color:${accent};color:#FFFFFF;font-size:11px;">${currentDuel.voting ? 'SCORING...' : `${side} WINS 🔥`}</button>
+      `;
+      card.querySelector('.duel-play-btn').onclick = () => playDuelSide(side);
+      card.querySelector('.duel-win-btn').onclick = () => submitDuelVote(side);
+    } else {
+      const delta = isWinner ? res.deltaWin : res.deltaLose;
+      const deltaHtml = isWinner
+        ? `<span class="elo-delta-up">+${Math.abs(delta)} ELO ↑</span>`
+        : `<span class="elo-delta-dn">-${Math.abs(delta)} ELO ↓</span>`;
+      card.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:9.5px;">
+          <span style="color:${isWinner ? '#3CE0A8' : '#FF7B8A'};font-weight:800;">${isWinner ? '🏆 WINNER' : '✕ DEFEATED'}</span>
+          <span class="tier-pill tier-${escHtml(reveal.tier || 'BRONZE')}">${escHtml(reveal.tier || 'BRONZE')}</span>
+        </div>
+        <div style="font-family:var(--mono);font-size:11.5px;font-weight:800;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(reveal.title)}</div>
+        <div style="font-family:var(--mono);font-size:9.5px;color:#D6E8FF;">by <b>${escHtml(reveal.author)}</b> [${escHtml(reveal.platform || 'WEB')}]</div>
+        <div style="font-family:var(--mono);font-size:11px;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-weight:800;color:#EDF2F8;">${reveal.elo} ELO</span>
+          ${deltaHtml}
+        </div>
+        <div style="font-family:var(--mono);font-size:9px;color:var(--text-titanium);">${reveal.wins}W-${reveal.losses}L${reveal.streak > 0 ? ` • 🔥 ${reveal.streak} STREAK` : ''} • #${reveal.rank || '?'}</div>
+        <button class="pill-btn duel-play-btn" style="height:26px;font-size:9.5px;">${isPlayingSide ? '🔊 PLAYING' : `▶ REPLAY ${side}`}</button>
+      `;
+      card.querySelector('.duel-play-btn').onclick = () => playDuelSide(side);
+    }
+    grid.appendChild(card);
+  });
+  beatHubList.appendChild(grid);
+
+  if (res) {
+    const nextBtn = document.createElement('button');
+    nextBtn.className = 'pill-btn';
+    nextBtn.style.cssText = 'height:36px;width:100%;background:linear-gradient(180deg,#F4D27B,#C89328);border-color:#FFF0BE;color:#06080C;font-size:12px;font-weight:800;';
+    nextBtn.textContent = 'NEXT DUEL ⚔️';
+    nextBtn.onclick = () => loadArenaDuel();
+    beatHubList.appendChild(nextBtn);
+  } else {
+    const skipRow = document.createElement('div');
+    skipRow.style.cssText = 'display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:9px;color:var(--text-titanium);padding:0 2px;';
+    skipRow.innerHTML = `<span>Listen to both beats blind, then slam the winner.</span><button class="pill-btn" id="skipDuelBtn" style="height:24px;font-size:9px;">SKIP PAIR ↻</button>`;
+    skipRow.querySelector('#skipDuelBtn').onclick = () => loadArenaDuel();
+    beatHubList.appendChild(skipRow);
+  }
+}
+
+async function loadArenaDuel() {
+  currentDuel = null;
+  renderDuelView();
+  if (beatHubStatus) beatHubStatus.textContent = '1v1 BLIND DUEL // MATCHMAKING...';
+  try {
+    const url = `${CLOUD_API_BASE}/arena/duel?deviceId=${encodeURIComponent(getDeviceId())}&t=${Date.now()}`;
+    const r = await fetch(url, { cache: 'no-store' });
+    if (r.ok) {
+      const d = await r.json();
+      if (d.ok && d.beatA && d.beatB) {
+        currentDuel = { ...d, playingSide: null, result: null, voting: false };
+        const duelsTotal = arenaDailyData?.totalDuels ? ` • ${arenaDailyData.totalDuels} DUELS` : '';
+        if (beatHubStatus) beatHubStatus.textContent = `1v1 BLIND DUEL // EAR-TEST LIVE${duelsTotal}`;
+        renderDuelView();
+        return;
+      }
+    }
+  } catch (_) {}
+  if (beatHubStatus) beatHubStatus.textContent = '1v1 DUEL // OFFLINE (SWITCH TO ELO RANKS)';
+  beatHubList.innerHTML = `<div class="card" style="text-align:center;font-family:var(--mono);font-size:10px;color:var(--text-titanium);padding:14px;">Could not reach live duel server. Tap ↻ to retry or browse cached beats.</div>`;
+}
+
 function renderBeatCards(list) {
   beatHubList.innerHTML = '';
   list.forEach((b, idx) => {
     const scaleLbl = b.scale || b.scaleLabel || 'C Minor';
     const platLbl = (b.platform || 'WEB').toUpperCase();
     const playsNum = Number(b.plays) || 0;
+    const eloNum = Number(b.elo) || 1200;
+    const winsNum = Number(b.wins) || 0;
+    const lossesNum = Number(b.losses) || 0;
+    const streakNum = Number(b.streak) || 0;
+    const rankNum = Number(b.rank) || (idx + 1);
+    const tier = b.tier || computeClientTier(eloNum, rankNum);
     const payload = b.beatData || b.beatJson;
+    const rankColor = rankNum === 1 ? '#F6D887' : rankNum === 2 ? '#C5D1E0' : rankNum === 3 ? '#D4976C' : 'var(--text-titanium)';
+    const rankLabel = rankNum === 1 ? '👑#1' : `#${rankNum}`;
+
     const card = document.createElement('div');
-    card.className = 'card';
-    card.style.display = 'flex';
-    card.style.alignItems = 'center';
-    card.style.gap = '6px';
+    card.className = `rank-card${rankNum === 1 ? ' top-1' : ''}`;
     card.innerHTML = `
-      <div style="font-family:var(--mono);font-size:11px;min-width:24px;color:${idx === 0 ? 'var(--ice-cyan)' : 'var(--text-titanium)'};">#${idx + 1}</div>
-      <div style="flex:1;min-width:0;">
-        <div style="font-family:var(--mono);font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(b.title)}</div>
-        <div style="font-family:var(--mono);font-size:9px;color:var(--text-titanium);">by ${escHtml(b.author || 'ANON')} [${escHtml(platLbl)}] • ${Math.round(b.bpm || 124)} BPM • ${escHtml(scaleLbl)} • ▶ ${playsNum}</div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <div style="font-family:var(--mono);font-size:11px;font-weight:800;min-width:30px;color:${rankColor};">${rankLabel}</div>
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+            <span style="font-family:var(--mono);font-size:11px;font-weight:700;color:#EDF2F8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px;">${escHtml(b.title)}</span>
+            <span class="tier-pill tier-${escHtml(tier)}">${escHtml(tier)}</span>
+            ${b.hypeActive ? `<span class="hype-pill">⚡ BOOSTED</span>` : ''}
+            ${b.seed ? `<span class="hype-pill" style="color:#D6E8FF;border-color:#566073;background:rgba(214,232,255,0.08);">🎲 #${b.seed}</span>` : ''}
+          </div>
+          <div style="font-family:var(--mono);font-size:9px;color:var(--text-titanium);margin-top:2px;">
+            <b style="color:#F6D887;">${eloNum} ELO</b> (${winsNum}W-${lossesNum}L${streakNum > 0 ? ` 🔥${streakNum}` : ''}) • by ${escHtml(b.author || 'ANON')} [${escHtml(platLbl)}] • ${Math.round(b.bpm || 124)} BPM • ${escHtml(scaleLbl)} • ▶ ${playsNum}
+          </div>
+        </div>
       </div>
-      <button class="pill-btn play-b">▶</button>
-      <button class="pill-btn vote-b ${b.upvoted ? 'active' : ''}">♥ ${Number(b.votes) || 0}</button>
+      <div style="display:flex;gap:5px;align-items:center;">
+        <button class="pill-btn play-b" style="flex:1;height:26px;font-size:9.5px;border-color:#566073;color:#D6E8FF;">▶ PLAY</button>
+        <button class="pill-btn vote-b ${b.upvoted ? 'active' : ''}" style="height:26px;font-size:9.5px;min-width:52px;">♥ ${Number(b.votes) || 0}</button>
+        <button class="pill-btn callout-b" style="height:26px;font-size:9.5px;border-color:rgba(240,202,110,0.45);color:#F6D887;">🔥 CALL OUT</button>
+      </div>
     `;
     card.querySelector('.play-b').onclick = () => {
       if (payload) engine.importBeatJson(payload);
@@ -897,7 +1270,6 @@ function renderBeatCards(list) {
           const data = await res.json();
           if (typeof data.votes === 'number') b.votes = data.votes;
           if (typeof data.upvoted === 'boolean') b.upvoted = data.upvoted;
-          if (hubSort === 'top') list.sort((a, x) => x.votes - a.votes || (x.createdAt || 0) - (a.createdAt || 0));
           localStorage.setItem(HUB_KEY, JSON.stringify(list.slice(0, 50)));
           renderBeatCards(list);
           return;
@@ -905,16 +1277,44 @@ function renderBeatCards(list) {
       } catch (_) {}
       localStorage.setItem(HUB_KEY, JSON.stringify(list.slice(0, 50)));
     };
+    card.querySelector('.callout-b').onclick = () => {
+      const seedVal = b.seed || arenaDailyData?.dailySeed || 404;
+      const calloutText = `Just hit ${eloNum} ELO (#${rankNum}) on Chroma Pocket Arena — think you can dethrone me? https://chroma-cdn.chromaaudio.workers.dev/challenge/${seedVal}`;
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(calloutText)
+          .then(() => showArenaToast('🔥 Call-out copied! Paste it to challenge rivals.', 'gold'))
+          .catch(() => copyShareLink(calloutText, 'Copied Arena call-out!'));
+      } else {
+        copyShareLink(calloutText, 'Copied Arena call-out!');
+      }
+    };
     beatHubList.appendChild(card);
   });
 }
 
 async function renderBeatHub(fromServer = true) {
-  if (hubSortTopBtn) hubSortTopBtn.classList.toggle('active', hubSort === 'top');
+  if (hubTabDuelBtn) hubTabDuelBtn.classList.toggle('active', hubSort === 'duel');
+  if (hubSortTopBtn) hubSortTopBtn.classList.toggle('active', hubSort === 'elo');
   if (hubSortNewBtn) hubSortNewBtn.classList.toggle('active', hubSort === 'new');
+  if (hubSortPlaysBtn) hubSortPlaysBtn.classList.toggle('active', hubSort === 'plays');
 
   if (fromServer) {
-    if (beatHubStatus) beatHubStatus.textContent = 'GLOBAL LEADERBOARD // SYNCING...';
+    loadArenaDaily();
+  } else {
+    renderCrownCard();
+  }
+
+  if (hubSort === 'duel') {
+    if (fromServer || !currentDuel) {
+      await loadArenaDuel();
+    } else {
+      renderDuelView();
+    }
+    return;
+  }
+
+  if (fromServer) {
+    if (beatHubStatus) beatHubStatus.textContent = 'CHROMA BEAT ARENA // SYNCING ELO LADDER...';
     try {
       const url = `${CLOUD_API_BASE}/beats?sort=${hubSort}&limit=50&deviceId=${encodeURIComponent(getDeviceId())}&t=${Date.now()}`;
       const r = await fetch(url, { cache: 'no-store' });
@@ -923,7 +1323,7 @@ async function renderBeatHub(fromServer = true) {
         if (d.ok && Array.isArray(d.beats)) {
           hubBeatsCache = d.beats;
           localStorage.setItem(HUB_KEY, JSON.stringify(hubBeatsCache.slice(0, 50)));
-          if (beatHubStatus) beatHubStatus.textContent = `GLOBAL LIVE // ${hubBeatsCache.length} BEATS (iOS • ANDROID • WEB)`;
+          if (beatHubStatus) beatHubStatus.textContent = `ARENA LIVE // ${hubBeatsCache.length} BEATS • ${hubSort.toUpperCase()} (iOS • AND • WEB)`;
           renderBeatCards(hubBeatsCache);
           return;
         }
@@ -932,30 +1332,45 @@ async function renderBeatHub(fromServer = true) {
   }
 
   const cached = loadHubBeats();
-  cached.sort((a, b) => (hubSort === 'new' ? (b.createdAt || 0) - (a.createdAt || 0) : (b.votes || 0) - (a.votes || 0)));
+  cached.sort((a, b) => {
+    if (hubSort === 'new') return (b.createdAt || 0) - (a.createdAt || 0);
+    if (hubSort === 'plays') return (b.plays || 0) - (a.plays || 0);
+    return (b.elo || 1200) - (a.elo || 1200) || (b.votes || 0) - (a.votes || 0);
+  });
   hubBeatsCache = cached;
   if (beatHubStatus) beatHubStatus.textContent = `OFFLINE CACHE // ${cached.length} BEATS`;
   renderBeatCards(cached);
 }
 
-if (hubSortTopBtn) hubSortTopBtn.onclick = () => { hubSort = 'top'; renderBeatHub(true); };
+if (hubTabDuelBtn) hubTabDuelBtn.onclick = () => { hubSort = 'duel'; renderBeatHub(true); };
+if (hubSortTopBtn) hubSortTopBtn.onclick = () => { hubSort = 'elo'; renderBeatHub(true); };
 if (hubSortNewBtn) hubSortNewBtn.onclick = () => { hubSort = 'new'; renderBeatHub(true); };
+if (hubSortPlaysBtn) hubSortPlaysBtn.onclick = () => { hubSort = 'plays'; renderBeatHub(true); };
 if (hubRefreshBtn) hubRefreshBtn.onclick = () => renderBeatHub(true);
 
 function openUploadBeatModal() {
-  modalTitle.textContent = 'UPLOAD TO GLOBAL BEAT BOARD';
+  modalTitle.textContent = 'SUBMIT TO CHROMA BEAT ARENA';
   modalChips.innerHTML = '';
   const rootLbl = NOTE_NAMES[((engine.rootMidi % 12) + 12) % 12];
   const scaleLbl = `${rootLbl} ${MUSICAL_SCALES[engine.scaleIdx].label}`;
   const kitLbl = DRUM_KIT_NAMES[engine.tracks[0].soundVariant];
+  const challengeBadge = challengingBeatId
+    ? `<div style="font-family:var(--mono);font-size:10px;color:#F6D887;background:rgba(240,202,110,0.14);border:1px solid rgba(240,202,110,0.45);border-radius:5px;padding:5px 8px;">⚔️ DETHRONE CHALLENGE VS <b>${escHtml(challengingAuthor || '#1 KING')}</b></div>`
+    : '';
+  const seedBadge = activeDailySeed
+    ? `<div style="font-family:var(--mono);font-size:10px;color:#3CE0A8;background:rgba(60,224,168,0.12);border:1px solid rgba(60,224,168,0.45);border-radius:5px;padding:5px 8px;">🎲 TAGGED FOR DAILY BRAWL · <b>SEED #${activeDailySeed}</b></div>`
+    : '';
+
   modalBody.innerHTML = `
     <div class="card" style="display:flex;flex-direction:column;gap:8px;">
-      <div class="muted-copy">Share your live 8-track beat across <b>iOS, Android &amp; Web</b>. Leave producer name blank to post as <b>ANON</b>.</div>
+      <div class="muted-copy">Enter your 8-track beat into <b>1v1 Blind Duels &amp; the Global ELO Ladder</b>. Weekly #1 ELO wins the <b>FREE All-24 Chroma Audio Suite ($99)</b>.</div>
+      ${challengeBadge}
+      ${seedBadge}
       <div style="font-family:var(--mono);font-size:10px;color:var(--ice-cyan);">${Math.round(engine.bpm)} BPM • ${escHtml(scaleLbl)} • ${escHtml(kitLbl)} [${CLIENT_PLATFORM}]</div>
       <input id="upBeatTitle" maxlength="36" placeholder="Beat Title (e.g. Obsidian Pulse)" style="background:var(--bg-well);border:1px solid var(--border-steel);border-radius:6px;padding:9px;color:#EDF2F8;font-family:var(--mono);font-size:12px;" />
-      <input id="upBeatAuthor" maxlength="24" value="${escHtml(getSavedHandle())}" placeholder="Producer Name (blank = ANON)" style="background:var(--bg-well);border:1px solid var(--border-steel);border-radius:6px;padding:9px;color:#EDF2F8;font-family:var(--mono);font-size:12px;" />
+      <input id="upBeatAuthor" maxlength="24" value="${escHtml(getSavedHandle())}" placeholder="Producer Handle (blank = ANON)" style="background:var(--bg-well);border:1px solid var(--border-steel);border-radius:6px;padding:9px;color:#EDF2F8;font-family:var(--mono);font-size:12px;" />
       <div id="upBeatMsg" style="font-family:var(--mono);font-size:10px;color:var(--text-titanium);min-height:14px;"></div>
-      <button class="pill-btn active" id="upSubmitBtn" style="height:36px;">↑ PUBLISH TO GLOBAL BOARD</button>
+      <button class="pill-btn active" id="upSubmitBtn" style="height:36px;">⚔️ ENTER ARENA (1200 ELO)</button>
       <button class="pill-btn" id="upAnonBtn" style="height:32px;">POST AS ANON</button>
     </div>
   `;
@@ -966,7 +1381,7 @@ function openUploadBeatModal() {
     const title = (titleEl.value || '').trim().slice(0, 36) || 'Untitled Crystal';
     const author = forceAnon ? 'ANON' : ((authorEl.value || '').trim().slice(0, 24) || 'ANON');
     saveHandle(author);
-    msgEl.textContent = 'Publishing to Cloudflare global board...';
+    msgEl.textContent = 'Submitting to Chroma Beat Arena...';
     const payload = {
       title,
       author,
@@ -975,6 +1390,8 @@ function openUploadBeatModal() {
       bpm: Math.round(engine.bpm),
       scale: scaleLbl,
       kit: kitLbl,
+      seed: activeDailySeed || undefined,
+      challenging: challengingBeatId || undefined,
       beatData: engine.exportBeatJson()
     };
     try {
@@ -985,17 +1402,26 @@ function openUploadBeatModal() {
       });
       const data = await r.json();
       if (r.ok && data.ok) {
+        challengingBeatId = null;
+        challengingAuthor = null;
         modalBack.classList.remove('open');
         hubSort = 'new';
         await renderBeatHub(true);
+        showArenaToast(
+          data.beat?.hypeActive
+            ? '⚡ Beat entered Arena WITH 24h HYPE BOOST!'
+            : '⚔️ Beat live in Chroma Beat Arena! Judge 3 duels to boost it.',
+          data.beat?.hypeActive ? 'green' : 'cyan'
+        );
         return;
       }
       msgEl.textContent = data.error || `Upload error (HTTP ${r.status})`;
     } catch (_) {
       const list = loadHubBeats();
-      list.unshift({ ...payload, id: `loc_${Date.now()}`, votes: 1, plays: 0, upvoted: true, createdAt: Date.now() });
+      list.unshift({ ...payload, id: `loc_${Date.now()}`, votes: 1, plays: 0, elo: 1200, wins: 0, losses: 0, streak: 0, tier: 'BRONZE', upvoted: true, createdAt: Date.now() });
       localStorage.setItem(HUB_KEY, JSON.stringify(list.slice(0, 50)));
       modalBack.classList.remove('open');
+      hubSort = 'new';
       await renderBeatHub(false);
     }
   }

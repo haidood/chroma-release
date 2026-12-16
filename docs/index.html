@@ -36,7 +36,7 @@
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Windows 10, Windows 11 (64-bit VST3 & VST2); macOS Universal Logic Pro AUv2 Beta",
   "softwareVersion": "2026.12.27",
-  "dateModified": "2026-12-15",
+  "dateModified": "2026-12-16",
   "url": "https://haidood.github.io/chroma-release/",
   "image": "https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png",
   "description": "24 native 64-bit Windows VST3 and VST2 audio plugins for music producers: synthesizers, multiband distortion, 8-band M/S dynamic EQ, architectural reverb, live pitch correction, mastering limiter, plus 2 free plugins.",
@@ -487,6 +487,36 @@
   }
   .hero-title { font-size: 28px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 12px; }
   .hero-summary { font-size: 15px; line-height: 1.6; color: var(--text-titanium); }
+  .studio-pulse {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 34px;
+    padding: 6px 13px;
+    margin: 12px 0 2px;
+    border-radius: 999px;
+    border: 1px solid rgba(110, 195, 228, 0.28);
+    background: linear-gradient(90deg, rgba(13, 20, 30, 0.92), rgba(11, 16, 24, 0.92));
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.35;
+    color: #d2e6f5;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .studio-pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #3ce0a8;
+    box-shadow: 0 0 8px rgba(60, 224, 168, 0.85);
+    flex-shrink: 0;
+  }
+  .studio-pulse-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 640px) {
+    .studio-pulse { border-radius: 8px; min-height: 42px; }
+    .studio-pulse-text { white-space: normal; }
+  }
   .release-card-img {
     width: 100%;
     border-radius: 10px;
@@ -4865,6 +4895,10 @@ function showSuiteOverview() {
       <div class="hero-summary">
         Explore 24 Windows plugins for sound design, mixing and mastering. Browse the preset guides or try Chroma Pocket on mobile.
       </div>
+      <div class="studio-pulse" id="chroma-studio-pulse" aria-live="polite">
+        <span class="studio-pulse-dot" aria-hidden="true"></span>
+        <span class="studio-pulse-text" id="chroma-studio-pulse-text">${window.__chromaPulseText || "Free Native VST3/VST2 · Zero iLok · 47/47 Steinberg Validated"}</span>
+      </div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border-subtle);">
         <a class="hw-btn" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;padding:9px 18px;font-size:13px;" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe">⬇ Download Suite Updater (Win x64 — 2 Free + 14-Day Trials)</a>
         <a class="hw-btn" style="background:linear-gradient(180deg,#2679a6,#195476);border-color:#5bb5dc;color:#fff;padding:9px 18px;font-size:13px;" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.2.6_Android.apk">📱 Android App (APK v0.2.6)</a>
@@ -4932,6 +4966,42 @@ function routeFromHash() {
 
 window.addEventListener("hashchange", routeFromHash);
 routeFromHash();
+
+(function loadHubStudioPulse() {
+  function pickNum(obj, keys) {
+    for (var i = 0; i < keys.length; i++) {
+      var v = Number(obj[keys[i]]);
+      if (!isNaN(v) && v > 0) return v;
+    }
+    return 0;
+  }
+  fetch("https://chroma-cdn.chromaaudio.workers.dev/api/pulse", { mode: "cors" })
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(d) {
+      if (!d || d.ok === false) return;
+      var dl = pickNum(d, ["downloads", "total_downloads", "studio_downloads", "dl_count"]);
+      var pr = pickNum(d, ["producers", "unique_producers", "unique_ips", "unique_studios", "studios"]);
+      var cr = pickNum(d, ["creators", "creator_partners", "partners", "creators_count", "active_creators"]);
+      var rawC = d.countries || d.top_countries || d.active_countries;
+      var cList = [];
+      if (Array.isArray(rawC)) {
+        cList = rawC.map(function(x) { return typeof x === "string" ? x : (x && (x.country || x.code) || ""); }).filter(Boolean).slice(0, 4);
+      } else if (typeof rawC === "string" && rawC.trim()) {
+        cList = [rawC.trim()];
+      }
+      var parts = [];
+      if (dl > 0) parts.push(dl.toLocaleString() + "+ studio downloads");
+      if (pr > 0) parts.push(pr.toLocaleString() + "+ producers");
+      if (cList.length) parts.push("Active in " + cList.join(", "));
+      if (cr > 0) parts.push(cr.toLocaleString() + " creator partners");
+      var text = parts.length ? ("⚡ LIVE: " + parts.join(" · ")) : (typeof d.summary === "string" && d.summary.trim() ? d.summary.trim() : "");
+      if (!text) return;
+      window.__chromaPulseText = text;
+      var el = document.getElementById("chroma-studio-pulse-text");
+      if (el) el.textContent = text;
+    })
+    .catch(function() {});
+})();
 </script>
 </body>
 </html>

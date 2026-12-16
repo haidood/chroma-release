@@ -355,6 +355,140 @@
     }
     .chal-hud.active { display: flex; }
     .chal-timer { font-size: 15px; font-weight: 800; color: #3ce0a8; letter-spacing: 0.6px; }
+
+    /* CHROMA BEAT ARENA v2.0 */
+    .arena-crown {
+      background: linear-gradient(135deg, rgba(240, 202, 110, 0.12) 0%, rgba(17, 20, 27, 0.98) 46%, rgba(110, 195, 228, 0.11) 100%);
+      border: 1px solid rgba(240, 202, 110, 0.48);
+      border-radius: 8px;
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 0 18px rgba(240, 202, 110, 0.08) inset;
+    }
+    .arena-crown-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-family: var(--mono); font-size: 9.5px;
+    }
+    .arena-prize-banner {
+      background: linear-gradient(90deg, rgba(240, 202, 110, 0.18), rgba(60, 224, 168, 0.12));
+      border: 1px solid rgba(240, 202, 110, 0.35);
+      border-radius: 5px;
+      padding: 4px 7px;
+      font-family: var(--mono); font-size: 9.5px; font-weight: 700; color: #F6D887;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+    }
+    .arena-tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+    }
+    .arena-tabs .pill-btn {
+      height: 28px; font-size: 9.5px; padding: 0 4px;
+    }
+    .arena-tabs .pill-btn.active {
+      background: #D6E8FF; color: #040507; border-color: #FFFFFF;
+    }
+    .arena-tabs .pill-btn.duel-tab.active {
+      background: linear-gradient(180deg, #F4D27B, #C89328);
+      color: #06080C; border-color: #FFF0BE;
+    }
+    .arena-tools {
+      display: flex; gap: 4px; align-items: center;
+    }
+    .arena-tools .pill-btn { height: 26px; font-size: 9.5px; }
+    .tier-pill {
+      display: inline-flex; align-items: center; gap: 2px;
+      font-family: var(--mono); font-size: 8.5px; font-weight: 800;
+      padding: 1px 5px; border-radius: 4px; letter-spacing: 0.05em;
+      border: 1px solid currentColor; vertical-align: middle;
+    }
+    .tier-MYTHIC { color: #F6D887; background: rgba(240, 202, 110, 0.16); border-color: #F0CA6E; }
+    .tier-DIAMOND { color: #7CE8FF; background: rgba(124, 232, 255, 0.14); border-color: #7CE8FF; }
+    .tier-GOLD { color: #E6B84C; background: rgba(230, 184, 76, 0.12); border-color: #C99A2E; }
+    .tier-SILVER { color: #C5D1E0; background: rgba(197, 209, 224, 0.10); border-color: #7F8EA3; }
+    .tier-BRONZE { color: #D4976C; background: rgba(200, 138, 101, 0.10); border-color: #9A6644; }
+    .hype-pill {
+      display: inline-flex; align-items: center;
+      font-family: var(--mono); font-size: 8px; font-weight: 800;
+      padding: 1px 5px; border-radius: 4px;
+      color: #3CE0A8; background: rgba(60, 224, 168, 0.15); border: 1px solid rgba(60, 224, 168, 0.55);
+    }
+    .duel-hype-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--bg-well); border: 1px solid var(--border-steel); border-radius: 7px;
+      padding: 6px 9px; font-family: var(--mono); font-size: 9.5px;
+    }
+    .duel-hype-bar.boosted {
+      border-color: #3CE0A8; background: rgba(60, 224, 168, 0.10);
+    }
+    .duel-pips { display: flex; gap: 4px; }
+    .duel-pip {
+      width: 18px; height: 6px; border-radius: 3px;
+      background: #1B212D; border: 1px solid #2F384A;
+    }
+    .duel-pip.lit {
+      background: #3CE0A8; border-color: #8CF5CE; box-shadow: 0 0 8px rgba(60, 224, 168, 0.6);
+    }
+    .duel-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    }
+    @media (max-width: 390px) {
+      .duel-grid { grid-template-columns: 1fr; }
+    }
+    .duel-card {
+      background: linear-gradient(180deg, #141923, #0B0E14);
+      border: 1.5px solid var(--border-steel);
+      border-radius: 9px;
+      padding: 10px 9px;
+      display: flex; flex-direction: column; gap: 8px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .duel-card.side-a { border-color: rgba(124, 232, 255, 0.45); }
+    .duel-card.side-b { border-color: rgba(240, 202, 110, 0.45); }
+    .duel-card.playing {
+      box-shadow: 0 0 18px rgba(124, 232, 255, 0.28);
+      border-color: #7CE8FF;
+    }
+    .duel-card.side-b.playing {
+      box-shadow: 0 0 18px rgba(240, 202, 110, 0.28);
+      border-color: #F0CA6E;
+    }
+    .duel-card.winner {
+      border-color: #3CE0A8;
+      box-shadow: 0 0 20px rgba(60, 224, 168, 0.28);
+      background: linear-gradient(180deg, rgba(60, 224, 168, 0.14), #0B0E14);
+    }
+    .duel-card.loser {
+      border-color: rgba(255, 123, 138, 0.45);
+      opacity: 0.86;
+    }
+    .elo-delta-up { color: #3CE0A8; font-weight: 800; }
+    .elo-delta-dn { color: #FF7B8A; font-weight: 800; }
+    .rank-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-steel);
+      border-radius: 7px;
+      padding: 7px 8px;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .rank-card.top-1 {
+      border-color: rgba(240, 202, 110, 0.58);
+      background: linear-gradient(90deg, rgba(240, 202, 110, 0.08), var(--bg-panel));
+    }
+    .arena-toast {
+      position: fixed; left: 50%; bottom: 52px; transform: translateX(-50%) translateY(16px);
+      background: #0D121B; color: #EDF2F8;
+      border: 1px solid #F0CA6E;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.65), 0 0 16px rgba(240, 202, 110, 0.25);
+      border-radius: 8px; padding: 8px 13px;
+      font-family: var(--mono); font-size: 11px; font-weight: 700;
+      z-index: 200; opacity: 0; pointer-events: none;
+      max-width: 92vw; text-align: center;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .arena-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .arena-toast.cyan { border-color: #7CE8FF; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.65), 0 0 16px rgba(124, 232, 255, 0.25); }
+    .arena-toast.green { border-color: #3CE0A8; box-shadow: 0 8px 26px rgba(0, 0, 0, 0.65), 0 0 16px rgba(60, 224, 168, 0.25); }
   </style>
 </head>
 <body>
@@ -428,16 +562,26 @@
       </div>
     </div>
 
-    <!-- TAB 3: TOP / GLOBAL SOCIAL LEADERBOARD -->
+    <!-- TAB 3: CHROMA BEAT ARENA v2.0 (1v1 DUELS + ELO LADDER + DAILY BRAWL) -->
     <div class="tab-view" id="tab3">
-      <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">
-        <button class="pill-btn active" id="hubSortTopBtn" style="flex:0.85;">♥ TOP</button>
-        <button class="pill-btn" id="hubSortNewBtn" style="flex:0.75;">NEW</button>
-        <button class="pill-btn" id="saveLocalBtn" style="flex:1.15;color:var(--ice-cyan);border-color:var(--border-bright);">↑ UPLOAD</button>
-        <button class="pill-btn" id="copyBeatLinkBtn" style="flex:0.9;">🔗 LINK</button>
-        <button class="pill-btn" id="hubRefreshBtn" style="width:32px;color:var(--ice-cyan);">↻</button>
+      <div class="arena-crown" id="arenaCrownCard">
+        <div class="arena-crown-top">
+          <span style="color:#F6D887;font-weight:800;">👑 #1 MYTHIC CROWN</span>
+          <span style="color:var(--text-titanium);">SYNCING ARENA...</span>
+        </div>
       </div>
-      <div id="beatHubStatus" style="font-family:var(--mono);font-size:9px;color:var(--text-titanium);padding:0 2px;">GLOBAL LEADERBOARD // SYNCING...</div>
+      <div class="arena-tabs" id="arenaTabs">
+        <button class="pill-btn duel-tab active" id="hubTabDuelBtn">⚔️ 1v1 DUEL</button>
+        <button class="pill-btn" id="hubSortTopBtn">🏆 ELO RANKS</button>
+        <button class="pill-btn" id="hubSortNewBtn">🔥 NEW</button>
+        <button class="pill-btn" id="hubSortPlaysBtn">▶ PLAYS</button>
+      </div>
+      <div class="arena-tools">
+        <div id="beatHubStatus" style="flex:1;font-family:var(--mono);font-size:9px;color:var(--text-titanium);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">CHROMA BEAT ARENA v2.0 // SYNCING...</div>
+        <button class="pill-btn" id="saveLocalBtn" style="color:var(--ice-cyan);border-color:var(--border-bright);">↑ UPLOAD</button>
+        <button class="pill-btn" id="copyBeatLinkBtn">🔗</button>
+        <button class="pill-btn" id="hubRefreshBtn" style="width:28px;color:var(--ice-cyan);">↻</button>
+      </div>
       <div class="scroll-pane" id="beatHubList"></div>
     </div>
 
@@ -452,7 +596,7 @@
     <button class="pill-btn nav-btn active" data-tab="0">CRYSTAL</button>
     <button class="pill-btn nav-btn" data-tab="1">SEQ</button>
     <button class="pill-btn nav-btn" data-tab="2">MIX</button>
-    <button class="pill-btn nav-btn" data-tab="3">BEATS</button>
+    <button class="pill-btn nav-btn" data-tab="3">⚔ ARENA</button>
     <button class="pill-btn nav-btn" data-tab="4">FX</button>
   </div>
 </div>
@@ -468,6 +612,9 @@
     <div class="modal-list" id="modalBody"></div>
   </div>
 </div>
+
+<!-- TOAST -->
+<div class="arena-toast" id="arenaToast"></div>
 
 <script type="module" src="./app.js"></script>
 <script>
@@ -619,11 +766,12 @@
     }, 100);
   }
 
+  window.__startPocketChallenge = startChallenge;
   if (chalBtn) chalBtn.addEventListener('click', () => startChallenge(null));
   if (chalShareBtn) chalShareBtn.addEventListener('click', () => { if (activeSeed) openChallengeShare(activeSeed); });
   if (chalStopBtn) chalStopBtn.addEventListener('click', stopChallenge);
 
-  const seedParam = qs.get('seed');
+  const seedParam = params.get('seed');
   if (seedParam && /^\d{3}$/.test(seedParam)) {
     window.addEventListener('load', () => {
       setTimeout(() => {

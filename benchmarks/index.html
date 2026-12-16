@@ -31,7 +31,7 @@
   "@type": "TechArticle",
   "headline": "Chroma Audio VST3 Benchmarks & Steinberg 3.8.1 Validation Report",
   "url": "https://haidood.github.io/chroma-release/benchmarks/",
-  "dateModified": "2026-12-15",
+  "dateModified": "2026-12-16",
   "description": "Unified 4-rate CPU % (44.1 to 192 kHz), measured PDC latency, zero-NaN DSP checks, and verbatim 47/47 Steinberg VST 3.8.1 validator logs for the 19 benchmarked plugins.",
   "author": {
     "@type": "Organization",
@@ -83,6 +83,13 @@
       h1 { font-size:28px; line-height:1.25; margin:6px 0 10px; }
       h2 { font-size:19px; margin:22px 0 10px; border-bottom:1px solid var(--border); padding-bottom:6px; }
       img.hero { width:100%; max-height:480px; object-fit:contain; background:#06080c; border-radius:8px; border:1px solid var(--border); margin:14px 0; }
+      .studio-pulse { display:flex; align-items:center; gap:9px; min-height:34px; padding:6px 13px; margin:10px 0 14px; border-radius:999px; border:1px solid rgba(110,195,228,0.28); background:linear-gradient(90deg,rgba(13,20,30,0.92),rgba(11,16,24,0.92)); font-family:Consolas,monospace; font-size:12px; line-height:1.35; color:#d2e6f5; max-width:100%; overflow:hidden; }
+      .studio-pulse-dot { width:7px; height:7px; border-radius:50%; background:#3ce0a8; box-shadow:0 0 8px rgba(60,224,168,0.85); flex-shrink:0; }
+      .studio-pulse-text { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .portal-live-card { display:none; background:linear-gradient(180deg,#0f1c1f,#0a1018); border:1px solid #3ce0a8; border-radius:10px; padding:22px; margin-bottom:20px; box-shadow:0 0 28px rgba(45,185,135,0.22); }
+      .portal-field-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:6px; }
+      .portal-code-box { flex:1; min-width:220px; padding:9px 12px; border-radius:6px; border:1px solid #284049; background:#070b11; color:#a8f7da; font-family:Consolas,monospace; font-size:13px; }
+      @media (max-width:640px) { .studio-pulse { border-radius:8px; min-height:42px; } .studio-pulse-text { white-space:normal; } }
     
   table.ref { width:100%; border-collapse:collapse; font-size:13px; margin:12px 0; background:#0a0d12; border:1px solid var(--border); }
   table.ref th, table.ref td { padding:8px 10px; border:1px solid var(--border); text-align:left; vertical-align:top; }
@@ -105,7 +112,7 @@
     <div class="card" style="border-left:4px solid var(--green);">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
         <span style="font-family:Consolas,monospace;font-size:12px;color:var(--green);">VERIFIED ENGINEERING REPORT // 47/47 STEINBERG VST 3.8.1 PASS</span>
-        <span class="pill" style="margin:0;"><time datetime="2026-12-15">Updated 2026-12-15</time></span>
+        <span class="pill" style="margin:0;"><time datetime="2026-12-16">Updated 2026-12-16</time></span>
       </div>
       <h1>Chroma Audio Suite — Measured CPU, Latency &amp; VST 3.8.1 Validation</h1>
       <p style="color:var(--muted);margin-bottom:14px;">Objective engineering telemetry across our native 64-bit Windows C++17 VST3/VST2 suite: official Steinberg SDK <code>validator.exe</code> compliance, automated DAW crash-safety checks, lock-free real-time DSP budgets at 48 kHz / 256 samples, and offscreen 32-bit DIB UI timings.</p>

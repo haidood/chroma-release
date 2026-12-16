@@ -33,7 +33,7 @@
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Windows 10, Windows 11 (64-bit VST3 & VST2)",
   "softwareVersion": "4.3.1",
-  "dateModified": "2026-12-15",
+  "dateModified": "2026-12-16",
   "url": "https://haidood.github.io/chroma-release/plugins/chromavoice/",
   "image": "https://haidood.github.io/chroma-release/docs/assets/ChromaVoice_Screen.png",
   "description": "Zero-crackle live vocal & Hard Pitch-Lock engine with 1-click LIVE: 5ms vs STUDIO HQ tracking (4.4-5.4 ms latency with full VST2/VST3 DAW PDC), 6x faster Hybrid Local-Track + Coarse-to-Fine YIN pitch detector, room-noise ALM protection, bidirectional runway PSOLA, toggleable Live MIDI Target & Polyphonic Chord Steering, Smart +-48 st shifting, and 4-channel L/R harmonic doubler console.",
@@ -111,6 +111,13 @@
       h1 { font-size:28px; line-height:1.25; margin:6px 0 10px; }
       h2 { font-size:19px; margin:22px 0 10px; border-bottom:1px solid var(--border); padding-bottom:6px; }
       img.hero { width:100%; max-height:480px; object-fit:contain; background:#06080c; border-radius:8px; border:1px solid var(--border); margin:14px 0; }
+      .studio-pulse { display:flex; align-items:center; gap:9px; min-height:34px; padding:6px 13px; margin:10px 0 14px; border-radius:999px; border:1px solid rgba(110,195,228,0.28); background:linear-gradient(90deg,rgba(13,20,30,0.92),rgba(11,16,24,0.92)); font-family:Consolas,monospace; font-size:12px; line-height:1.35; color:#d2e6f5; max-width:100%; overflow:hidden; }
+      .studio-pulse-dot { width:7px; height:7px; border-radius:50%; background:#3ce0a8; box-shadow:0 0 8px rgba(60,224,168,0.85); flex-shrink:0; }
+      .studio-pulse-text { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .portal-live-card { display:none; background:linear-gradient(180deg,#0f1c1f,#0a1018); border:1px solid #3ce0a8; border-radius:10px; padding:22px; margin-bottom:20px; box-shadow:0 0 28px rgba(45,185,135,0.22); }
+      .portal-field-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:6px; }
+      .portal-code-box { flex:1; min-width:220px; padding:9px 12px; border-radius:6px; border:1px solid #284049; background:#070b11; color:#a8f7da; font-family:Consolas,monospace; font-size:13px; }
+      @media (max-width:640px) { .studio-pulse { border-radius:8px; min-height:42px; } .studio-pulse-text { white-space:normal; } }
     </style>
 </head>
 <body>
@@ -129,7 +136,7 @@
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <span style="font-family:Consolas,monospace;font-size:12px;color:var(--cyan);">VOCAL &amp; STEREO FIELD // v4.3.1 // STEINBERG VST 3.8.1 + VST2</span>
-        <span class="pill" style="margin:0;"><time datetime="2026-12-15">Updated 2026-12-15</time></span>
+        <span class="pill" style="margin:0;"><time datetime="2026-12-16">Updated 2026-12-16</time></span>
       </div>
       <h1>ChromaVoice — Astral Slate Zero-Crackle Live DSP, 5ms Live Tracking, Zero-Lag Hard-Tune &amp; Harmonies</h1>
       <p style="color:var(--muted);margin-bottom:12px;">Zero-crackle live vocal &amp; Hard Pitch-Lock engine with 1-click LIVE: 5ms vs STUDIO HQ tracking (4.4-5.4 ms latency with full VST2/VST3 DAW PDC), 6x faster Hybrid Local-Track + Coarse-to-Fine YIN pitch detector, room-noise ALM protection, bidirectional runway PSOLA, toggleable Live MIDI Target &amp; Polyphonic Chord Steering, Smart +-48 st shifting, and 4-channel L/R harmonic doubler console.</p>

@@ -1,6 +1,6 @@
 # Chroma Audio Suite — Complete Reference (`llms-full.txt`)
 
-Updated: 2026-12-15 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2) | Companion App: iOS / Android / Web PWA
+Updated: 2026-12-16 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2) | Companion App: iOS / Android / Web PWA
 
 ## HTML & JSON Entry Points
 - **AI & Crawler HTML Reference Hub**: https://haidood.github.io/chroma-release/ai-index/

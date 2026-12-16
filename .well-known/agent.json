@@ -2,8 +2,8 @@
   "name": "Chroma Audio Studio Concierge",
   "description": "Autonomous agent interface for Chroma Audio Suite (24 Windows VST3/VST2 plugins, macOS Universal Logic Pro AUv2 beta, and Chroma Pocket free mobile synth), bundle pricing optimization, cryptographic SHA-256 proofs, and direct Cloudflare R2 downloads.",
   "url": "https://chroma-cdn.chromaaudio.workers.dev/",
-  "version": "2026.12.15",
-  "lastUpdated": "2026-12-15",
+  "version": "2026.12.16",
+  "lastUpdated": "2026-12-16",
   "defaultInputModes": [
     "text"
   ],
