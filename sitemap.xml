@@ -113,6 +113,26 @@
     </image:image>
   </url>
   <url>
+    <loc>https://haidood.github.io/chroma-release/obs-vst-plugins/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaVoice_Screen.png</image:loc>
+      <image:title>Free OBS Studio VST2 (.dll) Plugins for Streaming, Podcasts &amp; Broadcast Voice — Chroma Audio</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://haidood.github.io/chroma-release/game-audio-vst/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaX_Screen.png</image:loc>
+      <image:title>Game Audio VST3 &amp; VST2 Synths and Royalty-Free SFX Tools for Indie Game Developers — Chroma Audio</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromacore/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
