@@ -960,12 +960,36 @@
   <div class="workspace">
     <div class="sidebar" id="sidebar"></div>
     <div class="content" id="content">
+      <div class="founder-bar" style="margin-top:0;margin-bottom:14px;" role="region" aria-label="Live Stripe FOUNDER50 50% Off Launch Offer">
+        <div class="founder-bar-top">
+          <div class="founder-headline">
+            <strong style="color:#f6d379;">LIVE STRIPE LAUNCH OFFER (50% OFF):</strong>
+            Code <button type="button" class="founder-code-pill" onclick="copyFounderCode(this)" title="Click to copy FOUNDER50">FOUNDER50 ⧉</button>
+            &mdash; <strong>All-24 Perpetual Suite $49.50</strong> <span style="color:var(--text-steel);text-decoration:line-through;">$99</span> &middot;
+            <strong>Singles $4.99</strong> <span style="color:var(--text-steel);text-decoration:line-through;">$9.99</span>.
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <a class="hw-btn" style="background:linear-gradient(180deg,#d9a338,#9c6f19);border-color:#f6d379;color:#0b0d12;padding:7px 14px;font-size:12.5px;white-space:nowrap;" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FOUNDER50" target="_blank" rel="noopener">⚡ Buy All-24 Suite — $49.50 (FOUNDER50) →</a>
+            <a class="hw-btn" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;padding:7px 14px;font-size:12.5px;white-space:nowrap;" href="free-vst-plugins/">⬇ Free VST3 Plugins ($0) →</a>
+          </div>
+        </div>
+        <div class="founder-bar-bottom">
+          <span class="founder-trust-row">Instant Credit Card · Apple Pay · Google Pay · Zero iLok · Zero Subscriptions · 3 PCs Offline Forever</span>
+          <a class="pocket-tiktok-pill" href="https://haidood.github.io/chroma-release/pocket/" target="_blank" rel="noopener">🎬 Free Beat Arena + 1-Click 9:16 TikTok Video →</a>
+        </div>
+      </div>
       <div class="hero-box">
         <h1>Chroma Audio Suite — 24 Native 64-Bit Windows VST3 &amp; VST2 Plugins</h1>
-        <p class="hero-summary">Perpetual one-time licenses ($9.99–$39.99 singles, $99 All-24 Suite — or 50% off with code <strong>FOUNDER50</strong> for the first 25 Founding Producers: All-24 Suite $49.50, singles from $4.99). Zero Subscriptions · Zero iLok · 14-Day Free Trials, plus 2 free plugins forever (ChromaWidener &amp; ChromaTransientShaper) and <a href="https://haidood.github.io/chroma-release/pocket/">Free Beat Arena + 1-Click 9:16 TikTok Video</a>.</p>
+        <p class="hero-summary">Perpetual one-time licenses ($9.99–$39.99 singles, $99 All-24 Suite — or <strong>50% off with live Stripe code FOUNDER50</strong>: All-24 Suite $49.50, singles $4.99). Instant Credit Card / Apple Pay / Google Pay · Zero Subscriptions · Zero iLok · 14-Day Free Trials, plus 2 free plugins forever (ChromaWidener &amp; ChromaTransientShaper) and <a href="https://haidood.github.io/chroma-release/pocket/">Free Beat Arena + 1-Click 9:16 TikTok Video</a>.</p>
         <ul>
           <li><a href="download/">Download Chroma Audio Suite (ChromaUpdater.exe &amp; Direct VST3/VST2 Files)</a></li>
           <li><a href="free-vst-plugins/">Free VST3 Plugins &amp; 14-Day Suite Trials</a></li>
+          <li><a href="best-free-stereo-widener-vst/">Best Free Stereo Widener VST3 (ChromaWidener — $0 Forever)</a></li>
+          <li><a href="best-free-transient-shaper-vst/">Best Free Transient Shaper VST3 (ChromaTransientShaper — $0 Forever)</a></li>
+          <li><a href="fl-studio-free-vst-plugins/">Free VST3 Plugins for FL Studio (No iLok, 3-Step Install)</a></li>
+          <li><a href="ableton-free-vst-plugins/">Free VST3 Plugins for Ableton Live on Windows (No iLok)</a></li>
+          <li><a href="no-ilok-vst-plugins/">Best VST Plugins Without iLok or Subscription (Offline Forever)</a></li>
+          <li><a href="cheap-vst-plugin-bundle/">Best VST Plugin Bundle Under $50 (All-24 Suite $49.50 w/ FOUNDER50)</a></li>
           <li><a href="compare/">Perpetual vs. Subscription Comparison &amp; Plugin Matrix</a></li>
           <li><a href="audio-demos/">Bit-Exact VST3 Audio Demos &amp; Transcripts</a></li>
           <li><a href="ai-index/">AI &amp; Crawler Complete HTML Reference Hub (All 24 Plugins &amp; Pricing)</a></li>
@@ -4113,20 +4137,25 @@ function copyFounderCode(btn) {
   }
 }
 
-function renderFoundingLaunchBar(bundleHref) {
-  const href = bundleHref || STORE.portal_url;
+function renderFoundingLaunchBar(bundleHref, extraStyle = "") {
+  const href = bundleHref || "https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FOUNDER50";
+  const freeHref = (window.location.pathname.includes("/docs/")) ? "../free-vst-plugins/" : "free-vst-plugins/";
   return `
-    <div class="founder-bar" role="region" aria-label="Founding Producer Launch Offer">
+    <div class="founder-bar" style="${extraStyle}" role="region" aria-label="Live Stripe FOUNDER50 50% Off Launch Offer">
       <div class="founder-bar-top">
         <div class="founder-headline">
-          <strong style="color:#f6d379;">FOUNDING PRODUCER LAUNCH:</strong>
-          Use <button type="button" class="founder-code-pill" onclick="copyFounderCode(this)" title="Click to copy FOUNDER50">FOUNDER50 ⧉</button>
-          for <strong>50% off</strong> (first 25 producers · 72h) — <strong>All-24 Suite $49.50</strong> <span style="color:var(--text-steel);text-decoration:line-through;">$99</span>, singles from <strong>$4.99</strong> <span style="color:var(--text-steel);text-decoration:line-through;">$9.99</span>.
+          <strong style="color:#f6d379;">LIVE STRIPE LAUNCH OFFER (50% OFF):</strong>
+          <button type="button" class="founder-code-pill" onclick="copyFounderCode(this)" title="Click to copy FOUNDER50">FOUNDER50 ⧉</button>
+          — <strong>All-24 Perpetual Suite $49.50</strong> <span style="color:var(--text-steel);text-decoration:line-through;">$99</span> ·
+          <strong>Singles $4.99</strong> <span style="color:var(--text-steel);text-decoration:line-through;">$9.99</span>.
         </div>
-        <a class="hw-btn" style="background:linear-gradient(180deg,#d9a338,#9c6f19);border-color:#f6d379;color:#0b0d12;padding:7px 14px;font-size:12.5px;white-space:nowrap;" href="${href}" target="_blank" rel="noopener">★ Claim All-24 ($49.50) →</a>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <a class="hw-btn" style="background:linear-gradient(180deg,#d9a338,#9c6f19);border-color:#f6d379;color:#0b0d12;padding:7px 14px;font-size:12.5px;white-space:nowrap;" href="${href}" target="_blank" rel="noopener">⚡ Buy All-24 ($49.50 w/ FOUNDER50) →</a>
+          <a class="hw-btn" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;padding:7px 14px;font-size:12.5px;white-space:nowrap;" href="${freeHref}">⬇ Free VST3 ($0) →</a>
+        </div>
       </div>
       <div class="founder-bar-bottom">
-        <span class="founder-trust-row">Zero Subscriptions · Zero iLok · 14-Day Free Trials</span>
+        <span class="founder-trust-row">Instant Credit Card · Apple Pay · Google Pay · Zero iLok · Zero Subscriptions · 14-Day Free Trials</span>
         <a class="pocket-tiktok-pill" href="https://haidood.github.io/chroma-release/pocket/" target="_blank" rel="noopener">🎬 Free Beat Arena + 1-Click 9:16 TikTok Video →</a>
       </div>
     </div>
@@ -4812,7 +4841,7 @@ function showStorePortal(queryStr = "") {
   const params = new URLSearchParams(queryStr || window.location.search || "");
   const fromPocket = params.get("from") === "pocket";
   const allBundleObj = (STORE.bundles || []).find(b => b.sku === "CHRM-BUNDLE-ALL");
-  const allBundleHref = allBundleObj ? allBundleObj.checkout_url : STORE.portal_url;
+  const allBundleHref = (allBundleObj && allBundleObj.checkout_url) ? allBundleObj.checkout_url : "https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FOUNDER50";
   const pocketBanner = fromPocket ? `
     <div class="hero-box" style="border-left:4px solid #6ec3e4;background:linear-gradient(90deg,rgba(22,42,60,0.65),rgba(17,20,27,0.96));">
       <div class="hero-type">WELCOME FROM CHROMA POCKET // FINISH YOUR MOBILE BEAT IN ANY DAW</div>
@@ -5001,27 +5030,28 @@ function showSuiteOverview() {
   gridHtml += `</div>`;
 
   const allBundle = (STORE.bundles || []).find(b => b.sku === "CHRM-BUNDLE-ALL");
-  const allBundleUrl = allBundle ? allBundle.checkout_url : STORE.portal_url;
+  const allBundleUrl = (allBundle && allBundle.checkout_url) ? allBundle.checkout_url : "https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FOUNDER50";
+  const hubPrefix = (window.location.pathname.includes("/docs/")) ? "../" : "";
 
   c.innerHTML = `
+    ${renderFoundingLaunchBar(allBundleUrl, "margin-top:0;margin-bottom:14px;")}
     <img class="release-card-img" style="margin-top:0;" src="${heroPath}" alt="Chroma Audio Suite Overview">
     <div class="hero-box">
       <div class="hero-type">24 WINDOWS PLUGINS // VST3 + VST2</div>
       <div class="hero-title"><span>Harmonic Color. Hardware Soul. Native Speed.</span></div>
       <div class="hero-summary">
-        Explore 24 Windows plugins for sound design, mixing and mastering. Browse the preset guides or try Chroma Pocket on mobile.
+        Explore 24 Windows plugins for sound design, mixing and mastering. Start with 2 free plugins forever ($0) or unlock the entire All-24 Perpetual Suite for <strong>$49.50</strong> with live Stripe code <strong>FOUNDER50</strong> (normally $99) — Instant Credit Card / Apple Pay / Google Pay, zero iLok, zero subscriptions.
       </div>
       <div class="studio-pulse" id="chroma-studio-pulse" aria-live="polite">
         <span class="studio-pulse-dot" aria-hidden="true"></span>
         <span class="studio-pulse-text" id="chroma-studio-pulse-text">${window.__chromaPulseText || "Free Native VST3/VST2 · Zero iLok · 47/47 Steinberg Validated"}</span>
       </div>
-      ${renderFoundingLaunchBar(allBundleUrl)}
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border-subtle);">
-        <a class="hw-btn" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;padding:9px 18px;font-size:13px;" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe">⬇ Download Suite Updater (Win x64 — 2 Free + 14-Day Trials)</a>
-        <a class="hw-btn" style="background:linear-gradient(180deg,#2679a6,#195476);border-color:#5bb5dc;color:#fff;padding:9px 18px;font-size:13px;" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.3.0_Android.apk">📱 Android App (APK v0.2.6)</a>
-        <a class="hw-btn" style="background:linear-gradient(180deg,#2c3648,#1a202c);border-color:#89a8d0;color:#edf2f8;padding:9px 16px;font-size:13px;" href="https://haidood.github.io/chroma-release/pocket/" target="_blank" rel="noopener">🌐 iPhone / Web App</a>
-        <button class="hw-btn" style="padding:9px 16px;font-size:13px;" onclick="showStorePortal()">🛒 Store &amp; Bundles →</button>
-        <a class="hw-btn" style="background:linear-gradient(180deg,#d9a338,#9c6f19);border-color:#f6d379;color:#0b0d12;padding:9px 18px;font-size:13px;" href="${allBundleUrl}" target="_blank" rel="noopener">★ All 24 Plugins — $99 →</a>
+        <a class="hw-btn" style="background:linear-gradient(180deg,#d9a338,#9c6f19);border-color:#f6d379;color:#0b0d12;padding:9px 18px;font-size:13px;" href="${allBundleUrl}" target="_blank" rel="noopener">⚡ Buy All 24 Plugins — $49.50 (FOUNDER50) →</a>
+        <a class="hw-btn" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;padding:9px 18px;font-size:13px;" href="${hubPrefix}free-vst-plugins/">⬇ Get 2 Free VST3 Plugins ($0 Forever) →</a>
+        <a class="hw-btn" style="background:linear-gradient(180deg,#2679a6,#195476);border-color:#5bb5dc;color:#fff;padding:9px 18px;font-size:13px;" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe">⬇ Suite Installer (Win x64)</a>
+        <a class="hw-btn" style="background:linear-gradient(180deg,#2c3648,#1a202c);border-color:#89a8d0;color:#edf2f8;padding:9px 16px;font-size:13px;" href="https://haidood.github.io/chroma-release/pocket/" target="_blank" rel="noopener">🌐 Pocket Web / iPhone App</a>
+        <button class="hw-btn" style="padding:9px 16px;font-size:13px;" onclick="showStorePortal()">🛒 Store &amp; $4.99 Singles →</button>
         <a class="hw-btn" style="border-color:#d8b35a;color:#f4d482;padding:9px 14px;font-size:12.5px;" href="${STORE.portal_url}" target="_blank" rel="noopener">🔑 Customer Portal</a>
       </div>
     </div>
@@ -5048,6 +5078,20 @@ function showSuiteOverview() {
     </div>
     <div class="section-hdr">◆ All 24 Instruments, Effects &amp; Mastering</div>
     ${gridHtml}
+    <div class="hero-box" style="margin-top:22px;">
+      <div class="hero-type">PRODUCER BUYING GUIDES &amp; FREE DAW HUBS</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+        <a class="hw-btn" href="${hubPrefix}best-free-stereo-widener-vst/">Free Stereo Widener VST3</a>
+        <a class="hw-btn" href="${hubPrefix}best-free-transient-shaper-vst/">Free Transient Shaper VST3</a>
+        <a class="hw-btn" href="${hubPrefix}fl-studio-free-vst-plugins/">FL Studio Free VSTs</a>
+        <a class="hw-btn" href="${hubPrefix}ableton-free-vst-plugins/">Ableton Live Free VSTs</a>
+        <a class="hw-btn" href="${hubPrefix}no-ilok-vst-plugins/">No-iLok VST Plugins</a>
+        <a class="hw-btn" style="border-color:#f6d379;color:#f6d379;" href="${hubPrefix}cheap-vst-plugin-bundle/">All-24 Bundle Under $50 ($49.50)</a>
+        <a class="hw-btn" href="${hubPrefix}obs-vst-plugins/">OBS Studio VST2s</a>
+        <a class="hw-btn" href="${hubPrefix}game-audio-vst/">Game Audio VST3s</a>
+        <a class="hw-btn" href="${hubPrefix}compare/">Perpetual vs. Subscription</a>
+      </div>
+    </div>
   `;
   c.scrollTop = 0;
 }
