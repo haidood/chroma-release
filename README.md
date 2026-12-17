@@ -1,5 +1,7 @@
 # Chroma Audio Suite — Official Release Hub, Version History & Audio Guide
 
+> **🔥 LIVE LAUNCH OFFER (`FOUNDER50` — 50% OFF Pre-Applied on Stripe):** [**Unlock All 24 Perpetual Plugins for `$49.50` (reg. `$99`) →**](https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FOUNDER50) · [**`$4.99` Single FX (`ChromaComp`) →**](https://buy.stripe.com/aFa5kDbasdVI6B2bYjbwk01?prefilled_promo_code=FOUNDER50) · [**2 Free Forever VST3/VST2 Plugins (`$0`, No Account) →**](https://haidood.github.io/chroma-release/free-vst-plugins/) · [**62% Creator Partner Split (`$30.69–$61.38`/Sale) →**](https://haidood.github.io/chroma-release/creators/)
+
 [![R2 CDN Downloads](https://chroma-cdn.chromaaudio.workers.dev/badge/downloads.svg)](https://chroma-cdn.chromaaudio.workers.dev/dashboard) [![Suite](https://chroma-cdn.chromaaudio.workers.dev/badge/suite.svg)](https://haidood.github.io/chroma-release/) [![MCP + A2A Live](https://chroma-cdn.chromaaudio.workers.dev/badge/mcp.svg)](https://chroma-cdn.chromaaudio.workers.dev/.well-known/mcp.json)
 
 ![Chroma Audio Suite Overview](docs/assets/ChromaAudio_Suite_Hero.png)
