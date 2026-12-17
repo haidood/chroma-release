@@ -193,6 +193,46 @@
     </image:image>
   </url>
   <url>
+    <loc>https://haidood.github.io/chroma-release/podcast-vst-plugins/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaComp_Screen.png</image:loc>
+      <image:title>Podcast &amp; Voiceover Windows VST3/VST2 Chain — Clean Dialogue Mixing by Chroma Audio</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://haidood.github.io/chroma-release/audacity-free-vst-plugins/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaTransientShaper_Screen.png</image:loc>
+      <image:title>Free 64-Bit Windows VST3 Plugins for Audacity (Zero Signup, $0 Forever) — Chroma Audio</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://haidood.github.io/chroma-release/vtuber-voice-changer-vst/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaVoice_Screen.png</image:loc>
+      <image:title>5ms Live OBS Studio Voice FX, Pitch &amp; Formant Plugin (ChromaVoice) — Chroma Audio</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://haidood.github.io/chroma-release/metal-rock-mixing-vst/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaDrive_Screen.png</image:loc>
+      <image:title>Zero-iLok Rock &amp; Metal Mixing VST3 Suite — Punchy Drums &amp; Multiband Drive by Chroma Audio</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromacore/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
