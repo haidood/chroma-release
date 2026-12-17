@@ -93,13 +93,13 @@
     </image:image>
   </url>
   <url>
-    <loc>https://haidood.github.io/chroma-release/manifesto/</loc>
+    <loc>https://haidood.github.io/chroma-release/why/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png</image:loc>
-      <image:title>Chroma Audio Manifesto — Zero-DRM Native C++ VST3s &amp; 62% Golden-Ratio Creator Split</image:title>
+      <image:title>Why Chroma Audio — Zero-DRM Native C++ VST3s &amp; 62% Creator Split</image:title>
     </image:image>
   </url>
   <url>
