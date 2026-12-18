@@ -122,9 +122,9 @@ audio{width:100%;height:38px;border-radius:8px}
       <p style="font-size:12px;color:#8ea2c2;margin:8px 0 14px">132 BPM · C Phrygian / Minor · 48 kHz Broadcast WAVs + 4 DAW MIDI Files · <time datetime="2026-12-17">Updated 2026-12-17</time></p>
       <div class="studio-pulse" id="chroma-studio-pulse" aria-live="polite"><span class="studio-pulse-dot" aria-hidden="true"></span><span class="studio-pulse-text" id="chroma-studio-pulse-text">Free Native VST3/VST2 · Zero iLok · 47/47 Steinberg Validated</span></div>
       <div class="cta-row" style="margin-top:16px">
-        <a class="btn primary" href="https://chroma-cdn.chromaaudio.workers.dev/download/cursedbell">⬇ Download Full Broadcast Pack (.zip · 19.6 MB · $0)</a>
-        <a class="btn" href="https://chroma-cdn.chromaaudio.workers.dev/esports/STREAM_SAFE_LICENSE.txt" target="_blank" rel="noopener">📄 Read Stream-Safe License</a>
-        <a class="btn" href="../pocket/?seed=418">⚔️ Remix in Chroma Pocket Arena</a>
+        <a class="btn primary" href="https://chroma-cdn.chromaaudio.workers.dev/download/cursedbell">Download Full Broadcast Pack (.zip · 19.6 MB · $0)</a>
+        <a class="btn" href="https://chroma-cdn.chromaaudio.workers.dev/esports/STREAM_SAFE_LICENSE.txt" target="_blank" rel="noopener">Read Stream-Safe License</a>
+        <a class="btn" href="../pocket/?seed=418">Remix in Chroma Pocket Arena</a>
       </div>
     </section>
 
@@ -190,7 +190,7 @@ audio{width:100%;height:38px;border-radius:8px}
       if(btn&&inp)btn.addEventListener('click',function(){
         inp.select();
         if(navigator.clipboard)navigator.clipboard.writeText(inp.value).catch(function(){});
-        btn.textContent='Copied ✅';
+        btn.textContent='Copied';
         setTimeout(function(){btn.textContent='Copy Credit Line';},2000);
       });
     })();
@@ -226,7 +226,7 @@ audio{width:100%;height:38px;border-radius:8px}
           if (cList.length) parts.push('Active in ' + cList.join(', '));
           if (cr > 0) parts.push(cr.toLocaleString() + ' creator partners');
           if (parts.length) {
-            el.textContent = '⚡ LIVE: ' + parts.join(' · ');
+            el.textContent = 'LIVE: ' + parts.join(' · ');
           } else if (typeof d.summary === 'string' && d.summary.trim()) {
             el.textContent = d.summary.trim();
           }

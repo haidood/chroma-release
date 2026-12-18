@@ -3,7 +3,7 @@
 > **Astral Slate Zero-Crackle Live DSP, 5ms Live Tracking, Zero-Lag Hard-Tune & Harmonies**  
 > Zero-crackle live vocal & Hard Pitch-Lock engine with 1-click LIVE: 5ms vs STUDIO HQ tracking (4.4-5.4 ms latency with full VST2/VST3 DAW PDC), 6x faster Hybrid Local-Track + Coarse-to-Fine YIN pitch detector, room-noise ALM protection, bidirectional runway PSOLA, toggleable Live MIDI Target & Polyphonic Chord Steering, Smart +-48 st shifting, and 4-channel L/R harmonic doubler console.
 
-### 🎛️ Plugin Interface (`v4.3.1`)
+### Plugin Interface (`v4.3.1`)
 
 ![ChromaVoice Live Interface](../../assets/ChromaVoice_Screen.png)
 
@@ -11,23 +11,23 @@
 
 ---
 
-## 📚 Tech-to-Music Translator (How It Actually Works in Plain English)
+## Tech-to-Music Translator (How It Actually Works in Plain English)
 
-### 🔹 True Zero-Lag Bidirectional Hard Pitch-Lock vs. Generic Pitch Correction
+### True Zero-Lag Bidirectional Hard Pitch-Lock vs. Generic Pitch Correction
 Generic pitch shifters average pitch over 15–20 ms of older audio and clamp upward PSOLA grain delays, softening rapid vocal leaps. ChromaVoice v4.3.0 tracks a full-period 2048-sample ring via 4th-order 680 Hz sidechain YIN at 1.3 ms turbo hops with a 0.00 ms causal time-aligned pitch ring and bidirectional runway-guarded grains—snapping every syllable in real time with 0.1–1.6c lock and 12x–20x vibrato flattening.
 
-### 🔹 Toggleable Live MIDI Target & Chord Steering (Play Your Voice Like a Synth)
+### Toggleable Live MIDI Target & Chord Steering (Play Your Voice Like a Synth)
 When MIDI LIVE is toggled OFF, ChromaVoice follows your Circle-of-5ths scale or clicked target note and ignores MIDI completely. Toggle MIDI LIVE ON and route any MIDI keyboard or clip into ChromaVoice: your lead vocal snaps instantly to every MIDI note & pitch-wheel bend you play, and holding a 3-note chord automatically steers HARM 1 and HARM 2 to sing your exact live chord harmonies!
 
-### 🔹 True Phase-Locked PSOLA (Why Ordinary Pitch Shifters Sound Phasy or Out of Tune)
+### True Phase-Locked PSOLA (Why Ordinary Pitch Shifters Sound Phasy or Out of Tune)
 Most real-time pitch shifters crossfade two delay taps spaced a fixed number of milliseconds apart. Whenever that spacing isn't an exact multiple of the singer's vocal pitch wave, the two taps partially cancel each other out—causing metallic hollowness and pushing the perceived pitch off-key. ChromaVoice locks the two read heads to exact whole-wave multiples of the singer's real-time pitch period (re-latching strictly when each Hann window hits zero), delivering dead-on 0.0-cent accuracy across a full 8-octave (-48 to +48 semitone) range with zero clicks and zero comb filtering.
 
-### 🔹 Unvoiced Consonant Preservation (Keeping 'S', 'T', and 'K' Crisp)
+### Unvoiced Consonant Preservation (Keeping 'S', 'T', and 'K' Crisp)
 When you pitch a vocal down 2 octaves (-24 st), sung vowels turn into deep cinematic bass—but ordinary shifters also pitch sharp 'S', 'T', and 'K' sounds down into muddy lisping static. ChromaVoice detects unvoiced consonants in real time and passes clean articulation around the shifter so every syllable stays crisp and intelligible.
 
 ---
 
-## 🗂️ Version & Patch History
+## Version & Patch History
 
 - **[`v4.3.1` (2026-11-24) — Zero-Crackle Live DSP, 6x Hybrid YIN Pitch Tracker & 1-Click LIVE: 5ms Low-Latency Mode + DAW PDC](./v4.3.1_2026-11-24.md)**
   - **Eliminated Live-Mic Crackle & Background Hash (`ALM` Room-Noise Shield + `-60/-66 dBFS` Gate)**: Added smooth `-44..-34 dBFS` gain attenuation and widened the Auto Level Match RMS window from `1.6 ms` to `80 ms` so `-50 dBFS` room noise between syllables is never boosted into audible static/crackle (`0` severe spikes across all modes).
@@ -35,7 +35,7 @@ When you pitch a vocal down 2 octaves (-24 st), sung vowels turn into deep cinem
   - **1-Click `[ LIVE: 5ms ]` vs `[ STUDIO HQ ]` Bottom-Dock Pill (`4.4–5.4 ms` Tracking Delay)**: Tightens live PSOLA grain windows and bypasses historical ring buffering for snappy low-latency live monitoring while keeping full `STUDIO HQ` phase-locked precision on demand, saved per project inside `CHROMAVOICE_V4` chunks.
   - **Dynamic VST2 & VST3 DAW Latency Reporting (PDC)**: Automatically updates host plugin delay compensation (`264` samples in `LIVE 5ms` vs `720` samples in `STUDIO HQ` @ `48 kHz`) via VST2 `audioMasterIOChanged` (`13`) and VST3 `componentHandler->restartComponent(kLatencyChanged)`.
 
-  **⌨️ Hotkeys & Gestures Quick Reference:**
+  **Hotkeys & Gestures Quick Reference:**
 
   | Key / Gesture | Action | Description |
   |---|---|---|
@@ -55,7 +55,7 @@ When you pitch a vocal down 2 octaves (-24 st), sung vowels turn into deep cinem
   - **Full-Period 2048-Ring 680 Hz Sidechain YIN + 1.3 ms Turbo Hop + Octave Guards**: Covers full male/female vocal fundamentals with 4th-order sidechain low-pass filtering and bidirectional octave-error prevention (`1.3 ms` stair-step agility).
   - **Reversible Solo-Focus `HARD TUNE` Macro + Native Steinberg VST 3.8.1 (`47/47`)**: Turning up `HARD TUNE` temporarily solos lead, zeros humanize/detune, sets 0 ms retune & 100% wet, and tightens space—turning back down restores your doubler/harmony stack intact. Ships alongside native Steinberg VST 3.8.1 (`47/47` PASS), Polar.sh licensing & 14-day free trial.
 
-  **⌨️ Hotkeys & Gestures Quick Reference:**
+  **Hotkeys & Gestures Quick Reference:**
 
   | Key / Gesture | Action | Description |
   |---|---|---|
@@ -91,7 +91,7 @@ When you pitch a vocal down 2 octaves (-24 st), sung vowels turn into deep cinem
   - **Full-Height 4-Channel Vertical Harmonic & L/R Doubler Console**: Dedicated studio strips for `DBL L`, `DBL R`, `HARM 1`, and `HARM 2` with scale-true interval cyclers (`UNI -8c/+8c`, `-OCT`, `SUB-5`, `+3RD`, `+5TH`, `+7TH`, `+9TH`, `+OCT`), rotary bipolar L/R pan knobs, machined vertical faders, formant offsets, `ON/OFF` toggles, and 1-click `DUO`, `WIDE DBL`, `+5 / +9`, and `OCTAVE` stack presets.
   - **+3.2 dB Weak-Vocal Body Enhancer, Studio FX Bay & Click-to-Type Knobs**: Instant 1-click vocal chest/body lift, 6 Studio FX toggles (`ALM`, `DE-ESS`, `COMP`, `VOC EQ`, `SPACE`, `WARP`), suite-standard Click-to-Type numeric entry on every knob, pan dial, and fader (`Spacebar` stays free), and full `CHROMAVOICE_V4` state chunk & CrashVault recall.
 
-  **⌨️ Hotkeys & Gestures Quick Reference:**
+  **Hotkeys & Gestures Quick Reference:**
 
   | Key / Gesture | Action | Description |
   |---|---|---|
@@ -123,7 +123,7 @@ When you pitch a vocal down 2 octaves (-24 st), sung vowels turn into deep cinem
 
 ---
 
-## 🛠️ Known Issues & Bug Reporting
+## Known Issues & Bug Reporting
 
 - None currently open in v4.3.1.
 

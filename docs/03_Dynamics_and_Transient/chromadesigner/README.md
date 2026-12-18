@@ -3,7 +3,7 @@
 > **Dual 500-Series Modular Analog Saturation & Tone Rack**  
 > Dual-slot 500-series hardware saturation processor modeling discrete console transformers, triode tubes, and harmonic exciter circuits.
 
-### 🎛️ Plugin Interface (`v3.0.0`)
+### Plugin Interface (`v3.0.0`)
 
 ![ChromaDesigner Live Interface](../../assets/ChromaDesigner_Screen.png)
 
@@ -11,14 +11,14 @@
 
 ---
 
-## 📚 Tech-to-Music Translator (How It Actually Works in Plain English)
+## Tech-to-Music Translator (How It Actually Works in Plain English)
 
-### 🔹 Even vs. Odd Harmonic Saturation
+### Even vs. Odd Harmonic Saturation
 Tubes and asymmetric transformers generate 'even-order' harmonics (octaves and fifths above the fundamental), which sound warm, round, and musical. Symmetric transistor/tape circuits generate 'odd-order' harmonics, which add grit, edge, and midrange bite.
 
 ---
 
-## 🗂️ Version & Patch History
+## Version & Patch History
 
 - **[`v3.0.0` (2026-11-21) — Astral Slate & Glacier Mist (P3) 500-Series Rack, 24-Preset Browser & Live D.E.T. Envelope](./v3.0.0_2026-11-21.md)**
   - **Live D.E.T. Envelope Diagram & Dual CV Meters**: Replaced the redundant `POWER` button with a live Differential Envelope response curve and Attack/Sustain CV meters, plus a full 24-preset header browser.
@@ -35,7 +35,7 @@ Tubes and asymmetric transformers generate 'even-order' harmonics (octaves and f
 
 ---
 
-## 🛠️ Known Issues & Bug Reporting
+## Known Issues & Bug Reporting
 
 - None currently open in v2.9.0.
 

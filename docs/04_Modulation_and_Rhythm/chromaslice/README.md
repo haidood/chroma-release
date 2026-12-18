@@ -3,7 +3,7 @@
 > **Rhythmic Chopper, Transient Gate & Noise Suppressor**  
 > Precision rhythmic trance-gate, chopper, and smart transient noise suppressor.
 
-### 🎛️ Plugin Interface (`v3.0.0`)
+### Plugin Interface (`v3.0.0`)
 
 ![ChromaSlice Live Interface](../../assets/ChromaSlice_Screen.png)
 
@@ -11,14 +11,14 @@
 
 ---
 
-## 📚 Tech-to-Music Translator (How It Actually Works in Plain English)
+## Tech-to-Music Translator (How It Actually Works in Plain English)
 
-### 🔹 Hysteresis Lookahead Gating
+### Hysteresis Lookahead Gating
 Basic noise gates chatter and click when a sound hovers near the threshold. Hysteresis uses two separate thresholds (a slightly higher one to open the gate, and a lower one to close it) so the gate opens with a clean snap and closes with a smooth musical fade.
 
 ---
 
-## 🗂️ Version & Patch History
+## Version & Patch History
 
 - **[`v3.0.0` (2026-11-21) — Astral Slate & Glacier Mist (P3) Overhaul, dB-Scaled GR Meter & Rebalanced 2x5 Rhythm Deck](./v3.0.0_2026-11-21.md)**
   - **Rebalanced Hero Rate & 2x5 Machined Knob Matrix**: Paired Hero `RHYTHM RATE` (with Performer orbit ring) alongside Sync, L<->R Chop & Chop Wet, replacing the cramped 9-knob row with a spacious 2x5 grid exposing `PAN RATE` cleanly.
@@ -35,7 +35,7 @@ Basic noise gates chatter and click when a sound hovers near the threshold. Hyst
 
 ---
 
-## 🛠️ Known Issues & Bug Reporting
+## Known Issues & Bug Reporting
 
 - None currently open in v2.9.0.
 

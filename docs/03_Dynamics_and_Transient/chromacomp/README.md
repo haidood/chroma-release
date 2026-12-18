@@ -3,7 +3,7 @@
 > **Analog VCA / Opto Bus & Mastering Compressor with 24-Band EQ**  
 > Dual-stage studio compressor and 20-band parametric equalizer modeling Harmonic Knee Compression, Ultra-Fast FET Peak Limiting, Program-Dependent Optical Leveling, and Master Bus VCA Glue with 96 presets in an 8-category COMP VAULT.
 
-### 🎛️ Plugin Interface (`v3.1.0`)
+### Plugin Interface (`v3.1.0`)
 
 ![ChromaComp Live Interface](../../assets/ChromaComp_Screen.png)
 
@@ -11,17 +11,17 @@
 
 ---
 
-## 📚 Tech-to-Music Translator (How It Actually Works in Plain English)
+## Tech-to-Music Translator (How It Actually Works in Plain English)
 
-### 🔹 VCA vs. Opto Compression
+### VCA vs. Opto Compression
 A VCA compressor uses fast electronic transistors to grab sharp drum peaks within milliseconds—perfect for punchy glue. An Opto (Optical) compressor shines an internal LED onto a light-sensitive resistor; because the light dims slowly, it has a natural, musical release that makes vocals and bass sound effortlessly smooth.
 
-### 🔹 High-Shelf (H-SH) Biquad Symmetry & Jury Stability
+### High-Shelf (H-SH) Biquad Symmetry & Jury Stability
 In v2.9.0 we fixed a sign inversion in the High-Shelf EQ formula so boosting or cutting high air above 8 kHz preserves 100% unity gain in the low end and never destabilizes when switching filter shapes.
 
 ---
 
-## 🗂️ Version & Patch History
+## Version & Patch History
 
 - **[`v3.1.0` (2026-12-19) — 96-Preset 8-Category COMP VAULT & Producer Bus Bank Expansion](./v3.1.0_2026-12-19.md)**
   - **96 Studio Dynamics Presets (30 -> 96)**: Expanded across 8 dedicated Vault categories (`Vocals & Dialogue`, `Drum Loops & Bus`, `Kick & Snare`, `Bass & 808`, `Synths & Keys`, `Guitars & Acoustic`, `Mix Bus & Master`, `Parallel & Creative`) with all 30 legacy DAW presets intact.
@@ -53,7 +53,7 @@ In v2.9.0 we fixed a sign inversion in the High-Shelf EQ formula so boosting or 
 
 ---
 
-## 🛠️ Known Issues & Bug Reporting
+## Known Issues & Bug Reporting
 
 - None currently open in v3.1.0.
 

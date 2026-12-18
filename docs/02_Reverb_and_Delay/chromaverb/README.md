@@ -3,7 +3,7 @@
 > **Architectural Multi-Room FDN Reverb, Grand Halls, Cathedrals & Shimmer**  
 > Lush, zero-metallic algorithmic studio reverb featuring 16 SpaceModels across 7 architectural reflection geometries (from Wood Room & Tiled Booth to Symphony Hall, Scoring Stage, Gothic Basilica, Crystal Cathedral, Deep Nebula & Abyssal Void), a 16-line unitary FDN with Jot damping, tempo-synced Pre-Delay & Pre-Reverb Echo, Pre-Tank Tone Lo/Hi-Cut filters, a 2x8 [ADVANCED] GPU cockpit, and a 112-preset 10-category VERB VAULT.
 
-### 🎛️ Plugin Interface (`v3.6.1`)
+### Plugin Interface (`v3.6.1`)
 
 ![ChromaVerb Live Interface](../../assets/ChromaVerb_Screen.png)
 
@@ -11,20 +11,20 @@
 
 ---
 
-## 📚 Tech-to-Music Translator (How It Actually Works in Plain English)
+## Tech-to-Music Translator (How It Actually Works in Plain English)
 
-### 🔹 Architectural Room Reflections & Tempo-Synced Pre-Reverb (v3.3.0)
+### Architectural Room Reflections & Tempo-Synced Pre-Reverb (v3.3.0)
 A vocal booth, steel plate, wood room, concert hall, and stone cathedral all scatter their first echoes on completely different time grids. ChromaVerb maps each space model to its true 16-tap reflection schedule while letting you lock Pre-Delay to project BPM (1/32 through 1/4, including dotted), feed back rhythmic Pre-Reverb Echo, or shape input mud & sibilance with Pre-Tank Tone Lo-Cut / Hi-Cut filters inside the [ADVANCED] drawer.
 
-### 🔹 16-Line Fast Walsh-Hadamard Unitary Matrix (FDN) & Velvet Diffusion
+### 16-Line Fast Walsh-Hadamard Unitary Matrix (FDN) & Velvet Diffusion
 In a real concert hall, sound bounces off thousands of surfaces cleanly. A 16-line Hadamard FDN cross-mixes echoes across 16 mutually prime delay lines with cascaded Jot damping and modulated velvet diffusers—creating an endlessly dense, silky tail without metallic ringing.
 
-### 🔹 C1 Continuous Polynomial Hann Shimmer Window
+### C1 Continuous Polynomial Hann Shimmer Window
 Shimmer reverb pitches your reverb tail up by +12 semitones (one octave) by slicing audio into overlapping polynomial Hann grains so octave halos blossom smoothly like strings or choir voices.
 
 ---
 
-## 🗂️ Version & Patch History
+## Version & Patch History
 
 - **[`v3.6.0` (2026-12-19) — 112-Preset 10-Bank VERB VAULT (Vocals, Drum Loops, Synths, Bass, Halls, FX)](./v3.6.0_2026-12-19.md)**
   - **112 Studio Presets Across 10 Categories**: Added 56 curated presets organized across `Vocals & Air`, `Drums & Loops`, `Synths & Pads`, `Guitars & Keys`, `Bass & Sub-Safe`, `Rooms & Chambers`, `Halls & Cathedrals`, `Plates & Springs`, `Ambient & Shimmer`, and `FX & Special` while preserving all 56 legacy DAW presets.
@@ -40,7 +40,7 @@ Shimmer reverb pitches your reverb tail up by +12 semitones (one octave) by slic
   - **16 Vast Hall, Cathedral & Cosmic Presets (`41..56`, Total `56`)**: Ready-to-drop presets including `41 Grand Symphony Hall`, `42 Golden Concert Hall`, `43 Epic Film Score`, `45 Gothic Stone Nave`, `47 Pipe Organ Basilica`, `48 Crystal Glass Dome`, `51 Deep Nebula Drift`, and `54 Event Horizon Void`.
   - **2×8 `[ ADVANCED ]` Room Cockpit & `CHROMAVERB_V2` Chunks**: Expanded the Direct2D `[ADVANCED]` drawer into a crisp 2-row × 8-column selector grid separating Studio/Vintage spaces from Grand Halls, Cathedrals & Deep Space, while translating legacy `CHROMAVERB_V1` 10-model chunks automatically.
 
-  **⌨️ Hotkeys & Gestures Quick Reference:**
+  **Hotkeys & Gestures Quick Reference:**
 
   | Key / Gesture | Action | Description |
   |---|---|---|
@@ -55,7 +55,7 @@ Shimmer reverb pitches your reverb tail up by +12 semitones (one octave) by slic
   - **Tempo-Synced Pre-Delay (`OFF`, `1/32`..`1/4`) & Warm `PRE-ECHO`**: Locks pre-delay to host DAW tempo cleanly without clicks, with optional `220 Hz–6.2 kHz` analog pre-reverb echo bloom before tank excitation.
   - **Pre-Tank Tone Filters, `MOD RATE` & `[ ADVANCED ]` GPU Cockpit (`40` Presets)**: Added pre-tank `LO-CUT` (`20–600 Hz`) and `HI-CUT` (`1.5–20 kHz`) double-precision filters, `0.25x–4.0x` Modulation Rate scaling, 8 surgical new presets (`33 Classic Bandpass Voc`..`40 Glass Shimmer Blm`), and a collapsible Direct2D drawer with 10 instant room pills.
 
-  **⌨️ Hotkeys & Gestures Quick Reference:**
+  **Hotkeys & Gestures Quick Reference:**
 
   | Key / Gesture | Action | Description |
   |---|---|---|
@@ -72,7 +72,7 @@ Shimmer reverb pitches your reverb tail up by +12 semitones (one octave) by slic
   - **Eclipse Sonar Event Horizon GPU UI (184 FPS)**: Features a solar-gold Event Horizon center with bilateral stereo wavefront echoes scaled by Stereo Width, persistent VRAM backdrop caching, and instant Space Skin switching (`Eclipse Sonar`, `Abyssal Sonar`, `Astral Vault`).
   - **0–100% Knob Clamp & Signed Drag Wrap Fix**: Fixed unsigned `HIWORD` coordinate wrap when dragging knobs above the window top, clamped `DECAY RATE` and `STEREO WIDTH` cleanly to `0%–100%`, enabled immediate first-digit Click-to-Type entry in Ableton Live (`effEditKeyDown`), and upgraded to the 12h rate-limited Feedback Shield.
 
-  **⌨️ Hotkeys & Gestures Quick Reference:**
+  **Hotkeys & Gestures Quick Reference:**
 
   | Key / Gesture | Action | Description |
   |---|---|---|
@@ -109,7 +109,7 @@ Shimmer reverb pitches your reverb tail up by +12 semitones (one octave) by slic
 
 ---
 
-## 🛠️ Known Issues & Bug Reporting
+## Known Issues & Bug Reporting
 
 - None currently open in v3.6.0.
 

@@ -3,47 +3,47 @@
 > **Hyper-Kinetic Wavetable, FM, Resampler & Performer Workstation (256 Presets)**  
 > Our high-voltage 10-tab modern workstation synthesizer built to stand completely apart from ChromaDeep: 3× 81-wavetable oscillators, Osc 4 Internal Live Resampler, audio-rate Mod Osc (RM/Phase-FM/PosMod/Filter-FM/Wavefold), true 2× oversampled Ladder/Scream/Acid filters, 16-step PERFORM curve sequencer, 16-step HARM SEQ 1-finger riff engine, 3-band Multiband Distortion, Upward/Downward MB DYN (OTT), 12-band EQ, BIBO-safe BBD Delay, per-preset named M1–M4 macros, live 60 FPS knob mod-ring comet pips, [A/B] compare, Ctrl+Z/Y undo, and 256 zero-leak presets inside the in-canvas CORE VAULT (led by #256 'Hypernova Apex Engine', 28.6% max 8v CPU, 47/47 Steinberg VST 3.8.1).
 
-### 🎛️ Plugin Interface (`v3.0.0`)
+### Plugin Interface (`v3.0.0`)
 
 ![ChromaCore Live Interface](../../assets/ChromaCore_Screen.png)
 
 ---
 
-## 📚 Tech-to-Music Translator (How It Actually Works in Plain English)
+## Tech-to-Music Translator (How It Actually Works in Plain English)
 
-### 🔹 Internal Synth Resampling & Time-Stretching (Osc 4)
+### Internal Synth Resampling & Time-Stretching (Osc 4)
 Producers often bounce a synth chord or bassline to audio just so they can time-stretch it, freeze grains, or layer it back underneath itself. Osc 4 ('RESAMPLE') builds that workflow directly inside ChromaCore: click [BOUNCE MIX] or [REC LIVE] to capture your active Osc 1-3 + Filter patch into a high-resolution internal stereo buffer or 64-frame wavetable, freeing up Osc 1-3 to stack even more layers on top!
 
-### 🔹 4-Point Catmull-Rom Cubic Wavetable Interpolation
+### 4-Point Catmull-Rom Cubic Wavetable Interpolation
 Think of a digital waveform like a connect-the-dots drawing. Basic synths draw straight lines between the dots, which creates sharp corners that sound like harsh, metallic 'digital fizz' on high notes. Cubic interpolation bends a smooth, natural curve through 4 dots at a time—making digital wavetables sound as smooth and liquid as analog tape.
 
-### 🔹 Spectral-Adaptive 'MAGIC' Drive & Multiband Upward Piggyback
+### Spectral-Adaptive 'MAGIC' Drive & Multiband Upward Piggyback
 Traditional distortion boosts every frequency equally, turning chords into muddy fuzz. The MAGIC knob listens to your sound split into 3 frequency zones (Sub Bass, Musical Mids, and High Air). It gives your sub bass a tight resonant low-end punch, focuses warm tube saturation right where the human ear loves it (the midrange), and gently tames harsh treble above 6 kHz—while sneaking in upward multiband compression so quiet details jump forward.
 
-### 🔹 Analog Polyphonic Stereo Spread & VCO Drift
+### Analog Polyphonic Stereo Spread & VCO Drift
 On vintage analog polysynths, every voice lives on its own physical circuit board with slightly different capacitors and resistors. In STEREO mode, ChromaCore places each note of your chord at a slightly different stereo pan position and gives the left and right speakers microscopic phase differences—so a dry chord immediately sounds wide and 3D even with zero reverb or chorus.
 
-### 🔹 Biquad Filter Poles & The 'Unit Circle' (EQ Stability)
+### Biquad Filter Poles & The 'Unit Circle' (EQ Stability)
 Digital EQ filters work by feeding a tiny bit of the output sound back into the input to boost or cut specific frequencies. Mathematically, if the feedback number crosses '1.0' (leaving the 'unit circle'), the filter acts like a microphone held right up to a speaker—instantly screaming to infinity and muting your DAW. We locked every EQ shelf inside a mathematical safety cage so it can never overload.
 
-### 🔹 One-Key Chords (Oscillators Tuned to Chord Tones)
+### One-Key Chords (Oscillators Tuned to Chord Tones)
 Normally every oscillator plays the note you press. In the Space Chord presets, the second and third oscillators are tuned a few notes higher, to the other notes of a chord. Press one key and you hear the whole chord; play a simple one-finger melody and the chord follows it around.
 
-### 🔹 Click-Free Voice Stealing (Warm Re-Trigger)
+### Click-Free Voice Stealing (Warm Re-Trigger)
 A synth can only play so many notes at once. When you play one more, it has to 'steal' a voice that is already sounding. If that voice's volume jumps suddenly, you hear a tiny tick, like a needle skipping. ChromaCore now lets the new note pick up from exactly the volume the old one had, so fast arpeggios and big chords stay perfectly smooth.
 
-### 🔹 Exponential RC Envelope Curves
+### Exponential RC Envelope Curves
 In analog synths, the volume envelope is a capacitor draining through a resistor: it drops fast at first, then slows down as it empties. That shape is why hardware plucks and basses sound punchy up front with a long natural tail. A straight-line fade sounds flat by comparison. ChromaCore's Decay and Release now follow the capacitor curve.
 
-### 🔹 Analog Voice-Card Tolerance (Component Dispersion)
+### Analog Voice-Card Tolerance (Component Dispersion)
 No two resistors or capacitors are exactly alike, so every voice in a hardware polysynth is tuned, filtered and timed very slightly differently. Those tiny differences are what keep a big chord from sounding like one sterile block. ChromaCore gives each voice its own small, fixed offsets in pitch, envelope timing and filter brightness.
 
-### 🔹 Inter-Stage 4-Pole Ladder & 2-Pole State-Variable Tube Saturation
+### Inter-Stage 4-Pole Ladder & 2-Pole State-Variable Tube Saturation
 A classic 24dB 4-pole filter is built like a ladder with 4 rungs (stages). Instead of just distorting the sound before or after the filter, ChromaCore gently saturates the signal between every single rung of the ladder—giving you that thick, creamy, non-whistling analog resonance.
 
 ---
 
-## 🗂️ Version & Patch History
+## Version & Patch History
 
 - **[`v3.0.0` (2026-12-14) — Hyper-Kinetic Workstation Edition: 256 Presets (164 Kinetic Flagships), 2× Ladder/Acid/Scream, Named Macros, CORE VAULT, Mod Rings, [A/B] & Ctrl+Z](./v3.0.0_2026-12-14.md)**
   - **Unmistakable Dual-Flagship Purpose (ChromaCore vs. ChromaDeep)**: Positioned ChromaCore squarely as the high-voltage modern wavetable, FM, resampling, Performer, HARM SEQ, and multiband-hyper-compression workstation—preserving all `92` legacy DAW preset slots (`0..91`) while adding **`164` pure-`constexpr` Kinetic Flagships (`#93–#256`)** across 8 kinetic categories (`APEX & Chart Hooks`, `Neuro & Tearout`, `Performer Kinetic`, `HARM SEQ Riffs`, `Formant & Comb Lab`, `Club/House/808`, `Synthwave & Cyber`, `Resample & Grain`), led by default launch patch `#256 Hypernova Apex Engine [APEX]`.
@@ -51,7 +51,7 @@ A classic 24dB 4-pole filter is built like a ladder with 4 rungs (stages). Inste
   - **True `2×` Oversampled Ladder, Scream & Acid Filters + BIBO Delay & Rule-20 Safety**: Upgraded `FILT_LP24`, `FILT_SCREAM`, and `FILT_ACID` (with anti-whistle release damping) to midpoint-interpolated `2×` oversampling, added warm chest body to `FILT_FORMANT`, enforced exact unity small-signal loop saturation & EQ boost capping in `ChromaBBDDelay` & `ChromaDelayEngine` (`0` runaway tails), fixed `wasHoldingKey` mono/legato release-tail retriggering (`0` stuck mono), and enforced `0.000000` zero-leak preset isolation across all 146 parameters (`28.6%` max 8-voice CPU).
   - **In-Canvas `CORE VAULT` 256-Preset Browser + Live 60 FPS Mod-Ring Comet Pips + `[A/B]` & `Ctrl+Z/Y`**: Replaced OS gray popup menus with a theme-matched non-modal `CORE VAULT` overlay featuring engine badges (`[APEX]`, `[PERF]`, `[SEQ]`, `[OTT]`, `[NEURO]`, `[COMB]`, `[CLUB]`, `[GRAIN]`) while keeping the Header and 81-key keyboard deck live, plus luminous 60 FPS modulation comet pips on knobs, Rule-11 `[A/B]` compare, 24-step `Ctrl+Z/Y` undo/redo, and `47/47` Steinberg VST 3.8.1 certification.
 
-  **⌨️ Hotkeys & Gestures Quick Reference:**
+  **Hotkeys & Gestures Quick Reference:**
 
   | Key / Gesture | Action | Description |
   |---|---|---|
@@ -67,7 +67,7 @@ A classic 24dB 4-pole filter is built like a ladder with 4 rungs (stages). Inste
   - **25 Out-of-Tune + 38 Hard-Panned Factory Presets Fixed (`88/88` Audited)**: Migrated 25 legacy presets that accidentally placed fine chorus/Reese detune (`0.501–0.505`) on `kParamOsc2Pitch` (`+10c` to `+48c` sharp!) to exact `0 st` coarse pitch + symmetric concert-pitch-centered `Osc1Fine / Osc2Fine` (`±4c` to `±12c`), centered 38 legacy presets accidentally panned 96–100% hard L/R from the old 105-float layout, and fixed `Neon Dystopia Reese Bass` serial `HP24` Filter 2 routing that was choking `65 Hz` sub bass.
   - **Internal Reverb Anti-Ringing Polish**: Removed the accidental `kParamReverbTrebleAir -> midGainDB` assignment (up to `+18 dB` mid honk) and upgraded `LateReverbTank` to quadrature per-comb LFO phases to eliminate static comb ringing.
 
-  **⌨️ Hotkeys & Gestures Quick Reference:**
+  **Hotkeys & Gestures Quick Reference:**
 
   | Key / Gesture | Action | Description |
   |---|---|---|
@@ -90,7 +90,7 @@ A classic 24dB 4-pole filter is built like a ladder with 4 rungs (stages). Inste
   - **Click-to-Type Keyboard Numeric Entry on Every Knob**: Click any knob to select it, type an integer or decimal (e.g. `5`, `-5`, `1200`, `75`) and press `Enter` to jump straight to exact semitones, Hz, dB, ms, or `%` (`Esc` cancels; Spacebar stays free for DAW transport).
   - **Bare Oscillator Class-A Weight & 12h Rate-Limited Feedback Shield**: Enabled subtle baseline transformer core flux and even-harmonic body at 0 dB unity gain (zero extra CPU) so bare oscillators carry full analog weight, plus hardened 12-hour per-machine rate-limited `[FEEDBACK]` telemetry.
 
-  **⌨️ Hotkeys & Gestures Quick Reference:**
+  **Hotkeys & Gestures Quick Reference:**
 
   | Key / Gesture | Action | Description |
   |---|---|---|
@@ -183,7 +183,7 @@ A classic 24dB 4-pole filter is built like a ladder with 4 rungs (stages). Inste
 
 ---
 
-## 🛠️ Known Issues & Bug Reporting
+## Known Issues & Bug Reporting
 
 - A host crash reported by a tester is not yet confirmed by a crash dump, so this release may not fix it; if it recurs, please send %APPDATA%\ChromaAudio\CrashReports\host_shield_log.txt.
 - v2.9.2 (Fable build) could freeze the plugin window shortly after a key on the on-screen keyboard was released. Fixed in v2.9.3+; please replace v2.9.2.

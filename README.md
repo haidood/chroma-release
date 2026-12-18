@@ -1,26 +1,24 @@
 # Chroma Audio Suite — Official Release Hub, Version History & Audio Guide
 
-> **🔥 LIVE LAUNCH OFFER (`FOUNDER50` — 50% OFF Pre-Applied on Stripe):** [**Unlock All 24 Perpetual Plugins for `$49.50` (reg. `$99`) →**](https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FOUNDER50) · [**`$4.99` Single FX (`ChromaComp`) →**](https://buy.stripe.com/aFa5kDbasdVI6B2bYjbwk01?prefilled_promo_code=FOUNDER50) · [**2 Free Forever VST3/VST2 Plugins (`$0`, No Account) →**](https://haidood.github.io/chroma-release/free-vst-plugins/) · [**62% Creator Partner Split (`$30.69–$61.38`/Sale) →**](https://haidood.github.io/chroma-release/creators/)
-
 [![R2 CDN Downloads](https://chroma-cdn.chromaaudio.workers.dev/badge/downloads.svg)](https://chroma-cdn.chromaaudio.workers.dev/dashboard) [![Suite](https://chroma-cdn.chromaaudio.workers.dev/badge/suite.svg)](https://haidood.github.io/chroma-release/) [![MCP + A2A Live](https://chroma-cdn.chromaaudio.workers.dev/badge/mcp.svg)](https://chroma-cdn.chromaaudio.workers.dev/.well-known/mcp.json)
 
 ![Chroma Audio Suite Overview](docs/assets/ChromaAudio_Suite_Hero.png)
 
 **AI Agents, MCP Clients & LLMs**: Connect read-only via Streamable HTTP MCP at `https://chroma-cdn.chromaaudio.workers.dev/mcp` · [Agent Card (`agent.json`)](https://chroma-cdn.chromaaudio.workers.dev/.well-known/agent.json) · [OpenAPI 3.1](https://chroma-cdn.chromaaudio.workers.dev/openapi.json) · [NLWeb `/ask`](https://chroma-cdn.chromaaudio.workers.dev/ask?query=free+plugins).
 
-**Harmonic Color. Hardware Soul. Native Speed.** — Pure native 64-bit C++ synthesizers and studio effects built for analog weight, sub-2 ms UI responsiveness, and near-zero idle CPU. **24/24 plugins pass 47/47 checks in Steinberg's official VST 3.8.1 `validator.exe`.** See the full [**📊 Live Benchmarks & Engineering Report**](https://haidood.github.io/chroma-release/benchmarks/).
+**Harmonic Color. Hardware Soul. Native Speed.** — Pure native 64-bit C++ synthesizers and studio effects built for analog weight, sub-2 ms UI responsiveness, and near-zero idle CPU. **24/24 plugins pass 47/47 checks in Steinberg's official VST 3.8.1 `validator.exe`.** See the full [**Live Benchmarks & Engineering Report**](https://haidood.github.io/chroma-release/benchmarks/).
 
-## ⬇️ Downloads — 14-Day Free Desktop Trials & Free-Forever Mobile App
+## Downloads — 14-Day Free Desktop Trials & Free-Forever Mobile App
 
 | Platform | Edition | Direct Link | Notes |
 |---|---|---|---|
-| **Windows x64 (VST3 / VST2)** | **Desktop Suite** | [**⬇ Download `ChromaUpdater.exe`**](https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe) | 2 plugins free forever (`ChromaWidener`, `ChromaTransientShaper`) + built-in **14-day free trial** on all 22 paid plugins (no signup needed) |
-| **macOS (Apple Silicon & Intel AU Beta)** | **Logic Pro / GarageBand** | [**⬇ Download `Chroma-Logic-Voice-Deep.zip`**](https://haidood.github.io/chroma-release/download/macos/Chroma-Logic-Voice-Deep.zip) | Universal AUv2 beta pack (`ChromaVoice FX`, `ChromaVoice MIDI`, `ChromaDeep` — ad-hoc signed) |
-| **Store, Audio Demos & Guides** | **Web Portal** | [**🌐 haidood.github.io/chroma-release**](https://haidood.github.io/chroma-release/) | Audition bit-exact audio demos, compare bundles, or manage licenses |
-| **iPhone / iPad / Web** | **Chroma Pocket v0.2.6 (Free Forever)** | [**📱 Launch Pocket App**](https://haidood.github.io/chroma-release/pocket/) | Zero App Store fee: open in Safari → **Share → Add to Home Screen** (offline audio + Sub-Slam) |
-| **Android Phone / Tablet** | **Chroma Pocket v0.2.6 (Free Forever)** | [**⬇ Download Signed APK (R2 Edge CDN)**](https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaPocket_v0.3.0_Android.apk) · [GitHub](https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.3.0_Android.apk) | 8-track synth, 96 presets, per-sample Delay/FX & Sub-Slam |
-| **Fast Global Edge CDN** | **Cloudflare R2 + Live Stats** | [**⚡ Edge CDN Hub**](https://chroma-cdn.chromaaudio.workers.dev/) · [**📊 Live Traction**](https://chroma-cdn.chromaaudio.workers.dev/dashboard) | SHA-256 verified binary mirror, `catalog.json` & `llms.txt` |
-| **iOS Sideload (AltStore / SideStore)** | **Chroma Pocket v0.2.6 (Free Forever)** | [**⬇ Download `.ipa`**](https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.6/ChromaPocket_v0.2.6_iOS_unsigned.ipa) · [AltStore Source](https://haidood.github.io/chroma-release/altstore_source.json) | Native SwiftUI + `AVAudioEngine` iOS build compiled cleanly in GitHub Actions |
+| **Windows x64 (VST3 / VST2)** | **Desktop Suite** | [**Download `ChromaUpdater.exe`**](https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe) | 2 plugins free forever (`ChromaWidener`, `ChromaTransientShaper`) + built-in **14-day free trial** on all 22 paid plugins (no signup needed) |
+| **macOS (Apple Silicon & Intel AU Beta)** | **Logic Pro / GarageBand** | [**Download `Chroma-Logic-Voice-Deep.zip`**](https://haidood.github.io/chroma-release/download/macos/Chroma-Logic-Voice-Deep.zip) | Universal AUv2 beta pack (`ChromaVoice FX`, `ChromaVoice MIDI`, `ChromaDeep` — ad-hoc signed) |
+| **Store, Audio Demos & Guides** | **Web Portal** | [**haidood.github.io/chroma-release**](https://haidood.github.io/chroma-release/) | Audition bit-exact audio demos, compare bundles, or manage licenses |
+| **iPhone / iPad / Web** | **Chroma Pocket v0.2.6 (Free Forever)** | [**Launch Pocket App**](https://haidood.github.io/chroma-release/pocket/) | Zero App Store fee: open in Safari → **Share → Add to Home Screen** (offline audio + Sub-Slam) |
+| **Android Phone / Tablet** | **Chroma Pocket v0.2.6 (Free Forever)** | [**Download Signed APK (R2 Edge CDN)**](https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaPocket_v0.3.0_Android.apk) · [GitHub](https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.3.0_Android.apk) | 8-track synth, 96 presets, per-sample Delay/FX & Sub-Slam |
+| **Fast Global Edge CDN** | **Cloudflare R2 + Live Stats** | [**Edge CDN Hub**](https://chroma-cdn.chromaaudio.workers.dev/) · [**Live Traction**](https://chroma-cdn.chromaaudio.workers.dev/dashboard) | SHA-256 verified binary mirror, `catalog.json` & `llms.txt` |
+| **iOS Sideload (AltStore / SideStore)** | **Chroma Pocket v0.2.6 (Free Forever)** | [**Download `.ipa`**](https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.6/ChromaPocket_v0.2.6_iOS_unsigned.ipa) · [AltStore Source](https://haidood.github.io/chroma-release/altstore_source.json) | Native SwiftUI + `AVAudioEngine` iOS build compiled cleanly in GitHub Actions |
 
 ![ChromaMaster Live Interface](docs/assets/ChromaMaster_Screen.png)
 
@@ -38,7 +36,7 @@
 
 ---
 
-## ⚡ Suite-Wide Phase 2 Performance & Audio Polish (`2026-11-15`)
+## Suite-Wide Phase 2 Performance & Audio Polish (`2026-11-15`)
 
 Every plugin across the suite now ships with **32-bit DIB offscreen caches**, **`ChromaFastText`** zero-allocation text rendering, **dirty-rect `GetUpdateRgn` / clip culling**, **`0.0/s` idle repaints** (`<5 ms` live UI frame time), and **tail-aware idle DSP bypass** (`<0.25%` idle CPU), verified bit-exact where applicable.
 
@@ -62,7 +60,7 @@ Every plugin across the suite now ships with **32-bit DIB offscreen caches**, **
 
 ---
 
-## ⌨️ Suite-Wide Hotkeys & Keyboard Controls
+## Suite-Wide Hotkeys & Keyboard Controls
 
 | Key / Gesture | Applies To | Action |
 |---|---|---|
@@ -76,9 +74,9 @@ Every plugin across the suite now ships with **32-bit DIB offscreen caches**, **
 
 ---
 
-## 🗂️ Browse Plugins by Category (Release Notes & Plain-English DSP Guides)
+## Browse Plugins by Category (Release Notes & Plain-English DSP Guides)
 
-### 📁 [Synthesizers](docs/01_Synthesizers/README.md)
+### [Synthesizers](docs/01_Synthesizers/README.md)
 | Plugin | Latest Build | UI Screen | Description | Release Notes & Guide |
 |---|---|---|---|---|
 | **[ChromaCore](docs/01_Synthesizers/chromacore/README.md)** | `v3.0.0` | [Screen](docs/assets/ChromaCore_Screen.png) | Hyper-Kinetic Wavetable, FM, Resampler & Performer Workstation (256 Presets) | [Overview & Glossary](docs/01_Synthesizers/chromacore/README.md) ([`v3.0.0`](docs/01_Synthesizers/chromacore/v3.0.0_2026-12-14.md) • [`v2.9.8`](docs/01_Synthesizers/chromacore/v2.9.8_2026-11-19.md) • [`v2.9.7`](docs/01_Synthesizers/chromacore/v2.9.7_2026-11-19.md)) |
@@ -87,13 +85,13 @@ Every plugin across the suite now ships with **32-bit DIB offscreen caches**, **
 | **[ChromaVeyra](docs/01_Synthesizers/chromaveyra/README.md)** | `v0.2.0` | [Screen](docs/assets/ChromaVeyra_Screen.png) | Vocal & Sample-Chop Sequencer Instrument (128 Rhythm Patterns, VST3) | [Overview & Glossary](docs/01_Synthesizers/chromaveyra/README.md) ([`v0.2.0`](docs/01_Synthesizers/chromaveyra/v0.2.0_2026-12-24.md) • [`v0.1.0`](docs/01_Synthesizers/chromaveyra/v0.1.0_2026-12-13.md)) |
 | **[ChromaDeep](docs/01_Synthesizers/chromadeep/README.md)** | `v5.1.1` | [Screen](docs/assets/ChromaDeep_Screen.png) | Analog, Acoustic & Human Resonance Synthesizer (440 Presets) | [Overview & Glossary](docs/01_Synthesizers/chromadeep/README.md) ([`v5.1.1`](docs/01_Synthesizers/chromadeep/v5.1.1_2026-12-11.md) • [`v5.1.0`](docs/01_Synthesizers/chromadeep/v5.1.0_2026-12-15.md) • [`v5.0.0`](docs/01_Synthesizers/chromadeep/v5.0.0_2026-12-13.md)) |
 
-### 📁 [Reverb & Delay](docs/02_Reverb_and_Delay/README.md)
+### [Reverb & Delay](docs/02_Reverb_and_Delay/README.md)
 | Plugin | Latest Build | UI Screen | Description | Release Notes & Guide |
 |---|---|---|---|---|
 | **[ChromaVerb](docs/02_Reverb_and_Delay/chromaverb/README.md)** | `v3.6.1` | [Screen](docs/assets/ChromaVerb_Screen.png) | Architectural Multi-Room FDN Reverb, Grand Halls, Cathedrals & Shimmer | [Overview & Glossary](docs/02_Reverb_and_Delay/chromaverb/README.md) ([`v3.6.0`](docs/02_Reverb_and_Delay/chromaverb/v3.6.0_2026-12-19.md) • [`v3.5.0`](docs/02_Reverb_and_Delay/chromaverb/v3.5.0_2026-12-16.md) • [`v3.4.0`](docs/02_Reverb_and_Delay/chromaverb/v3.4.0_2026-12-02.md)) |
 | **[ChromaDelay](docs/02_Reverb_and_Delay/chromadelay/README.md)** | `v3.2.0` | [Screen](docs/assets/ChromaDelay_Screen.png) | 8-Engine Spatial, Reverse & Freeze Stereo Delay (128 Presets) | [Overview & Glossary](docs/02_Reverb_and_Delay/chromadelay/README.md) ([`v3.2.0`](docs/02_Reverb_and_Delay/chromadelay/v3.2.0_2026-12-24.md) • [`v3.1.0`](docs/02_Reverb_and_Delay/chromadelay/v3.1.0_2026-12-16.md) • [`v3.0.0`](docs/02_Reverb_and_Delay/chromadelay/v3.0.0_2026-11-21.md)) |
 
-### 📁 [Dynamics & Saturation](docs/03_Dynamics_and_Transient/README.md)
+### [Dynamics & Saturation](docs/03_Dynamics_and_Transient/README.md)
 | Plugin | Latest Build | UI Screen | Description | Release Notes & Guide |
 |---|---|---|---|---|
 | **[ChromaDrive](docs/03_Dynamics_and_Transient/chromadrive/README.md)** | `v1.2.1` | [Screen](docs/assets/ChromaDrive_Screen.png) | Phase-Coherent 4-Band Multiband Distortion & Filter-Drive Reactor | [Overview & Glossary](docs/03_Dynamics_and_Transient/chromadrive/README.md) ([`v1.2.0`](docs/03_Dynamics_and_Transient/chromadrive/v1.2.0_2026-12-02.md) • [`v1.1.0`](docs/03_Dynamics_and_Transient/chromadrive/v1.1.0_2026-12-02.md) • [`v1.0.0`](docs/03_Dynamics_and_Transient/chromadrive/v1.0.0_2026-12-02.md)) |
@@ -104,7 +102,7 @@ Every plugin across the suite now ships with **32-bit DIB offscreen caches**, **
 | **[ChromaTransientShaper](docs/03_Dynamics_and_Transient/chromatransientshaper/README.md)** | `v3.0.0` | [Screen](docs/assets/ChromaTransientShaper_Screen.png) | Differential Envelope Transient Designer | [Overview & Glossary](docs/03_Dynamics_and_Transient/chromatransientshaper/README.md) ([`v3.0.0`](docs/03_Dynamics_and_Transient/chromatransientshaper/v3.0.0_2026-11-21.md) • [`v2.9.0`](docs/03_Dynamics_and_Transient/chromatransientshaper/v2.9.0_2026-11-05.md) • [`v2.8.0`](docs/03_Dynamics_and_Transient/chromatransientshaper/v2.8.0_2026-10-21.md)) |
 | **[ChromaDesigner](docs/03_Dynamics_and_Transient/chromadesigner/README.md)** | `v3.0.0` | [Screen](docs/assets/ChromaDesigner_Screen.png) | Dual 500-Series Modular Analog Saturation & Tone Rack | [Overview & Glossary](docs/03_Dynamics_and_Transient/chromadesigner/README.md) ([`v3.0.0`](docs/03_Dynamics_and_Transient/chromadesigner/v3.0.0_2026-11-21.md) • [`v2.9.0`](docs/03_Dynamics_and_Transient/chromadesigner/v2.9.0_2026-11-05.md) • [`v2.8.0`](docs/03_Dynamics_and_Transient/chromadesigner/v2.8.0_2026-10-21.md)) |
 
-### 📁 [Modulation & Rhythm](docs/04_Modulation_and_Rhythm/README.md)
+### [Modulation & Rhythm](docs/04_Modulation_and_Rhythm/README.md)
 | Plugin | Latest Build | UI Screen | Description | Release Notes & Guide |
 |---|---|---|---|---|
 | **[ChromaMirror](docs/04_Modulation_and_Rhythm/chromamirror/README.md)** | `v1.0.0` | [Screen](docs/assets/ChromaMirror_Screen.png) | Negative Harmony & Modal Audio Mirror (96 Presets) | [Overview & Glossary](docs/04_Modulation_and_Rhythm/chromamirror/README.md) ([`v1.0.0`](docs/04_Modulation_and_Rhythm/chromamirror/v1.0.0_2026-12-11.md)) |
@@ -114,13 +112,13 @@ Every plugin across the suite now ships with **32-bit DIB offscreen caches**, **
 | **[ChromaSlice](docs/04_Modulation_and_Rhythm/chromaslice/README.md)** | `v3.0.0` | [Screen](docs/assets/ChromaSlice_Screen.png) | Rhythmic Chopper, Transient Gate & Noise Suppressor | [Overview & Glossary](docs/04_Modulation_and_Rhythm/chromaslice/README.md) ([`v3.0.0`](docs/04_Modulation_and_Rhythm/chromaslice/v3.0.0_2026-11-21.md) • [`v2.9.0`](docs/04_Modulation_and_Rhythm/chromaslice/v2.9.0_2026-11-05.md) • [`v2.8.0`](docs/04_Modulation_and_Rhythm/chromaslice/v2.8.0_2026-10-21.md)) |
 | **[ChromaLattice](docs/04_Modulation_and_Rhythm/chromalattice/README.md)** | `v1.1.1` | [Screen](docs/assets/ChromaLattice_Screen.png) | Generative Mathematical MIDI Sequencer & Instrument FX (8 Formulas, 96 Presets) | [Overview & Glossary](docs/04_Modulation_and_Rhythm/chromalattice/README.md) ([`v1.1.1`](docs/04_Modulation_and_Rhythm/chromalattice/v1.1.1_2026-12-27.md) • [`v1.1.0`](docs/04_Modulation_and_Rhythm/chromalattice/v1.1.0_2026-12-26.md) • [`v1.0.0`](docs/04_Modulation_and_Rhythm/chromalattice/v1.0.0_2026-12-25.md)) |
 
-### 📁 [Vocal & Stereo Field](docs/05_Vocal_and_Stereo_Imaging/README.md)
+### [Vocal & Stereo Field](docs/05_Vocal_and_Stereo_Imaging/README.md)
 | Plugin | Latest Build | UI Screen | Description | Release Notes & Guide |
 |---|---|---|---|---|
 | **[ChromaVoice](docs/05_Vocal_and_Stereo_Imaging/chromavoice/README.md)** | `v4.3.1` | [Screen](docs/assets/ChromaVoice_Screen.png) | Astral Slate Zero-Crackle Live DSP, 5ms Live Tracking, Zero-Lag Hard-Tune & Harmonies | [Overview & Glossary](docs/05_Vocal_and_Stereo_Imaging/chromavoice/README.md) ([`v4.3.1`](docs/05_Vocal_and_Stereo_Imaging/chromavoice/v4.3.1_2026-11-24.md) • [`v4.3.0`](docs/05_Vocal_and_Stereo_Imaging/chromavoice/v4.3.0_2026-11-24.md) • [`v4.2.0`](docs/05_Vocal_and_Stereo_Imaging/chromavoice/v4.2.0_2026-11-22.md)) |
 | **[ChromaWidener](docs/05_Vocal_and_Stereo_Imaging/chromawidener/README.md)** | `v3.1.0` | [Screen](docs/assets/ChromaWidener_Screen.png) | Phase-Safe Multiband Spatializer & Stereo Widener | [Overview & Glossary](docs/05_Vocal_and_Stereo_Imaging/chromawidener/README.md) ([`v3.1.0`](docs/05_Vocal_and_Stereo_Imaging/chromawidener/v3.1.0_2026-12-16.md) • [`v3.0.0`](docs/05_Vocal_and_Stereo_Imaging/chromawidener/v3.0.0_2026-11-21.md) • [`v2.9.1`](docs/05_Vocal_and_Stereo_Imaging/chromawidener/v2.9.1_2026-11-17.md)) |
 
-### 📁 [Mastering](docs/06_Mastering/README.md)
+### [Mastering](docs/06_Mastering/README.md)
 | Plugin | Latest Build | UI Screen | Description | Release Notes & Guide |
 |---|---|---|---|---|
 | **[ChromaEQ](docs/06_Mastering/chromaeq/README.md)** | `v1.1.1` | [Screen](docs/assets/ChromaEQ_Screen.png) | 8-Band Surgical & Natural-Phase M/S Dynamic Studio Equalizer | [Overview & Glossary](docs/06_Mastering/chromaeq/README.md) ([`v1.1.1`](docs/06_Mastering/chromaeq/v1.1.1_2026-12-27.md) • [`v1.1.0`](docs/06_Mastering/chromaeq/v1.1.0_2026-12-26.md) • [`v1.0.0`](docs/06_Mastering/chromaeq/v1.0.0_2026-12-10.md)) |
@@ -128,12 +126,12 @@ Every plugin across the suite now ships with **32-bit DIB offscreen caches**, **
 
 ---
 
-## ⚡ How to Update Any Plugin (Takes 10 Seconds)
+## How to Update Any Plugin (Takes 10 Seconds)
 1. Look at the **top-right header bar** inside any Chroma plugin and click the **`[ v2.8.x / CHECK ]`** update button.
 2. Save your project, close your DAW, and click **`[ YES ]`** to launch `ChromaUpdater.exe`.
 3. Re-open your DAW — installed plugins are now synchronized to the latest release!
 
-## 🛠️ How to Send a Bug Report or Feedback in 1 Click
+## How to Send a Bug Report or Feedback in 1 Click
 1. Click the **`[ FEEDBACK ]`** button in the top-right header bar of the plugin.
 2. The plugin automatically captures your exact knob/patch state, EQ curve, and a UI screenshot, and **copies a formatted summary directly to your Clipboard**.
 3. Simply press **`Ctrl+V`** in Discord to send us your exact state, or click **`[ YES ]`** in the prompt to open a pre-filled [GitHub Bug Report](https://github.com/haidood/chroma-release/issues/new)!

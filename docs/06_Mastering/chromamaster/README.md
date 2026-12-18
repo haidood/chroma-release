@@ -3,7 +3,7 @@
 > **Whole-Song Mastering Workstation (64 Categorized Presets, Reorderable 6-Slot Chain, Custom Ref Match, Lin-Phase EQ, Bark Tamer & 4x TP)**  
 > Complete mastering & mix-bus console with a categorized 2-pane browser (64 purpose-built presets across Master, Whole Mix, Drums, Vocals, Synths, Bass, Space & Width, and Mid Scoops), reorderable 6-slot chain, live & .WAV Custom Reference Track Match, 193/385-tap Kaiser Linear-Phase EQ, and 5th-order Psychoacoustic Dither.
 
-### 🎛️ Plugin Interface (`v1.3.0`)
+### Plugin Interface (`v1.3.0`)
 
 ![ChromaMaster Live Interface](../../assets/ChromaMaster_Screen.png)
 
@@ -11,27 +11,27 @@
 
 ---
 
-## 📚 Tech-to-Music Translator (How It Actually Works in Plain English)
+## Tech-to-Music Translator (How It Actually Works in Plain English)
 
-### 🔹 193-Tap Kaiser Linear-Phase vs. Minimum-Phase EQ (Zero PDC Jump)
+### 193-Tap Kaiser Linear-Phase vs. Minimum-Phase EQ (Zero PDC Jump)
 Traditional analog-style (minimum-phase) EQs curve phase around boosted frequencies, which is musical on instruments but can subtly smear stereo transients during mastering. Linear-phase FIR filtering aligns every frequency band in time with exact zero phase distortion. ChromaMaster holds delay fixed at 198 samples across both modes so toggling LIN FIR on or off mid-session never knocks your DAW tracks out of sync.
 
-### 🔹 24-Band Bark Spectral Tamer (Log-Frequency Tilt Detrended)
+### 24-Band Bark Spectral Tamer (Log-Frequency Tilt Detrended)
 Rather than squashing warm, bass-heavy mixes with an ordinary multiband compressor, ChromaMaster subtracts the overall tilt of your song first and measures each auditory Bark band against its neighbors—pulling down only genuinely harsh or resonant peaks while leaving balanced mixes untouched.
 
-### 🔹 4x True-Peak Maximizer & Gerzon-Craven Psychoacoustic Dither
+### 4x True-Peak Maximizer & Gerzon-Craven Psychoacoustic Dither
 Standard limiters miss intersample peaks that clip between digital samples once converted to analog or AAC/MP3. ChromaMaster checks a 48-tap 4x oversampled signal to clamp true peaks cleanly below your dBTP ceiling, then finishes 24/20/16-bit bounces with sample-rate calibrated psychoacoustic noise shaping and silence auto-blanking.
 
 ---
 
-## 🗂️ Version & Patch History
+## Version & Patch History
 
 - **[`v1.3.0` (2026-11-18) — Maximizer IM Overhaul, ADSR, Moveable 5-Band EQ, Mono-Safe Space & Cached GPU Spectrum](./v1.3.0_2026-11-18.md)**
   - **Maximizer Limiter Overhaul (-24.9 dB IM Reduction, -20% CPU)**: Eliminated bass intermodulation chop under heavy limiting while adding a full **Maximizer ADSR Envelope** (`Attack`, `Decay`, `Sustain`, `Release`).
   - **Moveable 5-Band Parametric EQ & Mono-Safe Space Panel**: Added draggable frequency, gain, and Q controls across all 5 bands with a docked `EQ/SPACE` panel and a mono-compatible stereo space delay (`7.45e-09` mono-sum invariance).
   - **Cached Direct2D GPU Spectrum & Batched 3D Waterfall**: Upgraded spectrum rendering to `shared/ChromaD2DEngine.h` with cached gradient brush, FNV-cached 64-point EQ curve, batched `ID2D1PathGeometry` traces, and IEEE-754-safe `/Oi /Ot /GL /LTCG` optimization.
 
-  **⌨️ Hotkeys & Gestures Quick Reference:**
+  **Hotkeys & Gestures Quick Reference:**
 
   | Key / Gesture | Action | Description |
   |---|---|---|
@@ -69,7 +69,7 @@ Standard limiters miss intersample peaks that clip between digital samples once 
 
 ---
 
-## 🛠️ Known Issues & Bug Reporting
+## Known Issues & Bug Reporting
 
 - A host crash reported by a tester is not yet confirmed by a crash dump.
 

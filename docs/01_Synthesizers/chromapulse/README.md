@@ -3,7 +3,7 @@
 > **16-Pad Drum & Step-Sequenced Ratchet Rhythm Workstation**  
 > 16-pad drum and groove workstation featuring 320 factory kits, 539 cleared 24-bit/48 kHz WAV samples, 64 factory grooves, an in-canvas PULSE VAULT, waveform editing with per-pad undo/restore, per-pad and master EQ, and 16-step ratchet splits.
 
-### 🎛️ Plugin Interface (`v3.6.1`)
+### Plugin Interface (`v3.6.1`)
 
 ![ChromaPulse Live Interface](../../assets/ChromaPulse_Screen.png)
 
@@ -11,23 +11,23 @@
 
 ---
 
-## 📚 Tech-to-Music Translator (How It Actually Works in Plain English)
+## Tech-to-Music Translator (How It Actually Works in Plain English)
 
-### 🔹 Residual-Only ADAA Soft-Clip Ceiling & ChromaMagicMaster
+### Residual-Only ADAA Soft-Clip Ceiling & ChromaMagicMaster
 Traditional oversampled clippers can roll off delicate cymbal air even when you aren't clipping. Residual-only ADAA only anti-aliases the nonlinear distortion over the ceiling while leaving the linear path dead flat at 44.1, 48, 88.2, 96, and 192 kHz—preserving crisp transient snap with zero added latency.
 
-### 🔹 Per-Pad 24-Band Parametric EQ + Master Bus EQ
+### Per-Pad 24-Band Parametric EQ + Master Bus EQ
 Carving rumble out of your hi-hat shouldn't thin out your 808 kick. Each of the 16 pads now carries its own 24-band parametric EQ straight into isolated DAW stem outputs, paired with a switchable Master EQ for final kit glue.
 
-### 🔹 Left-Click Sequencer Note Modifiers (Split, Reverse, Triplet)
+### Left-Click Sequencer Note Modifiers (Split, Reverse, Triplet)
 Instead of opening sub-menus for trap hi-hat rolls or reverse snares, hold a key (`2`, `3`, `4`, `6`, `8`, `R`, `T`, `M`, `A`, `G`) and Left-Click any step to split, flip backwards, pocket into triplet timing, accent, or ghost it on the fly.
 
-### 🔹 Capacitor-Discharge Exponential AHDSR & 32-Sample Retrigger Crossfade
+### Capacitor-Discharge Exponential AHDSR & 32-Sample Retrigger Crossfade
 Analog drum machines decay like a draining capacitor—fast punch up front followed by a smooth natural tail—whereas rapid machine-gun drum rolls on a single voice can click if the previous hit is chopped mid-cycle. ChromaPulse pairs exponential RC decay/release slopes with a 32-sample onset crossfade so rolls and finger-drumming stay dead smooth.
 
 ---
 
-## 🗂️ Version & Patch History
+## Version & Patch History
 
 - **[`v3.6.0` (2026-12-20) — Studio Expansion: 320 Kits, 539 Samples, 64 Grooves & Persistent Pad Editing](./v3.6.0_2026-12-20.md)**
   - **320 Factory Kits + 64 Factory Grooves**: Added a deep, browsable factory library with paged groove navigation while keeping the live sequencer and playable 16-pad deck active.
@@ -48,7 +48,7 @@ Analog drum machines decay like a draining capacitor—fast punch up front follo
   - **Unified 4x SSAA Machined Dials & P3 Acoustic Zones EQ**: Upgraded every Pad Inspector dial, unified all coordinates via `PLayout`, eliminated EQ zone text truncation, and preserved the smart streaming 16-pad WAV auto-slicer.
   - **Click-to-Type, CrashVault & SEH HostShield**: Direct `effEditKeyDown` numeric knob entry (Spacebar stays free), CrashVault `[RECOVER]` autosave, `[FEEDBACK]` shield, 80%/100% scale toggle, and safe `SW_HIDE` host close.
 
-  **⌨️ Hotkeys & Gestures Quick Reference:**
+  **Hotkeys & Gestures Quick Reference:**
 
   | Key / Gesture | Action | Description |
   |---|---|---|
@@ -80,7 +80,7 @@ Analog drum machines decay like a draining capacitor—fast punch up front follo
   - **Residual-Only ADAA Audio Fidelity**: Replaced the ceiling clipper with zero-latency residual-only 1st-order ADAA (`0.000 dB` flat linear top end across all sample rates) and upgraded Magic Drive to `ChromaMagicMaster` with NaN-safe RMS loudness trim and true Jury-stabilized RBJ shelf slopes.
   - **Full Held-Key + Left-Click Note Modulation Workflow**: Hold modifier keys while Left-Clicking any programmed sequencer step to instantaneously split notes (`2..8`), reverse (`R`), shift into triplet pocket (`T`), accent (`A`), ghost (`G`), mute (`M`), quantize (`Q`), vary pitch/pan (`E`), or reset (`0`).
 
-  **⌨️ Hotkeys & Gestures Quick Reference:**
+  **Hotkeys & Gestures Quick Reference:**
 
   | Key / Gesture | Action | Description |
   |---|---|---|
@@ -118,7 +118,7 @@ Analog drum machines decay like a draining capacitor—fast punch up front follo
   - **Duo-Tone Gunmetal & Matte Hardware UI**: Upgraded aesthetics to brushed gunmetal and matte obsidian with amber LED indicators and native 60 FPS UI preview capture.
   - **Full Keyboard & Mouse Hotkey Engine**: Rapid studio workflow for sequencing, ratcheting, muting, shifting, and duplicating drum patterns.
 
-  **⌨️ Hotkeys & Gestures Quick Reference:**
+  **Hotkeys & Gestures Quick Reference:**
 
   | Key / Gesture | Action | Description |
   |---|---|---|
@@ -149,7 +149,7 @@ Analog drum machines decay like a draining capacitor—fast punch up front follo
 
 ---
 
-## 🛠️ Known Issues & Bug Reporting
+## Known Issues & Bug Reporting
 
 - A host crash reported by a tester is not yet confirmed by a crash dump.
 

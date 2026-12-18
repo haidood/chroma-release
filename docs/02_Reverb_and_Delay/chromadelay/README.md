@@ -3,7 +3,7 @@
 > **8-Engine Spatial, Reverse & Freeze Stereo Delay (128 Presets)**  
 > Eight-model stereo delay studio spanning warm BBD, 15 IPS Tape, Oil-Can, Digital, Octave Shimmer, Dual-Grain Reverse Mirror, Diffuse Halo, and Dub Resonator—paired with infinite Freeze Hold, independent L/R Offset, Diffusion, Drift Modulation, Echo Orbit display, 8-band Feedback EQ, and a 128-preset DELAY VAULT.
 
-### 🎛️ Plugin Interface (`v3.2.0`)
+### Plugin Interface (`v3.2.0`)
 
 ![ChromaDelay Live Interface](../../assets/ChromaDelay_Screen.png)
 
@@ -11,14 +11,14 @@
 
 ---
 
-## 📚 Tech-to-Music Translator (How It Actually Works in Plain English)
+## Tech-to-Music Translator (How It Actually Works in Plain English)
 
-### 🔹 BBD (Bucket-Brigade Device) vs. 15 IPS Tape Delay
+### BBD (Bucket-Brigade Device) vs. 15 IPS Tape Delay
 Before digital memory existed, analog pedals passed audio through a chain of thousands of tiny capacitors like firefighters passing buckets of water—each pass slightly darkened the treble and added warm clock warmth (BBD). Tape delay records your sound onto a moving loop of magnetic tape, adding natural compression ('tape bump') and gentle pitch wobble ('wow & flutter').
 
 ---
 
-## 🗂️ Version & Patch History
+## Version & Patch History
 
 - **[`v3.2.0` (2026-12-24) — 8 Delay Engines, Infinite [FREEZE], Echo Orbit & 128-Preset DELAY VAULT](./v3.2.0_2026-12-24.md)**
   - **Three New Spatial & Character Engines (5 -> 8 Models)**: Added Reverse Mirror (smooth backwards echoes), Diffuse Halo (lush smeared cloud echoes), and Dub Resonator (spring-inspired dub echo with warm tape body) alongside BBD, 15 IPS Tape, Oil-Can, Digital, and Shimmer.
@@ -46,7 +46,7 @@ Before digital memory existed, analog pedals passed audio through a chain of tho
 
 ---
 
-## 🛠️ Known Issues & Bug Reporting
+## Known Issues & Bug Reporting
 
 - None currently open in v3.2.0.
 

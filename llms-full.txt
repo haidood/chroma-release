@@ -105,7 +105,7 @@ Updated: 2026-12-17 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Category**: Dynamics & Saturation | **Price**: FREE ($0) | **SKU**: `CHRM-FREE-TRANSIENT`
 - **Tagline**: Differential Envelope Transient Designer
 - **Summary**: Level-independent transient shaper that lets you boost or tame drum attack snap and room sustain regardless of how loud or quiet the incoming hit is.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromatransientshaper/ | **Checkout**: https://buy.polar.sh/polar_cl_7zeEWtnUPGES1wtkFA7BYr3hXOsj0LfLJh2SF10Bze4
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromatransientshaper/ | **Checkout**: https://chroma-cdn.chromaaudio.workers.dev/download/ChromaTransientShaper
 
 ### ChromaDesigner (v3.0.0)
 - **Category**: Dynamics & Saturation | **Price**: $9.99 | **SKU**: `CHRM-FX-DESIGNER`
@@ -159,7 +159,7 @@ Updated: 2026-12-17 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Category**: Vocal & Stereo Field | **Price**: FREE ($0) | **SKU**: `CHRM-FREE-WIDENER`
 - **Tagline**: Phase-Safe Multiband Spatializer & Stereo Widener
 - **Summary**: Expands stereo width across mid and high frequencies while keeping sub-bass anchored and 100% mono-compatible.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromawidener/ | **Checkout**: https://buy.polar.sh/polar_cl_8JHXYYnlVRFxjoWnzPAMrQkaW9Ig7ErrIg2P42UYlmF
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromawidener/ | **Checkout**: https://chroma-cdn.chromaaudio.workers.dev/download/ChromaWidener
 
 ### ChromaEQ (v1.1.1)
 - **Category**: Mastering | **Price**: $19.99 | **SKU**: `CHRM-FX-EQ`

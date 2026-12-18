@@ -3,32 +3,32 @@
 > **Analog, Acoustic & Human Resonance Synthesizer (440 Presets)**  
 > Flagship monochrome synthesizer built for emotional depth, organic warmth, and playable character. Explore 440 inspiring presets inside the distraction-free DEEP VAULT—spanning warm analog brass, velvety keys, expressive voice and choir formants, real-touch acoustic guitar and cello, deep cinema subs, and restorative 432/528 Hz soundscapes.
 
-### 🎛️ Plugin Interface (`v5.1.1`)
+### Plugin Interface (`v5.1.1`)
 
 ![ChromaDeep Live Interface](../../assets/ChromaDeep_Screen.png)
 
 ---
 
-## 📚 Tech-to-Music Translator (How It Actually Works in Plain English)
+## Tech-to-Music Translator (How It Actually Works in Plain English)
 
-### 🔹 Warm Analog Ladder, Rich FM & Shimmer Space
+### Warm Analog Ladder, Rich FM & Shimmer Space
 A smooth analog-modeled lowpass filter, expressive FM core, vintage stereo ensemble chorus, and lush octave shimmer reverb give every sound natural studio width—keeping sub-bass punch tight and centered.
 
-### 🔹 440 Presets & Human Resonance Collection (#401–#440)
+### 440 Presets & Human Resonance Collection (#401–#440)
 Jump straight into 440 curated patches across 15 categories, including #385 Aether Monolith, 15 Crown flagships, and 40 Human Resonance sounds (whispered choirs, cedar cello, felt keys, warm brass, and 432/528 Hz meditative sanctuaries) engineered to respond naturally to how hard you play.
 
-### 🔹 Live Modulation Rings, [A/B] Compare & DEEP VAULT
+### Live Modulation Rings, [A/B] Compare & DEEP VAULT
 See modulation move live on the dials while you play, audition edits with one-click [A/B] compare and 24-step Ctrl+Z undo, and browse all 440 presets without leaving your keyboard.
 
 ---
 
-## 🗂️ Version & Patch History
+## Version & Patch History
 
 - **[`v5.1.1` (2026-12-11) — Producer Fixes: Wheels Stay Put + Per-Generator Octave](./v5.1.1_2026-12-11.md)**
   - **Mod & Pitch Wheel Stay Put**: Switching presets no longer snaps your mod wheel back down - your controller position is respected instantly.
   - **Per-Generator OCT Buttons**: Each of the 4 sound generators now has its own octave shift (-3..+3), so you can drop the wavetable an octave under the FM layer in one click.
 
-  **⌨️ Hotkeys & Gestures Quick Reference:**
+  **Hotkeys & Gestures Quick Reference:**
 
   | Key / Gesture | Action | Description |
   |---|---|---|
@@ -40,7 +40,7 @@ See modulation move live on the dials while you play, audition edits with one-cl
   - **Gentle Slow-Breath Movement**: Preserved natural slow breathing sweeps on meditative and vocal patches so pads bloom organically without hurried rhythmic wobble.
   - **Dedicated `14 // HUMAN RESONANCE` Vault Category**: Browse all 40 new patches in one place inside `DEEP VAULT`, or filter directly with `HEALING`.
 
-  **⌨️ Hotkeys & Gestures Quick Reference:**
+  **Hotkeys & Gestures Quick Reference:**
 
   | Key / Gesture | Action | Description |
   |---|---|---|
@@ -55,7 +55,7 @@ See modulation move live on the dials while you play, audition edits with one-cl
   - **400 Presets (+15 Handcrafted Grammy Crown Jewels `#386–#400`) & 82.1/100 Audit**: Added 15 album-anchor Crown Jewels pinned directly beneath `#385 Aether Monolith [APEX]` inside `DEEP VAULT` (`#386 Sovereign Brass Monolith`, `#387 Velvet Midnight Tines`, `#388 Platinum 808 Earthquake`, `#389 Cathedral Choir Eternal`, `#390 Obsidian Piano Noir`, `#400 Omega Supernova Finale` & more), pushing the 400-preset studio audit to **`82.06 / 100`** (`242/400 >= 80`, `360/400 >= 70`, peak `30.4%` 8-voice CPU under the `45%` ceiling).
   - **Live 60 FPS Animated Knob Modulation Rings + `[A/B]` Compare + `24-Step Ctrl+Z/Ctrl+Y`**: Added lock-free post-modulation telemetry driving glowing outer sweep arcs and comet pips on `CUTOFF`, `RESONANCE`, `DRIVE`, `SPACE`, and `GROWTH`, a Rule-11 mutually exclusive `[A/B]` pill in Tier 1, and a 24-step undo/redo stack — verified `18/18` lattice tests, `18/18` suite VST2 smoke, and `47/47` Steinberg VST 3.8.1 validation.
 
-  **⌨️ Hotkeys & Gestures Quick Reference:**
+  **Hotkeys & Gestures Quick Reference:**
 
   | Key / Gesture | Action | Description |
   |---|---|---|
@@ -69,7 +69,7 @@ See modulation move live on the dials while you play, audition edits with one-cl
   - **All 385 Presets Re-Engineered Across 10 Grammy Production Archetypes**: Wired bespoke 16-slot modulation matrices (velocity-to-cutoff/FM/drive/morph, multi-destination Mod Wheel, keytracking, irrational-ratio LFO2, non-looping MSEG1+2, dynamic reverb-energy delay damping), constant-power `-3 dB` Parallel Air Prisms, stereo counter-panning, and space-matched reverbs/ducked delays — jumping the 385-preset studio audit from `69.83` → **`81.29 / 100`** (`>= 80` elite tier `66 → 223 / 385`).
   - **True Independent Octave Phases (`Additive` & `FM`) + Enhanced `Formant` Filter**: Fixed `AdditiveEngine` (Gen 2) and `FM2OpCore` (Gen 3) independent phase accumulators so `-12/+7/+12` octave layering is 100% pitch-exact, upgraded `FILTER_FORMANT` to blend warm chest fundamental + resonant vocal formants, and verified `17/17` tests, `0/385` runaway tails, `0/385` retrigger bugs, and `47/47` Steinberg VST 3.8.1 validation.
 
-  **⌨️ Hotkeys & Gestures Quick Reference:**
+  **Hotkeys & Gestures Quick Reference:**
 
   | Key / Gesture | Action | Description |
   |---|---|---|
@@ -83,7 +83,7 @@ See modulation move live on the dials while you play, audition edits with one-cl
   - **#385 `Aether Monolith` (APEX Deep-Learned Flagship) & 385-Preset `DEEP VAULT`**: Expanded from 56 to 385 zero-leak presets inside a non-modal, double-buffered in-canvas browser (57 Crystal Morph Arps, 41 Healing/Solfeggio sanctuaries, 19 Humanity Pulse 2026, 128 Abyssal Deep Vault), led by `#385 Aether Monolith` discovered via a 5-Model Deep Residual Neural Surrogate + 20-Dim CMA-ES over 1,400+ live renders (`24.1%` 8-voice CPU).
   - **BIBO Delay Feedback Stability Guard & 0/385 Mono Retrigger Fix**: Normalized `DELAY_TAPE` (`×0.80`) & `DELAY_BBD` (`×0.87`) small-signal saturation to exact unity with an automatic BIBO loop-gain ceiling for positive Delay EQ boosts (0/385 runaway tails), and fixed mono release-tail envelope retriggering across all 385 presets (`17/17` lattice tests + `47/47` Steinberg VST3 validator pass).
 
-  **⌨️ Hotkeys & Gestures Quick Reference:**
+  **Hotkeys & Gestures Quick Reference:**
 
   | Key / Gesture | Action | Description |
   |---|---|---|
@@ -97,7 +97,7 @@ See modulation move live on the dials while you play, audition edits with one-cl
   - **432 Hz, Full Solfeggio Healing Tunings (`Tuning` #103) & True-Stereo Binaural Entrainment (`BinHz` #104)**: Added 12 exact-ratio tuning standards (`440 Hz`, `432 Hz`, `174 Hz Grounding`, `285 Hz Renewal`, `396 Hz Liberation`, `417 Hz Transform`, `528 Hz Solar Harmony`, `639 Hz Emotional Connection`, `741 Hz Awakening`, `852 Hz Clarity`, `963 Hz Crown`, `444 Hz Crystal`) and 9 phase-continuous L/R frequency-split binaural beat modes (`Delta 2 Hz` through `Gamma 40 Hz`, including `Schumann 7.83 Hz`).
   - **56 Presets (`0..55`) & 100% Zero-Leak State Isolation**: Added 16 genre/organic patches (`32..47`) + 8 themed Healing/Binaural presets (`48..55`: `432 Hz Basalt Sanctuary`, `528 Hz Solar Heart Pad`, `174 Hz Earth Sub Ground`, `639 Hz Emotional Bond`, `741 Hz Lucid Awakening`, `396 Hz Release Drift`, `852 Hz Obsidian Clarity`, `963 Hz Crown Stillness`), and enforced a full engine/voice/LFO/filter/Reverb/Delay/Distortion/Macro/ModMatrix reset on every preset load so unsaved user edits never leak across presets.
 
-  **⌨️ Hotkeys & Gestures Quick Reference:**
+  **Hotkeys & Gestures Quick Reference:**
 
   | Key / Gesture | Action | Description |
   |---|---|---|
@@ -111,7 +111,7 @@ See modulation move live on the dials while you play, audition edits with one-cl
   - **Machined Brushed-Gunmetal Trench & True 3D Cylindrical Knobs**: Rebuilt all 8 performance dials with lower fluted black barrels, shifted brushed-anodized metal top caps with conical sheen, 32 hairline perimeter ticks, and minimalist bottom-only labels.
   - **Solid 3-Facet Obsidian Prisms & 9-Strand Silver Harp Ribbon**: Replaced dense spiderweb crystal triangles with beveled 3-facet dark-obsidian monolith prisms flanking a 9-strand luminous silver harp ribbon over a calm, high-density `48×20` source-fading wireframe.
 
-  **⌨️ Hotkeys & Gestures Quick Reference:**
+  **Hotkeys & Gestures Quick Reference:**
 
   | Key / Gesture | Action | Description |
   |---|---|---|
@@ -124,7 +124,7 @@ See modulation move live on the dials while you play, audition edits with one-cl
   - **Calm, Source-Fading 60 FPS Wireframe Wavelengths**: Upgraded GUI timer to 60 FPS with exponentially eased note envelopes (`smoothNoteGlow`) and restrained `exp(-dist * 2.15)` radial falloff so active wavelengths glow softly near struck notes and fade gracefully into dark graphite.
   - **Concept K / L Machined Hardware Knobs**: Replaced thick flat outer rings with recessed dark-anodized sockets, 29 laser-etched radial perimeter ticks, brushed specular chamfer bevels, and razor-white engraved indicator notches.
 
-  **⌨️ Hotkeys & Gestures Quick Reference:**
+  **Hotkeys & Gestures Quick Reference:**
 
   | Key / Gesture | Action | Description |
   |---|---|---|
@@ -137,7 +137,7 @@ See modulation move live on the dials while you play, audition edits with one-cl
   - **3-Mode Stereo Acoustic Body Resonator (`AcousticBodyCore`)**: Added a lock-free per-voice/bus 3-mode ZDF modal chamber tuned directly by the active 3D mathematical surface (`LANDSCAPE` sweeping resonant formants across 2+ octaves and `ATONALITY` morphing acoustic wood/stone ratios into stiff metallic Chladni eigenmodes).
   - **Dramatic Knob Authority & Sculpted Preset Silhouettes**: Expanded `GROWTH`, `MUTATION`, `ATONALITY`, `LANDSCAPE`, `DRIVE`, and `SPACE` modulation depth and tailored unique 12-branch origami crystal skylines across all 32 presets while maintaining `-120.0 dBFS` idle silence and `47/47` Steinberg VST3 compliance.
 
-  **⌨️ Hotkeys & Gestures Quick Reference:**
+  **Hotkeys & Gestures Quick Reference:**
 
   | Key / Gesture | Action | Description |
   |---|---|---|
@@ -151,7 +151,7 @@ See modulation move live on the dials while you play, audition edits with one-cl
   - **32 Curated Presets (`8 Basalt Showcases + 24 Classics`) with Built-In Producer Guides**: Added 8 signature formula-matched presets (*Basalt Origami*, *Lorenz Abyss Pad*, *Julia Glass Arp*, *Lissajous Brass*, *Clifford Sub Melt*, *Rossler Acid Spine*, *Hyperbolic Monolith*, *Klein Mercury Bell*), each displaying an actionable on-screen `TIP:` in the viewport footer.
   - **100% Backwards-Compatible & Steinberg VST 3.8.1 Certified**: Keeps all 8 engine tabs and 102 DAW-automatable parameters intact, preserves `CHROMADEEP_V1` session recall, `< -110 dBFS` idle silence floor, and passes **47/47** official Steinberg validator checks.
 
-  **⌨️ Hotkeys & Gestures Quick Reference:**
+  **Hotkeys & Gestures Quick Reference:**
 
   | Key / Gesture | Action | Description |
   |---|---|---|
@@ -168,7 +168,7 @@ See modulation move live on the dials while you play, audition edits with one-cl
   - **1-Click `[PLANT SEED]`, `[MUTATE DNA]` & `[RESET SPINE]`**: Lock any branch's evolved sound permanently into the underlying 4-engine synth core with `[PLANT SEED]`, or jump back to the pure spine line anytime.
   - **100% Backwards-Compatible & Steinberg VST 3.8.1 Certified**: Appends 7 DAW-automatable parameters (`95..101`, `102` total) with full `CHROMADEEP_V1` legacy session recall, lock-free real-time audio DSP, `-121.8 dBFS` idle silence floor, and **47/47** official Steinberg validator pass.
 
-  **⌨️ Hotkeys & Gestures Quick Reference:**
+  **Hotkeys & Gestures Quick Reference:**
 
   | Key / Gesture | Action | Description |
   |---|---|---|
@@ -195,7 +195,7 @@ See modulation move live on the dials while you play, audition edits with one-cl
 
 ---
 
-## 🛠️ Known Issues & Bug Reporting
+## Known Issues & Bug Reporting
 
 - None currently open in v5.1.1.
 

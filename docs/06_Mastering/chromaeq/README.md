@@ -3,7 +3,7 @@
 > **8-Band Surgical & Natural-Phase M/S Dynamic Studio Equalizer**  
 > A complete mixing and mastering parametric EQ housed in bead-blasted anodized aluminum with knurled metal dials, 1-swipe plot band creation, forgiving node targets, Natural Analog Air (NAT 2X), TIGHT adaptive dynamic carving, 6-96 dB/oct brickwall slopes, Stereo/Mid/Side/Left/Right routing & soloing, [MATCH], 2048-pt FFT peak hold, and 64 studio presets.
 
-### 🎛️ Plugin Interface (`v1.1.1`)
+### Plugin Interface (`v1.1.1`)
 
 ![ChromaEQ Live Interface](../../assets/ChromaEQ_Screen.png)
 
@@ -11,17 +11,17 @@
 
 ---
 
-## 📚 Tech-to-Music Translator (How It Actually Works in Plain English)
+## Tech-to-Music Translator (How It Actually Works in Plain English)
 
-### 🔹 Per-Band Mid/Side, Left/Right & Stereo Routing
+### Per-Band Mid/Side, Left/Right & Stereo Routing
 Shape any of the 8 bands in Stereo, Mid (center kick/snare/vocal), or Side (stereo air and width) cleanly without touching the opposite channel.
 
-### 🔹 Per-Band Dynamic EQ & Loudness [MATCH]
+### Per-Band Dynamic EQ & Loudness [MATCH]
 Pull down harsh resonances or open up punch only when the signal peaks, while [MATCH] keeps volume calibrated when toggling your curve.
 
 ---
 
-## 🗂️ Version & Patch History
+## Version & Patch History
 
 - **[`v1.1.1` (2026-12-27) — Anodized Aluminum Hardware Skin & Effortless Clicking Ergonomics](./v1.1.1_2026-12-27.md)**
   - **Fluid EQ Graph & Button Clicking**: Added 1-swipe click-drag band creation on empty space, enlarged 24px node hitboxes, disabled-selected band click-to-enable, vertical Q dragging on HPF/LPF/Notch nodes, zero dropped rapid clicks, and live hover highlights on every button.
@@ -37,7 +37,7 @@ Pull down harsh resonances or open up punch only when the signal peaks, while [M
   - **64 Studio Presets in 10 Categories**: Ready-made curves for Master Bus, Mix Bus, Drum Bus, Synth & Keys, Vocal Bus, Bass & 808, Kick & Snare, Guitars & Strings, Mid/Side, and Surgical.
   - **Studio Hardware Workflow**: Direct node dragging (`Shift` fine), wheel Q, double-click to add bands, `[MATCH]` loudness calibration, `A/B`, `Ctrl+Z`, Click-to-Type numbers, CrashVault, and VST 3.8.1 certification.
 
-  **⌨️ Hotkeys & Gestures Quick Reference:**
+  **Hotkeys & Gestures Quick Reference:**
 
   | Key / Gesture | Action | Description |
   |---|---|---|
@@ -47,7 +47,7 @@ Pull down harsh resonances or open up punch only when the signal peaks, while [M
 
 ---
 
-## 🛠️ Known Issues & Bug Reporting
+## Known Issues & Bug Reporting
 
 - None currently open in v1.1.1.
 

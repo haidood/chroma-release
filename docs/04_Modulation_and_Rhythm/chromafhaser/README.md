@@ -3,7 +3,7 @@
 > **40-Stage Phaser, BBD Chorus, Tri-Ensemble & Formant Processor (160 Presets)**  
 > Analog-modeled phaser, thru-zero flanger, 2-voice BBD chorus, and 3-voice ensemble with A-E-I-O-U vowel Formant Morphing, Prism 3D stereo sheen, Sub Safe mono low-end protection, Auto Gain matching, 24-band EQ, and a 160-preset 10-category FHASER VAULT.
 
-### 🎛️ Plugin Interface (`v3.2.0`)
+### Plugin Interface (`v3.2.0`)
 
 ![ChromaFhaser Live Interface](../../assets/ChromaFhaser_Screen.png)
 
@@ -11,14 +11,14 @@
 
 ---
 
-## 📚 Tech-to-Music Translator (How It Actually Works in Plain English)
+## Tech-to-Music Translator (How It Actually Works in Plain English)
 
-### 🔹 All-Pass Phase Cancellation Stages
+### All-Pass Phase Cancellation Stages
 A phaser doesn't delay the whole sound like a flanger; instead, it pushes specific frequencies out of phase using 'all-pass filters'. When mixed back with your dry signal, those frequencies cancel out into deep, sweeping notches. More stages = more notches sweeping across your spectrum at once.
 
 ---
 
-## 🗂️ Version & Patch History
+## Version & Patch History
 
 - **[`v3.2.0` (2026-12-24) — Formant Vowel Morph, Prism 3D Sheen, Sub Safe, Auto Gain & 160-Preset FHASER VAULT](./v3.2.0_2026-12-24.md)**
   - **160 Producer Presets Across 10 Categories (108 -> 160)**: Added 52 new mix-ready presets across Vocal & Formant and Mix & Bass Glue banks inside the 10-category non-modal FHASER VAULT.
@@ -55,7 +55,7 @@ A phaser doesn't delay the whole sound like a flanger; instead, it pushes specif
 
 ---
 
-## 🛠️ Known Issues & Bug Reporting
+## Known Issues & Bug Reporting
 
 - None currently open in v3.2.0.
 

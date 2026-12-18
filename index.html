@@ -566,6 +566,61 @@
     padding-top: 8px;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
   }
+  .impulse-launch-strip {
+    margin-top: 2px;
+    padding: 12px 14px;
+    border-radius: 7px;
+    border: 1px solid rgba(110, 195, 228, 0.34);
+    background: linear-gradient(180deg, rgba(16, 23, 34, 0.96), rgba(10, 13, 19, 0.98));
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .impulse-launch-hdr {
+    font-family: Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: var(--ice-cyan);
+    text-transform: uppercase;
+  }
+  .impulse-launch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 8px;
+  }
+  .impulse-launch-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #1d293a, #121824);
+    border: 1px solid rgba(110, 195, 228, 0.45);
+    color: #edf4ff;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+  }
+  .impulse-launch-btn:hover {
+    border-color: #f6d379;
+    background: linear-gradient(180deg, #25344a, #172030);
+    transform: translateY(-1px);
+  }
+  .impulse-launch-price {
+    font-family: Consolas, monospace;
+    color: #f6d379;
+    white-space: nowrap;
+  }
+  .impulse-launch-trust {
+    font-size: 11.5px;
+    color: var(--text-titanium);
+    line-height: 1.45;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+  }
   .founder-trust-row {
     font-family: Consolas, monospace;
     font-size: 11.5px;
@@ -933,26 +988,26 @@
   <div class="lightbox-overlay" id="guiLightbox" onclick="closeLightbox()">
     <div style="margin-bottom:12px;display:flex;align-items:center;gap:14px;">
       <span id="lightboxTitle" style="font-size:14px;font-weight:700;color:var(--text-platinum);"></span>
-      <button class="hw-btn" style="border-color:var(--ice-cyan);color:var(--ice-cyan);" onclick="closeLightbox()">✕ Close 1:1 View (Esc)</button>
+      <button class="hw-btn" style="border-color:var(--ice-cyan);color:var(--ice-cyan);" onclick="closeLightbox()">Close 1:1 View (Esc)</button>
     </div>
     <img id="lightboxImg" src="" alt="True-to-size 1:1 GUI">
   </div>
   <div class="top-ribbon">
     <div class="brand-group">
-      <button class="hw-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Browse Plugins" onclick="toggleMobileMenu()">☰</button>
+      <button class="hw-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Browse Plugins" onclick="toggleMobileMenu()">MENU</button>
       <div class="top-logo-link" title="Chroma Audio — Home" onclick="showSuiteOverview()">
         <img id="topBrandLogo" class="top-logo-img" src="docs/assets/chroma_logo.svg" alt="Chroma Audio">
       </div>
       <div class="suite-badge">24 NATIVE VST3 + VST2 PLUGINS</div>
     </div>
     <div class="ribbon-actions">
-      <button class="hw-btn" style="background:linear-gradient(180deg,rgba(45,185,135,0.28),rgba(20,90,68,0.35));border-color:#2db987;color:#a8f7da;" onclick="showStorePortal()">🛒 STORE &amp; BUNDLES</button>
-      <a class="hw-btn" style="background:linear-gradient(180deg,rgba(38,121,166,0.28),rgba(25,84,118,0.35));border-color:#5bb5dc;color:#d6f2ff;" href="download/">&#11015; DOWNLOAD</a>
-      <a class="hw-btn" style="border-color:var(--ice-cyan);color:#d6e8ff;" href="https://haidood.github.io/chroma-release/pocket/" target="_blank" rel="noopener">📱 POCKET APP</a>
-      <a class="hw-btn" style="border-color:#d8b35a;color:#f4d482;" href="https://polar.sh/chromaaudio/portal" target="_blank" rel="noopener">🔑 MANAGE LICENSES</a>
-      <button class="hw-btn" style="border-color:var(--ice-cyan);color:var(--ice-cyan);" onclick="showHotkeysPortal()">⌨️ HOTKEYS</button>
+      <button class="hw-btn" style="background:linear-gradient(180deg,rgba(45,185,135,0.28),rgba(20,90,68,0.35));border-color:#2db987;color:#a8f7da;" onclick="showStorePortal()">STORE &amp; BUNDLES</button>
+      <a class="hw-btn" style="background:linear-gradient(180deg,rgba(38,121,166,0.28),rgba(25,84,118,0.35));border-color:#5bb5dc;color:#d6f2ff;" href="download/">DOWNLOAD</a>
+      <a class="hw-btn" style="border-color:var(--ice-cyan);color:#d6e8ff;" href="https://haidood.github.io/chroma-release/pocket/" target="_blank" rel="noopener">POCKET APP</a>
+      <a class="hw-btn" style="border-color:#d8b35a;color:#f4d482;" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">BUY SUITE ($49.50)</a>
+      <button class="hw-btn" style="border-color:var(--ice-cyan);color:var(--ice-cyan);" onclick="showHotkeysPortal()">HOTKEYS</button>
       <button class="hw-btn" onclick="showFeedbackPortal()">[ FEEDBACK ]</button>
-      <a class="hw-btn hw-btn-update" href="https://github.com/haidood/chroma-release" target="_blank" rel="noopener">▲ GITHUB</a>
+      <a class="hw-btn hw-btn-update" href="https://github.com/haidood/chroma-release" target="_blank" rel="noopener">GITHUB</a>
     </div>
   </div>
 
@@ -964,18 +1019,28 @@
         <div class="founder-bar-top">
           <div class="founder-headline">
             <strong style="color:#f6d379;">LIVE STRIPE LAUNCH OFFER (50% OFF):</strong>
-            Code <button type="button" class="founder-code-pill" onclick="copyFounderCode(this)" title="Click to copy FOUNDER50">FOUNDER50 ⧉</button>
+            Code <button type="button" class="founder-code-pill" onclick="copyFounderCode(this)" title="Click to copy FOUNDER50">FOUNDER50 (Copy)</button>
             &mdash; <strong>All-24 Perpetual Suite $49.50</strong> <span style="color:var(--text-steel);text-decoration:line-through;">$99</span> &middot;
             <strong>Singles $4.99</strong> <span style="color:var(--text-steel);text-decoration:line-through;">$9.99</span>.
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-            <a class="hw-btn" style="background:linear-gradient(180deg,#d9a338,#9c6f19);border-color:#f6d379;color:#0b0d12;padding:7px 14px;font-size:12.5px;white-space:nowrap;" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FOUNDER50" target="_blank" rel="noopener">⚡ Buy All-24 Suite — $49.50 (FOUNDER50) →</a>
-            <a class="hw-btn" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;padding:7px 14px;font-size:12.5px;white-space:nowrap;" href="free-vst-plugins/">⬇ Free VST3 Plugins ($0) →</a>
+            <a class="hw-btn" style="background:linear-gradient(180deg,#d9a338,#9c6f19);border-color:#f6d379;color:#0b0d12;padding:7px 14px;font-size:12.5px;white-space:nowrap;" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FOUNDER50" target="_blank" rel="noopener">Buy All-24 Suite — $49.50 (FOUNDER50) &rarr;</a>
+            <a class="hw-btn" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;padding:7px 14px;font-size:12.5px;white-space:nowrap;" href="free-vst-plugins/">Free VST3 Plugins ($0) &rarr;</a>
           </div>
         </div>
+        <div class="impulse-launch-strip" aria-label="Start for $4.99 Impulse Launch Offer">
+          <div class="impulse-launch-hdr">Start for $4.99 (Impulse Launch Offer &mdash; FOUNDER50 Auto-Applied)</div>
+          <div class="impulse-launch-grid">
+            <a class="impulse-launch-btn" href="https://buy.stripe.com/aFa5kDbasdVI6B2bYjbwk01?prefilled_promo_code=FOUNDER50" target="_blank" rel="noopener"><span>ChromaComp &mdash; $4.99</span><span class="impulse-launch-price">Buy &rarr;</span></a>
+            <a class="impulse-launch-btn" href="https://buy.stripe.com/eVq5kDfqIeZMf7yd2nbwk02?prefilled_promo_code=FOUNDER50" target="_blank" rel="noopener"><span>ChromaDelay &mdash; $4.99</span><span class="impulse-launch-price">Buy &rarr;</span></a>
+            <a class="impulse-launch-btn" href="https://buy.stripe.com/eVq6oH7Yg4l8bVmd2nbwk09?prefilled_promo_code=FOUNDER50" target="_blank" rel="noopener"><span>ChromaDeep (440 Presets) &mdash; $9.99</span><span class="impulse-launch-price">Buy &rarr;</span></a>
+            <a class="impulse-launch-btn" href="https://buy.stripe.com/aFacN5guM04S4sU1jFbwk08?prefilled_promo_code=FOUNDER50" target="_blank" rel="noopener"><span>ChromaVerb FDN &mdash; $12.49</span><span class="impulse-launch-price">Buy &rarr;</span></a>
+          </div>
+          <div class="impulse-launch-trust">Instant Win64 VST3/VST2 download. Perpetual license for 3 PCs. Zero iLok. Card, Apple Pay, Google Pay, Klarna, Cash App, and Crypto accepted via Stripe. 14-day money-back guarantee.</div>
+        </div>
         <div class="founder-bar-bottom">
-          <span class="founder-trust-row">Instant Credit Card · Apple Pay · Google Pay · Zero iLok · Zero Subscriptions · 3 PCs Offline Forever</span>
-          <a class="pocket-tiktok-pill" href="https://haidood.github.io/chroma-release/pocket/" target="_blank" rel="noopener">🎬 Free Beat Arena + 1-Click 9:16 TikTok Video →</a>
+          <span class="founder-trust-row">Direct Stripe Checkout &middot; Zero Subscriptions &middot; Zero iLok &middot; 14-Day Free Trials</span>
+          <a class="pocket-tiktok-pill" href="https://haidood.github.io/chroma-release/pocket/" target="_blank" rel="noopener">Free Beat Arena + 1-Click 9:16 TikTok Video &rarr;</a>
         </div>
       </div>
       <div class="hero-box">
@@ -3841,7 +3906,7 @@ const DATA = [
   }
 ];
 const STORE = {
-  "portal_url": "https://polar.sh/chromaaudio/portal",
+  "portal_url": "https://chroma-cdn.chromaaudio.workers.dev/buy",
   "plugins": [
     {
       "sku": "CHRM-SYNTH-CORE",
@@ -4044,7 +4109,7 @@ const STORE = {
       "msrp_cents": 1900,
       "free": true,
       "bundle": "MIX",
-      "checkout_url": "https://buy.polar.sh/polar_cl_8JHXYYnlVRFxjoWnzPAMrQkaW9Ig7ErrIg2P42UYlmF",
+      "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/download/ChromaWidener",
       "screen_image": "assets/ChromaWidener_Screen.png"
     },
     {
@@ -4056,7 +4121,7 @@ const STORE = {
       "msrp_cents": 1900,
       "free": true,
       "bundle": "MIX",
-      "checkout_url": "https://buy.polar.sh/polar_cl_7zeEWtnUPGES1wtkFA7BYr3hXOsj0LfLJh2SF10Bze4",
+      "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/download/ChromaTransientShaper",
       "screen_image": "assets/ChromaTransientShaper_Screen.png"
     },
     {
@@ -4125,7 +4190,7 @@ function copyFounderCode(btn) {
     if (!btn) return;
     const orig = btn.getAttribute("data-orig") || btn.textContent;
     btn.setAttribute("data-orig", orig);
-    btn.textContent = "✓ Copied FOUNDER50";
+    btn.textContent = "Copied FOUNDER50";
     setTimeout(() => { btn.textContent = orig; }, 2200);
   };
   if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -4149,18 +4214,28 @@ function renderFoundingLaunchBar(bundleHref, extraStyle = "") {
       <div class="founder-bar-top">
         <div class="founder-headline">
           <strong style="color:#f6d379;">LIVE STRIPE LAUNCH OFFER (50% OFF):</strong>
-          <button type="button" class="founder-code-pill" onclick="copyFounderCode(this)" title="Click to copy FOUNDER50">FOUNDER50 ⧉</button>
-          — <strong>All-24 Perpetual Suite $49.50</strong> <span style="color:var(--text-steel);text-decoration:line-through;">$99</span> ·
+          <button type="button" class="founder-code-pill" onclick="copyFounderCode(this)" title="Click to copy FOUNDER50">FOUNDER50 (Copy)</button>
+          &mdash; <strong>All-24 Perpetual Suite $49.50</strong> <span style="color:var(--text-steel);text-decoration:line-through;">$99</span> &middot;
           <strong>Singles $4.99</strong> <span style="color:var(--text-steel);text-decoration:line-through;">$9.99</span>.
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-          <a class="hw-btn" style="background:linear-gradient(180deg,#d9a338,#9c6f19);border-color:#f6d379;color:#0b0d12;padding:7px 14px;font-size:12.5px;white-space:nowrap;" href="${href}" target="_blank" rel="noopener">⚡ Buy All-24 ($49.50 w/ FOUNDER50) →</a>
-          <a class="hw-btn" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;padding:7px 14px;font-size:12.5px;white-space:nowrap;" href="${freeHref}">⬇ Free VST3 ($0) →</a>
+          <a class="hw-btn" style="background:linear-gradient(180deg,#d9a338,#9c6f19);border-color:#f6d379;color:#0b0d12;padding:7px 14px;font-size:12.5px;white-space:nowrap;" href="${href}" target="_blank" rel="noopener">Buy All-24 Suite — $49.50 (FOUNDER50) &rarr;</a>
+          <a class="hw-btn" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;padding:7px 14px;font-size:12.5px;white-space:nowrap;" href="${freeHref}">Free VST3 ($0) &rarr;</a>
         </div>
       </div>
+      <div class="impulse-launch-strip" aria-label="Start for $4.99 Impulse Launch Offer">
+        <div class="impulse-launch-hdr">Start for $4.99 (Impulse Launch Offer &mdash; FOUNDER50 Auto-Applied)</div>
+        <div class="impulse-launch-grid">
+          <a class="impulse-launch-btn" href="https://buy.stripe.com/aFa5kDbasdVI6B2bYjbwk01?prefilled_promo_code=FOUNDER50" target="_blank" rel="noopener"><span>ChromaComp &mdash; $4.99</span><span class="impulse-launch-price">Buy &rarr;</span></a>
+          <a class="impulse-launch-btn" href="https://buy.stripe.com/eVq5kDfqIeZMf7yd2nbwk02?prefilled_promo_code=FOUNDER50" target="_blank" rel="noopener"><span>ChromaDelay &mdash; $4.99</span><span class="impulse-launch-price">Buy &rarr;</span></a>
+          <a class="impulse-launch-btn" href="https://buy.stripe.com/eVq6oH7Yg4l8bVmd2nbwk09?prefilled_promo_code=FOUNDER50" target="_blank" rel="noopener"><span>ChromaDeep (440 Presets) &mdash; $9.99</span><span class="impulse-launch-price">Buy &rarr;</span></a>
+          <a class="impulse-launch-btn" href="https://buy.stripe.com/aFacN5guM04S4sU1jFbwk08?prefilled_promo_code=FOUNDER50" target="_blank" rel="noopener"><span>ChromaVerb FDN &mdash; $12.49</span><span class="impulse-launch-price">Buy &rarr;</span></a>
+        </div>
+        <div class="impulse-launch-trust">Instant Win64 VST3/VST2 download. Perpetual license for 3 PCs. Zero iLok. Card, Apple Pay, Google Pay, Klarna, Cash App, and Crypto accepted via Stripe. 14-day money-back guarantee.</div>
+      </div>
       <div class="founder-bar-bottom">
-        <span class="founder-trust-row">Instant Credit Card · Apple Pay · Google Pay · Zero iLok · Zero Subscriptions · 14-Day Free Trials</span>
-        <a class="pocket-tiktok-pill" href="https://haidood.github.io/chroma-release/pocket/" target="_blank" rel="noopener">🎬 Free Beat Arena + 1-Click 9:16 TikTok Video →</a>
+        <span class="founder-trust-row">Direct Stripe Checkout &middot; Zero Subscriptions &middot; Zero iLok &middot; 14-Day Free Trials</span>
+        <a class="pocket-tiktok-pill" href="https://haidood.github.io/chroma-release/pocket/" target="_blank" rel="noopener">Free Beat Arena + 1-Click 9:16 TikTok Video &rarr;</a>
       </div>
     </div>
   `;
@@ -4299,7 +4374,7 @@ const PLUGIN_CALLOUTS = {
     { x: 84, y: 74, dir: "up",   title: "Master Dry/Wet & 250ms Swap Guard", what: "Blend stereo expansion smoothly with zero clicks across sample-rate changes." }
   ],
   chromatransientshaper: [
-    { x: 46, y: 8,  dir: "down", title: "FREE Plugin — 16 Mixing Presets", what: "100% free forever via Polar.sh: sculpt drum punch, bass snap, and acoustic room decay." },
+    { x: 46, y: 8,  dir: "down", title: "FREE Plugin — 16 Mixing Presets", what: "100% free forever direct download: sculpt drum punch, bass snap, and acoustic room decay." },
     { x: 50, y: 34, dir: "down", title: "Real-Time Dual-Trace Scope", what: "Compare incoming transient peaks against the shaped envelope live at 60 FPS." },
     { x: 26, y: 70, dir: "up",   title: "Eclipse Monolith Attack Dial", what: "Boost crisp kick/snare crack or soften overly sharp guitar picks in one turn." },
     { x: 56, y: 70, dir: "up",   title: "Hero Sustain & 2x2 Tone Controls", what: "Extend drum bloom or gate out boxy room tails cleanly." },
@@ -4315,7 +4390,7 @@ function toggleGuidePins() {
   const st = document.getElementById("guiStage");
   const btn = document.getElementById("pinToggleBtn");
   if (st) st.classList.toggle("pins-hidden", !showGuidePins);
-  if (btn) btn.textContent = showGuidePins ? "👁️ Hide Knob Guide" : "👁️ Show Knob Guide";
+  if (btn) btn.textContent = showGuidePins ? "Hide Knob Guide" : "Show Knob Guide";
 }
 
 function highlightCallout(idx) {
@@ -4364,7 +4439,7 @@ function copyPluginLink(pid) {
   const btn = document.getElementById("copyLinkBtn");
   if (btn) {
     const prev = btn.textContent;
-    btn.textContent = "✓ Copied Link!";
+    btn.textContent = "Copied Link!";
     setTimeout(() => { btn.textContent = prev; }, 1800);
   }
 }
@@ -4404,11 +4479,11 @@ function renderInteractiveShowcase(p) {
     <div class="gui-stage-wrap">
       <div class="gui-stage-toolbar">
         <div style="font-size:13px;font-weight:700;color:var(--text-platinum);">
-          🎛️ Interactive True-to-Size Interface Guide <span style="color:var(--text-steel);font-weight:400;">— hover or click numbered pins to explore controls</span>
+          Interactive True-to-Size Interface Guide <span style="color:var(--text-steel);font-weight:400;">— hover or click numbered pins to explore controls</span>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          ${pins.length ? `<button id="pinToggleBtn" class="hw-btn" style="padding:5px 11px;font-size:11.5px;border-color:var(--ice-cyan);color:var(--ice-cyan);" onclick="toggleGuidePins()">${showGuidePins ? "👁️ Hide Knob Guide" : "👁️ Show Knob Guide"}</button>` : ''}
-          <button class="hw-btn" style="padding:5px 11px;font-size:11.5px;" onclick="openLightbox('${scrPath}', '${p.name} (${p.latest})')">🔍 View 1:1 Native Size</button>
+          ${pins.length ? `<button id="pinToggleBtn" class="hw-btn" style="padding:5px 11px;font-size:11.5px;border-color:var(--ice-cyan);color:var(--ice-cyan);" onclick="toggleGuidePins()">${showGuidePins ? "Hide Knob Guide" : "Show Knob Guide"}</button>` : ''}
+          <button class="hw-btn" style="padding:5px 11px;font-size:11.5px;" onclick="openLightbox('${scrPath}', '${p.name} (${p.latest})')">View 1:1 Native Size</button>
         </div>
       </div>
       <div id="guiStage" class="gui-stage ${showGuidePins ? '' : 'pins-hidden'}">
@@ -4416,7 +4491,7 @@ function renderInteractiveShowcase(p) {
         ${pinHtml}
       </div>
     </div>
-    ${pins.length ? `<div class="section-hdr">🎯 What You Can Do With ${p.name}</div><div class="callout-grid">${cardHtml}</div>` : ''}
+    ${pins.length ? `<div class="section-hdr">What You Can Do With ${p.name}</div><div class="callout-grid">${cardHtml}</div>` : ''}
   `;
 }
 
@@ -4443,26 +4518,26 @@ function renderSidebar() {
   let html = `
     <div class="sidebar-mobile-hdr">
       <span>24 PLUGINS &amp; GUIDES</span>
-      <button class="hw-btn" style="padding:4px 10px;" onclick="closeMobileMenu()">✕</button>
+      <button class="hw-btn" style="padding:4px 10px;" onclick="closeMobileMenu()">Close</button>
     </div>
     <div class="cat-header"><span>SUITE OVERVIEW</span><span>[24]</span></div>
     <div class="plugin-group">
       <div class="plugin-row ${activePluginId === 'suite_overview' ? 'active' : ''}" onclick="showSuiteOverview()">
-        <span>◆ Chroma // Audio Overview</span>
+        <span>Chroma // Audio Overview</span>
         <span class="ver-tag">SUITE</span>
       </div>
       <div class="plugin-row ${activePluginId === 'store_portal' ? 'active' : ''}" onclick="showStorePortal()">
-        <span>🛒 Store, Freebies &amp; Bundles</span>
+        <span>Store, Freebies &amp; Bundles</span>
         <span class="ver-tag" style="color:#6cf0be;border-color:#2db987;">SHOP</span>
       </div>
       <div class="plugin-row ${activePluginId === 'hotkeys_portal' ? 'active' : ''}" onclick="showHotkeysPortal()">
-        <span>⌨️ All Hotkeys &amp; Gestures</span>
+        <span>All Hotkeys &amp; Gestures</span>
         <span class="ver-tag">KEYS</span>
       </div>
     </div>
   `;
   for (const cat of DATA) {
-    html += `<div class="cat-header"><span>📁 ${cat.title}</span><span>[${cat.icon}]</span></div>`;
+    html += `<div class="cat-header"><span>${cat.title}</span><span>[${cat.icon}]</span></div>`;
     for (const p of cat.plugins) {
       const isPlugActive = (p.id === activePluginId);
       html += `
@@ -4473,14 +4548,14 @@ function renderSidebar() {
           </div>
           <div class="sub-tree ${isPlugActive ? 'open' : ''}">
             <div class="sub-item ${isPlugActive && activeSubView === 'overview' ? 'active' : ''}" onclick="selectPlugin('${p.id}', 'overview')">
-              <span>📖 Overview & Plain-English Guide</span>
+              <span>Overview &amp; Plain-English Guide</span>
             </div>
       `;
       for (const v of p.versions) {
         const isVerActive = (isPlugActive && activeSubView === v.version);
         html += `
             <div class="sub-item ${isVerActive ? 'active' : ''}" onclick="selectPlugin('${p.id}', '${v.version}')">
-              <span>🏷️ ${v.version} (${v.date})</span>
+              <span>${v.version} (${v.date})</span>
             </div>
         `;
       }
@@ -4518,8 +4593,8 @@ function selectPlugin(pid, subView) {
   let buyBar = "";
   if (sp && sp.checkout_url) {
     const btnLabel = sp.free
-      ? `🎁 Download ${p.name} Free ($0) →`
-      : `🛒 Buy ${p.name} — ${formatPrice(sp.price_cents)} →`;
+      ? `Download ${p.name} Free ($0) →`
+      : `Buy ${p.name} — ${formatPrice(sp.price_cents)} →`;
     const btnStyle = sp.free
       ? "background:linear-gradient(180deg,#24a879,#1a7c59);border-color:#3ce0a8;color:#fff;"
       : "background:linear-gradient(180deg,#2b88b8,#1b5f86);border-color:#6ec3e4;color:#fff;";
@@ -4527,8 +4602,8 @@ function selectPlugin(pid, subView) {
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border-subtle);">
         <a class="hw-btn" style="${btnStyle}padding:8px 18px;font-size:13px;" href="${sp.checkout_url}" target="_blank" rel="noopener">${btnLabel}</a>
         <button class="hw-btn" style="border-color:#d8b35a;color:#f4d482;padding:8px 14px;" onclick="showStorePortal()">Save up to 61% with Bundles →</button>
-        <a class="hw-btn" style="padding:8px 12px;" href="${STORE.portal_url}" target="_blank" rel="noopener">🔑 Manage License</a>
-        <button id="copyLinkBtn" class="hw-btn" style="padding:8px 12px;" onclick="copyPluginLink('${p.id}')">🔗 Copy Page Link</button>
+        <a class="hw-btn" style="padding:8px 12px;" href="${STORE.portal_url}" target="_blank" rel="noopener">All-24 Suite ($49.50)</a>
+        <button id="copyLinkBtn" class="hw-btn" style="padding:8px 12px;" onclick="copyPluginLink('${p.id}')">Copy Page Link</button>
         <span style="font-size:11.5px;color:var(--text-steel);margin-left:auto;">VST3 + VST2 (64-bit Win) • 3 Workstations • Offline Forever</span>
       </div>
     `;
@@ -4550,27 +4625,27 @@ function selectPlugin(pid, subView) {
     html += renderInteractiveShowcase(p);
     const pluginDemos = AUDIO_DEMOS.filter(d => d.pluginId === p.id);
     if (pluginDemos.length > 0) {
-      html += renderAudioDemoDeck(pluginDemos, `🎧 Listen Live — 100% Real ${p.name} Audio Demos`);
+      html += renderAudioDemoDeck(pluginDemos, `Listen Live — 100% Real ${p.name} Audio Demos`);
     }
     if (p.versions.length > 0 && p.versions[0].card_image) {
       const imgPath = (window.location.pathname.includes("/docs/")) ? p.versions[0].card_image : ("docs/" + p.versions[0].card_image);
-      html += `<div class="section-hdr">🏷️ Release Card</div>`;
+      html += `<div class="section-hdr">Release Card</div>`;
       html += `<img class="release-card-img" src="${imgPath}" alt="${p.name} Release Card">`;
     }
 
-    html += `<div class="section-hdr">📚 Tech-to-Music Translator (Complex Concepts in Plain English)</div>`;
+    html += `<div class="section-hdr">Tech-to-Music Translator (Complex Concepts in Plain English)</div>`;
     html += `<div class="glossary-grid">`;
     for (const g of p.glossary) {
       html += `
         <div class="glossary-card">
-          <div class="glossary-term">🔹 ${g.term}</div>
+          <div class="glossary-term">${g.term}</div>
           <div class="glossary-simple">${g.simple}</div>
         </div>
       `;
     }
     html += `</div>`;
 
-    html += `<div class="section-hdr">⌨️ ${p.name} Hotkeys &amp; Universal Suite Controls</div>`;
+    html += `<div class="section-hdr">${p.name} Hotkeys &amp; Universal Suite Controls</div>`;
     const latestHotkeys = (p.versions.length > 0 && p.versions[0].hotkeys) ? p.versions[0].hotkeys : [];
     const univHotkeys = [
       ["Click Knob -> Type Number + Enter", "Exact Numeric Value Entry", "Click any dial/fader, type an integer or decimal (e.g. -5, 1200, 75), press Enter to commit (Esc cancels, Spacebar stays free for DAW transport). Works across VST3 & VST2."],
@@ -4588,12 +4663,12 @@ function selectPlugin(pid, subView) {
     html += renderHotkeyTable(univHotkeys, "Shortcut / Gesture", "Function", "Behavior");
     html += `</div></div>`;
 
-    html += `<div class="section-hdr">🗂️ All Release Notes & Version History</div>`;
+    html += `<div class="section-hdr">All Release Notes &amp; Version History</div>`;
     for (const v of p.versions) {
       html += renderVersionBlock(p, v, false);
     }
 
-    html += `<div class="section-hdr">🛠️ Known Issues & Status</div>`;
+    html += `<div class="section-hdr">Known Issues &amp; Status</div>`;
     html += `<div class="version-card"><div class="version-card-body"><ul>`;
     for (const ki of p.known_issues) {
       html += `<li>${formatMarkdownBold(ki)}</li>`;
@@ -4601,7 +4676,7 @@ function selectPlugin(pid, subView) {
     html += `</ul></div></div>`;
   } else {
     const v = p.versions.find(x => x.version === subView) || p.versions[0];
-    html += `<div style="margin-bottom:16px;"><button class="hw-btn" onclick="selectPlugin('${p.id}', 'overview')">⬅ Back to ${p.name} Full Overview & Glossary</button></div>`;
+    html += `<div style="margin-bottom:16px;"><button class="hw-btn" onclick="selectPlugin('${p.id}', 'overview')">&larr; Back to ${p.name} Full Overview &amp; Glossary</button></div>`;
     html += renderVersionBlock(p, v, true);
   }
 
@@ -4648,7 +4723,7 @@ function renderVersionBlock(p, v, showCardImg) {
         <ul>${items}</ul>
         ${ v.hotkeys && v.hotkeys.length > 0 ? `
           <div style="margin-top:16px;">
-            <div style="font-size:13.5px;font-weight:700;color:var(--text-platinum);margin-bottom:8px;">⌨️ Hotkeys &amp; Gestures Quick Reference:</div>
+            <div style="font-size:13.5px;font-weight:700;color:var(--text-platinum);margin-bottom:8px;">Hotkeys &amp; Gestures Quick Reference:</div>
             ${renderHotkeyTable(v.hotkeys, "Key / Gesture", "Action", "Description")}
           </div>` : '' }
       </div>
@@ -4702,21 +4777,21 @@ function showHotkeysPortal() {
   c.innerHTML = `
     <div class="hero-box">
       <div class="hero-type">2026.12.10 COMPLETE WORKFLOW GUIDE // SUITE PLUGINS (VST3 + VST2)</div>
-      <div class="hero-title">⌨️ Master Hotkeys, Mouse Gestures &amp; Shortcuts</div>
+      <div class="hero-title">Master Hotkeys, Mouse Gestures &amp; Shortcuts</div>
       <div class="hero-summary">
         Every keyboard shortcut, Click-to-Type numeric entry gesture, sequencer modifier, and Circle-of-5ths control across Chroma Audio Suite — verified across both Native Steinberg VST 3.8.1 and VST2 builds.
       </div>
     </div>
-    <div class="section-hdr">◆ Universal Hotkeys (Active Across Suite Plugins)</div>
+    <div class="section-hdr">Universal Hotkeys (Active Across Suite Plugins)</div>
     <div class="version-card"><div class="version-card-body" style="padding:14px;">${renderHotkeyTable(universalRows, "Shortcut / Gesture", "Action", "How It Works")}</div></div>
-    <div class="section-hdr">🎤 ChromaVoice v4.3.1 (Zero-Crackle Live DSP, 5ms Mode &amp; Hard-Tune)</div>
+    <div class="section-hdr">ChromaVoice v4.3.1 (Zero-Crackle Live DSP, 5ms Mode &amp; Hard-Tune)</div>
     <div class="version-card"><div class="version-card-body" style="padding:14px;">${renderHotkeyTable(voiceRows, "Control / Gesture", "Action", "How It Works")}</div></div>
-    <div class="section-hdr">🥁 ChromaPulse v3.6.0 (Studio Sample Editing &amp; Sequencer Hotkeys)</div>
+    <div class="section-hdr">ChromaPulse v3.6.0 (Studio Sample Editing &amp; Sequencer Hotkeys)</div>
     <div class="version-card"><div class="version-card-body" style="padding:14px;">${renderHotkeyTable(pulseRows, "Key / Gesture", "Action", "How It Works")}</div></div>
-    <div class="section-hdr">🎹 ChromaCore v2.9.8, ChromaMaster v1.3.0 &amp; ChromaVerb v3.2.0</div>
+    <div class="section-hdr">ChromaCore v2.9.8, ChromaMaster v1.3.0 &amp; ChromaVerb v3.2.0</div>
     <div class="version-card"><div class="version-card-body" style="padding:14px;">${renderHotkeyTable(coreAndMixRows, "Shortcut / Gesture", "Module / Plugin", "How It Works")}</div></div>
     <div style="margin-top:18px;">
-      <button class="hw-btn" onclick="showSuiteOverview()">⬅ Return to Suite Overview</button>
+      <button class="hw-btn" onclick="showSuiteOverview()">&larr; Return to Suite Overview</button>
     </div>
   `;
   c.scrollTop = 0;
@@ -4738,7 +4813,7 @@ function showFeedbackPortal() {
       <div style="font-weight:700;margin-bottom:6px;">Local Diagnostic Scratchpad (Paste with Ctrl+V to inspect before sharing):</div>
       <textarea id="diagBox" class="diag-input" placeholder="Click [FEEDBACK] inside any Chroma plugin, then press Ctrl+V here to inspect your diagnostic report..."></textarea>
       <div style="display:flex;gap:12px;">
-        <button class="hw-btn" onclick="showSuiteOverview()">⬅ Return to Suite Overview</button>
+        <button class="hw-btn" onclick="showSuiteOverview()">&larr; Return to Suite Overview</button>
       </div>
     </div>
   `;
@@ -4854,8 +4929,8 @@ function showStorePortal(queryStr = "") {
         Drop your exported <code>.mid</code> straight onto <strong>ChromaPulse</strong>, <strong>ChromaDeep</strong>, <strong>ChromaCore</strong>, and <strong>ChromaX</strong> — start free forever with <strong>ChromaWidener</strong> &amp; <strong>ChromaTransientShaper</strong> plus a <strong>14-day unrestricted trial</strong> on all 22 paid VST3s, or grab the complete <strong>All-24 Suite for $99</strong>.
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;">
-        <a class="hw-btn" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;padding:8px 16px;" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe">⬇ Download Free Suite + 14-Day Trials</a>
-        <a class="hw-btn" style="background:linear-gradient(180deg,#d9a338,#9c6f19);border-color:#f6d379;color:#0b0d12;padding:8px 16px;" href="${allBundleHref}" target="_blank" rel="noopener">★ Unlock All 24 Plugins — $99 →</a>
+        <a class="hw-btn" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;padding:8px 16px;" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe">Download Free Suite + 14-Day Trials</a>
+        <a class="hw-btn" style="background:linear-gradient(180deg,#d9a338,#9c6f19);border-color:#f6d379;color:#0b0d12;padding:8px 16px;" href="${allBundleHref}" target="_blank" rel="noopener">Unlock All 24 Plugins — $49.50 (FOUNDER50) &rarr;</a>
       </div>
     </div>
   ` : "";
@@ -4871,9 +4946,9 @@ function showStorePortal(queryStr = "") {
         <span style="font-size:16px;font-weight:700;color:var(--text-platinum);">${p.name}</span>
         <span style="font-family:Consolas,monospace;font-size:12px;font-weight:700;color:#6cf0be;background:rgba(45,185,135,0.16);border:1px solid #2db987;padding:2px 9px;border-radius:4px;">FREE ($0)</span>
       </div>
-      <div style="font-size:12.5px;color:var(--text-titanium);">Full 64-bit Windows VST3 + VST2 perpetual license — no strings attached. Instant Polar.sh key delivery.</div>
+      <div style="font-size:12.5px;color:var(--text-titanium);">Full 64-bit Windows VST3 + VST2 perpetual plugin — zero signup, instant direct download.</div>
       <div style="display:flex;gap:8px;margin-top:auto;">
-        <a class="hw-btn" style="flex:1;text-align:center;background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;padding:8px 12px;" href="${p.checkout_url}" target="_blank" rel="noopener">🎁 Get Free ($0) →</a>
+        <a class="hw-btn" style="flex:1;text-align:center;background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;padding:8px 12px;" href="${p.checkout_url}" target="_blank" rel="noopener">Download Free ($0) &rarr;</a>
         <button class="hw-btn" onclick="selectPlugin('${p.id}','overview')">Details</button>
       </div>
     </div>
@@ -4888,7 +4963,7 @@ function showStorePortal(queryStr = "") {
     return `
       <div style="background:${bgGrad};border:1px solid ${borderCol};border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:10px;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span style="font-family:Consolas,monospace;font-size:11px;font-weight:700;color:${borderCol};">${isAll ? "★ BEST VALUE // ALL 24 PLUGINS" : `${b.count} PLUGINS BUNDLE`}</span>
+          <span style="font-family:Consolas,monospace;font-size:11px;font-weight:700;color:${borderCol};">${isAll ? "BEST VALUE // ALL 24 PLUGINS" : `${b.count} PLUGINS BUNDLE`}</span>
           <span style="font-family:Consolas,monospace;font-size:11px;color:#6cf0be;background:rgba(45,185,135,0.14);border:1px solid rgba(45,185,135,0.4);padding:2px 7px;border-radius:4px;">SAVE ${pct}%</span>
         </div>
         <div style="font-size:17px;font-weight:700;color:var(--text-platinum);">${b.name}</div>
@@ -4897,7 +4972,7 @@ function showStorePortal(queryStr = "") {
           <span style="font-size:13px;color:var(--text-steel);text-decoration:line-through;">${formatPrice(b.msrp_cents)} MSRP</span>
         </div>
         <div style="font-size:12.5px;color:var(--text-titanium);line-height:1.5;">${b.description}</div>
-        <a class="hw-btn" style="margin-top:auto;text-align:center;padding:9px 14px;font-size:13px;${btnGrad}" href="${b.checkout_url}" target="_blank" rel="noopener">🛒 Buy Bundle — ${formatPrice(b.price_cents)} →</a>
+        <a class="hw-btn" style="margin-top:auto;text-align:center;padding:9px 14px;font-size:13px;${btnGrad}" href="${b.checkout_url}" target="_blank" rel="noopener">Buy Bundle — ${formatPrice(b.price_cents)} (50% Off w/ FOUNDER50) &rarr;</a>
       </div>
     `;
   }).join('');
@@ -4930,64 +5005,64 @@ function showStorePortal(queryStr = "") {
   c.innerHTML = `
     ${pocketBanner}
     <div class="hero-box" style="border-left:4px solid #2db987;">
-      <div class="hero-type">CHROMA AUDIO OFFICIAL STORE // POWERED BY POLAR.SH</div>
+      <div class="hero-type">CHROMA AUDIO OFFICIAL STORE // LIVE STRIPE CHECKOUT</div>
       <div class="hero-title">
-        <span>Itemized Plugins, Free Lead Magnets &amp; Suite Bundles</span>
+        <span>Itemized Plugins, Free Downloads &amp; Suite Bundles</span>
       </div>
       <div class="hero-summary">
-        Every license is <strong>perpetual</strong> (no subscriptions), covers <strong>up to 3 workstations</strong>, activates online once via Polar.sh, and then runs <strong>100% offline forever</strong>. Every paid plugin also includes a built-in <strong>14-day free trial</strong>.
+        Every license is <strong>perpetual</strong> (no subscriptions), covers <strong>up to 3 PCs</strong>, and runs <strong>100% offline forever</strong>. Card, Apple Pay, Google Pay, Klarna, Cash App, and Crypto accepted via Stripe with a <strong>14-day money-back guarantee</strong>.
       </div>
       ${renderFoundingLaunchBar(allBundleHref)}
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
-        <a class="hw-btn" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;padding:8px 16px;" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe">⬇ Download Suite Updater (Win x64 — VST3 + VST2)</a>
-        <a class="hw-btn" style="background:linear-gradient(180deg,#2679a6,#195476);border-color:#5bb5dc;color:#fff;padding:8px 16px;" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.3.0_Android.apk">📱 Android APK v0.2.6</a>
-        <a class="hw-btn" style="background:linear-gradient(180deg,#2c3648,#1a202c);border-color:#89a8d0;color:#edf2f8;padding:8px 16px;" href="https://haidood.github.io/chroma-release/pocket/" target="_blank" rel="noopener">🌐 Launch Pocket (iPhone / Web)</a>
-        <a class="hw-btn" style="border-color:#d8b35a;color:#f4d482;padding:8px 16px;" href="${STORE.portal_url}" target="_blank" rel="noopener">🔑 Open Polar Customer Portal (Keys &amp; Downloads) →</a>
-        <button class="hw-btn" style="padding:8px 14px;" onclick="showSuiteOverview()">🎧 Hear 6 Real Plugin Audio Demos</button>
+        <a class="hw-btn" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;padding:8px 16px;" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe">Download Suite Updater (Win x64 — VST3 + VST2)</a>
+        <a class="hw-btn" style="background:linear-gradient(180deg,#2679a6,#195476);border-color:#5bb5dc;color:#fff;padding:8px 16px;" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.3.0_Android.apk">Android APK v0.2.6</a>
+        <a class="hw-btn" style="background:linear-gradient(180deg,#2c3648,#1a202c);border-color:#89a8d0;color:#edf2f8;padding:8px 16px;" href="https://haidood.github.io/chroma-release/pocket/" target="_blank" rel="noopener">Launch Pocket (iPhone / Web)</a>
+        <a class="hw-btn" style="border-color:#d8b35a;color:#f4d482;padding:8px 16px;" href="${STORE.portal_url}" target="_blank" rel="noopener">Buy All-24 Suite ($49.50) &rarr;</a>
+        <button class="hw-btn" style="padding:8px 14px;" onclick="showSuiteOverview()">Hear 8 Real Plugin Audio Demos</button>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--border-subtle);font-family:Consolas,monospace;font-size:11.5px;color:#b4c0ce;">
-        <span style="padding:4px 9px;background:#0a0d12;border:1px solid var(--border-gunmetal);border-radius:4px;">✓ 24/24 Steinberg VST 3.8.1 Validated</span>
-        <span style="padding:4px 9px;background:#0a0d12;border:1px solid var(--border-gunmetal);border-radius:4px;">✓ No Subscription Ever</span>
-        <span style="padding:4px 9px;background:#0a0d12;border:1px solid var(--border-gunmetal);border-radius:4px;">✓ No iLok / Dongle</span>
-        <span style="padding:4px 9px;background:#0a0d12;border:1px solid var(--border-gunmetal);border-radius:4px;">✓ 14-Day Built-In Trial</span>
-        <span style="padding:4px 9px;background:#0a0d12;border:1px solid var(--border-gunmetal);border-radius:4px;">✓ 3 Workstations Offline Forever</span>
+        <span style="padding:4px 9px;background:#0a0d12;border:1px solid var(--border-gunmetal);border-radius:4px;">24/24 Steinberg VST 3.8.1 Validated</span>
+        <span style="padding:4px 9px;background:#0a0d12;border:1px solid var(--border-gunmetal);border-radius:4px;">No Subscription Ever</span>
+        <span style="padding:4px 9px;background:#0a0d12;border:1px solid var(--border-gunmetal);border-radius:4px;">No iLok / Dongle</span>
+        <span style="padding:4px 9px;background:#0a0d12;border:1px solid var(--border-gunmetal);border-radius:4px;">14-Day Money-Back Guarantee</span>
+        <span style="padding:4px 9px;background:#0a0d12;border:1px solid var(--border-gunmetal);border-radius:4px;">3 PCs Offline Forever</span>
       </div>
     </div>
 
-    <div class="section-hdr">📱 Free Forever Mobile Groovebox — Chroma Pocket v0.2.6 (Android + iPhone / Web)</div>
+    <div class="section-hdr">Free Forever Mobile Groovebox — Chroma Pocket v0.2.6 (Android + iPhone / Web)</div>
     <div class="hero-box" style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;border-left:4px solid var(--ice-cyan);margin-bottom:24px;">
       <img src="${assetPrefix()}assets/ChromaPocket_Screen.png" alt="Chroma Pocket UI" style="width:140px;border-radius:10px;border:1px solid var(--border-gunmetal);box-shadow:0 8px 24px rgba(0,0,0,0.6);">
       <div style="flex:1;min-width:240px;">
         <div class="hero-type">8-TRACK PORTABLE MONOLITH // ZERO-FEE iPHONE + ANDROID + GLOBAL BEAT BOARD</div>
         <div style="font-size:18px;font-weight:700;color:var(--text-platinum);margin:4px 0 8px;">Chroma Pocket v0.2.6 — Mobile Synth, Sub-Slam Saturation &amp; Global Board</div>
         <div style="font-size:13px;color:var(--text-titanium);line-height:1.55;margin-bottom:12px;">
-          Jam in portrait or landscape with <strong>96 categorized grooves</strong>, <strong>100 playable sounds</strong> (<strong>20 drum kits</strong> + <strong>80 synth patches</strong>), DarkHeart/Drive <strong>Sub-Slam (&lt;220 Hz saturation)</strong> + crimson sub-reactor visuals, dedicated <strong>Resonance</strong>, separate <strong>Sub (&lt;250 Hz) &amp; Beat Pitch</strong> controls, per-sample <strong>Atonal</strong> warp, live <strong>SWING</strong>, and a live <strong>Global Beat Leaderboard</strong>. Install free on iPhone via Safari (<strong>Share → Add to Home Screen</strong>), sideload via <strong>AltStore / SideStore</strong>, or install directly on Android.
+          Jam in portrait or landscape with <strong>96 categorized grooves</strong>, <strong>100 playable sounds</strong> (<strong>20 drum kits</strong> + <strong>80 synth patches</strong>), DarkHeart/Drive <strong>Sub-Slam (&lt;220 Hz saturation)</strong> + crimson sub-reactor visuals, dedicated <strong>Resonance</strong>, separate <strong>Sub (&lt;250 Hz) &amp; Beat Pitch</strong> controls, per-sample <strong>Atonal</strong> warp, live <strong>SWING</strong>, and a live <strong>Global Beat Leaderboard</strong>. Install free on iPhone via Safari (<strong>Share &rarr; Add to Home Screen</strong>), sideload via <strong>AltStore / SideStore</strong>, or install directly on Android.
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:10px;">
-          <a class="hw-btn" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;padding:8px 18px;font-size:13px;" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.3.0_Android.apk">⬇ Android APK (v0.2.6)</a>
-          <a class="hw-btn" style="background:linear-gradient(180deg,#2679a6,#195476);border-color:#5bb5dc;color:#fff;padding:8px 18px;font-size:13px;" href="https://haidood.github.io/chroma-release/pocket/" target="_blank" rel="noopener">📱 iPhone / Web App →</a>
-          <a class="hw-btn" style="border-color:#89a8d0;color:#d6e8ff;padding:8px 16px;font-size:13px;" href="https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.6/ChromaPocket_v0.2.6_iOS_unsigned.ipa">⬇ iOS .ipa (v0.2.6)</a>
-          <a class="hw-btn" style="border-color:#566073;color:#edf2f8;padding:8px 16px;font-size:13px;" href="altstore://source?url=https://haidood.github.io/chroma-release/altstore_source.json">★ Add AltStore Source</a>
+          <a class="hw-btn" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;padding:8px 18px;font-size:13px;" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.3.0_Android.apk">Android APK (v0.2.6)</a>
+          <a class="hw-btn" style="background:linear-gradient(180deg,#2679a6,#195476);border-color:#5bb5dc;color:#fff;padding:8px 18px;font-size:13px;" href="https://haidood.github.io/chroma-release/pocket/" target="_blank" rel="noopener">iPhone / Web App &rarr;</a>
+          <a class="hw-btn" style="border-color:#89a8d0;color:#d6e8ff;padding:8px 16px;font-size:13px;" href="https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.6/ChromaPocket_v0.2.6_iOS_unsigned.ipa">iOS .ipa (v0.2.6)</a>
+          <a class="hw-btn" style="border-color:#566073;color:#edf2f8;padding:8px 16px;font-size:13px;" href="altstore://source?url=https://haidood.github.io/chroma-release/altstore_source.json">Add AltStore Source</a>
         </div>
       </div>
     </div>
 
-    <div class="section-hdr">🎁 Start Free — 2 Full Plugins ($0 Forever)</div>
+    <div class="section-hdr">Start Free — 2 Full Plugins ($0 Forever)</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:28px;">
       ${freeCards}
     </div>
 
-    <div class="section-hdr">🔥 Value Bundles — Save Up to 61%</div>
+    <div class="section-hdr">Value Bundles — Save Up to 61%</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-bottom:28px;">
       ${bundleCards}
     </div>
 
-    <div class="section-hdr">🎛️ Individual Plugins — Buy Only What You Need ($9.99 – $39.99)</div>
+    <div class="section-hdr">Individual Plugins — Buy Only What You Need ($9.99 – $39.99 · 50% Off w/ FOUNDER50)</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-bottom:28px;">
       ${singleCards}
     </div>
 
-    <div class="section-hdr">❓ Producer FAQ &amp; DAW Compatibility</div>
+    <div class="section-hdr">Producer FAQ &amp; DAW Compatibility</div>
     <div class="glossary-grid" style="margin-bottom:24px;">
       ${faqHtml}
     </div>
@@ -5039,30 +5114,29 @@ function showSuiteOverview() {
 
   c.innerHTML = `
     ${renderFoundingLaunchBar(allBundleUrl, "margin-top:0;margin-bottom:14px;")}
-    <img class="release-card-img" style="margin-top:0;" src="${heroPath}" alt="Chroma Audio Suite Overview">
     <div class="hero-box">
       <div class="hero-type">24 WINDOWS PLUGINS // VST3 + VST2</div>
       <div class="hero-title"><span>Harmonic Color. Hardware Soul. Native Speed.</span></div>
       <div class="hero-summary">
-        Explore 24 Windows plugins for sound design, mixing and mastering. Start with 2 free plugins forever ($0) or unlock the entire All-24 Perpetual Suite for <strong>$49.50</strong> with live Stripe code <strong>FOUNDER50</strong> (normally $99) — Instant Credit Card / Apple Pay / Google Pay, zero iLok, zero subscriptions.
+        Explore 24 Windows plugins for sound design, mixing and mastering. Start with 2 free plugins forever ($0) or unlock the entire All-24 Perpetual Suite for <strong>$49.50</strong> with live Stripe code <strong>FOUNDER50</strong> (normally $99) — Instant Win64 VST3/VST2 download, zero iLok, zero subscriptions.
       </div>
       <div class="studio-pulse" id="chroma-studio-pulse" aria-live="polite">
         <span class="studio-pulse-dot" aria-hidden="true"></span>
         <span class="studio-pulse-text" id="chroma-studio-pulse-text">${window.__chromaPulseText || "Free Native VST3/VST2 · Zero iLok · 47/47 Steinberg Validated"}</span>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border-subtle);">
-        <a class="hw-btn" style="background:linear-gradient(180deg,#d9a338,#9c6f19);border-color:#f6d379;color:#0b0d12;padding:9px 18px;font-size:13px;" href="${allBundleUrl}" target="_blank" rel="noopener">⚡ Buy All 24 Plugins — $49.50 (FOUNDER50) →</a>
-        <a class="hw-btn" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;padding:9px 18px;font-size:13px;" href="${hubPrefix}free-vst-plugins/">⬇ Get 2 Free VST3 Plugins ($0 Forever) →</a>
-        <a class="hw-btn" style="background:linear-gradient(180deg,#2679a6,#195476);border-color:#5bb5dc;color:#fff;padding:9px 18px;font-size:13px;" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe">⬇ Suite Installer (Win x64)</a>
-        <a class="hw-btn" style="background:linear-gradient(180deg,#2c3648,#1a202c);border-color:#89a8d0;color:#edf2f8;padding:9px 16px;font-size:13px;" href="https://haidood.github.io/chroma-release/pocket/" target="_blank" rel="noopener">🌐 Pocket Web / iPhone App</a>
-        <button class="hw-btn" style="padding:9px 16px;font-size:13px;" onclick="showStorePortal()">🛒 Store &amp; $4.99 Singles →</button>
-        <a class="hw-btn" style="border-color:#d8b35a;color:#f4d482;padding:9px 14px;font-size:12.5px;" href="${STORE.portal_url}" target="_blank" rel="noopener">🔑 Customer Portal</a>
+        <a class="hw-btn" style="background:linear-gradient(180deg,#d9a338,#9c6f19);border-color:#f6d379;color:#0b0d12;padding:9px 18px;font-size:13px;" href="${allBundleUrl}" target="_blank" rel="noopener">Buy All 24 Plugins — $49.50 (FOUNDER50) &rarr;</a>
+        <a class="hw-btn" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;padding:9px 18px;font-size:13px;" href="${hubPrefix}free-vst-plugins/">Get 2 Free VST3 Plugins ($0 Forever) &rarr;</a>
+        <a class="hw-btn" style="background:linear-gradient(180deg,#2679a6,#195476);border-color:#5bb5dc;color:#fff;padding:9px 18px;font-size:13px;" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe">Suite Installer (Win x64)</a>
+        <a class="hw-btn" style="background:linear-gradient(180deg,#2c3648,#1a202c);border-color:#89a8d0;color:#edf2f8;padding:9px 16px;font-size:13px;" href="https://haidood.github.io/chroma-release/pocket/" target="_blank" rel="noopener">Pocket Web / iPhone App</a>
+        <button class="hw-btn" style="padding:9px 16px;font-size:13px;" onclick="showStorePortal()">Store &amp; $4.99 Singles &rarr;</button>
       </div>
     </div>
-    ${renderAudioDemoDeck(AUDIO_DEMOS, "🎧 Listen Live — 8 Compiled Plugin Audio Demos (Direct DLL Audio)")}
+    <img class="release-card-img" style="margin-top:0;" src="${heroPath}" alt="Chroma Audio Suite Overview">
+    ${renderAudioDemoDeck(AUDIO_DEMOS, "Listen Live — 8 Compiled Plugin Audio Demos (Direct DLL Audio)")}
     <div class="section-hdr" style="justify-content:space-between;">
-      <span>⌨️ Suite-Wide Pro Workflow &amp; Hotkeys</span>
-      <button class="hw-btn" style="padding:4px 10px;font-size:11.5px;border-color:var(--ice-cyan);color:var(--ice-cyan);" onclick="showHotkeysPortal()">Open Full Hotkeys Reference →</button>
+      <span>Suite-Wide Pro Workflow &amp; Hotkeys</span>
+      <button class="hw-btn" style="padding:4px 10px;font-size:11.5px;border-color:var(--ice-cyan);color:var(--ice-cyan);" onclick="showHotkeysPortal()">Open Full Hotkeys Reference &rarr;</button>
     </div>
     <div class="version-card" style="margin-bottom:24px;">
       <div class="version-card-body" style="padding:14px;">
@@ -5080,7 +5154,7 @@ function showSuiteOverview() {
         </div>
       </div>
     </div>
-    <div class="section-hdr">◆ All 24 Instruments, Effects &amp; Mastering</div>
+    <div class="section-hdr">All 24 Instruments, Effects &amp; Mastering</div>
     ${gridHtml}
     <div class="hero-box" style="margin-top:22px;">
       <div class="hero-type">PRODUCER BUYING GUIDES &amp; FREE DAW HUBS</div>
@@ -5163,7 +5237,7 @@ routeFromHash();
       if (pr > 0) parts.push(pr.toLocaleString() + "+ producers");
       if (cList.length) parts.push("Active in " + cList.join(", "));
       if (cr > 0) parts.push(cr.toLocaleString() + " creator partners");
-      var text = parts.length ? ("⚡ LIVE: " + parts.join(" · ")) : (typeof d.summary === "string" && d.summary.trim() ? d.summary.trim() : "");
+      var text = parts.length ? ("LIVE: " + parts.join(" · ")) : (typeof d.summary === "string" && d.summary.trim() ? d.summary.trim() : "");
       if (!text) return;
       window.__chromaPulseText = text;
       var el = document.getElementById("chroma-studio-pulse-text");

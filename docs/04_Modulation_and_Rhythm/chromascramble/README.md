@@ -3,7 +3,7 @@
 > **10-Module MSEG Rhythmic Glitch & Multi-FX Sequencer**  
 > Zero-latency 10-module rhythm and glitch workstation with 96 rhythmic presets across 8 categories, an in-canvas 2-pane SCRAMBLE VAULT, and beat-locked curve editing across time, pitch, tape, filter, drive, space, and panning.
 
-### 🎛️ Plugin Interface (`v3.1.0`)
+### Plugin Interface (`v3.1.0`)
 
 ![ChromaScramble Live Interface](../../assets/ChromaScramble_Screen.png)
 
@@ -11,14 +11,14 @@
 
 ---
 
-## 📚 Tech-to-Music Translator (How It Actually Works in Plain English)
+## Tech-to-Music Translator (How It Actually Works in Plain English)
 
-### 🔹 MSEG (Multi-Segment Envelope Generator)
+### MSEG (Multi-Segment Envelope Generator)
 Instead of a simple repeating LFO wave (like a sine or triangle), an MSEG lets you draw your own custom rhythmic curve across a 16-step bar—so your filter, volume, or pitch can bounce, stutter, and ramp in exact lockstep with your drum beat.
 
 ---
 
-## 🗂️ Version & Patch History
+## Version & Patch History
 
 - **[`v3.1.0` (2026-12-10) — 96 Rhythmic Presets, 8 New Curve Shapes & Non-Modal SCRAMBLE VAULT](./v3.1.0_2026-12-10.md)**
   - **96 Musical Rhythm Presets (8 Categories)**: Expanded from 12 to 96 curated presets spanning Stutters & Gates, Tape & Vinyl, Half-Time & Swing, Filter Grooves, Pitch & Formant, Glitch & Lo-Fi, Space & Delay Throws, and Full Mix Chains (keeping presets #01–#20 intact).
@@ -42,7 +42,7 @@ Instead of a simple repeating LFO wave (like a sine or triangle), an MSEG lets y
 
 ---
 
-## 🛠️ Known Issues & Bug Reporting
+## Known Issues & Bug Reporting
 
 - None currently open in v3.1.0.
 

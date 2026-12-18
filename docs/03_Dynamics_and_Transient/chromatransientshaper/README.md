@@ -3,7 +3,7 @@
 > **Differential Envelope Transient Designer**  
 > Level-independent transient shaper that lets you boost or tame drum attack snap and room sustain regardless of how loud or quiet the incoming hit is.
 
-### 🎛️ Plugin Interface (`v3.0.0`)
+### Plugin Interface (`v3.0.0`)
 
 ![ChromaTransientShaper Live Interface](../../assets/ChromaTransientShaper_Screen.png)
 
@@ -11,14 +11,14 @@
 
 ---
 
-## 📚 Tech-to-Music Translator (How It Actually Works in Plain English)
+## Tech-to-Music Translator (How It Actually Works in Plain English)
 
-### 🔹 Differential Envelope Detection
+### Differential Envelope Detection
 Instead of using a fixed volume threshold (which misses quiet ghost notes on a snare), a Differential Envelope compares a fast volume tracker against a slow volume tracker. Whenever the fast tracker jumps above the slow one, it knows a drum stick just hit the skin—letting you add crack to both quiet ghost notes and loud rimshots equally.
 
 ---
 
-## 🗂️ Version & Patch History
+## Version & Patch History
 
 - **[`v3.0.0` (2026-11-21) — Astral Slate & Glacier Mist (P3) Redesign, Clipped Eclipse Dial & 34 Static GDI+ Fixes](./v3.0.0_2026-11-21.md)**
   - **Strictly Clipped Eclipse Monolith & Balanced 2x2 Right Deck**: Clipped the Sweet/Bitter monolith dial cleanly inside its card, paired with a balanced 2x2 knob grid, Hero Sustain dial, dual-trace scope, and live Surge/Gain delta well.
@@ -36,7 +36,7 @@ Instead of using a fixed volume threshold (which misses quiet ghost notes on a s
 
 ---
 
-## 🛠️ Known Issues & Bug Reporting
+## Known Issues & Bug Reporting
 
 - None currently open in v2.9.0.
 

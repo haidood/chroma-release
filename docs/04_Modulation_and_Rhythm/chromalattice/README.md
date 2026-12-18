@@ -3,7 +3,7 @@
 > **Generative Mathematical MIDI Sequencer & Instrument FX (8 Formulas, 96 Presets)**  
 > Standalone ChromaDeep-style MIDI effect that grows incoming chords into musical arpeggios, expressive strummed harmonies, polyrhythms, and controller modulation using Crystal Lattice, Golden Spiral, Fibonacci Bloom, Euclidean Polygon, Lorenz Attractor, Lissajous Knot, Cellular Tree, and Collatz Orbit mathematics.
 
-### 🎛️ Plugin Interface (`v1.1.1`)
+### Plugin Interface (`v1.1.1`)
 
 ![ChromaLattice Live Interface](../../assets/ChromaLattice_Screen.png)
 
@@ -11,14 +11,14 @@
 
 ---
 
-## 📚 Tech-to-Music Translator (How It Actually Works in Plain English)
+## Tech-to-Music Translator (How It Actually Works in Plain English)
 
-### 🔹 Generative Mathematical Arpeggiator (MIDI FX)
+### Generative Mathematical Arpeggiator (MIDI FX)
 Instead of only stepping notes up and down like a standard arpeggiator, ChromaLattice routes incoming chords through living equations like the 137.5-degree Golden Spiral or 12-branch Crystal Lattice—growing melodies outward over a cycle while keeping every output note locked to your chosen musical scale.
 
 ---
 
-## 🗂️ Version & Patch History
+## Version & Patch History
 
 - **[`v1.1.1` (2026-12-27) — DAW Instrument/MIDI Generator Routing Fix & Anodized Aluminum Hardware Skin](./v1.1.1_2026-12-27.md)**
   - **Proper Instrument / MIDI Track Categorization**: Switched plugin classification to Instrument/Synth (`Instrument|Synth` VST3 & `kPlugCategSynth` VST2) so DAWs place ChromaLattice in MIDI/Instrument slots rather than Audio FX chains.
@@ -35,7 +35,7 @@ Instead of only stepping notes up and down like a standard arpeggiator, ChromaLa
 
 ---
 
-## 🛠️ Known Issues & Bug Reporting
+## Known Issues & Bug Reporting
 
 - None currently open in v1.1.1.
 

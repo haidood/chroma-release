@@ -3,20 +3,20 @@
 > **Phase-Safe Multiband Spatializer & Stereo Widener**  
 > Expands stereo width across mid and high frequencies while keeping sub-bass anchored and 100% mono-compatible.
 
-### 🎛️ Plugin Interface (`v3.1.0`)
+### Plugin Interface (`v3.1.0`)
 
 ![ChromaWidener Live Interface](../../assets/ChromaWidener_Screen.png)
 
 ---
 
-## 📚 Tech-to-Music Translator (How It Actually Works in Plain English)
+## Tech-to-Music Translator (How It Actually Works in Plain English)
 
-### 🔹 Mid/Side & Decorrelated Stereo Widening (Mono Compatibility)
+### Mid/Side & Decorrelated Stereo Widening (Mono Compatibility)
 If you widen a track by simply flipping the phase of one speaker, it sounds super wide in headphones—but the moment it's played on a mono club system or phone speaker, the left and right channels cancel each other out and the sound disappears! Decorrelated multiband widening spreads frequencies above the bass without phase-inverting the center, so your mix sounds huge in stereo and still hits hard in mono.
 
 ---
 
-## 🗂️ Version & Patch History
+## Version & Patch History
 
 - **[`v3.1.0` (2026-12-16) — Comb-Free Holographic 3D Stage (Allpass Diffuser, Binaural Depth & 32 Presets)](./v3.1.0_2026-12-16.md)**
   - **Comb-Free Mono Spread & 4-Point Cubic Hermite Reads**: Upgraded all delay reads to 4-point Cubic Hermite interpolation and rebuilt Mono Spread into a 4-stage prime modulated allpass diffuser + dual-voice micro-pitch shifter (`+29×` wider mono vocals/guitars with `±0.23 dB` mono-sum flatness across 6 octaves).
@@ -42,7 +42,7 @@ If you widen a track by simply flipping the phase of one speaker, it sounds supe
 
 ---
 
-## 🛠️ Known Issues & Bug Reporting
+## Known Issues & Bug Reporting
 
 - None currently open in v3.1.0.
 

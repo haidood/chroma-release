@@ -3,7 +3,7 @@
 > **Clip-Residue Tuned Air & Adaptive Sub-Bass Shaper (24 Presets)**  
 > Turn the clipped peak energy shaved off drums and found sounds into a pitch-tuned burst of crisp air, plus adaptive low-end body that automatically backs off when your source already hits hard in the sub.
 
-### 🎛️ Plugin Interface (`v0.1.1`)
+### Plugin Interface (`v0.1.1`)
 
 ![ChromaShave Live Interface](../../assets/ChromaShave_Screen.png)
 
@@ -11,11 +11,11 @@
 
 ---
 
-## 📚 Tech-to-Music Translator (How It Actually Works in Plain English)
+## Tech-to-Music Translator (How It Actually Works in Plain English)
 
 ---
 
-## 🗂️ Version & Patch History
+## Version & Patch History
 
 - **[`v0.1.1` (2026-12-13) — Launch Release: Residue-Driven Tuned Noise, Adaptive Sub & 24-Preset SHAVE VAULT](./v0.1.1_2026-12-13.md)**
   - **Shaved-Peak Tuned Noise Layer**: Soft-to-hard clipping ceiling drives a pitched white-noise burst (`Delta` solo, `Snap` semitone quantize, dual real-time Residue/Noise scope).
@@ -24,7 +24,7 @@
 
 ---
 
-## 🛠️ Known Issues & Bug Reporting
+## Known Issues & Bug Reporting
 
 - None currently open in v0.1.1.
 

@@ -3,26 +3,26 @@
 > **Flagship Synthesizer with 3D Keycaps & LED Jewels**  
 > High-headroom polyphonic synthesizer featuring tactile 3D hardware keycaps, analog stereo voice spread, inter-stage tube ladder filtering, and studio multi-effects.
 
-### 🎛️ Plugin Interface (`v3.1.0`)
+### Plugin Interface (`v3.1.0`)
 
 ![ChromaX Live Interface](../../assets/ChromaX_Screen.png)
 
 ---
 
-## 📚 Tech-to-Music Translator (How It Actually Works in Plain English)
+## Tech-to-Music Translator (How It Actually Works in Plain English)
 
-### 🔹 Analog Per-Voice Stereo Spread & VCO Thermal Drift
+### Analog Per-Voice Stereo Spread & VCO Thermal Drift
 On a real hardware analog polysynth, every note you play in a chord goes to a separate physical voice card with slightly different analog components and stereo panning. ChromaX v2.9.0 gives each polyphonic voice its own stereo position and a tiny ±1.6-cent slow thermal pitch drift—turning flat mono chords into huge, breathing 3D hardware pads.
 
-### 🔹 Inter-Stage Zero-DC Tube Ladder Saturation & Input-Envelope Damping
+### Inter-Stage Zero-DC Tube Ladder Saturation & Input-Envelope Damping
 Instead of distorting your sound only at the input of the filter, a real 4-pole transistor ladder filter gently saturates between all 4 capacitor stages—rounding off harsh digital peaks while keeping deep sub-bass weight. Input-envelope damping automatically tames extreme resonance the moment you release a key so high-resonance acid patches never whistle when stopped.
 
-### 🔹 Polyphonic Headroom Scaling
+### Polyphonic Headroom Scaling
 When you play a 6-note chord, 6 oscillators add together and can easily clip your master bus. ChromaX automatically balances per-voice gain so single-note leads and big 8-note chords sit at the same clean studio level.
 
 ---
 
-## 🗂️ Version & Patch History
+## Version & Patch History
 
 - **[`v3.1.0` (2026-12-16) — West-Coast Wavefold & Vector Synth Rebirth (64 Flagship Presets & 4x ADAA)](./v3.1.0_2026-12-16.md)**
   - **2× Oversampled ZDF/TPT ModularFilter & Vactrol LPG Bloom**: Nonlinear zero-delay-feedback filtering across all 6 modes with natural optocoupler transient bloom, per-voice analog thermal drift, and wired Warp/TZPM/FilterFM/Unison controls.
@@ -47,7 +47,7 @@ When you play a 6-note chord, 6 oscillators add together and can easily clip you
 
 ---
 
-## 🛠️ Known Issues & Bug Reporting
+## Known Issues & Bug Reporting
 
 - None currently open in v3.1.0.
 

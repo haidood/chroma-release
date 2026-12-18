@@ -3,7 +3,7 @@
 > **Playable Polygon Morphing Resonator & Waveguide Chamber (96 Presets)**  
 > Push any sound through a living geometric resonance chamber - from triangles to 12-point stars - housed in a bead-blasted anodized aluminum chassis with physical knurled knobs, Signal Amber LED switches, Sub Lock, BS.1770 auto-gain, live MIDI pitch tracking, and 96 presets in POLYGON VAULT.
 
-### 🎛️ Plugin Interface (`v1.1.1`)
+### Plugin Interface (`v1.1.1`)
 
 ![ChromaPolygonal Live Interface](../../assets/ChromaPolygonal_Screen.png)
 
@@ -11,11 +11,11 @@
 
 ---
 
-## 📚 Tech-to-Music Translator (How It Actually Works in Plain English)
+## Tech-to-Music Translator (How It Actually Works in Plain English)
 
 ---
 
-## 🗂️ Version & Patch History
+## Version & Patch History
 
 - **[`v1.1.1` (2026-12-27) — Bead-Blasted Anodized Aluminum Hardware Skin & Knurled Controls](./v1.1.1_2026-12-27.md)**
   - **Physical Rack Hardware Aesthetic**: Upgraded chassis, faceplates, and tactile switches to neutral bead-blasted aluminum with Signal Amber & Brushed Titanium accents and 24-flute knurled metal knobs.
@@ -32,7 +32,7 @@
 
 ---
 
-## 🛠️ Known Issues & Bug Reporting
+## Known Issues & Bug Reporting
 
 - None currently open in v1.1.1.
 

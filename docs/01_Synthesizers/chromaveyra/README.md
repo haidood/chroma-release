@@ -3,7 +3,7 @@
 > **Vocal & Sample-Chop Sequencer Instrument (128 Rhythm Patterns, VST3)**  
 > Turn vocals, foley, or built-in vowel and wire kits into musical rhythms and harmonies. Import up to 100 WAV files straight from a folder, choose from 128 patterns in VEYRA VAULT, and sculpt chop smoothness, shuffle, pitch, warmth, and echo live.
 
-### 🎛️ Plugin Interface (`v0.2.0`)
+### Plugin Interface (`v0.2.0`)
 
 ![ChromaVeyra Live Interface](../../assets/ChromaVeyra_Screen.png)
 
@@ -11,11 +11,11 @@
 
 ---
 
-## 📚 Tech-to-Music Translator (How It Actually Works in Plain English)
+## Tech-to-Music Translator (How It Actually Works in Plain English)
 
 ---
 
-## 🗂️ Version & Patch History
+## Version & Patch History
 
 - **[`v0.2.0` (2026-12-24) — 2027 Monolith Recessed Hardware UI, Machined Dials & Live Output Metering](./v0.2.0_2026-12-24.md)**
   - **2027 Monolith Recessed-Chassis Hardware Skin**: Upgraded the entire panel to Chroma Audio's deep matte dark chassis with bevelled panels, recessed wells, and machined anti-aliased rotary caps.
@@ -29,7 +29,7 @@
 
 ---
 
-## 🛠️ Known Issues & Bug Reporting
+## Known Issues & Bug Reporting
 
 - Native Windows VST3 instrument (no legacy VST2 .dll target).
 
