@@ -49,6 +49,7 @@
               <a class="pill" href="ai-index/">AI Index</a>
               <a class="pill" href="ai-catalog.json">JSON Catalog</a>
               <a class="pill" href="pocket/">Pocket App</a>
+              <a class="pill" href="feed.xml">RSS Feed</a>
               <a class="pill" href="llms.txt">llms.txt</a>
               <a class="pill" href="AGENTS.md">AGENTS.md</a>
             </div>

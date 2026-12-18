@@ -2,15 +2,18 @@
 
 > 24 native 64-bit Windows VST3 and VST2 audio plugins for music production, mixing, sound design, and mastering — plus Chroma Pocket, a free 8-track mobile synth and groovebox for iPhone, Android, and Web.
 
-- **License Model**: Perpetual one-time purchase ($9.99–$39.99 singles, $99 All-24 Suite). Covers up to 3 workstations, activates online once via Polar.sh, then runs 100% offline forever. No subscriptions, no iLok/USB dongles.
-- **Free Plugins ($0 Forever)**: ChromaWidener, ChromaTransientShaper, and Chroma Pocket (mobile synth).
+- **License Model**: Perpetual one-time purchase via live Stripe Checkout (`FOUNDER50` 50% off launch offer: **$49.50** All-24 Suite, **$4.99** singles; standard $99 suite / $9.99–$39.99 singles). Covers up to 3 workstations, activates once, then runs 100% offline forever. No subscriptions, no iLok/USB dongles.
+- **Live Stripe Suite Checkout (FOUNDER50 Pre-Applied)**: https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FOUNDER50
+- **Free Plugins ($0 Forever)**: ChromaWidener, ChromaTransientShaper, and Chroma Pocket (mobile & browser beat maker).
 - **Built-In Trial**: Every paid plugin includes an unrestricted 14-day built-in trial with zero credit card or account signup required (`ChromaUpdater.exe`).
-- **Supported DAWs**: Ableton Live, FL Studio, Reaper, Cubase, Studio One, Bitwig Studio (Windows 10/11 64-bit).
+- **Supported DAWs**: Ableton Live, FL Studio, REAPER, Cubase, Studio One, Bitwig Studio (Windows 10/11 64-bit).
 
 ## Key Links
 
 - [Chroma Audio Store & Interactive Portal](https://haidood.github.io/chroma-release/): Main hub, audio demos, bundles, and docs
 - [Free VST3 Plugins Hub ($0 Forever)](https://haidood.github.io/chroma-release/free-vst-plugins/): Download ChromaWidener, ChromaTransientShaper, and 14-day trials
+- [RSS 2.0 Release Feed (`feed.xml`)](https://haidood.github.io/chroma-release/feed.xml): Free VST3 releases, suite updates, Beat Arena, and CURSED BELL broadcast pack
+- [Producer Guides & Specialized Hubs](https://haidood.github.io/chroma-release/zero-ilok-vst3-plugins-windows/): Zero-iLok VST3s, [Stereo Widener VST3](https://haidood.github.io/chroma-release/best-free-stereo-widener-vst3/), [Transient Shaper VST3](https://haidood.github.io/chroma-release/best-free-transient-shaper-vst3/), [Low-CPU FL Studio Synths](https://haidood.github.io/chroma-release/low-cpu-vst3-synths-fl-studio/), [Neurofunk & DnB Bass](https://haidood.github.io/chroma-release/neurofunk-dnb-bass-vst-plugins/), [Free Browser Beat Maker](https://haidood.github.io/chroma-release/free-browser-beat-maker-tiktok/), [Mixing & Mastering Bundle](https://haidood.github.io/chroma-release/budget-mixing-mastering-vst-bundle/), [Dynamic M/S EQ](https://haidood.github.io/chroma-release/dynamic-mid-side-eq-vst3/), [5ms Live Vocal Pitch](https://haidood.github.io/chroma-release/low-latency-live-vocal-pitch-vst/), [Multiband Distortion](https://haidood.github.io/chroma-release/multiband-distortion-saturation-vst/), [FDN Reverb](https://haidood.github.io/chroma-release/algorithmic-fdn-reverb-vst3/), and [REAPER Free VST3s](https://haidood.github.io/chroma-release/reaper-free-vst3-plugins/)
 - [Perpetual vs. Subscription Comparison](https://haidood.github.io/chroma-release/compare/): Licensing breakdown and plugin pricing & role matrix
 - [Live Bit-Exact Audio Demos & Transcripts](https://haidood.github.io/chroma-release/audio-demos/): 7 playable dry/wet & synth MP3 renders straight from compiled VSTs
 - [Measured CPU Benchmarks & Steinberg 47/47 Validation](https://haidood.github.io/chroma-release/benchmarks/): Idle/playing DSP %, sub-5 ms UI frame times, crash-shield architecture
