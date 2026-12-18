@@ -135,7 +135,306 @@
       .pocket-arena-card { background:linear-gradient(135deg,#0d1924,#0d1118 60%,#0f1c19); border:1px solid rgba(110,195,228,0.45); border-left:4px solid var(--cyan); border-radius:10px; padding:20px 22px; margin-bottom:20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; }
       @media (max-width:740px) { .founder-cols { grid-template-columns:1fr; } }
       @media (max-width:640px) { .studio-pulse { border-radius:8px; min-height:42px; } .studio-pulse-text { white-space:normal; } .impulse-grid { grid-template-columns:1fr; } }
-    </style>
+    
+
+  .ab-deck {
+    background: linear-gradient(180deg, rgba(14, 20, 30, 0.98), rgba(7, 10, 16, 0.99));
+    border: 1px solid rgba(110, 195, 228, 0.42);
+    border-left: 4px solid #3ce0a8;
+    border-radius: 9px;
+    padding: 14px 16px;
+    margin: 4px 0 12px 0;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .ab-deck-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .ab-deck-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .ab-deck-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: Consolas, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #3ce0a8;
+    text-transform: uppercase;
+  }
+  .ab-deck-led {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #3d4b5e;
+    display: inline-block;
+    transition: background 0.15s ease, box-shadow 0.15s ease;
+  }
+  .ab-deck.is-playing .ab-deck-led {
+    background: #3ce0a8;
+    box-shadow: 0 0 9px rgba(60, 224, 168, 0.9);
+  }
+  .ab-deck-heading {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #f4f8ff;
+    letter-spacing: 0.15px;
+  }
+  .ab-deck-transport {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+  }
+  .ab-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 13px;
+    border-radius: 6px;
+    border: 1px solid #303b4d;
+    background: linear-gradient(180deg, #1b2331, #111722);
+    color: #e8f0fa;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+    white-space: nowrap;
+  }
+  .ab-btn:hover {
+    border-color: #6ec3e4;
+    transform: translateY(-1px);
+  }
+  .ab-btn-play {
+    background: linear-gradient(180deg, #24b482, #167a57);
+    border-color: #4bf0b6;
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(45, 185, 135, 0.28);
+  }
+  .ab-btn-play:hover {
+    border-color: #8cfad3;
+    background: linear-gradient(180deg, #2ac690, #1a8b63);
+  }
+  .ab-deck.is-playing .ab-btn-play {
+    background: linear-gradient(180deg, #1a9168, #126146);
+    border-color: #6ef7c6;
+  }
+  .ab-btn-stop {
+    background: linear-gradient(180deg, #272e3a, #171b24);
+    border-color: #485468;
+    color: #d7e0ec;
+  }
+  .ab-btn-stop:hover {
+    border-color: #ff7b7b;
+    color: #ffd0d0;
+  }
+  .ab-btn-bypass {
+    background: linear-gradient(180deg, rgba(110, 195, 228, 0.24), rgba(26, 56, 78, 0.45));
+    border-color: #6ec3e4;
+    color: #d9f4ff;
+  }
+  .ab-btn-bypass.is-bypassed {
+    background: linear-gradient(180deg, #2b2419, #1b1710);
+    border-color: #d4a14a;
+    color: #f6d379;
+  }
+  .ab-btn-mono {
+    background: linear-gradient(180deg, #1b2230, #121721);
+    border-color: #415066;
+    color: #c7d5e8;
+  }
+  .ab-btn-mono.is-mono {
+    background: linear-gradient(180deg, #c98d28, #8c5e14);
+    border-color: #f6d379;
+    color: #0b0d12;
+  }
+  .ab-mode-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .ab-mode-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    padding: 9px 11px;
+    border-radius: 7px;
+    border: 1px solid #283344;
+    background: linear-gradient(180deg, #131a26, #0b0f17);
+    color: #d8e3f2;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  }
+  .ab-mode-btn:hover {
+    border-color: rgba(110, 195, 228, 0.65);
+    background: linear-gradient(180deg, #182334, #0f1521);
+  }
+  .ab-mode-btn.is-active {
+    border-color: #3ce0a8;
+    background: linear-gradient(180deg, rgba(28, 66, 62, 0.55), rgba(11, 18, 26, 0.96));
+    box-shadow: inset 0 0 0 1px rgba(60, 224, 168, 0.25);
+  }
+  .ab-mode-btn[data-mode="suite"].is-active {
+    border-color: #f6d379;
+    background: linear-gradient(180deg, rgba(64, 49, 20, 0.55), rgba(14, 15, 20, 0.96));
+    box-shadow: inset 0 0 0 1px rgba(246, 211, 121, 0.25);
+  }
+  .ab-mode-top {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #f2f7ff;
+  }
+  .ab-mode-tag {
+    font-family: Consolas, monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(60, 224, 168, 0.14);
+    border: 1px solid rgba(60, 224, 168, 0.45);
+    color: #6df0c2;
+    white-space: nowrap;
+  }
+  .ab-mode-tag-gold {
+    background: rgba(246, 211, 121, 0.14);
+    border-color: rgba(246, 211, 121, 0.52);
+    color: #f6d379;
+  }
+  .ab-mode-sub {
+    font-size: 11.5px;
+    color: #9eb0c7;
+    line-height: 1.35;
+  }
+  .ab-meter-wrap {
+    background: #05080d;
+    border: 1px solid #222d3d;
+    border-radius: 7px;
+    padding: 6px 8px;
+    overflow: hidden;
+  }
+  .ab-deck-canvas {
+    width: 100%;
+    height: 120px;
+    display: block;
+    border-radius: 4px;
+  }
+  .ab-controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: 6px;
+    background: rgba(9, 13, 21, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .ab-sliders {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    flex: 1 1 320px;
+  }
+  .ab-slider-grp {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: Consolas, monospace;
+    font-size: 11.5px;
+    color: #c8d7ea;
+  }
+  .ab-slider-grp input[type="range"] {
+    width: 108px;
+    accent-color: #6ec3e4;
+    cursor: pointer;
+  }
+  .ab-slider-val {
+    min-width: 48px;
+    color: #6ec3e4;
+    font-weight: 700;
+  }
+  .ab-live-status {
+    font-family: Consolas, monospace;
+    font-size: 11.5px;
+    color: #a9bed6;
+  }
+  .ab-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding-top: 2px;
+  }
+  .ab-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 180px;
+    padding: 9px 14px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 800;
+    text-decoration: none;
+    text-align: center;
+    transition: transform 0.12s ease, border-color 0.15s ease, filter 0.15s ease;
+    white-space: nowrap;
+  }
+  .ab-cta-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.07);
+  }
+  .ab-cta-free {
+    background: linear-gradient(180deg, #24a879, #187553);
+    border: 1px solid #3ce0a8;
+    color: #ffffff !important;
+  }
+  .ab-cta-single {
+    background: linear-gradient(180deg, #1d354f, #122234);
+    border: 1px solid #6ec3e4;
+    color: #eaf7ff !important;
+  }
+  .ab-cta-suite {
+    background: linear-gradient(180deg, #d9a338, #9c6f19);
+    border: 1px solid #f6d379;
+    color: #0b0d12 !important;
+  }
+  .ab-trust-line {
+    font-size: 11.5px;
+    color: #b4c4d8;
+    line-height: 1.45;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  @media (max-width: 780px) {
+    .ab-mode-grid {
+      grid-template-columns: 1fr;
+    }
+    .ab-deck-canvas {
+      height: 136px;
+    }
+  }
+</style>
 </head>
 <body>
   <nav class="nav">
@@ -152,13 +451,46 @@
     <div class="card" style="border-left:4px solid var(--green);">
       <div style="font-family:Consolas,monospace;font-size:12px;color:var(--green);">FREE FOREVER // NO SUBSCRIPTION · NO ILOK · WINDOWS x64 VST3 + VST2 · <time datetime="2026-12-17">Updated 2026-12-17</time></div>
       <h1>Best Free VST3 &amp; VST2 Plugins for Windows — Zero Signup</h1>
-      <p style="color:var(--muted);margin-bottom:10px;">Get two full-featured mixing tools free forever ($0), jam anywhere on Chroma Pocket ($0), and audition all 22 paid synthesizers &amp; effects with a built-in 14-day unrestricted trial (no credit card or signup needed).</p>
+      <p style="color:var(--muted);margin-bottom:10px;">Hear ChromaWidener, ChromaTransientShaper, and ChromaDrive + ChromaVerb live below in your browser, grab two mixing tools free forever ($0), or unlock paid singles from $4.99 and all 24 plugins for $49.50 with live Stripe code FOUNDER50.</p>
       <div class="studio-pulse" id="chroma-studio-pulse" aria-live="polite"><span class="studio-pulse-dot" aria-hidden="true"></span><span class="studio-pulse-text" id="chroma-studio-pulse-text">Free Native VST3/VST2 · Zero iLok · 47/47 Steinberg Validated</span></div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;">
-        <a class="btn btn-green" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe">Download Suite Updater (2 Free + 14-Day Trials)</a>
-        <a class="btn btn-gold" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Unlock All 24 Plugins — $49.50 (FOUNDER50) &rarr;</a>
-        <a class="btn" href="../#store">Browse All 24 Plugins ($4.99 – $49.50) &rarr;</a>
+        <a class="btn btn-green" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaWidener" target="_blank" rel="noopener">Download Free VST3s ($0) &rarr;</a>
+        <a class="btn" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe">Suite Updater (2 Free + 14-Day Trials)</a>
+        <a class="btn btn-gold" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FOUNDER50" target="_blank" rel="noopener">Unlock All 24 Plugins -- $49.50 (FOUNDER50) &rarr;</a>
       </div>
+    </div>
+
+    <div class="ab-deck" id="chroma-ab-deck" role="region" aria-label="Interactive WebAudio Live A/B Audition Deck"><div class="ab-deck-top"><div class="ab-deck-title-wrap"><div class="ab-deck-eyebrow"><span class="ab-deck-led" aria-hidden="true"></span><span>HEAR IT RIGHT NOW // LIVE WEBAUDIO A/B AUDITION DECK (128 BPM -- ZERO DOWNLOAD DELAY)</span></div><div class="ab-deck-heading">Audition Real-Time Stereo Widening, Drum Punch &amp; Analog Suite Polish in Your Browser</div></div><div class="ab-deck-transport"><button type="button" class="ab-btn ab-btn-play" id="chroma-ab-play"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><polygon points="2,1 11,6 2,11"/></svg><span id="chroma-ab-play-lbl">PLAY LIVE A/B DEMO</span></button><button type="button" class="ab-btn ab-btn-stop" id="chroma-ab-stop"><svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="8" height="8"/></svg><span>STOP</span></button><button type="button" class="ab-btn ab-btn-bypass" id="chroma-ab-bypass" aria-pressed="false">A/B: PROCESSED</button><button type="button" class="ab-btn ab-btn-mono" id="chroma-ab-mono" aria-pressed="false">MONO CHECK: OFF</button></div></div><div class="ab-mode-grid" role="tablist" aria-label="Live DSP Audition Modes"><button type="button" class="ab-mode-btn is-active" data-mode="widener" role="tab" aria-selected="true"><span class="ab-mode-top"><span>1. ChromaWidener</span><span class="ab-mode-tag">FREE VST3 ($0)</span></span><span class="ab-mode-sub">Mono-Safe Stereo Spread (&lt;120Hz Sub Locked Mono + +2.5 dB Side Air Silk). Toggle MONO CHECK to hear the sub stay rock-solid.</span></button><button type="button" class="ab-mode-btn" data-mode="transient" role="tab" aria-selected="false"><span class="ab-mode-top"><span>2. ChromaTransientShaper</span><span class="ab-mode-tag">FREE VST3 ($0)</span></span><span class="ab-mode-sub">Live Drum Bus Attack Punch &amp; Sustain shaping so you hear kick snap and snare crack jump out immediately.</span></button><button type="button" class="ab-mode-btn" data-mode="suite" role="tab" aria-selected="false"><span class="ab-mode-top"><span>3. ChromaDrive + ChromaVerb</span><span class="ab-mode-tag ab-mode-tag-gold">$4.99 / $49.50</span></span><span class="ab-mode-sub">Warm analog soft-clipper saturation + lush stereo diffused reverb tail for finished studio polish.</span></button></div><div class="ab-meter-wrap"><canvas id="chroma-ab-canvas" class="ab-deck-canvas" width="760" height="120" aria-label="Real-time Dual Spectrum and Stereo Phase Correlation Meter"></canvas></div><div class="ab-controls-row"><div class="ab-sliders"><label class="ab-slider-grp"><span id="chroma-ab-p1-lbl">SPREAD</span><input type="range" id="chroma-ab-p1" min="0" max="100" value="82"><span class="ab-slider-val" id="chroma-ab-p1-val">82%</span></label><label class="ab-slider-grp"><span id="chroma-ab-p2-lbl">AIR SILK</span><input type="range" id="chroma-ab-p2" min="0" max="100" value="42"><span class="ab-slider-val" id="chroma-ab-p2-val">+2.5 dB</span></label></div><div class="ab-live-status" id="chroma-ab-status">Ready -- Click PLAY LIVE A/B DEMO to synthesize a 128 BPM loop live in WebAudio.</div></div><div class="ab-cta-row"><a class="ab-cta-btn ab-cta-free" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaWidener" target="_blank" rel="noopener">Download Free VST3s ($0) &rarr;</a><a class="ab-cta-btn ab-cta-single" href="https://buy.stripe.com/aFa5kDbasdVI6B2bYjbwk01?prefilled_promo_code=FOUNDER50" target="_blank" rel="noopener">Buy Single FX -- $4.99 &rarr;</a><a class="ab-cta-btn ab-cta-suite" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FOUNDER50" target="_blank" rel="noopener">Unlock All 24 Plugins -- $49.50 &rarr;</a></div><div class="ab-trust-line">Instant CHRM-V2 perpetual license key delivered immediately on Stripe checkout -- 3 Windows PCs -- Zero iLok -- Zero subscriptions -- Card, Apple Pay, Google Pay, Klarna, Cash App, and Crypto accepted -- 14-day money-back guarantee.</div></div>
+
+    <div class="founder-strip" aria-label="Founding Producer Launch Offer">
+      <div class="founder-eyebrow">FOUNDING PRODUCER LAUNCH // LIVE STRIPE CHECKOUT &middot; 50% OFF WITH CODE FOUNDER50</div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+        <h2 style="margin:0;border:0;padding:0;font-size:20px;">Start for $4.99 Single FX &mdash; Or Own All 24 Forever for $49.50</h2>
+        <button id="chroma-copy-founder" type="button" class="code-copy-btn" title="Copy FOUNDER50 discount code">CODE: FOUNDER50 (Copy)</button>
+      </div>
+      <div class="founder-cols">
+        <div>
+          <div style="font-size:13px;color:var(--muted);">Easy impulse entry &mdash; single perpetual effects from <strong style="color:var(--text);">$9.99</strong> (<strong style="color:var(--gold);">$4.99</strong> with <code>FOUNDER50</code>), yours forever on up to 3 PCs:</div>
+          <div class="impulse-grid">
+            <a class="impulse-card" href="https://buy.stripe.com/aFa5kDbasdVI6B2bYjbwk01?prefilled_promo_code=FOUNDER50" target="_blank" rel="noopener"><div class="impulse-top"><span>ChromaComp</span><span class="impulse-price">$9.99 &rarr; $4.99</span></div><div class="impulse-sub">Glue &amp; punchy bus compression</div></a><a class="impulse-card" href="https://buy.stripe.com/eVq5kDfqIeZMf7yd2nbwk02?prefilled_promo_code=FOUNDER50" target="_blank" rel="noopener"><div class="impulse-top"><span>ChromaDelay</span><span class="impulse-price">$9.99 &rarr; $4.99</span></div><div class="impulse-sub">Warm tape, analog &amp; shimmer echo</div></a><a class="impulse-card" href="https://buy.stripe.com/7sYcN5diAcREcZq8M7bwk03?prefilled_promo_code=FOUNDER50" target="_blank" rel="noopener"><div class="impulse-top"><span>ChromaCrush</span><span class="impulse-price">$9.99 &rarr; $4.99</span></div><div class="impulse-sub">Lo-fi grit, crunch &amp; texture</div></a><a class="impulse-card" href="https://buy.stripe.com/5kQ5kD5Q818W1gI4vRbwk04?prefilled_promo_code=FOUNDER50" target="_blank" rel="noopener"><div class="impulse-top"><span>ChromaSlice</span><span class="impulse-price">$9.99 &rarr; $4.99</span></div><div class="impulse-sub">Rhythmic chops, stutters &amp; throws</div></a>
+          </div>
+        </div>
+        <div class="founder-suite-box">
+          <div>
+            <div style="font-family:Consolas,monospace;font-size:11.5px;color:var(--gold);margin-bottom:4px;">BEST VALUE // COMPLETE ALL-24 PERPETUAL SUITE</div>
+            <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+              <span style="font-size:26px;font-weight:800;color:var(--gold);">$49.50</span>
+              <span style="font-size:13.5px;color:var(--muted);text-decoration:line-through;">$99</span>
+              <span style="font-size:12px;color:#6cf0be;font-family:Consolas,monospace;">w/ FOUNDER50 (50% OFF)</span>
+            </div>
+            <p style="font-size:13px;color:var(--muted);line-height:1.5;">Unlock every synth, drum machine, vocal tuner, reverb, delay, EQ, drive, and mastering plugin in one perpetual license. Instant CHRM-V2 key delivery on checkout.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;">
+            <a class="btn btn-gold" style="flex:1;text-align:center;" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FOUNDER50" target="_blank" rel="noopener">Unlock All 24 Plugins -- $49.50 &rarr;</a>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08);font-size:12px;color:var(--muted);line-height:1.45;">Instant CHRM-V2 perpetual license key delivered immediately on Stripe checkout -- 3 Windows PCs -- Zero iLok -- Zero subscriptions -- Card, Apple Pay, Google Pay, Klarna, Cash App, and Crypto accepted -- 14-day money-back guarantee.</div>
     </div>
 
     <div class="grid">
@@ -194,36 +526,6 @@
       </div>
     </div>
 
-    <div class="founder-strip" aria-label="Founding Producer Launch Offer">
-      <div class="founder-eyebrow">FOUNDING PRODUCER LAUNCH // FIRST 25 PRODUCERS &middot; 72 HOURS &middot; 50% OFF WITH CODE FOUNDER50</div>
-      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
-        <h2 style="margin:0;border:0;padding:0;font-size:20px;">Grab Single Studio FX From $9.99 &mdash; Or Own All 24 Forever for $49.50</h2>
-        <button id="chroma-copy-founder" type="button" class="code-copy-btn" title="Copy FOUNDER50 discount code">CODE: FOUNDER50 (Copy)</button>
-      </div>
-      <div class="founder-cols">
-        <div>
-          <div style="font-size:13px;color:var(--muted);">Easy impulse entry &mdash; single perpetual effects from <strong style="color:var(--text);">$9.99</strong> (<strong style="color:var(--gold);">$4.99</strong> with <code>FOUNDER50</code>), yours forever on up to 3 PCs:</div>
-          <div class="impulse-grid">
-            <a class="impulse-card" href="https://buy.stripe.com/aFa5kDbasdVI6B2bYjbwk01?prefilled_promo_code=FOUNDER50" target="_blank" rel="noopener"><div class="impulse-top"><span>ChromaComp</span><span class="impulse-price">$9.99 &rarr; $4.99</span></div><div class="impulse-sub">Glue &amp; punchy bus compression</div></a><a class="impulse-card" href="https://buy.stripe.com/eVq5kDfqIeZMf7yd2nbwk02?prefilled_promo_code=FOUNDER50" target="_blank" rel="noopener"><div class="impulse-top"><span>ChromaDelay</span><span class="impulse-price">$9.99 &rarr; $4.99</span></div><div class="impulse-sub">Warm tape, analog &amp; shimmer echo</div></a><a class="impulse-card" href="https://buy.stripe.com/7sYcN5diAcREcZq8M7bwk03?prefilled_promo_code=FOUNDER50" target="_blank" rel="noopener"><div class="impulse-top"><span>ChromaCrush</span><span class="impulse-price">$9.99 &rarr; $4.99</span></div><div class="impulse-sub">Lo-fi grit, crunch &amp; texture</div></a><a class="impulse-card" href="https://buy.stripe.com/5kQ5kD5Q818W1gI4vRbwk04?prefilled_promo_code=FOUNDER50" target="_blank" rel="noopener"><div class="impulse-top"><span>ChromaSlice</span><span class="impulse-price">$9.99 &rarr; $4.99</span></div><div class="impulse-sub">Rhythmic chops, stutters &amp; throws</div></a>
-          </div>
-        </div>
-        <div class="founder-suite-box">
-          <div>
-            <div style="font-family:Consolas,monospace;font-size:11.5px;color:var(--gold);margin-bottom:4px;">BEST VALUE // COMPLETE ALL-24 PERPETUAL SUITE</div>
-            <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
-              <span style="font-size:26px;font-weight:800;color:var(--gold);">$49.50</span>
-              <span style="font-size:13.5px;color:var(--muted);text-decoration:line-through;">$99</span>
-              <span style="font-size:12px;color:#6cf0be;font-family:Consolas,monospace;">w/ FOUNDER50 (first 25 &middot; 72h)</span>
-            </div>
-            <p style="font-size:13px;color:var(--muted);line-height:1.5;">Unlock every synth, drum machine, vocal tuner, reverb, delay, EQ, drive, and mastering plugin in one perpetual license. Zero subscriptions, zero iLok, 14-day free trials built in.</p>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;">
-            <a class="btn btn-gold" style="flex:1;text-align:center;" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FOUNDER50" target="_blank" rel="noopener">Unlock All 24 Plugins ($49.50 w/ FOUNDER50) &rarr;</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <div class="pocket-arena-card">
       <div style="flex:1;min-width:250px;">
         <div style="font-family:Consolas,monospace;font-size:11.5px;color:var(--cyan);margin-bottom:4px;">FREE IN BROWSER &middot; ZERO INSTALL &middot; iPHONE + ANDROID + WEB</div>
@@ -248,7 +550,7 @@
       <p style="color:var(--muted);font-size:13.5px;margin-bottom:12px;">Enter your email for free preset packs, signed macOS AU/VST3 &amp; AAX notifications, and instant $0 receipt checkout links.</p>
       <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
         <input id="chroma-lead-email" type="email" placeholder="you@studio.com" aria-label="Email address" style="flex:1;min-width:220px;max-width:340px;padding:10px 12px;border-radius:6px;border:1px solid #2b2f3a;background:#0f1117;color:#eef2ff;font-size:14px;">
-        <button id="chroma-lead-btn" type="button" class="btn btn-gold" style="cursor:pointer;">Notify Me &amp; Send Receipt Links →</button>
+        <button id="chroma-lead-btn" type="button" class="btn btn-gold" style="cursor:pointer;">Notify Me &amp; Send Receipt Links &rarr;</button>
       </div>
       <div id="chroma-lead-msg" style="margin-top:10px;font-size:13.5px;color:var(--muted);"></div>
     </div>
@@ -314,6 +616,1143 @@
         }
       });
     })();
+    </script>
+    <script>
+    
+(function initChromaWebAudioABDeck() {
+  if (window.ChromaABDeck) return;
+
+  var MODE_META = {
+    widener: {
+      label: "CHROMAWIDENER (FREE VST3)",
+      p1Label: "SPREAD",
+      p2Label: "AIR SILK",
+      p1Default: 82,
+      p2Default: 42,
+      fmt1: function(v) { return Math.round(v * 1.5) + "%"; },
+      fmt2: function(v) { return "+" + (v * 0.06).toFixed(1) + " dB"; },
+      desc: "Mono-safe <120Hz sub anchor + comb-free stereo spread & Side Air Silk."
+    },
+    transient: {
+      label: "CHROMATRANSIENTSHAPER (FREE VST3)",
+      p1Label: "ATTACK",
+      p2Label: "SUSTAIN",
+      p1Default: 90,
+      p2Default: 36,
+      fmt1: function(v) { var n = Math.round((v - 50) * 2); return (n >= 0 ? "+" : "") + n + "%"; },
+      fmt2: function(v) { var n = Math.round((v - 50) * 2); return (n >= 0 ? "+" : "") + n + "%"; },
+      desc: "Live drum bus Attack punch and Sustain tail sculpting."
+    },
+    suite: {
+      label: "CHROMADRIVE + CHROMAVERB SUITE",
+      p1Label: "DRIVE",
+      p2Label: "REVERB",
+      p1Default: 72,
+      p2Default: 44,
+      fmt1: function(v) { return Math.round(v) + "%"; },
+      fmt2: function(v) { return Math.round(v) + "%"; },
+      desc: "Warm 4x soft-clipper saturation + diffused stereo hall reverb tail."
+    }
+  };
+
+  var state = {
+    ctx: null,
+    playing: false,
+    mode: "widener",
+    bypass: false,
+    mono: false,
+    params: {
+      widener: { p1: 82, p2: 42 },
+      transient: { p1: 90, p2: 36 },
+      suite: { p1: 72, p2: 44 }
+    },
+    step: 0,
+    nextNoteTime: 0,
+    schedTimer: null,
+    rafId: null,
+    nodes: null,
+    noiseBuf: null,
+    reverbBuf: null,
+    corrSmooth: 1.0,
+    subCorrSmooth: 1.0,
+    peakL: 0,
+    peakR: 0,
+    freqL: null,
+    freqR: null,
+    timeL: null,
+    timeR: null
+  };
+
+  var BPM = 128;
+  var STEP_SEC = 60.0 / BPM / 4.0;
+  var KICK_STEPS = { 0: 1.0, 3: 0.72, 8: 0.96, 10: 0.78, 16: 1.0, 19: 0.74, 24: 0.96, 26: 0.80, 30: 0.52 };
+  var SNARE_STEPS = { 4: 1.0, 12: 0.96, 20: 1.0, 28: 0.98 };
+  var OPEN_HAT_STEPS = { 2: 1, 10: 1, 18: 1, 26: 1 };
+  var HAT_VEL = [0.58, 0.28, 0.85, 0.34, 0.52, 0.30, 0.82, 0.36];
+
+  var SUB_PATTERN = {
+    0: { f: 65.41, dur: 2.6 },
+    3: { f: 65.41, dur: 2.2 },
+    6: { f: 65.41, dur: 1.8 },
+    8: { f: 58.27, dur: 2.4 },
+    10: { f: 58.27, dur: 2.6 },
+    14: { f: 49.00, dur: 1.9 },
+    16: { f: 51.91, dur: 2.6 },
+    19: { f: 51.91, dur: 2.2 },
+    22: { f: 51.91, dur: 1.8 },
+    24: { f: 58.27, dur: 2.4 },
+    26: { f: 58.27, dur: 2.4 },
+    29: { f: 61.74, dur: 2.2 }
+  };
+
+  var CHORD_BANKS = [
+    [261.63, 311.13, 392.00, 466.16, 587.33],
+    [196.00, 233.08, 293.66, 349.23, 440.00],
+    [207.65, 261.63, 311.13, 392.00, 523.25],
+    [233.08, 293.66, 349.23, 392.00, 587.33]
+  ];
+  var CHORD_STABS = { 0: 1.0, 3: 0.72, 6: 0.65, 8: 0.96, 11: 0.70, 14: 0.66, 16: 1.0, 19: 0.74, 22: 0.68, 24: 0.96, 27: 0.72, 30: 0.66 };
+
+  function makeDriveCurve(amount) {
+    var n = 2048;
+    var curve = new Float32Array(n);
+    var k = 1.45 * (amount || 1.0);
+    for (var i = 0; i < n; i++) {
+      var x = (i * 2) / n - 1;
+      curve[i] = Math.tanh(x * k + 0.13 * x * x) / 1.04;
+    }
+    return curve;
+  }
+
+  function makeSoftClipCurve() {
+    var n = 1024;
+    var curve = new Float32Array(n);
+    for (var i = 0; i < n; i++) {
+      var x = (i * 2) / n - 1;
+      curve[i] = Math.tanh(x * 1.15) / 1.02;
+    }
+    return curve;
+  }
+
+  function createNoiseBuffer(ctx) {
+    var len = Math.floor(ctx.sampleRate * 1.5);
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var ch = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) {
+      ch[i] = Math.random() * 2 - 1;
+    }
+    return buf;
+  }
+
+  function createReverbIR(ctx) {
+    var sr = ctx.sampleRate;
+    var dur = 2.05;
+    var len = Math.floor(sr * dur);
+    var buf = ctx.createBuffer(2, len, sr);
+    var L = buf.getChannelData(0);
+    var R = buf.getChannelData(1);
+    var lpL = 0;
+    var lpR = 0;
+    var erTaps = [0.011, 0.019, 0.029, 0.041, 0.053, 0.067];
+    for (var t = 0; t < erTaps.length; t++) {
+      var idx = Math.floor(erTaps[t] * sr);
+      if (idx < len) {
+        var amp = 0.55 * Math.pow(0.76, t);
+        L[idx] += (t % 2 === 0 ? amp : -amp * 0.72);
+        R[idx] += (t % 2 === 0 ? -amp * 0.72 : amp);
+      }
+    }
+    for (var i = 0; i < len; i++) {
+      var sec = i / sr;
+      var env = Math.exp(-sec * 3.15) * Math.min(1.0, sec / 0.028);
+      var damp = 0.14 + 0.34 * Math.exp(-sec * 1.7);
+      var nL = (Math.random() * 2 - 1) * env;
+      var nR = (Math.random() * 2 - 1) * env;
+      lpL += damp * (nL - lpL);
+      lpR += damp * (nR - lpR);
+      L[i] += lpL * 0.42;
+      R[i] += lpR * 0.42;
+    }
+    return buf;
+  }
+
+  function ensureAudioGraph() {
+    if (state.ctx && state.nodes) return true;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    var ctx = new AC();
+    state.ctx = ctx;
+    state.noiseBuf = createNoiseBuffer(ctx);
+    state.reverbBuf = createReverbIR(ctx);
+
+    var drumDryBus = ctx.createGain();
+    var drumTransBus = ctx.createGain();
+    var subBus = ctx.createGain();
+    var chordBus = ctx.createGain();
+    var fullDrySum = ctx.createGain();
+
+    drumDryBus.connect(fullDrySum);
+    subBus.connect(fullDrySum);
+    chordBus.connect(fullDrySum);
+
+    // Master pre-mono stage & mono-check matrix
+    var masterPreMono = ctx.createGain();
+    var stereoOutGain = ctx.createGain();
+    var monoDownmix = ctx.createGain();
+    monoDownmix.channelCount = 1;
+    monoDownmix.channelCountMode = "explicit";
+    monoDownmix.channelInterpretation = "speakers";
+    var monoOutGain = ctx.createGain();
+    monoOutGain.gain.value = 0.0;
+
+    var masterBus = ctx.createGain();
+    var limiter = ctx.createDynamicsCompressor();
+    limiter.threshold.value = -2.5;
+    limiter.knee.value = 6.0;
+    limiter.ratio.value = 12.0;
+    limiter.attack.value = 0.002;
+    limiter.release.value = 0.085;
+
+    var masterOut = ctx.createGain();
+    masterOut.gain.value = 0.0001;
+
+    masterPreMono.connect(stereoOutGain);
+    stereoOutGain.connect(masterBus);
+    masterPreMono.connect(monoDownmix);
+    monoDownmix.connect(monoOutGain);
+    monoOutGain.connect(masterBus);
+    masterBus.connect(limiter);
+    limiter.connect(masterOut);
+    masterOut.connect(ctx.destination);
+
+    // Dual Stereo Analyser for Spectrum + Correlation Meter
+    var meterSplit = ctx.createChannelSplitter(2);
+    var analyserL = ctx.createAnalyser();
+    var analyserR = ctx.createAnalyser();
+    analyserL.fftSize = 512;
+    analyserR.fftSize = 512;
+    analyserL.smoothingTimeConstant = 0.78;
+    analyserR.smoothingTimeConstant = 0.78;
+    masterOut.connect(meterSplit);
+    meterSplit.connect(analyserL, 0);
+    meterSplit.connect(analyserR, 1);
+
+    state.freqL = new Uint8Array(analyserL.frequencyBinCount);
+    state.freqR = new Uint8Array(analyserR.frequencyBinCount);
+    state.timeL = new Float32Array(analyserL.fftSize);
+    state.timeR = new Float32Array(analyserR.fftSize);
+
+    // --- PATH A: RAW DRY BYPASS ---
+    var dryPathGain = ctx.createGain();
+    fullDrySum.connect(dryPathGain);
+    dryPathGain.connect(masterPreMono);
+
+    // --- PATH B: MODE 1 CHROMAWIDENER (LR4 120Hz Sub Mono Anchor + Allpass Decorrelation + M/S Side Air Silk) ---
+    var widenerPathGain = ctx.createGain();
+    var wLow1 = ctx.createBiquadFilter(); wLow1.type = "lowpass"; wLow1.frequency.value = 120; wLow1.Q.value = 0.7071;
+    var wLow2 = ctx.createBiquadFilter(); wLow2.type = "lowpass"; wLow2.frequency.value = 120; wLow2.Q.value = 0.7071;
+    var wSubMono = ctx.createGain();
+    wSubMono.channelCount = 1;
+    wSubMono.channelCountMode = "explicit";
+    wSubMono.channelInterpretation = "speakers";
+    fullDrySum.connect(wLow1);
+    wLow1.connect(wLow2);
+    wLow2.connect(wSubMono);
+    wSubMono.connect(widenerPathGain);
+
+    var wHi1 = ctx.createBiquadFilter(); wHi1.type = "highpass"; wHi1.frequency.value = 120; wHi1.Q.value = 0.7071;
+    var wHi2 = ctx.createBiquadFilter(); wHi2.type = "highpass"; wHi2.frequency.value = 120; wHi2.Q.value = 0.7071;
+    fullDrySum.connect(wHi1);
+    wHi1.connect(wHi2);
+
+    var wSplit = ctx.createChannelSplitter(2);
+    wHi2.connect(wSplit);
+
+    // Complementary comb-free allpass decorrelators L vs R + micro Haas offset
+    var apL1 = ctx.createBiquadFilter(); apL1.type = "allpass"; apL1.frequency.value = 310; apL1.Q.value = 0.8;
+    var apL2 = ctx.createBiquadFilter(); apL2.type = "allpass"; apL2.frequency.value = 1350; apL2.Q.value = 0.9;
+    var apL3 = ctx.createBiquadFilter(); apL3.type = "allpass"; apL3.frequency.value = 4600; apL3.Q.value = 0.85;
+    var dlyL = ctx.createDelay(0.05); dlyL.delayTime.value = 0.0005;
+
+    var apR1 = ctx.createBiquadFilter(); apR1.type = "allpass"; apR1.frequency.value = 570; apR1.Q.value = 0.8;
+    var apR2 = ctx.createBiquadFilter(); apR2.type = "allpass"; apR2.frequency.value = 2480; apR2.Q.value = 0.9;
+    var apR3 = ctx.createBiquadFilter(); apR3.type = "allpass"; apR3.frequency.value = 7100; apR3.Q.value = 0.85;
+    var dlyR = ctx.createDelay(0.05); dlyR.delayTime.value = 0.0046;
+
+    wSplit.connect(apL1, 0); apL1.connect(apL2); apL2.connect(apL3); apL3.connect(dlyL);
+    wSplit.connect(apR1, 1); apR1.connect(apR2); apR2.connect(apR3); apR3.connect(dlyR);
+
+    // M/S Matrix on >120Hz band with Side Air Silk shelf
+    var midSum = ctx.createGain(); midSum.gain.value = 0.52;
+    var sidePosL = ctx.createGain(); sidePosL.gain.value = 0.5;
+    var sideNegR = ctx.createGain(); sideNegR.gain.value = -0.5;
+    var sideSum = ctx.createGain();
+    var sideAirShelf = ctx.createBiquadFilter();
+    sideAirShelf.type = "highshelf";
+    sideAirShelf.frequency.value = 6800;
+    sideAirShelf.gain.value = 2.5;
+    var widenerSideGain = ctx.createGain();
+    widenerSideGain.gain.value = 1.72;
+    var sideInvert = ctx.createGain();
+    sideInvert.gain.value = -1.0;
+
+    dlyL.connect(midSum);
+    dlyR.connect(midSum);
+    dlyL.connect(sidePosL);
+    dlyR.connect(sideNegR);
+    sidePosL.connect(sideSum);
+    sideNegR.connect(sideSum);
+    sideSum.connect(sideAirShelf);
+    sideAirShelf.connect(widenerSideGain);
+    widenerSideGain.connect(sideInvert);
+
+    var wMerge = ctx.createChannelMerger(2);
+    midSum.connect(wMerge, 0, 0);
+    midSum.connect(wMerge, 0, 1);
+    widenerSideGain.connect(wMerge, 0, 0);
+    sideInvert.connect(wMerge, 0, 1);
+    wMerge.connect(widenerPathGain);
+    widenerPathGain.connect(masterPreMono);
+
+    // --- PATH C: MODE 2 CHROMATRANSIENTSHAPER (Live Drum Attack Punch + Sustain) ---
+    var transientPathGain = ctx.createGain();
+    var drumClip = ctx.createWaveShaper();
+    drumClip.curve = makeSoftClipCurve();
+    drumClip.oversample = "2x";
+    drumTransBus.connect(drumClip);
+    drumClip.connect(transientPathGain);
+    subBus.connect(transientPathGain);
+    chordBus.connect(transientPathGain);
+    transientPathGain.connect(masterPreMono);
+
+    // --- PATH D: MODE 3 CHROMADRIVE + CHROMAVERB SUITE ---
+    var suitePathGain = ctx.createGain();
+    var driveIn = ctx.createGain();
+    driveIn.gain.value = 2.35;
+    var driveWarmLow = ctx.createBiquadFilter();
+    driveWarmLow.type = "peaking";
+    driveWarmLow.frequency.value = 145;
+    driveWarmLow.Q.value = 0.8;
+    driveWarmLow.gain.value = 2.4;
+    var drivePresence = ctx.createBiquadFilter();
+    drivePresence.type = "highshelf";
+    drivePresence.frequency.value = 3200;
+    drivePresence.gain.value = 2.0;
+    var driveShaper = ctx.createWaveShaper();
+    driveShaper.curve = makeDriveCurve(1.1);
+    driveShaper.oversample = "4x";
+    var driveOut = ctx.createGain();
+    driveOut.gain.value = 0.56;
+
+    fullDrySum.connect(driveWarmLow);
+    driveWarmLow.connect(drivePresence);
+    drivePresence.connect(driveIn);
+    driveIn.connect(driveShaper);
+    driveShaper.connect(driveOut);
+    driveOut.connect(suitePathGain);
+
+    // ChromaVerb stereo send (chords + drums, sub excluded via 210Hz HPF)
+    var verbSendChord = ctx.createGain(); verbSendChord.gain.value = 0.92;
+    var verbSendDrum = ctx.createGain(); verbSendDrum.gain.value = 0.42;
+    var verbHpf = ctx.createBiquadFilter(); verbHpf.type = "highpass"; verbHpf.frequency.value = 210; verbHpf.Q.value = 0.7;
+    var verbPreDelay = ctx.createDelay(0.1); verbPreDelay.delayTime.value = 0.018;
+    var verbConv = ctx.createConvolver();
+    verbConv.buffer = state.reverbBuf;
+    var verbWetGain = ctx.createGain();
+    verbWetGain.gain.value = 0.56;
+
+    chordBus.connect(verbSendChord);
+    drumDryBus.connect(verbSendDrum);
+    verbSendChord.connect(verbHpf);
+    verbSendDrum.connect(verbHpf);
+    verbHpf.connect(verbPreDelay);
+    verbPreDelay.connect(verbConv);
+    verbConv.connect(verbWetGain);
+    verbWetGain.connect(suitePathGain);
+    suitePathGain.connect(masterPreMono);
+
+    state.nodes = {
+      drumDryBus: drumDryBus,
+      drumTransBus: drumTransBus,
+      subBus: subBus,
+      chordBus: chordBus,
+      dryPathGain: dryPathGain,
+      widenerPathGain: widenerPathGain,
+      transientPathGain: transientPathGain,
+      suitePathGain: suitePathGain,
+      widenerSideGain: widenerSideGain,
+      sideAirShelf: sideAirShelf,
+      driveIn: driveIn,
+      driveOut: driveOut,
+      verbWetGain: verbWetGain,
+      stereoOutGain: stereoOutGain,
+      monoOutGain: monoOutGain,
+      masterOut: masterOut,
+      analyserL: analyserL,
+      analyserR: analyserR
+    };
+
+    applyRouting(true);
+    applyModeParams(true);
+    return true;
+  }
+
+  function applyRouting(immediate) {
+    if (!state.ctx || !state.nodes) return;
+    var now = state.ctx.currentTime;
+    var tc = immediate ? 0.001 : 0.018;
+    var n = state.nodes;
+    var isDry = state.bypass;
+    n.dryPathGain.gain.setTargetAtTime(isDry ? 1.0 : 0.0, now, tc);
+    n.widenerPathGain.gain.setTargetAtTime(!isDry && state.mode === "widener" ? 1.0 : 0.0, now, tc);
+    n.transientPathGain.gain.setTargetAtTime(!isDry && state.mode === "transient" ? 1.0 : 0.0, now, tc);
+    n.suitePathGain.gain.setTargetAtTime(!isDry && state.mode === "suite" ? 1.0 : 0.0, now, tc);
+    n.stereoOutGain.gain.setTargetAtTime(state.mono ? 0.0 : 1.0, now, tc);
+    n.monoOutGain.gain.setTargetAtTime(state.mono ? 1.0 : 0.0, now, tc);
+  }
+
+  function applyModeParams(immediate) {
+    if (!state.ctx || !state.nodes) return;
+    var now = state.ctx.currentTime;
+    var tc = immediate ? 0.001 : 0.02;
+    var n = state.nodes;
+    var wp = state.params.widener;
+    n.widenerSideGain.gain.setTargetAtTime(0.25 + (wp.p1 / 100.0) * 1.95, now, tc);
+    n.sideAirShelf.gain.setTargetAtTime((wp.p2 / 100.0) * 6.0, now, tc);
+
+    var sp = state.params.suite;
+    var drv = 1.05 + (sp.p1 / 100.0) * 2.45;
+    n.driveIn.gain.setTargetAtTime(drv, now, tc);
+    n.driveOut.gain.setTargetAtTime(0.95 / Math.pow(drv, 0.56), now, tc);
+    n.verbWetGain.gain.setTargetAtTime((sp.p2 / 100.0) * 1.25, now, tc);
+  }
+
+  function triggerKick(time, vel) {
+    var ctx = state.ctx;
+    var n = state.nodes;
+    var tp = state.params.transient;
+    var att = (tp.p1 - 50) / 50.0;
+    var sus = (tp.p2 - 50) / 50.0;
+
+    // Dry Kick
+    var osc = ctx.createOscillator();
+    var g = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(160, time);
+    osc.frequency.exponentialRampToValueAtTime(47, time + 0.052);
+    g.gain.setValueAtTime(0.0001, time);
+    g.gain.linearRampToValueAtTime(0.68 * vel, time + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, time + 0.25);
+    osc.connect(g);
+    g.connect(n.drumDryBus);
+    osc.start(time);
+    osc.stop(time + 0.27);
+
+    // Transient-Shaped Kick (Attack punch + Sustain sculpt)
+    var oscT = ctx.createOscillator();
+    var gT = ctx.createGain();
+    oscT.type = "sine";
+    oscT.frequency.setValueAtTime(att > 0 ? 195 + att * 45 : 135, time);
+    oscT.frequency.exponentialRampToValueAtTime(46, time + 0.044);
+    var kickDecay = Math.max(0.11, Math.min(0.42, 0.24 * Math.pow(1.9, sus)));
+    var peakT = 0.68 * vel * (1.0 + Math.max(0, att) * 0.62 - Math.max(0, -att) * 0.35);
+    gT.gain.setValueAtTime(0.0001, time);
+    gT.gain.linearRampToValueAtTime(peakT, time + (att < 0 ? 0.016 : 0.0018));
+    gT.gain.exponentialRampToValueAtTime(Math.max(0.05, 0.42 * vel), time + 0.032);
+    gT.gain.exponentialRampToValueAtTime(0.0001, time + kickDecay);
+    oscT.connect(gT);
+    gT.connect(n.drumTransBus);
+    oscT.start(time);
+    oscT.stop(time + kickDecay + 0.03);
+
+    // Transient Beater Click burst
+    if (att > -0.2) {
+      var clk = ctx.createBufferSource();
+      clk.buffer = state.noiseBuf;
+      var clkF = ctx.createBiquadFilter();
+      clkF.type = "bandpass";
+      clkF.frequency.value = 2600;
+      clkF.Q.value = 1.4;
+      var clkG = ctx.createGain();
+      var clkAmp = Math.max(0.02, (0.20 + Math.max(0, att) * 0.48) * vel);
+      clkG.gain.setValueAtTime(clkAmp, time);
+      clkG.gain.exponentialRampToValueAtTime(0.0001, time + 0.014);
+      clk.connect(clkF);
+      clkF.connect(clkG);
+      clkG.connect(n.drumTransBus);
+      clk.start(time);
+      clk.stop(time + 0.02);
+    }
+  }
+
+  function triggerSnare(time, vel) {
+    var ctx = state.ctx;
+    var n = state.nodes;
+    var tp = state.params.transient;
+    var att = (tp.p1 - 50) / 50.0;
+    var sus = (tp.p2 - 50) / 50.0;
+
+    // Dry Snare (tone + filtered noise)
+    var body = ctx.createOscillator();
+    var bodyG = ctx.createGain();
+    body.type = "triangle";
+    body.frequency.setValueAtTime(210, time);
+    body.frequency.exponentialRampToValueAtTime(145, time + 0.055);
+    bodyG.gain.setValueAtTime(0.24 * vel, time);
+    bodyG.gain.exponentialRampToValueAtTime(0.0001, time + 0.11);
+    body.connect(bodyG);
+    bodyG.connect(n.drumDryBus);
+    body.start(time);
+    body.stop(time + 0.12);
+
+    var nz = ctx.createBufferSource();
+    nz.buffer = state.noiseBuf;
+    var hpf = ctx.createBiquadFilter();
+    hpf.type = "highpass";
+    hpf.frequency.value = 1150;
+    var nzG = ctx.createGain();
+    nzG.gain.setValueAtTime(0.28 * vel, time);
+    nzG.gain.exponentialRampToValueAtTime(0.0001, time + 0.15);
+    nz.connect(hpf);
+    hpf.connect(nzG);
+    nzG.connect(n.drumDryBus);
+    nz.start(time);
+    nz.stop(time + 0.17);
+
+    // Transient-Shaped Snare
+    var bodyT = ctx.createOscillator();
+    var bodyTG = ctx.createGain();
+    bodyT.type = "triangle";
+    bodyT.frequency.setValueAtTime(240, time);
+    bodyT.frequency.exponentialRampToValueAtTime(148, time + 0.045);
+    var snPeak = 0.28 * vel * (1.0 + Math.max(0, att) * 1.15 - Math.max(0, -att) * 0.45);
+    bodyTG.gain.setValueAtTime(0.0001, time);
+    bodyTG.gain.linearRampToValueAtTime(snPeak, time + (att < 0 ? 0.018 : 0.0015));
+    bodyTG.gain.exponentialRampToValueAtTime(0.0001, time + 0.095);
+    bodyT.connect(bodyTG);
+    bodyTG.connect(n.drumTransBus);
+    bodyT.start(time);
+    bodyT.stop(time + 0.11);
+
+    var nzT = ctx.createBufferSource();
+    nzT.buffer = state.noiseBuf;
+    var hpfT = ctx.createBiquadFilter();
+    hpfT.type = "highpass";
+    hpfT.frequency.value = 1250;
+    var snapShelf = ctx.createBiquadFilter();
+    snapShelf.type = "peaking";
+    snapShelf.frequency.value = 3400;
+    snapShelf.Q.value = 1.1;
+    snapShelf.gain.value = Math.max(-3.0, att * 6.5);
+    var nzTG = ctx.createGain();
+    var snDecay = Math.max(0.06, Math.min(0.38, 0.15 * Math.pow(2.2, sus)));
+    var nzPeak = 0.30 * vel * (1.0 + Math.max(0, att) * 1.15 - Math.max(0, -att) * 0.4);
+    nzTG.gain.setValueAtTime(0.0001, time);
+    nzTG.gain.linearRampToValueAtTime(nzPeak, time + (att < 0 ? 0.02 : 0.0015));
+    nzTG.gain.exponentialRampToValueAtTime(Math.max(0.02, 0.18 * vel * Math.pow(1.4, sus)), time + 0.024);
+    nzTG.gain.exponentialRampToValueAtTime(0.0001, time + snDecay);
+    nzT.connect(hpfT);
+    hpfT.connect(snapShelf);
+    snapShelf.connect(nzTG);
+    nzTG.connect(n.drumTransBus);
+    nzT.start(time);
+    nzT.stop(time + snDecay + 0.03);
+  }
+
+  function triggerHat(time, vel, isOpen) {
+    var ctx = state.ctx;
+    var n = state.nodes;
+    var tp = state.params.transient;
+    var att = (tp.p1 - 50) / 50.0;
+    var sus = (tp.p2 - 50) / 50.0;
+
+    var dur = isOpen ? 0.13 : 0.032;
+    var src = ctx.createBufferSource();
+    src.buffer = state.noiseBuf;
+    var hp = ctx.createBiquadFilter();
+    hp.type = "highpass";
+    hp.frequency.value = 7600;
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0.11 * vel, time);
+    g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+    src.connect(hp);
+    hp.connect(g);
+    g.connect(n.drumDryBus);
+    src.start(time);
+    src.stop(time + dur + 0.02);
+
+    var durT = Math.max(0.018, dur * Math.pow(1.9, sus));
+    var srcT = ctx.createBufferSource();
+    srcT.buffer = state.noiseBuf;
+    var hpT = ctx.createBiquadFilter();
+    hpT.type = "highpass";
+    hpT.frequency.value = 7900;
+    var gT = ctx.createGain();
+    var peak = 0.11 * vel * (1.0 + Math.max(0, att) * 0.85 - Math.max(0, -att) * 0.4);
+    gT.gain.setValueAtTime(0.0001, time);
+    gT.gain.linearRampToValueAtTime(peak, time + (att < 0 ? 0.010 : 0.0012));
+    gT.gain.exponentialRampToValueAtTime(0.0001, time + durT);
+    srcT.connect(hpT);
+    hpT.connect(gT);
+    gT.connect(n.drumTransBus);
+    srcT.start(time);
+    srcT.stop(time + durT + 0.02);
+  }
+
+  function triggerSub(time, freq, stepsLen) {
+    var ctx = state.ctx;
+    var dur = stepsLen * STEP_SEC;
+    var osc = ctx.createOscillator();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, time);
+
+    var harm = ctx.createOscillator();
+    harm.type = "triangle";
+    harm.frequency.setValueAtTime(freq * 2.0, time);
+    var harmLP = ctx.createBiquadFilter();
+    harmLP.type = "lowpass";
+    harmLP.frequency.value = 240;
+    var harmG = ctx.createGain();
+    harmG.gain.value = 0.18;
+
+    var env = ctx.createGain();
+    env.gain.setValueAtTime(0.0001, time);
+    env.gain.linearRampToValueAtTime(0.42, time + 0.012);
+    env.gain.setValueAtTime(0.38, time + Math.max(0.02, dur - 0.04));
+    env.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+
+    osc.connect(env);
+    harm.connect(harmLP);
+    harmLP.connect(harmG);
+    harmG.connect(env);
+    env.connect(state.nodes.subBus);
+
+    osc.start(time);
+    harm.start(time);
+    osc.stop(time + dur + 0.02);
+    harm.stop(time + dur + 0.02);
+  }
+
+  function triggerChord(time, freqs, vel) {
+    var ctx = state.ctx;
+    var dur = STEP_SEC * 2.75;
+    var flt = ctx.createBiquadFilter();
+    flt.type = "lowpass";
+    flt.Q.value = 2.2;
+    flt.frequency.setValueAtTime(480, time);
+    flt.frequency.exponentialRampToValueAtTime(2450, time + 0.022);
+    flt.frequency.exponentialRampToValueAtTime(620, time + dur);
+
+    var env = ctx.createGain();
+    env.gain.setValueAtTime(0.0001, time);
+    env.gain.linearRampToValueAtTime(0.24 * vel, time + 0.010);
+    env.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+
+    flt.connect(env);
+    env.connect(state.nodes.chordBus);
+
+    for (var i = 0; i < freqs.length; i++) {
+      var o1 = ctx.createOscillator();
+      var o2 = ctx.createOscillator();
+      o1.type = "sawtooth";
+      o2.type = "sawtooth";
+      o1.frequency.setValueAtTime(freqs[i], time);
+      o2.frequency.setValueAtTime(freqs[i], time);
+      o1.detune.value = -4.5;
+      o2.detune.value = 4.5;
+      var voiceG = ctx.createGain();
+      voiceG.gain.value = 0.14;
+      o1.connect(voiceG);
+      o2.connect(voiceG);
+      voiceG.connect(flt);
+      o1.start(time);
+      o2.start(time);
+      o1.stop(time + dur + 0.02);
+      o2.stop(time + dur + 0.02);
+    }
+  }
+
+  function scheduleStep(step, time) {
+    if (KICK_STEPS[step]) triggerKick(time, KICK_STEPS[step]);
+    if (SNARE_STEPS[step]) triggerSnare(time, SNARE_STEPS[step]);
+    triggerHat(time, HAT_VEL[step % HAT_VEL.length], Boolean(OPEN_HAT_STEPS[step]));
+    if (SUB_PATTERN[step]) triggerSub(time, SUB_PATTERN[step].f, SUB_PATTERN[step].dur);
+    if (CHORD_STABS[step]) {
+      var bankIdx = Math.floor(step / 8) % CHORD_BANKS.length;
+      triggerChord(time, CHORD_BANKS[bankIdx], CHORD_STABS[step]);
+    }
+  }
+
+  function schedulerTick() {
+    if (!state.playing || !state.ctx) return;
+    while (state.nextNoteTime < state.ctx.currentTime + 0.11) {
+      scheduleStep(state.step, state.nextNoteTime);
+      state.nextNoteTime += STEP_SEC;
+      state.step = (state.step + 1) % 32;
+    }
+  }
+
+  function stopPlayback() {
+    state.playing = false;
+    if (state.schedTimer) {
+      clearInterval(state.schedTimer);
+      state.schedTimer = null;
+    }
+    if (state.ctx && state.nodes) {
+      var now = state.ctx.currentTime;
+      state.nodes.masterOut.gain.setTargetAtTime(0.0001, now, 0.015);
+    }
+    syncUi();
+    drawMeter();
+  }
+
+  function startPlayback() {
+    if (!ensureAudioGraph()) {
+      var st = document.getElementById("chroma-ab-status");
+      if (st) st.textContent = "WebAudio API unavailable in this browser.";
+      return;
+    }
+    if (state.ctx.state === "suspended") {
+      state.ctx.resume();
+    }
+    if (!state.playing) {
+      state.playing = true;
+      state.step = 0;
+      state.nextNoteTime = state.ctx.currentTime + 0.03;
+      state.nodes.masterOut.gain.setTargetAtTime(0.88, state.ctx.currentTime, 0.018);
+      if (state.schedTimer) clearInterval(state.schedTimer);
+      state.schedTimer = setInterval(schedulerTick, 24);
+      schedulerTick();
+      if (!state.rafId) {
+        state.rafId = requestAnimationFrame(renderLoop);
+      }
+    }
+    applyRouting(false);
+    applyModeParams(false);
+    syncUi();
+  }
+
+  function setMode(mode, autoPlay) {
+    if (!MODE_META[mode]) return;
+    state.mode = mode;
+    state.bypass = false;
+    applyRouting(false);
+    applyModeParams(false);
+    syncUi();
+    if (autoPlay && !state.playing) {
+      startPlayback();
+    }
+  }
+
+  function syncUi() {
+    var deck = document.getElementById("chroma-ab-deck");
+    if (!deck) return;
+    deck.classList.toggle("is-playing", state.playing);
+
+    var playLbl = document.getElementById("chroma-ab-play-lbl");
+    if (playLbl) playLbl.textContent = state.playing ? "PLAYING LIVE (128 BPM)" : "PLAY LIVE A/B DEMO";
+
+    var bypBtn = document.getElementById("chroma-ab-bypass");
+    if (bypBtn) {
+      bypBtn.classList.toggle("is-bypassed", state.bypass);
+      bypBtn.setAttribute("aria-pressed", state.bypass ? "true" : "false");
+      bypBtn.textContent = state.bypass ? "A/B: BYPASS (DRY)" : "A/B: PROCESSED";
+    }
+
+    var monoBtn = document.getElementById("chroma-ab-mono");
+    if (monoBtn) {
+      monoBtn.classList.toggle("is-mono", state.mono);
+      monoBtn.setAttribute("aria-pressed", state.mono ? "true" : "false");
+      monoBtn.textContent = state.mono ? "MONO CHECK: ON" : "MONO CHECK: OFF";
+    }
+
+    var modeBtns = deck.querySelectorAll(".ab-mode-btn");
+    for (var i = 0; i < modeBtns.length; i++) {
+      var m = modeBtns[i].getAttribute("data-mode");
+      var act = (m === state.mode);
+      modeBtns[i].classList.toggle("is-active", act);
+      modeBtns[i].setAttribute("aria-selected", act ? "true" : "false");
+    }
+
+    var meta = MODE_META[state.mode];
+    var p = state.params[state.mode];
+    var p1Lbl = document.getElementById("chroma-ab-p1-lbl");
+    var p2Lbl = document.getElementById("chroma-ab-p2-lbl");
+    var p1Inp = document.getElementById("chroma-ab-p1");
+    var p2Inp = document.getElementById("chroma-ab-p2");
+    var p1Val = document.getElementById("chroma-ab-p1-val");
+    var p2Val = document.getElementById("chroma-ab-p2-val");
+    if (p1Lbl) p1Lbl.textContent = meta.p1Label;
+    if (p2Lbl) p2Lbl.textContent = meta.p2Label;
+    if (p1Inp) p1Inp.value = String(p.p1);
+    if (p2Inp) p2Inp.value = String(p.p2);
+    if (p1Val) p1Val.textContent = meta.fmt1(p.p1);
+    if (p2Val) p2Val.textContent = meta.fmt2(p.p2);
+
+    var st = document.getElementById("chroma-ab-status");
+    if (st) {
+      if (!state.playing) {
+        st.textContent = "Ready -- Click PLAY LIVE A/B DEMO to audition " + meta.label + " live.";
+      } else if (state.bypass) {
+        st.textContent = "BYPASS ACTIVE (Raw Dry Loop) -- Click A/B to compare against " + meta.label + ".";
+      } else if (state.mono) {
+        st.textContent = "MONO CHECK ACTIVE -- " + meta.label + " summed to pure mono; sub-bass locked solid.";
+      } else {
+        st.textContent = "LIVE: " + meta.label + " -- " + meta.desc;
+      }
+    }
+  }
+
+  function drawMeter() {
+    var canvas = document.getElementById("chroma-ab-canvas");
+    if (!canvas) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var cssW = canvas.clientWidth || 720;
+    var cssH = canvas.clientHeight || 120;
+    var targetW = Math.max(300, Math.floor(cssW * dpr));
+    var targetH = Math.max(100, Math.floor(cssH * dpr));
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
+    var g = canvas.getContext("2d");
+    if (!g) return;
+    g.save();
+    g.scale(dpr, dpr);
+
+    var w = cssW;
+    var h = cssH;
+    var splitX = w > 520 ? Math.floor(w * 0.70) : Math.floor(w * 0.60);
+    var specW = splitX - 10;
+    var corrX = splitX + 8;
+    var corrW = w - corrX - 6;
+
+    // Carbon-black hardware backdrop
+    g.fillStyle = "#05080e";
+    g.fillRect(0, 0, w, h);
+
+    // Subtle frequency grid
+    g.strokeStyle = "rgba(110, 195, 228, 0.10)";
+    g.lineWidth = 1;
+    for (var gy = 24; gy < h - 14; gy += 24) {
+      g.beginPath();
+      g.moveTo(6, gy);
+      g.lineTo(specW, gy);
+      g.stroke();
+    }
+
+    var sr = state.ctx ? state.ctx.sampleRate : 48000;
+    var minLog = Math.log10(30);
+    var maxLog = Math.log10(16000);
+    function freqToX(f) {
+      var norm = (Math.log10(Math.max(30, Math.min(16000, f))) - minLog) / (maxLog - minLog);
+      return 8 + norm * (specW - 14);
+    }
+
+    // Highlight <120Hz Mono-Safe Sub Zone
+    var x120 = freqToX(120);
+    var subZoneAlpha = (!state.bypass && state.mode === "widener") ? 0.14 : 0.05;
+    g.fillStyle = "rgba(60, 224, 168, " + subZoneAlpha + ")";
+    g.fillRect(8, 18, Math.max(4, x120 - 8), h - 34);
+    g.strokeStyle = (!state.bypass && state.mode === "widener") ? "rgba(60, 224, 168, 0.55)" : "rgba(110, 195, 228, 0.22)";
+    g.setLineDash([3, 3]);
+    g.beginPath();
+    g.moveTo(x120, 18);
+    g.lineTo(x120, h - 16);
+    g.stroke();
+    g.setLineDash([]);
+
+    var marks = [60, 120, 500, 2000, 8000];
+    g.font = "10px Consolas, monospace";
+    g.fillStyle = "rgba(165, 188, 212, 0.72)";
+    for (var m = 0; m < marks.length; m++) {
+      var mx = freqToX(marks[m]);
+      var lbl = marks[m] >= 1000 ? (marks[m] / 1000) + "k" : marks[m] + "Hz";
+      g.fillText(lbl, mx - 10, h - 4);
+    }
+
+    if (state.playing && state.nodes) {
+      state.nodes.analyserL.getByteFrequencyData(state.freqL);
+      state.nodes.analyserR.getByteFrequencyData(state.freqR);
+      state.nodes.analyserL.getFloatTimeDomainData(state.timeL);
+      state.nodes.analyserR.getFloatTimeDomainData(state.timeR);
+
+      // Compute full-band correlation & <120Hz sub-band correlation
+      var dot = 0, sumL = 0, sumR = 0, pkL = 0, pkR = 0;
+      var lpL = 0, lpR = 0, sDot = 0, sSumL = 0, sSumR = 0;
+      var alpha = Math.min(0.4, (2 * Math.PI * 120) / sr);
+      for (var i = 0; i < state.timeL.length; i++) {
+        var l = state.timeL[i];
+        var r = state.timeR[i];
+        dot += l * r;
+        sumL += l * l;
+        sumR += r * r;
+        var al = Math.abs(l);
+        var ar = Math.abs(r);
+        if (al > pkL) pkL = al;
+        if (ar > pkR) pkR = ar;
+        lpL += alpha * (l - lpL);
+        lpR += alpha * (r - lpR);
+        sDot += lpL * lpR;
+        sSumL += lpL * lpL;
+        sSumR += lpR * lpR;
+      }
+      var denom = Math.sqrt(sumL * sumR);
+      var corr = denom > 1e-6 ? Math.max(-1, Math.min(1, dot / denom)) : 1.0;
+      var sDenom = Math.sqrt(sSumL * sSumR);
+      var subCorr = sDenom > 1e-6 ? Math.max(-1, Math.min(1, sDot / sDenom)) : 1.0;
+      if (state.mono) {
+        corr = 1.0;
+        subCorr = 1.0;
+      }
+      state.corrSmooth = state.corrSmooth * 0.80 + corr * 0.20;
+      state.subCorrSmooth = state.subCorrSmooth * 0.82 + subCorr * 0.18;
+      state.peakL = Math.max(pkL, state.peakL * 0.86);
+      state.peakR = Math.max(pkR, state.peakR * 0.86);
+
+      // Draw Dual Spectrum L (Cyan) & R (Emerald or Gold in Suite mode)
+      var bins = state.freqL.length;
+      var binHz = sr / (bins * 2);
+      var rightStroke = (!state.bypass && state.mode === "suite") ? "#f6d379" : "#3ce0a8";
+      var rightFill = (!state.bypass && state.mode === "suite") ? "rgba(246, 211, 121, 0.18)" : "rgba(60, 224, 168, 0.16)";
+      var leftStroke = state.bypass ? "#8ca2bc" : "#6ec3e4";
+      var leftFill = state.bypass ? "rgba(140, 162, 188, 0.15)" : "rgba(110, 195, 228, 0.18)";
+
+      function drawSpec(arr, strokeCol, fillCol) {
+        g.beginPath();
+        var started = false;
+        var lastX = 8;
+        for (var b = 1; b < bins; b++) {
+          var f = b * binHz;
+          if (f < 28 || f > 16000) continue;
+          var x = freqToX(f);
+          var mag = arr[b] / 255.0;
+          var y = (h - 17) - mag * (h - 37);
+          if (!started) {
+            g.moveTo(x, h - 17);
+            g.lineTo(x, y);
+            started = true;
+          } else {
+            g.lineTo(x, y);
+          }
+          lastX = x;
+        }
+        if (started) {
+          g.lineTo(lastX, h - 17);
+          g.closePath();
+          g.fillStyle = fillCol;
+          g.fill();
+          g.strokeStyle = strokeCol;
+          g.lineWidth = 1.6;
+          g.stroke();
+        }
+      }
+      drawSpec(state.freqR, rightStroke, rightFill);
+      drawSpec(state.freqL, leftStroke, leftFill);
+    } else {
+      state.corrSmooth = 1.0;
+      state.subCorrSmooth = 1.0;
+      state.peakL *= 0.85;
+      state.peakR *= 0.85;
+      g.fillStyle = "rgba(180, 208, 232, 0.72)";
+      g.font = "bold 11px Consolas, monospace";
+      g.fillText("CLICK PLAY LIVE A/B DEMO -- REAL-TIME WEBAUDIO SPECTRUM (L / R)", 14, Math.floor(h * 0.52));
+    }
+
+    // Top-left live mode pill inside canvas
+    var badgeTxt = !state.playing
+      ? "STANDBY // ZERO EXTERNAL MP3 WAIT"
+      : (state.bypass ? "BYPASS // RAW DRY LOOP" : MODE_META[state.mode].label + (state.mono ? " [MONO]" : ""));
+    g.fillStyle = state.bypass ? "#f6d379" : (state.mode === "suite" && state.playing ? "#f6d379" : "#6ec3e4");
+    g.font = "bold 10.5px Consolas, monospace";
+    g.fillText(badgeTxt, 10, 13);
+
+    // Divider line
+    g.strokeStyle = "rgba(110, 195, 228, 0.22)";
+    g.beginPath();
+    g.moveTo(splitX, 6);
+    g.lineTo(splitX, h - 6);
+    g.stroke();
+
+    // Right Panel: Stereo Phase Correlation Meter (-1 to +1)
+    g.fillStyle = "#c8d9ec";
+    g.font = "bold 10px Consolas, monospace";
+    g.fillText("PHASE CORRELATION", corrX, 13);
+
+    var barY = 23;
+    var barH = 14;
+    var grad = g.createLinearGradient(corrX, 0, corrX + corrW, 0);
+    grad.addColorStop(0.0, "#c74242");
+    grad.addColorStop(0.48, "#d49a38");
+    grad.addColorStop(0.55, "#4fb8e2");
+    grad.addColorStop(1.0, "#2db987");
+    g.fillStyle = "rgba(20, 28, 40, 0.95)";
+    g.fillRect(corrX, barY, corrW, barH);
+    g.globalAlpha = 0.35;
+    g.fillStyle = grad;
+    g.fillRect(corrX, barY, corrW, barH);
+    g.globalAlpha = 1.0;
+    g.strokeStyle = "rgba(255,255,255,0.16)";
+    g.strokeRect(corrX, barY, corrW, barH);
+
+    // Center 0 tick
+    var zeroX = corrX + corrW * 0.5;
+    g.strokeStyle = "rgba(255,255,255,0.35)";
+    g.beginPath();
+    g.moveTo(zeroX, barY);
+    g.lineTo(zeroX, barY + barH);
+    g.stroke();
+
+    // Correlation needle
+    var corrNorm = (state.corrSmooth + 1) * 0.5;
+    var needleX = corrX + Math.max(2, Math.min(corrW - 2, corrNorm * corrW));
+    g.fillStyle = state.corrSmooth < 0 ? "#ff6b6b" : (state.corrSmooth > 0.85 ? "#3ce0a8" : "#6ec3e4");
+    g.fillRect(needleX - 2.5, barY - 2, 5, barH + 4);
+
+    g.font = "10px Consolas, monospace";
+    g.fillStyle = "#96adc6";
+    g.fillText("-1", corrX, barY + barH + 11);
+    g.fillText("0", zeroX - 3, barY + barH + 11);
+    g.fillText("+1", corrX + corrW - 14, barY + barH + 11);
+
+    var corrValTxt = (state.corrSmooth >= 0 ? "+" : "") + state.corrSmooth.toFixed(2);
+    g.fillStyle = "#eef6ff";
+    g.font = "bold 10.5px Consolas, monospace";
+    g.fillText("STEREO: " + corrValTxt + (state.mono ? " MONO" : ""), corrX, barY + barH + 25);
+
+    // Sub <120Hz Integrity Readout
+    var subValTxt = (state.subCorrSmooth >= 0 ? "+" : "") + state.subCorrSmooth.toFixed(2);
+    var subSafe = state.subCorrSmooth >= 0.88;
+    g.fillStyle = subSafe ? "#3ce0a8" : "#f6d379";
+    g.fillText("SUB <120Hz: " + subValTxt + (subSafe ? " SAFE" : ""), corrX, barY + barH + 40);
+
+    // Dual L / R Output Peak Bars
+    var vuY = h - 24;
+    var vuW = corrW - 18;
+    g.fillStyle = "#90a8c2";
+    g.font = "9.5px Consolas, monospace";
+    g.fillText("L", corrX, vuY + 7);
+    g.fillText("R", corrX, vuY + 18);
+    g.fillStyle = "#121a26";
+    g.fillRect(corrX + 14, vuY, vuW, 7);
+    g.fillRect(corrX + 14, vuY + 11, vuW, 7);
+    g.fillStyle = "#6ec3e4";
+    g.fillRect(corrX + 14, vuY, Math.min(1, state.peakL * 1.15) * vuW, 7);
+    g.fillStyle = "#3ce0a8";
+    g.fillRect(corrX + 14, vuY + 11, Math.min(1, state.peakR * 1.15) * vuW, 7);
+
+    g.restore();
+  }
+
+  function renderLoop() {
+    if (!state.playing) {
+      state.rafId = null;
+      drawMeter();
+      return;
+    }
+    if (!document.getElementById("chroma-ab-canvas")) {
+      state.rafId = null;
+      stopPlayback();
+      return;
+    }
+    drawMeter();
+    state.rafId = requestAnimationFrame(renderLoop);
+  }
+
+  function mount() {
+    var deck = document.getElementById("chroma-ab-deck");
+    if (!deck) return;
+    if (deck.getAttribute("data-ab-bound") === "1") {
+      syncUi();
+      drawMeter();
+      return;
+    }
+    deck.setAttribute("data-ab-bound", "1");
+
+    var playBtn = document.getElementById("chroma-ab-play");
+    var stopBtn = document.getElementById("chroma-ab-stop");
+    var bypBtn = document.getElementById("chroma-ab-bypass");
+    var monoBtn = document.getElementById("chroma-ab-mono");
+    var p1Inp = document.getElementById("chroma-ab-p1");
+    var p2Inp = document.getElementById("chroma-ab-p2");
+
+    if (playBtn) {
+      playBtn.addEventListener("click", function() {
+        if (state.playing) {
+          stopPlayback();
+        } else {
+          startPlayback();
+        }
+      });
+    }
+    if (stopBtn) {
+      stopBtn.addEventListener("click", function() {
+        stopPlayback();
+      });
+    }
+    if (bypBtn) {
+      bypBtn.addEventListener("click", function() {
+        state.bypass = !state.bypass;
+        applyRouting(false);
+        syncUi();
+      });
+    }
+    if (monoBtn) {
+      monoBtn.addEventListener("click", function() {
+        state.mono = !state.mono;
+        applyRouting(false);
+        syncUi();
+      });
+    }
+
+    var modeBtns = deck.querySelectorAll(".ab-mode-btn");
+    for (var i = 0; i < modeBtns.length; i++) {
+      (function(btn) {
+        btn.addEventListener("click", function() {
+          setMode(btn.getAttribute("data-mode"), true);
+        });
+      })(modeBtns[i]);
+    }
+
+    if (p1Inp) {
+      p1Inp.addEventListener("input", function() {
+        state.params[state.mode].p1 = Number(p1Inp.value);
+        applyModeParams(false);
+        syncUi();
+      });
+    }
+    if (p2Inp) {
+      p2Inp.addEventListener("input", function() {
+        state.params[state.mode].p2 = Number(p2Inp.value);
+        applyModeParams(false);
+        syncUi();
+      });
+    }
+
+    syncUi();
+    drawMeter();
+  }
+
+  // Automatically stop WebAudio demo if user plays an MP3 showcase track on the page
+  document.addEventListener("play", function(ev) {
+    if (ev && ev.target && ev.target.tagName === "AUDIO" && state.playing) {
+      stopPlayback();
+    }
+  }, true);
+
+  window.addEventListener("resize", function() {
+    drawMeter();
+  });
+
+  window.ChromaABDeck = {
+    mount: mount,
+    play: startPlayback,
+    stop: stopPlayback,
+    setMode: setMode
+  };
+})();
+
+    if (window.ChromaABDeck) window.ChromaABDeck.mount();
     </script>
     <script>
     (function(){
