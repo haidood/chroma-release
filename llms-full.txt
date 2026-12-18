@@ -200,8 +200,8 @@ Updated: 2026-12-18 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Q: How does the 14-day free trial work?**
   A: Download ChromaUpdater.exe once—no credit card or account signup is required. All 22 paid VST3/VST2 plugins include a built-in 14-day unrestricted trial directly inside the plugin window.
 - **Q: Do Chroma Audio plugins require iLok, a USB dongle, or a subscription?**
-  A: Never. Every Chroma Audio license is a perpetual one-time purchase ($9.99–$39.99 single plugins, or $99 for the 24-plugin bundle). Each key covers up to 3 workstations, activates online once via Polar.sh, and then runs 100% offline forever.
+  A: Never. Every Chroma Audio license is a perpetual one-time purchase via live Stripe Checkout ($4.99–$19.99 w/ FOUNDER50, or $49.50 for all 24 plugins; standard $9.99–$39.99 / $99). Your signed CHRM-V2 key is delivered instantly after checkout and runs 100% offline forever on up to 3 Windows workstations.
 - **Q: How does Chroma Pocket connect to the desktop VST3 plugins?**
   A: Chroma Pocket shares DSP architecture with ChromaPulse (drums), ChromaDeep (sub 808), ChromaCore (chords), ChromaX (wavefolder), ChromaVerb, and ChromaDelay. Export any Pocket beat as a multi-track .mid file in one tap and drop it straight into your DAW.
 - **Q: Where do I download my purchased installers and manage my license keys?**
-  A: Manage license keys, workstation activations, and downloads anytime in your Polar.sh Customer Portal (polar.sh/chromaaudio/portal) or via ChromaUpdater.exe for automatic one-click updates.
+  A: Immediately after Stripe checkout you land on your instant CHRM-V2 offline license key & direct VST3/VST2 download page, and ChromaUpdater.exe handles one-click suite installation and free updates anytime. Need a key resent? Email chromaaudiosuite@gmail.com from your checkout address.

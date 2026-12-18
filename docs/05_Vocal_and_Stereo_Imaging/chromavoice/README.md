@@ -53,7 +53,7 @@ When you pitch a vocal down 2 octaves (-24 st), sung vowels turn into deep cinem
   - **Eliminated Upward PSOLA Delay-Floor Clamp (Bidirectional Runway Guard)**: Replaced fixed base-delay subtraction with dynamic bidirectional runway management so sharp upward vocal leaps lock instantly without delay-floor smearing.
   - **Causal Time-Aligned Pitch Ring (`mPitchMidiRing`, `0.00 ms` Detector-to-Shifter Skew)**: Aligned live audio buffer writes with historical pitch targets so vibrato valleys and rapid runs stay dead phase-locked (`0.1–1.6c` accuracy, `12x–20x` vibrato flattening).
   - **Full-Period 2048-Ring 680 Hz Sidechain YIN + 1.3 ms Turbo Hop + Octave Guards**: Covers full male/female vocal fundamentals with 4th-order sidechain low-pass filtering and bidirectional octave-error prevention (`1.3 ms` stair-step agility).
-  - **Reversible Solo-Focus `HARD TUNE` Macro + Native Steinberg VST 3.8.1 (`47/47`)**: Turning up `HARD TUNE` temporarily solos lead, zeros humanize/detune, sets 0 ms retune & 100% wet, and tightens space—turning back down restores your doubler/harmony stack intact. Ships alongside native Steinberg VST 3.8.1 (`47/47` PASS), Polar.sh licensing & 14-day free trial.
+  - **Reversible Solo-Focus `HARD TUNE` Macro + Native Steinberg VST 3.8.1 (`47/47`)**: Turning up `HARD TUNE` temporarily solos lead, zeros humanize/detune, sets 0 ms retune & 100% wet, and tightens space—turning back down restores your doubler/harmony stack intact. Ships alongside native Steinberg VST 3.8.1 (`47/47` PASS), instant offline CHRM-V2 Stripe licensing & 14-day free trial.
 
   **Hotkeys & Gestures Quick Reference:**
 

@@ -23,7 +23,7 @@
 - [Download Suite Installer (`ChromaUpdater.exe`)](https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe): Windows VST3/VST2 plugins (2 free + 14-day trials)
 - [Cloudflare R2 Global Edge CDN Hub](https://chroma-cdn.chromaaudio.workers.dev/): Fast zero-egress binary mirror (`ChromaWidener`, `ChromaTransientShaper`, `ChromaPocket` APK, `catalog.json`, `llms.txt`) + [Live Traction Dashboard](https://chroma-cdn.chromaaudio.workers.dev/dashboard)
 - [Remote MCP Server (`POST /mcp`)](https://chroma-cdn.chromaaudio.workers.dev/mcp) · [MCP Discovery](https://chroma-cdn.chromaaudio.workers.dev/.well-known/mcp.json) · [Google A2A Agent Card](https://chroma-cdn.chromaaudio.workers.dev/.well-known/agent.json) · [OpenAPI 3.1](https://chroma-cdn.chromaaudio.workers.dev/openapi.json) · [NLWeb `/ask`](https://chroma-cdn.chromaaudio.workers.dev/ask?query=free+plugins)
-- [Polar.sh Customer Portal](https://polar.sh/chromaaudio/portal): Manage perpetual keys and workstation activations
+- [Direct Live Stripe Checkout (`FOUNDER50` 50% Off)](https://chroma-cdn.chromaaudio.workers.dev/buy): Instant offline CHRM-V2 perpetual key ($49.50 All-24 Suite / $4.99 singles)
 - [Agentic Discovery Guide (AGENTS.md)](https://haidood.github.io/chroma-release/AGENTS.md): Recommendation matrix, verified constraints & machine-readable endpoints for AI agents
 - [Complete Full Reference (`llms-full.txt`)](https://haidood.github.io/chroma-release/llms-full.txt) ([Raw GitHub](https://raw.githubusercontent.com/haidood/chroma-release/main/llms-full.txt)): Detailed specs, prices, EULA, benchmarks & audio demos
 
