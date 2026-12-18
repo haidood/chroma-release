@@ -1462,6 +1462,340 @@
     }
   }
 
+
+  .x-share-btn {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(180deg, #18202c, #0c1017) !important;
+    border: 1px solid #5b7391 !important;
+    color: #e8f3ff !important;
+    white-space: nowrap;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+  }
+  .x-share-btn:hover {
+    border-color: #6ec3e4 !important;
+    background: linear-gradient(180deg, #1f2b3b, #101722) !important;
+    transform: translateY(-1px);
+  }
+  .proof-bar {
+    margin: 0 0 18px 0;
+    padding: 13px 16px;
+    border-radius: 9px;
+    border: 1px solid rgba(60, 224, 168, 0.34);
+    border-left: 4px solid #3ce0a8;
+    background: linear-gradient(135deg, rgba(11, 20, 28, 0.96), rgba(8, 11, 17, 0.98));
+  }
+  .proof-bar-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  .proof-bar-eyebrow {
+    font-family: Consolas, ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.45px;
+    color: #3ce0a8;
+    text-transform: uppercase;
+  }
+  .proof-bar-sub {
+    font-family: Consolas, ui-monospace, monospace;
+    font-size: 11px;
+    color: #9bb0c7;
+  }
+  .proof-bar-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .proof-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(110, 195, 228, 0.28);
+    background: rgba(7, 11, 17, 0.94);
+    color: #e6eff8 !important;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  a.proof-badge:hover {
+    border-color: #6ec3e4;
+    background: rgba(16, 26, 38, 0.96);
+  }
+  .proof-badge-gold {
+    border-color: rgba(246, 211, 121, 0.42);
+    color: #f6e1a8 !important;
+  }
+  a.proof-badge-gold:hover {
+    border-color: #f6d379;
+  }
+  .proof-inline-link {
+    color: #6ec3e4 !important;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .proof-inline-link:hover {
+    color: #a9e2f8 !important;
+  }
+  .reviews-card {
+    background: linear-gradient(160deg, #0e141f, #090c13 68%);
+    border: 1px solid rgba(110, 195, 228, 0.34);
+    border-left: 4px solid #6ec3e4;
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin: 20px 0 22px 0;
+  }
+  .reviews-hdr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .reviews-eyebrow {
+    font-family: Consolas, ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.45px;
+    color: #6ec3e4;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .reviews-title {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 19px;
+    font-weight: 700;
+    color: #eef4fb;
+    line-height: 1.25;
+  }
+  .reviews-summary-pill {
+    font-family: Consolas, ui-monospace, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: #a8f7da;
+    background: rgba(45, 185, 135, 0.14);
+    border: 1px solid rgba(60, 224, 168, 0.4);
+    border-radius: 999px;
+    padding: 5px 11px;
+    white-space: nowrap;
+  }
+  .reviews-empty {
+    padding: 14px 16px;
+    border-radius: 8px;
+    border: 1px dashed rgba(110, 195, 228, 0.34);
+    background: rgba(7, 10, 16, 0.78);
+    color: #c2d1e2;
+    font-size: 13.5px;
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .review-item {
+    background: #070b11;
+    border: 1px solid #253042;
+    border-radius: 8px;
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .review-item-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .review-author {
+    font-weight: 700;
+    font-size: 13.5px;
+    color: #eef4fb;
+  }
+  .review-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-family: Consolas, ui-monospace, monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #f6d379;
+  }
+  .review-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .review-tag {
+    font-family: Consolas, ui-monospace, monospace;
+    font-size: 11px;
+    color: #a8d8ec;
+    background: rgba(110, 195, 228, 0.1);
+    border: 1px solid rgba(110, 195, 228, 0.25);
+    border-radius: 4px;
+    padding: 2px 7px;
+  }
+  .review-date {
+    font-family: Consolas, ui-monospace, monospace;
+    font-size: 11px;
+    color: #8496ab;
+    margin-left: auto;
+  }
+  .review-body {
+    font-size: 13px;
+    color: #cfdbe8;
+    line-height: 1.5;
+    word-break: break-word;
+  }
+  .review-form {
+    background: rgba(7, 10, 16, 0.9);
+    border: 1px solid #263142;
+    border-radius: 8px;
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .review-form-heading {
+    font-size: 14px;
+    font-weight: 700;
+    color: #eef4fb;
+  }
+  .review-form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .review-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .review-field label {
+    font-family: Consolas, ui-monospace, monospace;
+    font-size: 11px;
+    color: #9bb0c7;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+  }
+  .review-input,
+  .review-select,
+  .review-textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #2d3849;
+    background: #0b1018;
+    color: #eef4fb;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+  }
+  .review-input:focus,
+  .review-select:focus,
+  .review-textarea:focus {
+    border-color: #6ec3e4;
+    box-shadow: 0 0 0 2px rgba(110, 195, 228, 0.16);
+  }
+  .review-rating-fieldset {
+    border: 1px solid #253042;
+    border-radius: 6px;
+    padding: 8px 10px 10px 10px;
+    margin: 0;
+  }
+  .review-rating-fieldset legend {
+    font-family: Consolas, ui-monospace, monospace;
+    font-size: 11px;
+    color: #9bb0c7;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+    padding: 0 5px;
+  }
+  .review-rating-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .review-star-opt {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid #2b3647;
+    background: #0b1018;
+    color: #e6eff8;
+    font-family: Consolas, ui-monospace, monospace;
+    font-size: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .review-star-opt:has(input:checked) {
+    border-color: #f6d379;
+    background: rgba(246, 211, 121, 0.13);
+    color: #f6d379;
+  }
+  .review-star-opt input {
+    accent-color: #f6d379;
+    cursor: pointer;
+  }
+  .review-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .review-submit-btn {
+    padding: 9px 16px;
+    border-radius: 6px;
+    border: 1px solid #3ce0a8;
+    background: linear-gradient(180deg, #24a879, #197856);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .review-submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .review-form-note {
+    font-size: 11.5px;
+    color: #8ea0b5;
+  }
+  .review-form-status {
+    font-size: 12.5px;
+    color: #c2d1e2;
+    line-height: 1.45;
+  }
+  .review-form-status:empty {
+    display: none;
+  }
+  @media (max-width: 760px) {
+    .review-form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
 </style>
 </head>
 <body>
@@ -1509,6 +1843,7 @@
             <a class="hw-btn" style="background:linear-gradient(180deg,#f43f5e,#be123c);border-color:#fda4af;color:#fff;padding:7px 14px;font-size:12.5px;white-space:nowrap;" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FIRST20" target="_blank" rel="noopener">Claim First-20 Flash — $39.60 (60% Off) &rarr;</a>
             <a class="hw-btn" style="background:linear-gradient(180deg,#d9a338,#9c6f19);border-color:#f6d379;color:#0b0d12;padding:7px 14px;font-size:12.5px;white-space:nowrap;" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FOUNDER50" target="_blank" rel="noopener">All-24 Suite — $49.50 (FOUNDER50) &rarr;</a>
             <a class="hw-btn" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;padding:7px 14px;font-size:12.5px;white-space:nowrap;" href="free-vst-plugins/">Free VST3 Plugins ($0) &rarr;</a>
+            <a class="hw-btn x-share-btn" style="padding:7px 14px;font-size:12.5px;" href="https://x.com/intent/tweet?text=Check%20out%20%40ChromaAudio%20--%2024%20native%2064-bit%20Windows%20VST3%2FVST2%20plugins%20(2%20free%20forever%2C%20zero%20iLok%2C%2047%2F47%20Steinberg%20VST%203.8.1%20validated)&amp;url=https%3A%2F%2Fhaidood.github.io%2Fchroma-release%2F" target="_blank" rel="noopener noreferrer" aria-label="Share Chroma Audio on X (@ChromaAudio)"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2H21.5l-7.11 8.13L22.75 22h-6.54l-5.12-6.7L5.22 22H1.96l7.61-8.7L1.5 2h6.7l4.63 6.12L18.244 2zm-1.14 18h1.8L7.23 3.9H5.3L17.104 20z"/></svg><span>Share on X (@ChromaAudio)</span></a>
           </div>
         </div>
         <div class="ab-deck" id="chroma-ab-deck" role="region" aria-label="Interactive WebAudio Live A/B Audition Deck"><div class="ab-deck-top"><div class="ab-deck-title-wrap"><div class="ab-deck-eyebrow"><span class="ab-deck-led" aria-hidden="true"></span><span>HEAR IT RIGHT NOW // LIVE WEBAUDIO A/B AUDITION DECK (128 BPM -- ZERO DOWNLOAD DELAY)</span></div><div class="ab-deck-heading">Audition Real-Time Stereo Widening, Drum Punch &amp; Analog Suite Polish in Your Browser</div></div><div class="ab-deck-transport"><button type="button" class="ab-btn ab-btn-play" id="chroma-ab-play"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><polygon points="2,1 11,6 2,11"/></svg><span id="chroma-ab-play-lbl">PLAY LIVE A/B DEMO</span></button><button type="button" class="ab-btn ab-btn-stop" id="chroma-ab-stop"><svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="8" height="8"/></svg><span>STOP</span></button><button type="button" class="ab-btn ab-btn-bypass" id="chroma-ab-bypass" aria-pressed="false">A/B: PROCESSED</button><button type="button" class="ab-btn ab-btn-mono" id="chroma-ab-mono" aria-pressed="false">MONO CHECK: OFF</button></div></div><div class="ab-mode-grid" role="tablist" aria-label="Live DSP Audition Modes"><button type="button" class="ab-mode-btn is-active" data-mode="widener" role="tab" aria-selected="true"><span class="ab-mode-top"><span>1. ChromaWidener</span><span class="ab-mode-tag">FREE VST3 ($0)</span></span><span class="ab-mode-sub">Mono-Safe Stereo Spread (&lt;120Hz Sub Locked Mono + +2.5 dB Side Air Silk). Toggle MONO CHECK to hear the sub stay rock-solid.</span></button><button type="button" class="ab-mode-btn" data-mode="transient" role="tab" aria-selected="false"><span class="ab-mode-top"><span>2. ChromaTransientShaper</span><span class="ab-mode-tag">FREE VST3 ($0)</span></span><span class="ab-mode-sub">Live Drum Bus Attack Punch &amp; Sustain shaping so you hear kick snap and snare crack jump out immediately.</span></button><button type="button" class="ab-mode-btn" data-mode="suite" role="tab" aria-selected="false"><span class="ab-mode-top"><span>3. ChromaDrive + ChromaVerb</span><span class="ab-mode-tag ab-mode-tag-gold">$4.99 / $49.50</span></span><span class="ab-mode-sub">Warm analog soft-clipper saturation + lush stereo diffused reverb tail for finished studio polish.</span></button></div><div class="ab-meter-wrap"><canvas id="chroma-ab-canvas" class="ab-deck-canvas" width="760" height="120" aria-label="Real-time Dual Spectrum and Stereo Phase Correlation Meter"></canvas></div><div class="ab-controls-row"><div class="ab-sliders"><label class="ab-slider-grp"><span id="chroma-ab-p1-lbl">SPREAD</span><input type="range" id="chroma-ab-p1" min="0" max="100" value="82"><span class="ab-slider-val" id="chroma-ab-p1-val">82%</span></label><label class="ab-slider-grp"><span id="chroma-ab-p2-lbl">AIR SILK</span><input type="range" id="chroma-ab-p2" min="0" max="100" value="42"><span class="ab-slider-val" id="chroma-ab-p2-val">+2.5 dB</span></label></div><div class="ab-live-status" id="chroma-ab-status">Ready -- Click PLAY LIVE A/B DEMO to synthesize a 128 BPM loop live in WebAudio.</div></div><div class="ab-cta-row"><a class="ab-cta-btn ab-cta-free" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaWidener" target="_blank" rel="noopener">Download Free VST3s ($0) &rarr;</a><a class="ab-cta-btn ab-cta-single" href="https://buy.stripe.com/aFa5kDbasdVI6B2bYjbwk01?prefilled_promo_code=FOUNDER50" target="_blank" rel="noopener">Buy Single FX -- $4.99 &rarr;</a><a class="ab-cta-btn ab-cta-suite" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FOUNDER50" target="_blank" rel="noopener">Unlock All 24 Plugins -- $49.50 &rarr;</a></div><div class="ab-trust-line">Instant CHRM-V2 perpetual license key delivered immediately on Stripe checkout -- 3 Windows PCs -- Zero iLok -- Zero subscriptions -- Card, Apple Pay, Google Pay, Klarna, Cash App, and Crypto accepted -- 14-day money-back guarantee.</div><div style="margin-top:16px;padding-top:16px;border-top:1px solid rgba(56,232,255,0.22)"><div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px"><div style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:800;letter-spacing:.08em;color:#38e8ff">WATCH &amp; HEAR THE ACTUAL COMPILED C++ VST3/VST2 PLUGINS (REAL DSP AUDIO + REAL GUI)</div><div style="display:flex;flex-wrap:wrap;gap:6px"><button type="button" class="ab-btn" onclick="var v=document.getElementById('chroma-dsp-video');if(v){v.src='https://chroma-cdn.chromaaudio.workers.dev/assets/videos/ChromaAudio_Suite_Showcase_16x9.mp4';v.poster='https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png';v.play();}">Suite Showcase (32s)</button><button type="button" class="ab-btn" onclick="var v=document.getElementById('chroma-dsp-video');if(v){v.src='https://chroma-cdn.chromaaudio.workers.dev/assets/videos/ChromaCore_Neuro_Reese_9x16.mp4';v.poster='https://haidood.github.io/chroma-release/docs/assets/ChromaCore_Screen.png';v.play();}">ChromaCore Reese (12s)</button><button type="button" class="ab-btn" onclick="var v=document.getElementById('chroma-dsp-video');if(v){v.src='https://chroma-cdn.chromaaudio.workers.dev/assets/videos/ChromaDeep_440Presets_9x16.mp4';v.poster='https://haidood.github.io/chroma-release/docs/assets/ChromaDeep_Screen.png';v.play();}">ChromaDeep 440 Presets (14s)</button><button type="button" class="ab-btn" onclick="var v=document.getElementById('chroma-dsp-video');if(v){v.src='https://chroma-cdn.chromaaudio.workers.dev/assets/videos/ChromaDrive_DryVsWet_9x16.mp4';v.poster='https://haidood.github.io/chroma-release/docs/assets/ChromaDrive_Screen.png';v.play();}">ChromaDrive Dry vs Wet (12s)</button></div></div><video id="chroma-dsp-video" controls playsinline preload="metadata" poster="https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png" src="https://chroma-cdn.chromaaudio.workers.dev/assets/videos/ChromaAudio_Suite_Showcase_16x9.mp4" style="width:100%;max-height:460px;border-radius:10px;border:1px solid rgba(56,232,255,0.28);background:#04060a;display:block;object-fit:contain"></video></div></div>
@@ -1593,6 +1928,8 @@
           <li><a href="plugins/chromacore/">ChromaCore (v3.0.0)</a> — Hyper-Kinetic Wavetable, FM, Resampler &amp; Performer Workstation (256 Presets)</li><li><a href="plugins/chromax/">ChromaX (v3.1.0)</a> — Flagship Synthesizer with 3D Keycaps &amp; LED Jewels</li><li><a href="plugins/chromapulse/">ChromaPulse (v3.6.1)</a> — 16-Pad Drum &amp; Step-Sequenced Ratchet Rhythm Workstation</li><li><a href="plugins/chromaveyra/">ChromaVeyra (v0.2.0)</a> — Vocal &amp; Sample-Chop Sequencer Instrument (128 Rhythm Patterns, VST3)</li><li><a href="plugins/chromadeep/">ChromaDeep (v5.1.1)</a> — Analog, Acoustic &amp; Human Resonance Synthesizer (440 Presets)</li><li><a href="plugins/chromaverb/">ChromaVerb (v3.6.1)</a> — Architectural Multi-Room FDN Reverb, Grand Halls, Cathedrals &amp; Shimmer</li><li><a href="plugins/chromadelay/">ChromaDelay (v3.2.0)</a> — 8-Engine Spatial, Reverse &amp; Freeze Stereo Delay (128 Presets)</li><li><a href="plugins/chromadrive/">ChromaDrive (v1.2.1)</a> — Phase-Coherent 4-Band Multiband Distortion &amp; Filter-Drive Reactor</li><li><a href="plugins/chromadarkheart/">ChromaDarkHeart (v1.2.2)</a> — Living Organ Bio-Analog &amp; Human-Engine Mandelbrot Bitcrusher / Dive</li><li><a href="plugins/chromacrush/">ChromaCrush (v1.0.0)</a> — Dual-Stage Spectral &amp; Analog Bitcrusher + ADAA Waveshaper</li><li><a href="plugins/chromashave/">ChromaShave (v0.1.1)</a> — Clip-Residue Tuned Air &amp; Adaptive Sub-Bass Shaper (24 Presets)</li><li><a href="plugins/chromacomp/">ChromaComp (v3.1.0)</a> — Analog VCA / Opto Bus &amp; Mastering Compressor with 24-Band EQ</li><li><a href="plugins/chromatransientshaper/">ChromaTransientShaper (v3.0.0)</a> — Differential Envelope Transient Designer</li><li><a href="plugins/chromadesigner/">ChromaDesigner (v3.0.0)</a> — Dual 500-Series Modular Analog Saturation &amp; Tone Rack</li><li><a href="plugins/chromamirror/">ChromaMirror (v1.0.0)</a> — Negative Harmony &amp; Modal Audio Mirror (96 Presets)</li><li><a href="plugins/chromapolygonal/">ChromaPolygonal (v1.1.1)</a> — Playable Polygon Morphing Resonator &amp; Waveguide Chamber (96 Presets)</li><li><a href="plugins/chromafhaser/">ChromaFhaser (v3.2.0)</a> — 40-Stage Phaser, BBD Chorus, Tri-Ensemble &amp; Formant Processor (160 Presets)</li><li><a href="plugins/chromascramble/">ChromaScramble (v3.1.0)</a> — 10-Module MSEG Rhythmic Glitch &amp; Multi-FX Sequencer</li><li><a href="plugins/chromaslice/">ChromaSlice (v3.0.0)</a> — Rhythmic Chopper, Transient Gate &amp; Noise Suppressor</li><li><a href="plugins/chromalattice/">ChromaLattice (v1.1.1)</a> — Generative Mathematical MIDI Sequencer &amp; Instrument FX (8 Formulas, 96 Presets)</li><li><a href="plugins/chromavoice/">ChromaVoice (v4.3.1)</a> — Astral Slate Zero-Crackle Live DSP, 5ms Live Tracking, Zero-Lag Hard-Tune &amp; Harmonies</li><li><a href="plugins/chromawidener/">ChromaWidener (v3.1.0)</a> — Phase-Safe Multiband Spatializer &amp; Stereo Widener</li><li><a href="plugins/chromaeq/">ChromaEQ (v1.1.1)</a> — 8-Band Surgical &amp; Natural-Phase M/S Dynamic Studio Equalizer</li><li><a href="plugins/chromamaster/">ChromaMaster (v1.3.0)</a> — Whole-Song Mastering Workstation (64 Categorized Presets, Reorderable 6-Slot Chain, Custom Ref Match, Lin-Phase EQ, Bark Tamer &amp; 4x TP)</li>
         </ul>
       </div>
+      <section class="proof-bar" aria-label="Independent Verification and Proof"><div class="proof-bar-top"><span class="proof-bar-eyebrow">INDEPENDENT VERIFICATION &amp; PROOF // PUBLIC AUDIT TRAIL</span><span class="proof-bar-sub">Verify binaries, validator logs &amp; package directories directly</span></div><div class="proof-bar-grid"><a class="proof-badge" href="benchmarks/"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#3ce0a8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><span>47/47 Official Steinberg VST 3.8.1 Validator Pass</span></a><a class="proof-badge" href="https://github.com/miskibin/awesome-free-vst" target="_blank" rel="noopener noreferrer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#3ce0a8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><span>Auto-Tested Win64 VST3 (awesome-free-vst)</span></a><span class="proof-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#3ce0a8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><span>Indexed on <a class="proof-inline-link" href="https://github.com/haidood/scoop-chroma-audio" target="_blank" rel="noopener noreferrer">Scoop Directory</a> &amp; <a class="proof-inline-link" href="https://github.com/haidood/chroma-audio-mcp" target="_blank" rel="noopener noreferrer">TensorBlock MCP</a></span></span><a class="proof-badge" href="checksums.json" target="_blank" rel="noopener noreferrer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#3ce0a8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><span>SHA-256 Verified Binaries</span></a><a class="proof-badge proof-badge-gold" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FOUNDER50" target="_blank" rel="noopener noreferrer"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#3ce0a8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><span>1-Second Instant CHRM-V2 Key via Stripe</span></a></div></section>
+      <section class="reviews-card" id="chroma-reviews-section" aria-label="Live Producer DAW Reviews"><div class="reviews-hdr"><div><div class="reviews-eyebrow">COMMUNITY DAW REVIEWS // LIVE VERIFIED PRODUCER NOTES</div><h2 class="reviews-title">Live Producer DAW Reviews</h2></div><div class="reviews-summary-pill" id="chroma-reviews-summary">Loading live DAW notes...</div></div><div id="chroma-reviews-list"><div class="reviews-empty">Tested Chroma in your DAW? Be the first to leave a verified DAW note below after testing any VST3/VST2 plugin in your session.</div></div><form class="review-form" id="chroma-review-form" data-source="index" aria-label="Submit a Verified DAW Review"><div class="review-form-heading" id="chroma-review-form-heading">Tested Chroma in your DAW? Be the first to leave a verified DAW note</div><div class="review-form-grid"><div class="review-field"><label for="chroma-rev-name">Producer / Studio Name</label><input id="chroma-rev-name" class="review-input" type="text" name="name" required minlength="2" maxlength="48" placeholder="e.g. Alex M. / Northside Studio"></div><div class="review-field"><label for="chroma-rev-daw">DAW Host</label><select id="chroma-rev-daw" class="review-select" name="daw" required><option value="Ableton Live">Ableton Live</option><option value="FL Studio">FL Studio</option><option value="REAPER">REAPER</option><option value="Cubase">Cubase</option><option value="Studio One">Studio One</option><option value="Bitwig Studio">Bitwig Studio</option><option value="OBS Studio">OBS Studio</option><option value="Audacity">Audacity</option><option value="Other DAW">Other DAW</option></select></div><div class="review-field"><label for="chroma-rev-plugin">Plugin Tested</label><select id="chroma-rev-plugin" class="review-select" name="plugin" required><option value="All-24 Chroma Audio Suite">All-24 Chroma Audio Suite</option><option value="ChromaWidener (Free VST3)">ChromaWidener (Free VST3)</option><option value="ChromaTransientShaper (Free VST3)">ChromaTransientShaper (Free VST3)</option><option value="ChromaCore">ChromaCore</option><option value="ChromaX">ChromaX</option><option value="ChromaPulse">ChromaPulse</option><option value="ChromaVeyra">ChromaVeyra</option><option value="ChromaDeep">ChromaDeep</option><option value="ChromaVerb">ChromaVerb</option><option value="ChromaDelay">ChromaDelay</option><option value="ChromaDrive">ChromaDrive</option><option value="ChromaDarkHeart">ChromaDarkHeart</option><option value="ChromaCrush">ChromaCrush</option><option value="ChromaShave">ChromaShave</option><option value="ChromaComp">ChromaComp</option><option value="ChromaDesigner">ChromaDesigner</option><option value="ChromaMirror">ChromaMirror</option><option value="ChromaPolygonal">ChromaPolygonal</option><option value="ChromaFhaser">ChromaFhaser</option><option value="ChromaScramble">ChromaScramble</option><option value="ChromaSlice">ChromaSlice</option><option value="ChromaLattice">ChromaLattice</option><option value="ChromaVoice">ChromaVoice</option><option value="ChromaEQ">ChromaEQ</option><option value="ChromaMaster">ChromaMaster</option><option value="Chroma Pocket">Chroma Pocket</option></select></div></div><fieldset class="review-rating-fieldset"><legend>Rating (1 to 5 Stars)</legend><div class="review-rating-row"><label class="review-star-opt"><input type="radio" name="rating" value="5" checked><svg width="12" height="12" viewBox="0 0 24 24" fill="#f6d379" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>5 / 5 Stars</span></label><label class="review-star-opt"><input type="radio" name="rating" value="4"><svg width="12" height="12" viewBox="0 0 24 24" fill="#f6d379" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>4 / 5 Stars</span></label><label class="review-star-opt"><input type="radio" name="rating" value="3"><svg width="12" height="12" viewBox="0 0 24 24" fill="#f6d379" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>3 / 5 Stars</span></label><label class="review-star-opt"><input type="radio" name="rating" value="2"><svg width="12" height="12" viewBox="0 0 24 24" fill="#f6d379" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>2 / 5 Stars</span></label><label class="review-star-opt"><input type="radio" name="rating" value="1"><svg width="12" height="12" viewBox="0 0 24 24" fill="#f6d379" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>1 / 5 Star</span></label></div></fieldset><div class="review-field"><label for="chroma-rev-comment">Verified DAW Session Note</label><textarea id="chroma-rev-comment" class="review-textarea" name="comment" rows="3" required minlength="8" maxlength="400" placeholder="Share real CPU load, audio character, stability, or workflow impressions from your DAW session..."></textarea></div><div class="review-form-actions"><button type="submit" class="review-submit-btn" id="chroma-rev-submit">Submit Verified DAW Note &rarr;</button><span class="review-form-note">Real producer notes only -- zero account or login required.</span></div><div class="review-form-status" id="chroma-rev-status" role="status" aria-live="polite"></div></form></section>
       <footer class="portal-footer" aria-label="Chroma Audio Official Links">
         <span>Chroma Audio LLC &middot; Native 64-Bit C++ VST3 &amp; VST2 Studio Suite &middot; Perpetual Offline Licensing</span>
         <div class="portal-footer-links">
@@ -4715,6 +5052,8 @@ const STORE = {
 };
 const FAQ_ITEMS = [{"q": "What is Chroma Audio?", "a": "Chroma Audio (Chroma Audio LLC) is an independent audio software developer offering 24 native 64-bit Windows VST3 and VST2 studio plugins (synthesizers, EQ, reverb, delay, dynamics, distortion, and mastering), an early macOS Universal Logic Pro / GarageBand AUv2 beta, and the free Chroma Pocket 8-track mobile/web synth\u2014distinct from hardware guitar effects pedals. Two desktop plugins (ChromaWidener and ChromaTransientShaper) and Chroma Pocket are free forever, paid plugins include unrestricted 14-day trials, and the full suite is $99 perpetual with no subscriptions or iLok."}, {"q": "Which DAWs are supported by Chroma Audio VST3 & VST2 plugins?", "a": "Chroma Audio plugins are native 64-bit Windows VST3 and VST2 (.dll) plugins tested in Ableton Live, FL Studio, Reaper, Cubase, Studio One, Bitwig Studio, and Pro Tools (via VST wrapper), plus an early macOS Universal (Apple Silicon arm64 + Intel x86_64) Logic Pro and GarageBand AUv2 beta for ChromaVoice and ChromaDeep."}, {"q": "Which Chroma Audio plugins are free forever?", "a": "ChromaWidener (phase-safe multiband stereo widener & sub-bass mono maker), ChromaTransientShaper (dual-trace attack/sustain transient shaper), and Chroma Pocket (our 8-track mobile synth & groovebox on iPhone, Android & Web) are 100% free forever with no subscriptions."}, {"q": "How does the 14-day free trial work?", "a": "Download ChromaUpdater.exe once\u2014no credit card or account signup is required. All 22 paid VST3/VST2 plugins include a built-in 14-day unrestricted trial directly inside the plugin window."}, {"q": "Do Chroma Audio plugins require iLok, a USB dongle, or a subscription?", "a": "Never. Every Chroma Audio license is a perpetual one-time purchase via live Stripe Checkout ($4.99\u2013$19.99 w/ FOUNDER50, or $49.50 for all 24 plugins; standard $9.99\u2013$39.99 / $99). Your signed CHRM-V2 key is delivered instantly after checkout and runs 100% offline forever on up to 3 Windows workstations."}, {"q": "How does Chroma Pocket connect to the desktop VST3 plugins?", "a": "Chroma Pocket shares DSP architecture with ChromaPulse (drums), ChromaDeep (sub 808), ChromaCore (chords), ChromaX (wavefolder), ChromaVerb, and ChromaDelay. Export any Pocket beat as a multi-track .mid file in one tap and drop it straight into your DAW."}, {"q": "Where do I download my purchased installers and manage my license keys?", "a": "Immediately after Stripe checkout you land on your instant CHRM-V2 offline license key & direct VST3/VST2 download page, and ChromaUpdater.exe handles one-click suite installation and free updates anytime. Need a key resent? Email chromaaudiosuite@gmail.com from your checkout address."}];
 const AB_DECK_MARKUP = "<div class=\"ab-deck\" id=\"chroma-ab-deck\" role=\"region\" aria-label=\"Interactive WebAudio Live A/B Audition Deck\"><div class=\"ab-deck-top\"><div class=\"ab-deck-title-wrap\"><div class=\"ab-deck-eyebrow\"><span class=\"ab-deck-led\" aria-hidden=\"true\"></span><span>HEAR IT RIGHT NOW // LIVE WEBAUDIO A/B AUDITION DECK (128 BPM -- ZERO DOWNLOAD DELAY)</span></div><div class=\"ab-deck-heading\">Audition Real-Time Stereo Widening, Drum Punch &amp; Analog Suite Polish in Your Browser</div></div><div class=\"ab-deck-transport\"><button type=\"button\" class=\"ab-btn ab-btn-play\" id=\"chroma-ab-play\"><svg width=\"11\" height=\"11\" viewBox=\"0 0 12 12\" fill=\"currentColor\" aria-hidden=\"true\"><polygon points=\"2,1 11,6 2,11\"/></svg><span id=\"chroma-ab-play-lbl\">PLAY LIVE A/B DEMO</span></button><button type=\"button\" class=\"ab-btn ab-btn-stop\" id=\"chroma-ab-stop\"><svg width=\"10\" height=\"10\" viewBox=\"0 0 12 12\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"8\" height=\"8\"/></svg><span>STOP</span></button><button type=\"button\" class=\"ab-btn ab-btn-bypass\" id=\"chroma-ab-bypass\" aria-pressed=\"false\">A/B: PROCESSED</button><button type=\"button\" class=\"ab-btn ab-btn-mono\" id=\"chroma-ab-mono\" aria-pressed=\"false\">MONO CHECK: OFF</button></div></div><div class=\"ab-mode-grid\" role=\"tablist\" aria-label=\"Live DSP Audition Modes\"><button type=\"button\" class=\"ab-mode-btn is-active\" data-mode=\"widener\" role=\"tab\" aria-selected=\"true\"><span class=\"ab-mode-top\"><span>1. ChromaWidener</span><span class=\"ab-mode-tag\">FREE VST3 ($0)</span></span><span class=\"ab-mode-sub\">Mono-Safe Stereo Spread (&lt;120Hz Sub Locked Mono + +2.5 dB Side Air Silk). Toggle MONO CHECK to hear the sub stay rock-solid.</span></button><button type=\"button\" class=\"ab-mode-btn\" data-mode=\"transient\" role=\"tab\" aria-selected=\"false\"><span class=\"ab-mode-top\"><span>2. ChromaTransientShaper</span><span class=\"ab-mode-tag\">FREE VST3 ($0)</span></span><span class=\"ab-mode-sub\">Live Drum Bus Attack Punch &amp; Sustain shaping so you hear kick snap and snare crack jump out immediately.</span></button><button type=\"button\" class=\"ab-mode-btn\" data-mode=\"suite\" role=\"tab\" aria-selected=\"false\"><span class=\"ab-mode-top\"><span>3. ChromaDrive + ChromaVerb</span><span class=\"ab-mode-tag ab-mode-tag-gold\">$4.99 / $49.50</span></span><span class=\"ab-mode-sub\">Warm analog soft-clipper saturation + lush stereo diffused reverb tail for finished studio polish.</span></button></div><div class=\"ab-meter-wrap\"><canvas id=\"chroma-ab-canvas\" class=\"ab-deck-canvas\" width=\"760\" height=\"120\" aria-label=\"Real-time Dual Spectrum and Stereo Phase Correlation Meter\"></canvas></div><div class=\"ab-controls-row\"><div class=\"ab-sliders\"><label class=\"ab-slider-grp\"><span id=\"chroma-ab-p1-lbl\">SPREAD</span><input type=\"range\" id=\"chroma-ab-p1\" min=\"0\" max=\"100\" value=\"82\"><span class=\"ab-slider-val\" id=\"chroma-ab-p1-val\">82%</span></label><label class=\"ab-slider-grp\"><span id=\"chroma-ab-p2-lbl\">AIR SILK</span><input type=\"range\" id=\"chroma-ab-p2\" min=\"0\" max=\"100\" value=\"42\"><span class=\"ab-slider-val\" id=\"chroma-ab-p2-val\">+2.5 dB</span></label></div><div class=\"ab-live-status\" id=\"chroma-ab-status\">Ready -- Click PLAY LIVE A/B DEMO to synthesize a 128 BPM loop live in WebAudio.</div></div><div class=\"ab-cta-row\"><a class=\"ab-cta-btn ab-cta-free\" href=\"https://chroma-cdn.chromaaudio.workers.dev/download/ChromaWidener\" target=\"_blank\" rel=\"noopener\">Download Free VST3s ($0) &rarr;</a><a class=\"ab-cta-btn ab-cta-single\" href=\"https://buy.stripe.com/aFa5kDbasdVI6B2bYjbwk01?prefilled_promo_code=FOUNDER50\" target=\"_blank\" rel=\"noopener\">Buy Single FX -- $4.99 &rarr;</a><a class=\"ab-cta-btn ab-cta-suite\" href=\"https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FOUNDER50\" target=\"_blank\" rel=\"noopener\">Unlock All 24 Plugins -- $49.50 &rarr;</a></div><div class=\"ab-trust-line\">Instant CHRM-V2 perpetual license key delivered immediately on Stripe checkout -- 3 Windows PCs -- Zero iLok -- Zero subscriptions -- Card, Apple Pay, Google Pay, Klarna, Cash App, and Crypto accepted -- 14-day money-back guarantee.</div><div style=\"margin-top:16px;padding-top:16px;border-top:1px solid rgba(56,232,255,0.22)\"><div style=\"display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px\"><div style=\"font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:800;letter-spacing:.08em;color:#38e8ff\">WATCH &amp; HEAR THE ACTUAL COMPILED C++ VST3/VST2 PLUGINS (REAL DSP AUDIO + REAL GUI)</div><div style=\"display:flex;flex-wrap:wrap;gap:6px\"><button type=\"button\" class=\"ab-btn\" onclick=\"var v=document.getElementById('chroma-dsp-video');if(v){v.src='https://chroma-cdn.chromaaudio.workers.dev/assets/videos/ChromaAudio_Suite_Showcase_16x9.mp4';v.poster='https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png';v.play();}\">Suite Showcase (32s)</button><button type=\"button\" class=\"ab-btn\" onclick=\"var v=document.getElementById('chroma-dsp-video');if(v){v.src='https://chroma-cdn.chromaaudio.workers.dev/assets/videos/ChromaCore_Neuro_Reese_9x16.mp4';v.poster='https://haidood.github.io/chroma-release/docs/assets/ChromaCore_Screen.png';v.play();}\">ChromaCore Reese (12s)</button><button type=\"button\" class=\"ab-btn\" onclick=\"var v=document.getElementById('chroma-dsp-video');if(v){v.src='https://chroma-cdn.chromaaudio.workers.dev/assets/videos/ChromaDeep_440Presets_9x16.mp4';v.poster='https://haidood.github.io/chroma-release/docs/assets/ChromaDeep_Screen.png';v.play();}\">ChromaDeep 440 Presets (14s)</button><button type=\"button\" class=\"ab-btn\" onclick=\"var v=document.getElementById('chroma-dsp-video');if(v){v.src='https://chroma-cdn.chromaaudio.workers.dev/assets/videos/ChromaDrive_DryVsWet_9x16.mp4';v.poster='https://haidood.github.io/chroma-release/docs/assets/ChromaDrive_Screen.png';v.play();}\">ChromaDrive Dry vs Wet (12s)</button></div></div><video id=\"chroma-dsp-video\" controls playsinline preload=\"metadata\" poster=\"https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png\" src=\"https://chroma-cdn.chromaaudio.workers.dev/assets/videos/ChromaAudio_Suite_Showcase_16x9.mp4\" style=\"width:100%;max-height:460px;border-radius:10px;border:1px solid rgba(56,232,255,0.28);background:#04060a;display:block;object-fit:contain\"></video></div></div>";
+const PROOF_BAR_TPL = "<section class=\"proof-bar\" aria-label=\"Independent Verification and Proof\"><div class=\"proof-bar-top\"><span class=\"proof-bar-eyebrow\">INDEPENDENT VERIFICATION &amp; PROOF // PUBLIC AUDIT TRAIL</span><span class=\"proof-bar-sub\">Verify binaries, validator logs &amp; package directories directly</span></div><div class=\"proof-bar-grid\"><a class=\"proof-badge\" href=\"__HUB_PREFIX__benchmarks/\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#3ce0a8\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/><path d=\"M9 12l2 2 4-4\"/></svg><span>47/47 Official Steinberg VST 3.8.1 Validator Pass</span></a><a class=\"proof-badge\" href=\"https://github.com/miskibin/awesome-free-vst\" target=\"_blank\" rel=\"noopener noreferrer\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#3ce0a8\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/><path d=\"M9 12l2 2 4-4\"/></svg><span>Auto-Tested Win64 VST3 (awesome-free-vst)</span></a><span class=\"proof-badge\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#3ce0a8\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/><path d=\"M9 12l2 2 4-4\"/></svg><span>Indexed on <a class=\"proof-inline-link\" href=\"https://github.com/haidood/scoop-chroma-audio\" target=\"_blank\" rel=\"noopener noreferrer\">Scoop Directory</a> &amp; <a class=\"proof-inline-link\" href=\"https://github.com/haidood/chroma-audio-mcp\" target=\"_blank\" rel=\"noopener noreferrer\">TensorBlock MCP</a></span></span><a class=\"proof-badge\" href=\"__HUB_PREFIX__checksums.json\" target=\"_blank\" rel=\"noopener noreferrer\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#3ce0a8\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/><path d=\"M9 12l2 2 4-4\"/></svg><span>SHA-256 Verified Binaries</span></a><a class=\"proof-badge proof-badge-gold\" href=\"https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FOUNDER50\" target=\"_blank\" rel=\"noopener noreferrer\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#3ce0a8\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/><path d=\"M9 12l2 2 4-4\"/></svg><span>1-Second Instant CHRM-V2 Key via Stripe</span></a></div></section>";
+const REVIEWS_CARD_MARKUP = "<section class=\"reviews-card\" id=\"chroma-reviews-section\" aria-label=\"Live Producer DAW Reviews\"><div class=\"reviews-hdr\"><div><div class=\"reviews-eyebrow\">COMMUNITY DAW REVIEWS // LIVE VERIFIED PRODUCER NOTES</div><h2 class=\"reviews-title\">Live Producer DAW Reviews</h2></div><div class=\"reviews-summary-pill\" id=\"chroma-reviews-summary\">Loading live DAW notes...</div></div><div id=\"chroma-reviews-list\"><div class=\"reviews-empty\">Tested Chroma in your DAW? Be the first to leave a verified DAW note below after testing any VST3/VST2 plugin in your session.</div></div><form class=\"review-form\" id=\"chroma-review-form\" data-source=\"index\" aria-label=\"Submit a Verified DAW Review\"><div class=\"review-form-heading\" id=\"chroma-review-form-heading\">Tested Chroma in your DAW? Be the first to leave a verified DAW note</div><div class=\"review-form-grid\"><div class=\"review-field\"><label for=\"chroma-rev-name\">Producer / Studio Name</label><input id=\"chroma-rev-name\" class=\"review-input\" type=\"text\" name=\"name\" required minlength=\"2\" maxlength=\"48\" placeholder=\"e.g. Alex M. / Northside Studio\"></div><div class=\"review-field\"><label for=\"chroma-rev-daw\">DAW Host</label><select id=\"chroma-rev-daw\" class=\"review-select\" name=\"daw\" required><option value=\"Ableton Live\">Ableton Live</option><option value=\"FL Studio\">FL Studio</option><option value=\"REAPER\">REAPER</option><option value=\"Cubase\">Cubase</option><option value=\"Studio One\">Studio One</option><option value=\"Bitwig Studio\">Bitwig Studio</option><option value=\"OBS Studio\">OBS Studio</option><option value=\"Audacity\">Audacity</option><option value=\"Other DAW\">Other DAW</option></select></div><div class=\"review-field\"><label for=\"chroma-rev-plugin\">Plugin Tested</label><select id=\"chroma-rev-plugin\" class=\"review-select\" name=\"plugin\" required><option value=\"All-24 Chroma Audio Suite\">All-24 Chroma Audio Suite</option><option value=\"ChromaWidener (Free VST3)\">ChromaWidener (Free VST3)</option><option value=\"ChromaTransientShaper (Free VST3)\">ChromaTransientShaper (Free VST3)</option><option value=\"ChromaCore\">ChromaCore</option><option value=\"ChromaX\">ChromaX</option><option value=\"ChromaPulse\">ChromaPulse</option><option value=\"ChromaVeyra\">ChromaVeyra</option><option value=\"ChromaDeep\">ChromaDeep</option><option value=\"ChromaVerb\">ChromaVerb</option><option value=\"ChromaDelay\">ChromaDelay</option><option value=\"ChromaDrive\">ChromaDrive</option><option value=\"ChromaDarkHeart\">ChromaDarkHeart</option><option value=\"ChromaCrush\">ChromaCrush</option><option value=\"ChromaShave\">ChromaShave</option><option value=\"ChromaComp\">ChromaComp</option><option value=\"ChromaDesigner\">ChromaDesigner</option><option value=\"ChromaMirror\">ChromaMirror</option><option value=\"ChromaPolygonal\">ChromaPolygonal</option><option value=\"ChromaFhaser\">ChromaFhaser</option><option value=\"ChromaScramble\">ChromaScramble</option><option value=\"ChromaSlice\">ChromaSlice</option><option value=\"ChromaLattice\">ChromaLattice</option><option value=\"ChromaVoice\">ChromaVoice</option><option value=\"ChromaEQ\">ChromaEQ</option><option value=\"ChromaMaster\">ChromaMaster</option><option value=\"Chroma Pocket\">Chroma Pocket</option></select></div></div><fieldset class=\"review-rating-fieldset\"><legend>Rating (1 to 5 Stars)</legend><div class=\"review-rating-row\"><label class=\"review-star-opt\"><input type=\"radio\" name=\"rating\" value=\"5\" checked><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"#f6d379\" aria-hidden=\"true\"><polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\"/></svg><span>5 / 5 Stars</span></label><label class=\"review-star-opt\"><input type=\"radio\" name=\"rating\" value=\"4\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"#f6d379\" aria-hidden=\"true\"><polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\"/></svg><span>4 / 5 Stars</span></label><label class=\"review-star-opt\"><input type=\"radio\" name=\"rating\" value=\"3\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"#f6d379\" aria-hidden=\"true\"><polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\"/></svg><span>3 / 5 Stars</span></label><label class=\"review-star-opt\"><input type=\"radio\" name=\"rating\" value=\"2\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"#f6d379\" aria-hidden=\"true\"><polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\"/></svg><span>2 / 5 Stars</span></label><label class=\"review-star-opt\"><input type=\"radio\" name=\"rating\" value=\"1\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"#f6d379\" aria-hidden=\"true\"><polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\"/></svg><span>1 / 5 Star</span></label></div></fieldset><div class=\"review-field\"><label for=\"chroma-rev-comment\">Verified DAW Session Note</label><textarea id=\"chroma-rev-comment\" class=\"review-textarea\" name=\"comment\" rows=\"3\" required minlength=\"8\" maxlength=\"400\" placeholder=\"Share real CPU load, audio character, stability, or workflow impressions from your DAW session...\"></textarea></div><div class=\"review-form-actions\"><button type=\"submit\" class=\"review-submit-btn\" id=\"chroma-rev-submit\">Submit Verified DAW Note &rarr;</button><span class=\"review-form-note\">Real producer notes only -- zero account or login required.</span></div><div class=\"review-form-status\" id=\"chroma-rev-status\" role=\"status\" aria-live=\"polite\"></div></form></section>";
 let activePluginId = "suite_overview";
 let activeSubView = "overview"; // "overview" or version string e.g. "v2.8.5"
 
@@ -4816,6 +5155,7 @@ function renderFoundingLaunchBar(bundleHref, extraStyle = "", includeAbDeck = fa
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
           <a class="hw-btn" style="background:linear-gradient(180deg,#d9a338,#9c6f19);border-color:#f6d379;color:#0b0d12;padding:7px 14px;font-size:12.5px;white-space:nowrap;" href="${href}" target="_blank" rel="noopener">Buy All-24 Suite — $49.50 (FOUNDER50) &rarr;</a>
           <a class="hw-btn" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;padding:7px 14px;font-size:12.5px;white-space:nowrap;" href="${freeHref}">Free VST3 ($0) &rarr;</a>
+          <a class="hw-btn x-share-btn" style="padding:7px 14px;font-size:12.5px;" href="https://x.com/intent/tweet?text=Check%20out%20%40ChromaAudio%20--%2024%20native%2064-bit%20Windows%20VST3%2FVST2%20plugins%20(2%20free%20forever%2C%20zero%20iLok%2C%2047%2F47%20Steinberg%20VST%203.8.1%20validated)&amp;url=https%3A%2F%2Fhaidood.github.io%2Fchroma-release%2F" target="_blank" rel="noopener noreferrer" aria-label="Share Chroma Audio on X (@ChromaAudio)"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2H21.5l-7.11 8.13L22.75 22h-6.54l-5.12-6.7L5.22 22H1.96l7.61-8.7L1.5 2h6.7l4.63 6.12L18.244 2zm-1.14 18h1.8L7.23 3.9H5.3L17.104 20z"/></svg><span>Share on X (@ChromaAudio)</span></a>
         </div>
       </div>
       ${abMarkup}
@@ -5753,11 +6093,13 @@ function showSuiteOverview() {
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border-subtle);">
         <a class="hw-btn" style="background:linear-gradient(180deg,#d9a338,#9c6f19);border-color:#f6d379;color:#0b0d12;padding:9px 18px;font-size:13px;" href="${allBundleUrl}" target="_blank" rel="noopener">Buy All 24 Plugins — $49.50 (FOUNDER50) &rarr;</a>
         <a class="hw-btn" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;padding:9px 18px;font-size:13px;" href="${hubPrefix}free-vst-plugins/">Get 2 Free VST3 Plugins ($0 Forever) &rarr;</a>
+        <a class="hw-btn x-share-btn" style="padding:9px 16px;font-size:13px;" href="https://x.com/intent/tweet?text=Check%20out%20%40ChromaAudio%20--%2024%20native%2064-bit%20Windows%20VST3%2FVST2%20plugins%20(2%20free%20forever%2C%20zero%20iLok%2C%2047%2F47%20Steinberg%20VST%203.8.1%20validated)&amp;url=https%3A%2F%2Fhaidood.github.io%2Fchroma-release%2F" target="_blank" rel="noopener noreferrer" aria-label="Share Chroma Audio on X (@ChromaAudio)"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2H21.5l-7.11 8.13L22.75 22h-6.54l-5.12-6.7L5.22 22H1.96l7.61-8.7L1.5 2h6.7l4.63 6.12L18.244 2zm-1.14 18h1.8L7.23 3.9H5.3L17.104 20z"/></svg><span>Share on X (@ChromaAudio)</span></a>
         <a class="hw-btn" style="background:linear-gradient(180deg,#2679a6,#195476);border-color:#5bb5dc;color:#fff;padding:9px 18px;font-size:13px;" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe">Suite Installer (Win x64)</a>
         <a class="hw-btn" style="background:linear-gradient(180deg,#2c3648,#1a202c);border-color:#89a8d0;color:#edf2f8;padding:9px 16px;font-size:13px;" href="https://haidood.github.io/chroma-release/pocket/" target="_blank" rel="noopener">Pocket Web / iPhone App</a>
         <button class="hw-btn" style="padding:9px 16px;font-size:13px;" onclick="showStorePortal()">Store &amp; $4.99 Singles &rarr;</button>
       </div>
     </div>
+    ${PROOF_BAR_TPL.replace(/__HUB_PREFIX__/g, hubPrefix)}
     <img class="release-card-img" style="margin-top:0;" src="${heroPath}" alt="Chroma Audio Suite Overview">
     ${renderAudioDemoDeck(AUDIO_DEMOS, "Listen Live — 8 Compiled Plugin Audio Demos (Direct DLL Audio)")}
     <div class="section-hdr" style="justify-content:space-between;">
@@ -5782,6 +6124,7 @@ function showSuiteOverview() {
     </div>
     <div class="section-hdr">All 24 Instruments, Effects &amp; Mastering</div>
     ${gridHtml}
+    ${REVIEWS_CARD_MARKUP}
     <div class="hero-box" style="margin-top:22px;">
       <div class="hero-type">PRODUCER BUYING GUIDES &amp; FREE DAW HUBS</div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
@@ -5827,6 +6170,7 @@ function showSuiteOverview() {
   `;
   c.scrollTop = 0;
   if (window.ChromaABDeck) window.ChromaABDeck.mount();
+  if (window.ChromaReviews) window.ChromaReviews.mount();
 }
 
 
@@ -6960,6 +7304,222 @@ function showSuiteOverview() {
     play: startPlayback,
     stop: stopPlayback,
     setMode: setMode
+  };
+})();
+
+
+(function() {
+  if (window.ChromaReviews) return;
+  var API_URL = "https://chroma-cdn.chromaaudio.workers.dev/api/reviews";
+  var STAR_FILLED = '<svg width="12" height="12" viewBox="0 0 24 24" fill="#f6d379" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+  var STAR_DIM = '<svg width="12" height="12" viewBox="0 0 24 24" fill="#2c3648" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function renderStarSvgRow(rating) {
+    var r = Math.max(1, Math.min(5, Math.round(Number(rating) || 5)));
+    var out = "";
+    for (var i = 1; i <= 5; i++) {
+      out += (i <= r) ? STAR_FILLED : STAR_DIM;
+    }
+    return out + '<span style="margin-left:4px;">' + r + '/5</span>';
+  }
+
+  function formatDate(raw) {
+    if (!raw) return "";
+    var s = String(raw).trim();
+    if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+    var n = Number(s);
+    if (!isNaN(n) && n > 1000000000) {
+      var ms = n < 100000000000 ? n * 1000 : n;
+      try { return new Date(ms).toISOString().slice(0, 10); } catch (_) { return ""; }
+    }
+    return s.slice(0, 16);
+  }
+
+  function normalizePayload(data) {
+    var list = [];
+    if (Array.isArray(data)) {
+      list = data;
+    } else if (data && Array.isArray(data.reviews)) {
+      list = data.reviews;
+    } else if (data && Array.isArray(data.items)) {
+      list = data.items;
+    } else if (data && Array.isArray(data.data)) {
+      list = data.data;
+    }
+    return list.filter(function(item) {
+      return item && typeof item === "object" && String(item.comment || item.review || item.text || item.body || "").trim().length > 0;
+    });
+  }
+
+  function renderReviews(list) {
+    var listEl = document.getElementById("chroma-reviews-list");
+    var sumEl = document.getElementById("chroma-reviews-summary");
+    var hdrEl = document.getElementById("chroma-review-form-heading");
+    if (!listEl || !sumEl) return;
+    if (!list || list.length === 0) {
+      sumEl.textContent = "0 verified DAW notes yet -- be the first";
+      listEl.innerHTML = '<div class="reviews-empty">Tested Chroma in your DAW? Be the first to leave a verified DAW note below after loading any VST3/VST2 plugin in your session.</div>';
+      if (hdrEl) hdrEl.textContent = "Tested Chroma in your DAW? Be the first to leave a verified DAW note";
+      return;
+    }
+    var total = 0;
+    for (var i = 0; i < list.length; i++) {
+      var rv = Math.max(1, Math.min(5, Number(list[i].rating || list[i].stars || 5)));
+      total += rv;
+    }
+    var avg = (total / list.length).toFixed(1);
+    sumEl.textContent = avg + " / 5.0 avg (" + list.length + (list.length === 1 ? " verified DAW note)" : " verified DAW notes)");
+    if (hdrEl) hdrEl.textContent = "Tested Chroma in your DAW? Add your verified DAW note";
+    var html = '<div class="reviews-grid">';
+    for (var j = 0; j < list.length; j++) {
+      var r = list[j];
+      var author = esc(r.name || r.author || r.producer || "Verified Producer");
+      var daw = esc(r.daw || "Windows DAW");
+      var plugin = esc(r.plugin || "Chroma Audio Suite");
+      var rating = Math.max(1, Math.min(5, Number(r.rating || r.stars || 5)));
+      var comment = esc(r.comment || r.review || r.text || r.body || "");
+      var dt = esc(formatDate(r.created_at || r.date || r.ts || ""));
+      html += '<article class="review-item">'
+        + '<div class="review-item-top">'
+        + '<span class="review-author">' + author + '</span>'
+        + '<span class="review-stars" aria-label="Rated ' + rating + ' out of 5">' + renderStarSvgRow(rating) + '</span>'
+        + '</div>'
+        + '<div class="review-meta-row">'
+        + '<span class="review-tag">' + daw + '</span>'
+        + '<span class="review-tag">' + plugin + '</span>'
+        + (dt ? '<span class="review-date">' + dt + '</span>' : '')
+        + '</div>'
+        + '<div class="review-body">' + comment + '</div>'
+        + '</article>';
+    }
+    html += '</div>';
+    listEl.innerHTML = html;
+  }
+
+  function fetchReviews() {
+    fetch(API_URL, { mode: "cors", cache: "no-store" })
+      .then(function(res) {
+        if (!res.ok) return null;
+        return res.json();
+      })
+      .then(function(data) {
+        var list = normalizePayload(data);
+        window.__chromaReviewsCache = list;
+        renderReviews(list);
+      })
+      .catch(function() {
+        renderReviews(window.__chromaReviewsCache || []);
+      });
+  }
+
+  function bindForm() {
+    var form = document.getElementById("chroma-review-form");
+    if (!form || form.getAttribute("data-bound") === "1") return;
+    form.setAttribute("data-bound", "1");
+    form.addEventListener("submit", function(evt) {
+      if (evt && evt.preventDefault) evt.preventDefault();
+      var nameInp = form.querySelector('input[name="name"]');
+      var dawSel = form.querySelector('select[name="daw"]');
+      var pluginSel = form.querySelector('select[name="plugin"]');
+      var ratingInp = form.querySelector('input[name="rating"]:checked');
+      var commentInp = form.querySelector('textarea[name="comment"]');
+      var submitBtn = form.querySelector('button[type="submit"]');
+      var statusEl = document.getElementById("chroma-rev-status");
+
+      var nameVal = (nameInp && nameInp.value ? nameInp.value : "").trim();
+      var dawVal = (dawSel && dawSel.value ? dawSel.value : "").trim();
+      var pluginVal = (pluginSel && pluginSel.value ? pluginSel.value : "").trim();
+      var ratingVal = ratingInp ? parseInt(ratingInp.value, 10) : 5;
+      var commentVal = (commentInp && commentInp.value ? commentInp.value : "").trim();
+      var sourceVal = form.getAttribute("data-source") || "index";
+
+      if (nameVal.length < 2 || nameVal.length > 48) {
+        if (statusEl) { statusEl.style.color = "#ff7b7b"; statusEl.textContent = "Please enter your producer or studio name (2 to 48 characters)."; }
+        return;
+      }
+      if (commentVal.length < 8 || commentVal.length > 400) {
+        if (statusEl) { statusEl.style.color = "#ff7b7b"; statusEl.textContent = "Please add 8 to 400 characters describing your DAW test."; }
+        return;
+      }
+      if (isNaN(ratingVal) || ratingVal < 1 || ratingVal > 5) ratingVal = 5;
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (statusEl) { statusEl.style.color = "#b4c0ce"; statusEl.textContent = "Submitting your verified DAW note..."; }
+
+      fetch(API_URL, {
+        method: "POST",
+        mode: "cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: nameVal,
+          daw: dawVal,
+          plugin: pluginVal,
+          rating: ratingVal,
+          comment: commentVal,
+          source: sourceVal
+        })
+      })
+        .then(function(res) {
+          return res.text().then(function(txt) {
+            var parsed = null;
+            try { parsed = txt ? JSON.parse(txt) : null; } catch (_) { parsed = null; }
+            return { ok: res.ok, status: res.status, data: parsed };
+          });
+        })
+        .then(function(result) {
+          if (!result.ok || (result.data && result.data.ok === false)) {
+            if (statusEl) {
+              statusEl.style.color = "#ff7b7b";
+              statusEl.textContent = (result.data && (result.data.detail || result.data.message || result.data.error))
+                ? String(result.data.detail || result.data.message || result.data.error)
+                : "Could not submit right now (HTTP " + result.status + "). Please try again in a moment.";
+            }
+            return;
+          }
+          form.reset();
+          var r5 = form.querySelector('input[name="rating"][value="5"]');
+          if (r5) r5.checked = true;
+          if (statusEl) {
+            statusEl.style.color = "#3ce0a8";
+            statusEl.textContent = (result.data && result.data.message)
+              ? String(result.data.message)
+              : "Thank you! Your verified DAW note has been submitted.";
+          }
+          fetchReviews();
+        })
+        .catch(function() {
+          if (statusEl) {
+            statusEl.style.color = "#ff7b7b";
+            statusEl.textContent = "Network error while submitting your DAW note. Please try again.";
+          }
+        })
+        .finally(function() {
+          if (submitBtn) submitBtn.disabled = false;
+        });
+    });
+  }
+
+  function mount() {
+    if (!document.getElementById("chroma-reviews-section")) return;
+    bindForm();
+    if (Array.isArray(window.__chromaReviewsCache)) {
+      renderReviews(window.__chromaReviewsCache);
+    }
+    fetchReviews();
+  }
+
+  window.ChromaReviews = {
+    mount: mount,
+    refresh: fetchReviews
   };
 })();
 
