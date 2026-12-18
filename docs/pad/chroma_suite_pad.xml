@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<XML_DIZ_INFO>
+  <MASTER_PAD_VERSION_INFO>
+    <MASTER_PAD_VERSION>3.11</MASTER_PAD_VERSION>
+    <MASTER_PAD_EDITOR>Chroma Audio PAD Generator 1.0</MASTER_PAD_EDITOR>
+    <MASTER_PAD_INFO>Portable Application Description, or PAD for short, is a data set that is used by shareware authors to disseminate information to anyone interested in their software products.</MASTER_PAD_INFO>
+  </MASTER_PAD_VERSION_INFO>
+  <Company_Info>
+    <Company_Name>Chroma Audio LLC</Company_Name>
+    <Address_1></Address_1>
+    <Address_2></Address_2>
+    <City_Town></City_Town>
+    <State_Province></State_Province>
+    <Zip_Postal_Code></Zip_Postal_Code>
+    <Country>United States</Country>
+    <Company_WebSite_URL>https://haidood.github.io/chroma-release/</Company_WebSite_URL>
+    <Contact_Info>
+      <Author_First_Name>Tim</Author_First_Name>
+      <Author_Last_Name>Chroma Audio</Author_Last_Name>
+      <Author_Email>chromaaudiosuite@gmail.com</Author_Email>
+      <Contact_First_Name>Tim</Contact_First_Name>
+      <Contact_Last_Name>Chroma Audio</Contact_Last_Name>
+      <Contact_Email>chromaaudiosuite@gmail.com</Contact_Email>
+    </Contact_Info>
+    <Support_Info>
+      <Sales_Email>chromaaudiosuite@gmail.com</Sales_Email>
+      <Support_Email>chromaaudiosuite@gmail.com</Support_Email>
+      <General_Email>chromaaudiosuite@gmail.com</General_Email>
+      <Sales_Phone></Sales_Phone>
+      <Support_Phone></Support_Phone>
+      <General_Phone></General_Phone>
+      <Fax_Phone></Fax_Phone>
+    </Support_Info>
+  </Company_Info>
+  <Program_Info>
+    <Program_Name>Chroma Audio Suite</Program_Name>
+    <Program_Version>2026.12.27</Program_Version>
+    <Program_Release_Month>12</Program_Release_Month>
+    <Program_Release_Day>27</Program_Release_Day>
+    <Program_Release_Year>2026</Program_Release_Year>
+    <Program_Cost_Dollars>99.00</Program_Cost_Dollars>
+    <Program_Cost_Other_Code>USD</Program_Cost_Other_Code>
+    <Program_Cost_Other>2 plugins free forever; singles from $9.99 ($4.99 w/ FOUNDER50); All-24 Suite $99 ($49.50 w/ FOUNDER50)</Program_Cost_Other>
+    <Program_Type>Shareware</Program_Type>
+    <Program_Release_Status>Major Update</Program_Release_Status>
+    <Program_Install_Support>Install and Uninstall</Program_Install_Support>
+    <Program_OS_Support>Win64,Windows 10,Windows 11</Program_OS_Support>
+    <Program_Language>English</Program_Language>
+    <Program_Change_Info>v2026.12.27: 24 native 64-bit Windows VST3/VST2 plugins verified 47/47 in Steinberg VST 3.8.1 validator. Includes anodized aluminum hardware UI upgrades for ChromaEQ v1.1.1, ChromaLattice v1.1.1, and ChromaPolygonal v1.1.1, plus 2 freeware plugins forever and unrestricted 14-day trials on all 22 paid instruments and effects.</Program_Change_Info>
+    <Program_Specific_Category>Audio</Program_Specific_Category>
+    <Program_Category_Class>Audio &amp; Multimedia::Audio Plug-ins</Program_Category_Class>
+    <Program_System_Requirements>Windows 10 or Windows 11 (64-bit) with any 64-bit VST3 or VST2 host DAW (Ableton Live, FL Studio, REAPER, Cubase, Studio One, Bitwig Studio).</Program_System_Requirements>
+    <File_Info>
+      <File_Size_Bytes>245248</File_Size_Bytes>
+      <File_Size_K>240</File_Size_K>
+      <File_Size_MB>0.23</File_Size_MB>
+    </File_Info>
+    <Expire_Info>
+      <Has_Expire_Info>Y</Has_Expire_Info>
+      <Expire_Count>14</Expire_Count>
+      <Expire_Based_On>Days</Expire_Based_On>
+      <Expire_Other_Info>ChromaWidener and ChromaTransientShaper never expire (100% free forever). All 22 paid plugins include an unrestricted 14-day trial with no account or credit card required.</Expire_Other_Info>
+      <Expire_Month></Expire_Month>
+      <Expire_Day></Expire_Day>
+      <Expire_Year></Expire_Year>
+    </Expire_Info>
+  </Program_Info>
+  <Program_Descriptions>
+    <English>
+      <Keywords>vst3 plugins, audio plugin suite, synthesizer vst, reverb vst, eq plugin, mastering limiter, free vst, music production, windows vst3, no ilok</Keywords>
+      <Char_Desc_45>24 native Win64 VST3 synths and studio FX.</Char_Desc_45>
+      <Char_Desc_80>24 native C++ Win64 VST3/VST2 plugins: 2 free forever + 14-day suite trials.</Char_Desc_80>
+      <Char_Desc_250>Chroma Audio Suite packs 24 native 64-bit Windows VST3/VST2 synthesizers, drum machines, EQs, reverbs, delays, vocal tools, and mastering processors. Includes 2 freeware plugins forever, 14-day unrestricted trials, and zero iLok or subscriptions.</Char_Desc_250>
+      <Char_Desc_450>Chroma Audio Suite delivers 24 native 64-bit C++ Windows VST3 and VST2 audio plugins built for low CPU load, instant UI response, and offline perpetual ownership with zero iLok or subscriptions. Download ChromaUpdater.exe once to install 2 free-forever plugins (ChromaWidener and ChromaTransientShaper) plus unrestricted 14-day trials for all 22 paid synthesizers, samplers, reverbs, delays, dynamics, distortion, vocal, and mastering tools.</Char_Desc_450>
+      <Char_Desc_2000>Chroma Audio Suite (v2026.12.27) is a collection of 24 native 64-bit Windows VST3 and VST2 synths, drum tools, mixing effects, vocal processors, and mastering units built in pure C++ by Chroma Audio LLC. Every plugin passes 47/47 checks in the official Steinberg VST 3.8.1 validator, renders hardware-style double-buffered UIs with zero idle repaints, and runs 100% offline with zero iLok dongles, background agents, or subscriptions.
+
+Included Free Forever ($0, Zero Account Required):
+- ChromaWidener v3.1.0: Phase-safe multiband stereo widener with comb-free allpass diffusion and 48 dB/oct sub-bass mono anchor.
+- ChromaTransientShaper v3.0.0: Dual-trace attack and sustain transient shaper for drum punch and clarity.
+
+Included with Unrestricted 14-Day Built-In Trials (22 Plugins):
+- Synths and Instruments: ChromaCore v3.0.0 (256-preset workstation), ChromaDeep v5.1.1 (440-preset organic synth), ChromaX v3.1.0 (West-Coast wavefolder and vector synth), ChromaPulse v3.6.1 (64-kit drum machine), ChromaPolygonal v1.1.1 (resonator synth), ChromaLattice v1.1.1 (MIDI harmonic generator).
+- Space and Modulation: ChromaVerb v3.6.1 (16-channel FDN reverb, 112 presets), ChromaDelay v3.2.0 (8-engine echo, 128 presets), ChromaFhaser v3.2.0 (BBD chorus and formant phaser, 160 presets), ChromaSlice v3.0.0, ChromaScramble v3.1.0, ChromaVeyra v0.2.0, ChromaMirror v1.0.0 (negative harmony).
+- EQ, Dynamics, Drive, Vocals and Mastering: ChromaEQ v1.1.1 (8-band M/S dynamic EQ), ChromaComp v3.1.0 (96-preset compressor), ChromaMaster v1.3.1 (4-band limiter and spectrum), ChromaDrive v1.2.1 (16 drive engines), ChromaDarkHeart v1.2.2, ChromaCrush v1.0.0, ChromaDesigner v3.0.0, ChromaShave v0.1.1, and ChromaVoice v4.3.1 (5 ms live pitch and formant processor).
+
+Licensing: Perpetual one-time purchase for up to 3 PCs ($9.99-$39.99 singles, $99 All-24 Suite; launch code FOUNDER50 takes 50% off at checkout).</Char_Desc_2000>
+    </English>
+  </Program_Descriptions>
+  <Web_Info>
+    <Application_URLs>
+      <Application_Info_URL>https://haidood.github.io/chroma-release/</Application_Info_URL>
+      <Application_Order_URL>https://chroma-cdn.chromaaudio.workers.dev/buy</Application_Order_URL>
+      <Application_Screenshot_URL>https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png</Application_Screenshot_URL>
+      <Application_Icon_URL>https://haidood.github.io/chroma-release/docs/assets/chroma_icon.png</Application_Icon_URL>
+      <Application_XML_File_URL>https://haidood.github.io/chroma-release/pad/chroma_suite_pad.xml</Application_XML_File_URL>
+    </Application_URLs>
+    <Download_URLs>
+      <Primary_Download_URL>https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe</Primary_Download_URL>
+      <Secondary_Download_URL>https://haidood.github.io/chroma-release/free-vst-plugins/</Secondary_Download_URL>
+      <Additional_Download_URL_1>https://chroma-cdn.chromaaudio.workers.dev/download/ChromaWidener</Additional_Download_URL_1>
+      <Additional_Download_URL_2>https://chroma-cdn.chromaaudio.workers.dev/download/ChromaTransientShaper</Additional_Download_URL_2>
+    </Download_URLs>
+  </Web_Info>
+  <Permissions>
+    <Distribution_Permissions>ChromaUpdater.exe and freeware binaries (ChromaWidener, ChromaTransientShaper) may be freely mirrored in unmodified form with attribution to Chroma Audio LLC.</Distribution_Permissions>
+    <EULA>Perpetual offline licenses cover up to 3 workstations per user. Freeware plugins carry no commercial release restrictions. Redistribution with adware or third-party wrappers is strictly prohibited.</EULA>
+  </Permissions>
+</XML_DIZ_INFO>

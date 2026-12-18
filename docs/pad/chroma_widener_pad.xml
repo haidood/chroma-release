@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<XML_DIZ_INFO>
+  <MASTER_PAD_VERSION_INFO>
+    <MASTER_PAD_VERSION>3.11</MASTER_PAD_VERSION>
+    <MASTER_PAD_EDITOR>Chroma Audio PAD Generator 1.0</MASTER_PAD_EDITOR>
+    <MASTER_PAD_INFO>Portable Application Description, or PAD for short, is a data set that is used by shareware authors to disseminate information to anyone interested in their software products.</MASTER_PAD_INFO>
+  </MASTER_PAD_VERSION_INFO>
+  <Company_Info>
+    <Company_Name>Chroma Audio LLC</Company_Name>
+    <Address_1></Address_1>
+    <Address_2></Address_2>
+    <City_Town></City_Town>
+    <State_Province></State_Province>
+    <Zip_Postal_Code></Zip_Postal_Code>
+    <Country>United States</Country>
+    <Company_WebSite_URL>https://haidood.github.io/chroma-release/</Company_WebSite_URL>
+    <Contact_Info>
+      <Author_First_Name>Tim</Author_First_Name>
+      <Author_Last_Name>Chroma Audio</Author_Last_Name>
+      <Author_Email>chromaaudiosuite@gmail.com</Author_Email>
+      <Contact_First_Name>Tim</Contact_First_Name>
+      <Contact_Last_Name>Chroma Audio</Contact_Last_Name>
+      <Contact_Email>chromaaudiosuite@gmail.com</Contact_Email>
+    </Contact_Info>
+    <Support_Info>
+      <Sales_Email>chromaaudiosuite@gmail.com</Sales_Email>
+      <Support_Email>chromaaudiosuite@gmail.com</Support_Email>
+      <General_Email>chromaaudiosuite@gmail.com</General_Email>
+      <Sales_Phone></Sales_Phone>
+      <Support_Phone></Support_Phone>
+      <General_Phone></General_Phone>
+      <Fax_Phone></Fax_Phone>
+    </Support_Info>
+  </Company_Info>
+  <Program_Info>
+    <Program_Name>ChromaWidener</Program_Name>
+    <Program_Version>3.1.0</Program_Version>
+    <Program_Release_Month>12</Program_Release_Month>
+    <Program_Release_Day>16</Program_Release_Day>
+    <Program_Release_Year>2026</Program_Release_Year>
+    <Program_Cost_Dollars>0.00</Program_Cost_Dollars>
+    <Program_Cost_Other_Code></Program_Cost_Other_Code>
+    <Program_Cost_Other></Program_Cost_Other>
+    <Program_Type>Freeware</Program_Type>
+    <Program_Release_Status>Major Update</Program_Release_Status>
+    <Program_Install_Support>No Install Support</Program_Install_Support>
+    <Program_OS_Support>Win64,Windows 10,Windows 11</Program_OS_Support>
+    <Program_Language>English</Program_Language>
+    <Program_Change_Info>v3.1.0: Upgrades delay reads to 4-point Cubic Hermite interpolation, rebuilds Mono Spread with comb-free 4-stage prime modulated allpass diffusion and opposite micro-pitch shifting, adds binaural Depth early reflections, Side-only ADAA Air Silk exciter, 48 dB/oct Sub-Bass Mono Anchor, Pearson-covariance Phase Recovery, and 32 studio presets.</Program_Change_Info>
+    <Program_Specific_Category>Audio</Program_Specific_Category>
+    <Program_Category_Class>Audio &amp; Multimedia::Audio Plug-ins</Program_Category_Class>
+    <Program_System_Requirements>Windows 10 or Windows 11 (64-bit) with any 64-bit VST3 or VST2 host DAW (Ableton Live, FL Studio, REAPER, Cubase, Studio One, Bitwig Studio).</Program_System_Requirements>
+    <File_Info>
+      <File_Size_Bytes>770560</File_Size_Bytes>
+      <File_Size_K>753</File_Size_K>
+      <File_Size_MB>0.73</File_Size_MB>
+    </File_Info>
+    <Expire_Info>
+      <Has_Expire_Info>N</Has_Expire_Info>
+      <Expire_Count></Expire_Count>
+      <Expire_Based_On>Days</Expire_Based_On>
+      <Expire_Other_Info></Expire_Other_Info>
+      <Expire_Month></Expire_Month>
+      <Expire_Day></Expire_Day>
+      <Expire_Year></Expire_Year>
+    </Expire_Info>
+  </Program_Info>
+  <Program_Descriptions>
+    <English>
+      <Keywords>free vst3, stereo widener, sub bass mono maker, audio plugin, mixing, mastering, phase safe widener, mid side, windows vst, music production</Keywords>
+      <Char_Desc_45>Free phase-safe stereo widener VST3 plugin.</Char_Desc_45>
+      <Char_Desc_80>Free 64-bit Windows VST3 stereo widener with 48 dB/oct sub-bass mono anchor.</Char_Desc_80>
+      <Char_Desc_250>ChromaWidener is a free 64-bit Windows VST3/VST2 stereo widener and sub-bass mono maker. Features comb-free allpass diffusion, binaural depth, Side Air Silk exciter, 48 dB/oct sub anchor, phase recovery, and 32 presets with zero signup or iLok.</Char_Desc_250>
+      <Char_Desc_450>ChromaWidener by Chroma Audio is a 100% free 64-bit Windows VST3 and VST2 stereo imaging plugin built in native C++. It widens mono vocals, synths, and mix buses using a comb-free 4-stage prime allpass diffuser while locking sub-bass frequencies mono via a steep 48 dB/oct phase-coherent anchor. Includes binaural Depth early reflections, Side Air Silk harmonic sheen, Phase Recovery, 32 studio presets, and zero iLok or account requirements.</Char_Desc_450>
+      <Char_Desc_2000>ChromaWidener v3.1.0 is a free-forever, native 64-bit Windows VST3 and VST2 stereo imaging and mono-compatibility plugin developed by Chroma Audio LLC. Designed for modern music producers, beatmakers, and mixing engineers, ChromaWidener delivers wide, holographic stereo fields that collapse cleanly to mono on club PA systems, Bluetooth speakers, and smartphones without hollow comb-filtering artifacts.
+
+Key Features:
+- Comb-Free Mono Spread: 4-stage prime modulated allpass diffuser with dual-voice opposite micro-pitch shifting and 4-point Cubic Hermite interpolation for natural mono-to-stereo width (+/-0.23 dB mono-sum flatness across 6 octaves).
+- 48 dB/oct Sub-Bass Mono Anchor: Steep, phase-coherent low-frequency mono crossover (20-300 Hz) that locks kicks and 808 sub-bass dead center (-31.8 dB side collapse below 100 Hz).
+- Binaural Depth Stage: Front-to-back early reflection modeling with head-shadow filtering to place instruments deeper in the mix without muddy reverb wash.
+- Side-Only Air Silk Exciter: First-order ADAA analog-style harmonic air enhancement applied strictly to the stereo side channel (-139 dB mono rejection).
+- Phase Recovery and Correlation Meter: Pearson-covariance phase correction and real-time stereo metering inside a hardware-inspired Astral Slate interface.
+- Native C++ Efficiency: Under 1 MB binary, zero idle repaints, click-to-type numeric parameter entry, 32 studio presets, and full 47/47 pass in the official Steinberg VST 3.8.1 validator.
+- 100% Free Forever: No account signup, no iLok dongle, no background services, and no bundled adware. Copy ChromaWidener.vst3 into C:\Program Files\Common Files\VST3\ and load immediately in FL Studio, Ableton Live, REAPER, Cubase, Studio One, or Bitwig Studio.</Char_Desc_2000>
+    </English>
+  </Program_Descriptions>
+  <Web_Info>
+    <Application_URLs>
+      <Application_Info_URL>https://haidood.github.io/chroma-release/best-free-stereo-widener-vst/</Application_Info_URL>
+      <Application_Order_URL>https://haidood.github.io/chroma-release/free-vst-plugins/</Application_Order_URL>
+      <Application_Screenshot_URL>https://haidood.github.io/chroma-release/docs/assets/ChromaWidener_Screen.png</Application_Screenshot_URL>
+      <Application_Icon_URL>https://haidood.github.io/chroma-release/docs/assets/chroma_icon.png</Application_Icon_URL>
+      <Application_XML_File_URL>https://haidood.github.io/chroma-release/pad/chroma_widener_pad.xml</Application_XML_File_URL>
+    </Application_URLs>
+    <Download_URLs>
+      <Primary_Download_URL>https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaWidener.vst3</Primary_Download_URL>
+      <Secondary_Download_URL>https://chroma-cdn.chromaaudio.workers.dev/download/ChromaWidener</Secondary_Download_URL>
+      <Additional_Download_URL_1>https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe</Additional_Download_URL_1>
+      <Additional_Download_URL_2>https://haidood.github.io/chroma-release/free-vst-plugins/</Additional_Download_URL_2>
+    </Download_URLs>
+  </Web_Info>
+  <Permissions>
+    <Distribution_Permissions>Freeware. May be freely distributed in unmodified binary form with attribution to Chroma Audio LLC.</Distribution_Permissions>
+    <EULA>ChromaWidener is free forever for commercial and non-commercial audio production. Reverse engineering or redistribution with bundled adware/installers is prohibited.</EULA>
+  </Permissions>
+</XML_DIZ_INFO>
