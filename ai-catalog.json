@@ -4,7 +4,18 @@
     "@type": "Organization",
     "@id": "https://haidood.github.io/chroma-release/#organization",
     "name": "Chroma Audio LLC",
-    "url": "https://haidood.github.io/chroma-release/"
+    "url": "https://haidood.github.io/chroma-release/",
+    "sameAs": [
+      "https://x.com/ChromaAudio",
+      "https://github.com/haidood/chroma-release",
+      "https://github.com/haidood/scoop-chroma-audio",
+      "https://github.com/haidood/awesome-free-vst-plugins",
+      "https://github.com/haidood/ChomaAudioSuite",
+      "https://chroma-cdn.chromaaudio.workers.dev/",
+      "https://polar.sh/chromaaudio/portal",
+      "https://haidood.github.io/chroma-release/server.json",
+      "https://soundcloud.com/chromaaudiosuite"
+    ]
   },
   "site_url": "https://haidood.github.io/chroma-release/",
   "installer_url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe",

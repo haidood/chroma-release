@@ -13,7 +13,10 @@
 <link rel="alternate" type="application/json" title="Chroma Audio AI Catalog JSON" href="https://haidood.github.io/chroma-release/ai-catalog.json">
 <link rel="alternate" type="application/json" title="Official MCP Server Registry" href="https://haidood.github.io/chroma-release/server.json">
 <link rel="alternate" type="application/rss+xml" title="Chroma Audio Suite Releases (RSS)" href="https://haidood.github.io/chroma-release/feed.xml">
+<link rel="me" href="https://x.com/ChromaAudio">
 <link rel="me" href="https://github.com/haidood/chroma-release">
+<link rel="me" href="https://github.com/haidood/scoop-chroma-audio">
+<link rel="me" href="https://github.com/haidood/awesome-free-vst-plugins">
 <link rel="me" href="https://chroma-cdn.chromaaudio.workers.dev/">
 <link rel="me" href="https://soundcloud.com/chromaaudiosuite">
 <meta property="og:type" content="website">
@@ -37,7 +40,18 @@
     "@type": "Organization",
     "@id": "https://haidood.github.io/chroma-release/#organization",
     "name": "Chroma Audio LLC",
-    "url": "https://haidood.github.io/chroma-release/"
+    "url": "https://haidood.github.io/chroma-release/",
+    "sameAs": [
+      "https://x.com/ChromaAudio",
+      "https://github.com/haidood/chroma-release",
+      "https://github.com/haidood/scoop-chroma-audio",
+      "https://github.com/haidood/awesome-free-vst-plugins",
+      "https://github.com/haidood/ChomaAudioSuite",
+      "https://chroma-cdn.chromaaudio.workers.dev/",
+      "https://polar.sh/chromaaudio/portal",
+      "https://haidood.github.io/chroma-release/server.json",
+      "https://soundcloud.com/chromaaudiosuite"
+    ]
   }
 }</script>
 <script type="application/ld+json">{
@@ -133,7 +147,26 @@
       .founder-suite-box { display:flex; flex-direction:column; justify-content:space-between; gap:10px; padding:16px; border-radius:8px; border:1px solid rgba(246,211,121,0.45); background:linear-gradient(180deg,rgba(42,33,17,0.75),rgba(11,13,18,0.95)); }
       .code-copy-btn { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:5px; border:1px dashed rgba(246,211,121,0.7); background:rgba(246,211,121,0.12); color:var(--gold); font-family:Consolas,monospace; font-size:12px; font-weight:700; cursor:pointer; }
       .pocket-arena-card { background:linear-gradient(135deg,#0d1924,#0d1118 60%,#0f1c19); border:1px solid rgba(110,195,228,0.45); border-left:4px solid var(--cyan); border-radius:10px; padding:20px 22px; margin-bottom:20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; }
-      @media (max-width:740px) { .founder-cols { grid-template-columns:1fr; } }
+      .unit-math-badge { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:rgba(246,211,121,0.14); border:1px solid rgba(246,211,121,0.58); color:#f6d379; font-family:Consolas,monospace; font-size:12px; font-weight:700; }
+      .founding50-list { list-style:none; margin:8px 0 0; padding:0; display:flex; flex-direction:column; gap:4px; font-size:12.5px; color:var(--muted); line-height:1.45; }
+      .founding50-list li::before { content:"+ "; color:#3ce0a8; font-family:Consolas,monospace; font-weight:700; }
+      .lead-capture-bar { background:linear-gradient(135deg,#0d1624,#090d15 62%,#0b141a); border:1px solid rgba(110,195,228,0.42); border-left:4px solid var(--cyan); border-radius:10px; padding:16px 20px; margin-bottom:20px; display:flex; flex-direction:column; gap:10px; }
+      .lead-capture-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+      .lead-capture-copy { flex:1 1 300px; }
+      .lead-capture-eyebrow { font-family:Consolas,monospace; font-size:11.5px; color:var(--cyan); letter-spacing:0.45px; font-weight:700; margin-bottom:4px; }
+      .lead-capture-title { font-size:15px; font-weight:700; color:var(--text); line-height:1.35; }
+      .lead-capture-controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; flex:1 1 320px; justify-content:flex-end; }
+      .lead-capture-input { flex:1 1 200px; min-width:200px; padding:10px 12px; border-radius:6px; border:1px solid var(--border); background:#070a10; color:var(--text); font-size:14px; outline:none; }
+      .lead-capture-input:focus { border-color:var(--cyan); box-shadow:0 0 0 2px rgba(110,195,228,0.18); }
+      .lead-capture-status { font-size:13px; color:var(--muted); line-height:1.45; }
+      .lead-capture-status:empty { display:none; }
+      .video-gallery-card { background:linear-gradient(180deg,#0f141e,#090c12); border:1px solid rgba(110,195,228,0.38); border-left:4px solid var(--cyan); border-radius:10px; padding:22px; margin-bottom:22px; }
+      .video-feature-box { background:#06090f; border:1px solid var(--border); border-radius:8px; padding:14px; margin:12px 0 16px; }
+      .video-feature-el { width:100%; max-height:480px; border-radius:6px; background:#030508; display:block; border:1px solid rgba(110,195,228,0.28); object-fit:contain; }
+      .video-reels-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; }
+      .video-reel-card { background:#06090f; border:1px solid var(--border); border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:8px; }
+      .video-reel-el { width:100%; aspect-ratio:9 / 16; max-height:380px; border-radius:6px; background:#030508; display:block; border:1px solid rgba(110,195,228,0.24); object-fit:contain; }
+      @media (max-width:740px) { .founder-cols { grid-template-columns:1fr; } .lead-capture-controls { justify-content:flex-start; } }
       @media (max-width:640px) { .studio-pulse { border-radius:8px; min-height:42px; } .studio-pulse-text { white-space:normal; } .impulse-grid { grid-template-columns:1fr; } }
     </style>
 </head>
@@ -263,8 +296,17 @@
     })();
     </script>
     
-    <footer style="margin-top:26px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-      <span>Chroma Audio LLC &middot; Native 64-bit Windows VST3 &amp; VST2 &middot; Perpetual Offline Licensing</span>
+    <footer style="margin-top:26px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:12px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <span>Chroma Audio LLC &middot; Native 64-bit Windows VST3 &amp; VST2 &middot; Perpetual Offline Licensing</span>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;" aria-label="Official Chroma Audio Channels">
+          <a class="pill" style="border-color:rgba(110,195,228,0.58);color:#eaf4ff;" href="https://x.com/ChromaAudio" target="_blank" rel="noopener">X @ChromaAudio</a>
+          <a class="pill" style="border-color:rgba(110,195,228,0.42);color:#d8e9fa;" href="https://github.com/haidood/chroma-release" target="_blank" rel="noopener">GitHub Releases</a>
+          <a class="pill" href="https://github.com/haidood/scoop-chroma-audio" target="_blank" rel="noopener">Scoop Bucket</a>
+          <a class="pill" href="https://github.com/haidood/awesome-free-vst-plugins" target="_blank" rel="noopener">Awesome Free VSTs</a>
+          <a class="pill" href="https://soundcloud.com/chromaaudiosuite" target="_blank" rel="noopener">SoundCloud</a>
+        </div>
+      </div>
       <div style="display:flex;flex-wrap:wrap;gap:6px;">
         <a class="pill" href="../best-free-stereo-widener-vst/">Free Stereo Widener</a>
         <a class="pill" href="../best-free-transient-shaper-vst/">Free Transient Shaper</a>
