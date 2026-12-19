@@ -8,17 +8,6 @@
 
 **Harmonic Color. Hardware Soul. Native Speed.** — Pure native 64-bit C++ synthesizers and studio effects built for analog weight, sub-2 ms UI responsiveness, and near-zero idle CPU. **24/24 plugins pass 47/47 checks in Steinberg's official VST 3.8.1 `validator.exe`.** See the full [**Live Benchmarks & Engineering Report**](https://haidood.github.io/chroma-release/benchmarks/).
 
-## Live Stripe Launch Flash — Instant Offline Perpetual Keys (Zero iLok, Zero Subscriptions)
-
-> **First 20 Buyers Flash (60% Off — Code `FIRST20` auto-applied):**
-> [**Own All 24 Native Win64 VST3/VST2 Plugins — $39.60 ($1.65 ea)**](https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FIRST20) *(reg. $99)* ·
-> [**ChromaComp — $3.99**](https://buy.stripe.com/aFa5kDbasdVI6B2bYjbwk01?prefilled_promo_code=FIRST20) ·
-> [**ChromaDelay — $3.99**](https://buy.stripe.com/eVq5kDfqIeZMf7yd2nbwk02?prefilled_promo_code=FIRST20) ·
-> [**ChromaDeep (440 Presets) — $7.99**](https://buy.stripe.com/eVq6oH7Yg4l8bVmd2nbwk09?prefilled_promo_code=FIRST20) ·
-> [**ChromaVerb FDN — $9.99**](https://buy.stripe.com/aFacN5guM04S4sU1jFbwk08?prefilled_promo_code=FIRST20)
->
-> *Card, Apple Pay, Google Pay, Link, Cash App, Klarna & Crypto via Stripe · Instant signed `CHRM-V2` offline key for 3 Windows PCs · 14-day money-back guarantee · Evergreen 50% fallback code: [`FOUNDER50` ($49.50 Suite / $4.99 Singles)](https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FOUNDER50).*
-
 ## Downloads — 14-Day Free Desktop Trials & Free-Forever Mobile App
 
 | Platform | Edition | Direct Link | Notes |

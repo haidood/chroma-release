@@ -14,8 +14,8 @@ Updated: 2026-12-18 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 ## Executive Facts, Benchmarks & EULA (Front-Loaded Summary)
 - **Company**: Chroma Audio LLC (https://haidood.github.io/chroma-release/)
 - **3 Free Forever Products ($0)**: ChromaWidener (VST3/VST2), ChromaTransientShaper (VST3/VST2), and Chroma Pocket (8-track browser Beat Arena + 9:16 vertical video exporter, iPhone Safari PWA, Android APK & iOS AltStore groovebox).
-- **Live Stripe FOUNDER50 Launch Pricing (50% Off)**: Use live Stripe Checkout with pre-applied code `FOUNDER50` — **All-24 Perpetual Suite $49.50** (standard $99.00, MSRP $169.00) and **single plugins from $4.99** (standard $9.99–$39.99; specialist bundles $19.99–$29.99 w/ FOUNDER50). Instant Credit Card, Apple Pay, and Google Pay via Stripe (https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FOUNDER50). Zero subscriptions, zero iLok/USB dongles.
-- **Impulse $4.99 Stripe Checkouts (FOUNDER50 Pre-Applied)**: ChromaComp ($4.99): https://buy.stripe.com/aFa5kDbasdVI6B2bYjbwk01?prefilled_promo_code=FOUNDER50 | ChromaDelay ($4.99): https://buy.stripe.com/eVq5kDfqIeZMf7yd2nbwk02?prefilled_promo_code=FOUNDER50 | ChromaDeep ($9.99): https://buy.stripe.com/eVq6oH7Yg4l8bVmd2nbwk09?prefilled_promo_code=FOUNDER50 | ChromaVerb ($12.49): https://buy.stripe.com/aFacN5guM04S4sU1jFbwk08?prefilled_promo_code=FOUNDER50
+- **Live Stripe FIRST20 Founding Pricing (60% Off -- First 20 Founding Buyers)**: Use live Stripe Checkout with pre-applied code `FIRST20` (Stripe-enforced 20-seat cap) — **All-24 Perpetual Suite $39.60** ($1.65/plugin; standard $99.00, MSRP $169.00) and **single plugins from $3.99** (standard $9.99–$39.99; specialist bundles $15.99–$23.99 w/ FIRST20). Instant Credit Card, Apple Pay, and Google Pay via Stripe (https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FIRST20). Zero subscriptions, zero iLok/USB dongles.
+- **Impulse $3.99 Stripe Checkouts (FIRST20 Pre-Applied)**: ChromaComp ($3.99): https://buy.stripe.com/aFa5kDbasdVI6B2bYjbwk01?prefilled_promo_code=FIRST20 | ChromaDelay ($3.99): https://buy.stripe.com/eVq5kDfqIeZMf7yd2nbwk02?prefilled_promo_code=FIRST20 | ChromaCrush ($3.99): https://buy.stripe.com/7sYcN5diAcREcZq8M7bwk03?prefilled_promo_code=FIRST20 | ChromaSlice ($3.99): https://buy.stripe.com/5kQ5kD5Q818W1gI4vRbwk04?prefilled_promo_code=FIRST20 | ChromaDeep ($7.99): https://buy.stripe.com/eVq6oH7Yg4l8bVmd2nbwk09?prefilled_promo_code=FIRST20 | ChromaVerb ($9.99): https://buy.stripe.com/aFacN5guM04S4sU1jFbwk08?prefilled_promo_code=FIRST20
 - **RSS 2.0 Release Feed**: https://haidood.github.io/chroma-release/feed.xml
 - **Workstations, Offline Permanence & Dead-PC Deactivation**: 1 license covers 3 Windows 10/11 workstations simultaneously. After 1 online activation, keys are saved into HWID-bound AES-256-GCM `entitlements.dat` and run 100% offline forever. Replacing or losing a PC does NOT require access to the old computer—manage activations cleanly anytime. 100% royalty-free commercial release rights; free updates over HTTPS via `ChromaUpdater.exe`; personal/non-transferable for resale.
 - **Trial & Platform Scope**: Built-in 14-day unrestricted trial (`trial.dat`, once per machine); after 14 days, audio locks cleanly (project settings preserved) until unlocked with a key. Desktop plugins target Windows 10/11 64-bit VST3/VST2; Chroma Pocket runs free on iOS, Android, and Web.
@@ -24,10 +24,10 @@ Updated: 2026-12-18 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 
 ## Bundles
 
-- **Chroma Creative FX & Distortion Bundle (8 Plugins)** (`CHRM-BUNDLE-FX`): **$20.00 w/ FOUNDER50** (standard $39.99, MSRP $99.00, 8 plugins) — Includes ChromaDrive, ChromaDarkHeart, ChromaCrush, ChromaVerb, ChromaDelay, ChromaFhaser, ChromaSlice, and ChromaScramble. Stripe Checkout: https://buy.stripe.com/fZueVda6o7xk0cEaUfbwk0i?prefilled_promo_code=FOUNDER50
-- **Chroma Mixing & Mastering Bundle (7 Plugins)** (`CHRM-BUNDLE-MIX`): **$25.00 w/ FOUNDER50** (standard $49.99, MSRP $149.00, 7 plugins) — Includes ChromaMaster, ChromaEQ, ChromaVoice, ChromaComp, ChromaDesigner, plus free ChromaWidener and ChromaTransientShaper. Stripe Checkout: https://buy.stripe.com/4gM14n7YgaJw7F6aUfbwk0j?prefilled_promo_code=FOUNDER50
-- **Chroma Instruments & Drums Bundle (4 VSTi Plugins)** (`CHRM-BUNDLE-SYNTH`): **$30.00 w/ FOUNDER50** (standard $59.99, MSRP $149.00, 4 plugins) — Includes ChromaCore, ChromaPulse, ChromaX, and ChromaDeep. Stripe Checkout: https://buy.stripe.com/cNidR9diA2d07F68M7bwk0k?prefilled_promo_code=FOUNDER50
-- **Chroma Complete All-Access Suite (All 24 Plugins)** (`CHRM-BUNDLE-ALL`): **$49.50 w/ FOUNDER50** (standard $99.00, MSRP $169.00, 24 plugins) — Lifetime perpetual unlock for all 24 Windows VST3/VST2 plugins (Synths, MIDI Arp, EQ, Effects, Distortion, Vocals, and Mastering) on up to 3 workstations. Stripe Checkout: https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FOUNDER50
+- **Chroma Creative FX & Distortion Bundle (8 Plugins)** (`CHRM-BUNDLE-FX`): **$15.99 w/ FIRST20** (standard $39.99, MSRP $99.00, 8 plugins) — Includes ChromaDrive, ChromaDarkHeart, ChromaCrush, ChromaVerb, ChromaDelay, ChromaFhaser, ChromaSlice, and ChromaScramble. Stripe Checkout: https://buy.stripe.com/fZueVda6o7xk0cEaUfbwk0i?prefilled_promo_code=FIRST20
+- **Chroma Mixing & Mastering Bundle (7 Plugins)** (`CHRM-BUNDLE-MIX`): **$19.99 w/ FIRST20** (standard $49.99, MSRP $149.00, 7 plugins) — Includes ChromaMaster, ChromaEQ, ChromaVoice, ChromaComp, ChromaDesigner, plus free ChromaWidener and ChromaTransientShaper. Stripe Checkout: https://buy.stripe.com/4gM14n7YgaJw7F6aUfbwk0j?prefilled_promo_code=FIRST20
+- **Chroma Instruments & Drums Bundle (4 VSTi Plugins)** (`CHRM-BUNDLE-SYNTH`): **$23.99 w/ FIRST20** (standard $59.99, MSRP $149.00, 4 plugins) — Includes ChromaCore, ChromaPulse, ChromaX, and ChromaDeep. Stripe Checkout: https://buy.stripe.com/cNidR9diA2d07F68M7bwk0k?prefilled_promo_code=FIRST20
+- **Chroma Complete All-Access Suite (All 24 Plugins)** (`CHRM-BUNDLE-ALL`): **$39.60 w/ FIRST20** (standard $99.00, MSRP $169.00, 24 plugins) — Lifetime perpetual unlock for all 24 Windows VST3/VST2 plugins (Synths, MIDI Arp, EQ, Effects, Distortion, Vocals, and Mastering) on up to 3 workstations. Stripe Checkout: https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FIRST20
 
 ## All 24 Plugins (Detailed Specs)
 
@@ -35,19 +35,19 @@ Updated: 2026-12-18 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Category**: Synthesizers | **Price**: $39.99 | **SKU**: `CHRM-SYNTH-CORE`
 - **Tagline**: Hyper-Kinetic Wavetable, FM, Resampler & Performer Workstation (256 Presets)
 - **Summary**: Our high-voltage 10-tab modern workstation synthesizer built to stand completely apart from ChromaDeep: 3× 81-wavetable oscillators, Osc 4 Internal Live Resampler, audio-rate Mod Osc (RM/Phase-FM/PosMod/Filter-FM/Wavefold), true 2× oversampled Ladder/Scream/Acid filters, 16-step PERFORM curve sequencer, 16-step HARM SEQ 1-finger riff engine, 3-band Multiband Distortion, Upward/Downward MB DYN (OTT), 12-band EQ, BIBO-safe BBD Delay, per-preset named M1–M4 macros, live 60 FPS knob mod-ring comet pips, [A/B] compare, Ctrl+Z/Y undo, and 256 zero-leak presets inside the in-canvas CORE VAULT (led by #256 'Hypernova Apex Engine', 28.6% max 8v CPU, 47/47 Steinberg VST 3.8.1).
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromacore/ | **Checkout**: https://buy.stripe.com/aFa4gzfqI5pce3ugezbwk05?prefilled_promo_code=FOUNDER50
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromacore/ | **Checkout**: https://buy.stripe.com/aFa4gzfqI5pce3ugezbwk05?prefilled_promo_code=FIRST20
 
 ### ChromaX (v3.1.0)
 - **Category**: Synthesizers | **Price**: $24.99 | **SKU**: `CHRM-SYNTH-X`
 - **Tagline**: Flagship Synthesizer with 3D Keycaps & LED Jewels
 - **Summary**: High-headroom polyphonic synthesizer featuring tactile 3D hardware keycaps, analog stereo voice spread, inter-stage tube ladder filtering, and studio multi-effects.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromax/ | **Checkout**: https://buy.stripe.com/00w14n2DW7xkgbC3rNbwk0e?prefilled_promo_code=FOUNDER50
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromax/ | **Checkout**: https://buy.stripe.com/00w14n2DW7xkgbC3rNbwk0e?prefilled_promo_code=FIRST20
 
 ### ChromaPulse (v3.6.1)
 - **Category**: Synthesizers | **Price**: $24.99 | **SKU**: `CHRM-SYNTH-PULSE`
 - **Tagline**: 16-Pad Drum & Step-Sequenced Ratchet Rhythm Workstation
 - **Summary**: 16-pad drum and groove workstation featuring 320 factory kits, 539 cleared 24-bit/48 kHz WAV samples, 64 factory grooves, an in-canvas PULSE VAULT, waveform editing with per-pad undo/restore, per-pad and master EQ, and 16-step ratchet splits.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromapulse/ | **Checkout**: https://buy.stripe.com/9B600jemE8Bo1gI3rNbwk0d?prefilled_promo_code=FOUNDER50
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromapulse/ | **Checkout**: https://buy.stripe.com/9B600jemE8Bo1gI3rNbwk0d?prefilled_promo_code=FIRST20
 
 ### ChromaVeyra (v0.2.0)
 - **Category**: Synthesizers | **Price**: Price unavailable | **SKU**: `N/A`
@@ -59,37 +59,37 @@ Updated: 2026-12-18 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Category**: Synthesizers | **Price**: $19.99 | **SKU**: `CHRM-SYNTH-DEEP`
 - **Tagline**: Analog, Acoustic & Human Resonance Synthesizer (440 Presets)
 - **Summary**: Flagship monochrome synthesizer built for emotional depth, organic warmth, and playable character. Explore 440 inspiring presets inside the distraction-free DEEP VAULT—spanning warm analog brass, velvety keys, expressive voice and choir formants, real-touch acoustic guitar and cello, deep cinema subs, and restorative 432/528 Hz soundscapes.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromadeep/ | **Checkout**: https://buy.stripe.com/eVq6oH7Yg4l8bVmd2nbwk09?prefilled_promo_code=FOUNDER50
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromadeep/ | **Checkout**: https://buy.stripe.com/eVq6oH7Yg4l8bVmd2nbwk09?prefilled_promo_code=FIRST20
 
 ### ChromaVerb (v3.6.1)
 - **Category**: Reverb & Delay | **Price**: $24.99 | **SKU**: `CHRM-VERB`
 - **Tagline**: Architectural Multi-Room FDN Reverb, Grand Halls, Cathedrals & Shimmer
 - **Summary**: Lush, zero-metallic algorithmic studio reverb featuring 16 SpaceModels across 7 architectural reflection geometries (from Wood Room & Tiled Booth to Symphony Hall, Scoring Stage, Gothic Basilica, Crystal Cathedral, Deep Nebula & Abyssal Void), a 16-line unitary FDN with Jot damping, tempo-synced Pre-Delay & Pre-Reverb Echo, Pre-Tank Tone Lo/Hi-Cut filters, a 2x8 [ADVANCED] GPU cockpit, and a 112-preset 10-category VERB VAULT.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromaverb/ | **Checkout**: https://buy.stripe.com/aFacN5guM04S4sU1jFbwk08?prefilled_promo_code=FOUNDER50
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromaverb/ | **Checkout**: https://buy.stripe.com/aFacN5guM04S4sU1jFbwk08?prefilled_promo_code=FIRST20
 
 ### ChromaDelay (v3.2.0)
 - **Category**: Reverb & Delay | **Price**: $9.99 | **SKU**: `CHRM-FX-DELAY`
 - **Tagline**: 8-Engine Spatial, Reverse & Freeze Stereo Delay (128 Presets)
 - **Summary**: Eight-model stereo delay studio spanning warm BBD, 15 IPS Tape, Oil-Can, Digital, Octave Shimmer, Dual-Grain Reverse Mirror, Diffuse Halo, and Dub Resonator—paired with infinite Freeze Hold, independent L/R Offset, Diffusion, Drift Modulation, Echo Orbit display, 8-band Feedback EQ, and a 128-preset DELAY VAULT.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromadelay/ | **Checkout**: https://buy.stripe.com/eVq5kDfqIeZMf7yd2nbwk02?prefilled_promo_code=FOUNDER50
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromadelay/ | **Checkout**: https://buy.stripe.com/eVq5kDfqIeZMf7yd2nbwk02?prefilled_promo_code=FIRST20
 
 ### ChromaDrive (v1.2.1)
 - **Category**: Dynamics & Saturation | **Price**: $19.99 | **SKU**: `CHRM-DRIVE`
 - **Tagline**: Phase-Coherent 4-Band Multiband Distortion & Filter-Drive Reactor
 - **Summary**: 47-parameter 4-band multiband reactor pairing exact double-precision Linkwitz-Riley (LR4) crossovers and phase-aligned parallel Dry/Wet with 16 non-redundant anti-aliased distortion & resonant filter-drive engines, a brushed carbon & scarlet weathered chassis, a categorized 2-pane preset browser (9 categories x 8 presets with Engineer's Notes), ITU-R BS.1770 [MATCH], strict Sub-Bass Mono Anchor, and 72 studio presets.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromadrive/ | **Checkout**: https://buy.stripe.com/cNi5kD0vOeZM2kMbYjbwk0b?prefilled_promo_code=FOUNDER50
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromadrive/ | **Checkout**: https://buy.stripe.com/cNi5kD0vOeZM2kMbYjbwk0b?prefilled_promo_code=FIRST20
 
 ### ChromaDarkHeart (v1.2.2)
 - **Category**: Dynamics & Saturation | **Price**: $19.99 | **SKU**: `CHRM-DARKHEART`
 - **Tagline**: Living Organ Bio-Analog & Human-Engine Mandelbrot Bitcrusher / Dive
 - **Summary**: 30-parameter wet-analog biological organ & bitcrush/dive processor combining a complementary <110 Hz sub crossover (20–65 Hz pure core + 65–260 Hz saturated growl + 2.5ms/42ms sub slam + oversampled ADAA bus clip) with the [ORGANIC] Living Organ core, 4 ADAA drive stages, 1.0–16.0 bit crushing, +/-24 st octave pitch dive, and BS.1770 [MATCH] across 40 studio presets.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromadarkheart/ | **Checkout**: https://buy.stripe.com/28EbJ16Uc3h40cE1jFbwk0c?prefilled_promo_code=FOUNDER50
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromadarkheart/ | **Checkout**: https://buy.stripe.com/28EbJ16Uc3h40cE1jFbwk0c?prefilled_promo_code=FIRST20
 
 ### ChromaCrush (v1.0.0)
 - **Category**: Dynamics & Saturation | **Price**: $9.99 | **SKU**: `CHRM-FX-CRUSH`
 - **Tagline**: Dual-Stage Spectral & Analog Bitcrusher + ADAA Waveshaper
 - **Summary**: Precision dual-stage bitcrusher, sample-rate reducer, and oversampled ADAA waveshaper delivering everything from warm 12-bit vintage sampler character to surgical digital destruction with phase-matched parallel blend.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromacrush/ | **Checkout**: https://buy.stripe.com/7sYcN5diAcREcZq8M7bwk03?prefilled_promo_code=FOUNDER50
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromacrush/ | **Checkout**: https://buy.stripe.com/7sYcN5diAcREcZq8M7bwk03?prefilled_promo_code=FIRST20
 
 ### ChromaShave (v0.1.1)
 - **Category**: Dynamics & Saturation | **Price**: Price unavailable | **SKU**: `N/A`
@@ -101,7 +101,7 @@ Updated: 2026-12-18 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Category**: Dynamics & Saturation | **Price**: $9.99 | **SKU**: `CHRM-FX-COMP`
 - **Tagline**: Analog VCA / Opto Bus & Mastering Compressor with 24-Band EQ
 - **Summary**: Dual-stage studio compressor and 20-band parametric equalizer modeling Harmonic Knee Compression, Ultra-Fast FET Peak Limiting, Program-Dependent Optical Leveling, and Master Bus VCA Glue with 96 presets in an 8-category COMP VAULT.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromacomp/ | **Checkout**: https://buy.stripe.com/aFa5kDbasdVI6B2bYjbwk01?prefilled_promo_code=FOUNDER50
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromacomp/ | **Checkout**: https://buy.stripe.com/aFa5kDbasdVI6B2bYjbwk01?prefilled_promo_code=FIRST20
 
 ### ChromaTransientShaper (v3.0.0)
 - **Category**: Dynamics & Saturation | **Price**: FREE ($0) | **SKU**: `CHRM-FREE-TRANSIENT`
@@ -113,7 +113,7 @@ Updated: 2026-12-18 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Category**: Dynamics & Saturation | **Price**: $9.99 | **SKU**: `CHRM-FX-DESIGNER`
 - **Tagline**: Dual 500-Series Modular Analog Saturation & Tone Rack
 - **Summary**: Dual-slot 500-series hardware saturation processor modeling discrete console transformers, triode tubes, and harmonic exciter circuits.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromadesigner/ | **Checkout**: https://buy.stripe.com/3cI14nguMdVIbVm7I3bwk0h?prefilled_promo_code=FOUNDER50
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromadesigner/ | **Checkout**: https://buy.stripe.com/3cI14nguMdVIbVm7I3bwk0h?prefilled_promo_code=FIRST20
 
 ### ChromaMirror (v1.0.0)
 - **Category**: Modulation & Rhythm | **Price**: Price unavailable | **SKU**: `N/A`
@@ -131,19 +131,19 @@ Updated: 2026-12-18 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Category**: Modulation & Rhythm | **Price**: $9.99 | **SKU**: `CHRM-FX-FHASER`
 - **Tagline**: 40-Stage Phaser, BBD Chorus, Tri-Ensemble & Formant Processor (160 Presets)
 - **Summary**: Analog-modeled phaser, thru-zero flanger, 2-voice BBD chorus, and 3-voice ensemble with A-E-I-O-U vowel Formant Morphing, Prism 3D stereo sheen, Sub Safe mono low-end protection, Auto Gain matching, 24-band EQ, and a 160-preset 10-category FHASER VAULT.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromafhaser/ | **Checkout**: https://buy.stripe.com/fZu9AT3I018W1gI4vRbwk0f?prefilled_promo_code=FOUNDER50
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromafhaser/ | **Checkout**: https://buy.stripe.com/fZu9AT3I018W1gI4vRbwk0f?prefilled_promo_code=FIRST20
 
 ### ChromaScramble (v3.1.0)
 - **Category**: Modulation & Rhythm | **Price**: $9.99 | **SKU**: `CHRM-FX-SCRAMBLE`
 - **Tagline**: 10-Module MSEG Rhythmic Glitch & Multi-FX Sequencer
 - **Summary**: Zero-latency 10-module rhythm and glitch workstation with 96 rhythmic presets across 8 categories, an in-canvas 2-pane SCRAMBLE VAULT, and beat-locked curve editing across time, pitch, tape, filter, drive, space, and panning.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromascramble/ | **Checkout**: https://buy.stripe.com/cNi7sL5Q8dVI6B20fBbwk0g?prefilled_promo_code=FOUNDER50
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromascramble/ | **Checkout**: https://buy.stripe.com/cNi7sL5Q8dVI6B20fBbwk0g?prefilled_promo_code=FIRST20
 
 ### ChromaSlice (v3.0.0)
 - **Category**: Modulation & Rhythm | **Price**: $9.99 | **SKU**: `CHRM-FX-SLICE`
 - **Tagline**: Rhythmic Chopper, Transient Gate & Noise Suppressor
 - **Summary**: Precision rhythmic trance-gate, chopper, and smart transient noise suppressor.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromaslice/ | **Checkout**: https://buy.stripe.com/5kQ5kD5Q818W1gI4vRbwk04?prefilled_promo_code=FOUNDER50
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromaslice/ | **Checkout**: https://buy.stripe.com/5kQ5kD5Q818W1gI4vRbwk04?prefilled_promo_code=FIRST20
 
 ### ChromaLattice (v1.1.1)
 - **Category**: Modulation & Rhythm | **Price**: Price unavailable | **SKU**: `N/A`
@@ -155,7 +155,7 @@ Updated: 2026-12-18 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Category**: Vocal & Stereo Field | **Price**: $29.99 | **SKU**: `CHRM-VOICE`
 - **Tagline**: Astral Slate Zero-Crackle Live DSP, 5ms Live Tracking, Zero-Lag Hard-Tune & Harmonies
 - **Summary**: Zero-crackle live vocal & Hard Pitch-Lock engine with 1-click LIVE: 5ms vs STUDIO HQ tracking (4.4-5.4 ms latency with full VST2/VST3 DAW PDC), 6x faster Hybrid Local-Track + Coarse-to-Fine YIN pitch detector, room-noise ALM protection, bidirectional runway PSOLA, toggleable Live MIDI Target & Polyphonic Chord Steering, Smart +-48 st shifting, and 4-channel L/R harmonic doubler console.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromavoice/ | **Checkout**: https://buy.stripe.com/00w00jemEbNA3oQ0fBbwk07?prefilled_promo_code=FOUNDER50
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromavoice/ | **Checkout**: https://buy.stripe.com/00w00jemEbNA3oQ0fBbwk07?prefilled_promo_code=FIRST20
 
 ### ChromaWidener (v3.1.0)
 - **Category**: Vocal & Stereo Field | **Price**: FREE ($0) | **SKU**: `CHRM-FREE-WIDENER`
@@ -167,13 +167,13 @@ Updated: 2026-12-18 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Category**: Mastering | **Price**: $19.99 | **SKU**: `CHRM-FX-EQ`
 - **Tagline**: 8-Band Surgical & Natural-Phase M/S Dynamic Studio Equalizer
 - **Summary**: A complete mixing and mastering parametric EQ housed in bead-blasted anodized aluminum with knurled metal dials, 1-swipe plot band creation, forgiving node targets, Natural Analog Air (NAT 2X), TIGHT adaptive dynamic carving, 6-96 dB/oct brickwall slopes, Stereo/Mid/Side/Left/Right routing & soloing, [MATCH], 2048-pt FFT peak hold, and 64 studio presets.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromaeq/ | **Checkout**: https://buy.stripe.com/28E14ndiA3h40cE7I3bwk0a?prefilled_promo_code=FOUNDER50
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromaeq/ | **Checkout**: https://buy.stripe.com/28E14ndiA3h40cE7I3bwk0a?prefilled_promo_code=FIRST20
 
 ### ChromaMaster (v1.3.0)
 - **Category**: Mastering | **Price**: $39.99 | **SKU**: `CHRM-MASTER`
 - **Tagline**: Whole-Song Mastering Workstation (64 Categorized Presets, Reorderable 6-Slot Chain, Custom Ref Match, Lin-Phase EQ, Bark Tamer & 4x TP)
 - **Summary**: Complete mastering & mix-bus console with a categorized 2-pane browser (64 purpose-built presets across Master, Whole Mix, Drums, Vocals, Synths, Bass, Space & Width, and Mid Scoops), reorderable 6-slot chain, live & .WAV Custom Reference Track Match, 193/385-tap Kaiser Linear-Phase EQ, and 5th-order Psychoacoustic Dither.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromamaster/ | **Checkout**: https://buy.stripe.com/3cIdR9a6o7xkcZqfavbwk06?prefilled_promo_code=FOUNDER50
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromamaster/ | **Checkout**: https://buy.stripe.com/3cIdR9a6o7xkcZqfavbwk06?prefilled_promo_code=FIRST20
 
 ## 8 Direct VST3 & VST2 Audio Demos (With Transcripts)
 - **48s Multi-Layer Suite Showcase (11 Compiled VST Plugins)** (`chromamaster`): https://haidood.github.io/chroma-release/docs/assets/audio/ChromaAudio_Suite_Hero_Showcase.mp3 — 0:00 Warm Velvet Pad, Felt Piano & Poly Brass (ChromaCore #1/#15/#59 + Verb + Widener + EQ) -> 0:08 ChromaCore #45 Prism Arp + Delayed Hats -> 0:16 Full Drop: Pulse #21 Kick Sidechain, 43-65 Hz Sub Anchor (Core #2 + Comp #9 + EQ #55) & Warm Console-Saturated Reese (Core #24 + EQ #38 + ChromaDrive #2) -> 0:24 ChromaCore #63 Lead Hook -> Gain-staged Dual-EQ Master Bus: Pre-FX ChromaEQ #8 -> ChromaDrive #1 + ChromaComp #10 -> Post-FX ChromaEQ #10 -> ChromaMaster v1.3.1 #4
@@ -200,7 +200,7 @@ Updated: 2026-12-18 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Q: How does the 14-day free trial work?**
   A: Download ChromaUpdater.exe once—no credit card or account signup is required. All 22 paid VST3/VST2 plugins include a built-in 14-day unrestricted trial directly inside the plugin window.
 - **Q: Do Chroma Audio plugins require iLok, a USB dongle, or a subscription?**
-  A: Never. Every Chroma Audio license is a perpetual one-time purchase via live Stripe Checkout ($4.99–$19.99 w/ FOUNDER50, or $49.50 for all 24 plugins; standard $9.99–$39.99 / $99). Your signed CHRM-V2 key is delivered instantly after checkout and runs 100% offline forever on up to 3 Windows workstations.
+  A: Never. Every Chroma Audio license is a perpetual one-time purchase via live Stripe Checkout ($3.99–$15.99 w/ FIRST20, or $39.60 for all 24 plugins = $1.65/plugin; standard $9.99–$39.99 / $99). Your signed CHRM-V2 key is delivered instantly after checkout and runs 100% offline forever on up to 3 Windows workstations.
 - **Q: How does Chroma Pocket connect to the desktop VST3 plugins?**
   A: Chroma Pocket shares DSP architecture with ChromaPulse (drums), ChromaDeep (sub 808), ChromaCore (chords), ChromaX (wavefolder), ChromaVerb, and ChromaDelay. Export any Pocket beat as a multi-track .mid file in one tap and drop it straight into your DAW.
 - **Q: Where do I download my purchased installers and manage my license keys?**
