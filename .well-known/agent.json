@@ -185,12 +185,12 @@
     {
       "id": "recommend_plugin_chain",
       "name": "Recommend Signal Chain",
-      "description": "Build a signal chain for drums, vocals, mastering, synths, bass, or space with Polar checkout & CDN links."
+      "description": "Build a signal chain for drums, vocals, mastering, synths, bass, or space with live Stripe FIRST20 checkout & CDN links."
     },
     {
       "id": "calculate_bundle_quote",
       "name": "Optimize Bundle Quote",
-      "description": "Compare selected singles against specialist bundles and the $99 All-Access Suite."
+      "description": "Compare selected singles against specialist bundles and the $39.60 w/ FIRST20 (reg. $99) All-Access Suite."
     },
     {
       "id": "get_free_downloads",

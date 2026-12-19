@@ -553,7 +553,13 @@
       .video-reels-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; }
       .video-reel-card { background:#06090f; border:1px solid var(--border); border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:8px; }
       .video-reel-el { width:100%; aspect-ratio:9 / 16; max-height:380px; border-radius:6px; background:#030508; display:block; border:1px solid rgba(110,195,228,0.24); object-fit:contain; }
-      @media (max-width:740px) { .founder-cols { grid-template-columns:1fr; } .lead-capture-controls { justify-content:flex-start; } }
+      .buy-steps-strip { margin-top:12px; padding:11px 14px; border-radius:7px; border:1px solid rgba(60,224,168,0.34); border-left:3px solid #3ce0a8; background:linear-gradient(90deg,rgba(11,24,23,0.92),rgba(10,14,21,0.96)); display:flex; flex-direction:column; gap:6px; }
+      .buy-steps-hdr { font-family:Consolas,monospace; font-size:11px; font-weight:700; letter-spacing:0.55px; color:#6cf0be; text-transform:uppercase; }
+      .buy-steps-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+      .buy-step-cell { display:flex; align-items:flex-start; gap:6px; font-size:12.5px; color:var(--muted); line-height:1.4; }
+      .buy-step-cell strong { color:var(--text); }
+      .buy-step-num { font-family:Consolas,monospace; font-weight:700; color:var(--gold); flex-shrink:0; }
+      @media (max-width:740px) { .founder-cols { grid-template-columns:1fr; } .lead-capture-controls { justify-content:flex-start; } .buy-steps-grid { grid-template-columns:1fr; gap:6px; } }
       @media (max-width:640px) { .studio-pulse { border-radius:8px; min-height:42px; } .studio-pulse-text { white-space:normal; } .impulse-grid { grid-template-columns:1fr; } }
     </style>
 </head>
@@ -667,7 +673,7 @@
       <article class="card" id="demo-1" style="border-left:4px solid #6ec3e4;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
           <span style="font-family:Consolas,monospace;font-size:11.5px;color:#6ec3e4;font-weight:700;">CHROMA AUDIO SUITE // 48s ULTIMATE 11-PLUGIN HERO SHOWCASE</span>
-          <span class="pill" style="margin:0;">ChromaMaster · $39.99</span>
+          <span class="pill" style="margin:0;">ChromaMaster · $15.99 w/ FIRST20 (reg. $39.99)</span>
         </div>
         <h2 style="margin-top:4px;">48s Multi-Layer Suite Showcase (11 Compiled VST Plugins)</h2>
         <p style="color:var(--muted);font-size:13.5px;margin-bottom:10px;"><strong>Render Liner Notes &amp; Transcript:</strong> 0:00 Warm Velvet Pad, Felt Piano &amp; Poly Brass (ChromaCore #1/#15/#59 + Verb + Widener + EQ) -&gt; 0:08 ChromaCore #45 Prism Arp + Delayed Hats -&gt; 0:16 Full Drop: Pulse #21 Kick Sidechain, 43-65 Hz Sub Anchor (Core #2 + Comp #9 + EQ #55) &amp; Warm Console-Saturated Reese (Core #24 + EQ #38 + ChromaDrive #2) -&gt; 0:24 ChromaCore #63 Lead Hook -&gt; Gain-staged Dual-EQ Master Bus: Pre-FX ChromaEQ #8 -&gt; ChromaDrive #1 + ChromaComp #10 -&gt; Post-FX ChromaEQ #10 -&gt; ChromaMaster v1.3.1 #4</p>
@@ -677,13 +683,13 @@
         </audio>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
           <a class="btn" href="../plugins/chromamaster/">Inspect ChromaMaster Specs &rarr;</a>
-          <a class="btn btn-blue" href="https://buy.stripe.com/3cIdR9a6o7xkcZqfavbwk06?prefilled_promo_code=FIRST20" target="_blank" rel="noopener">Buy / 14-Day Trial ($39.99)</a>
+          <a class="btn btn-blue" href="https://buy.stripe.com/3cIdR9a6o7xkcZqfavbwk06?prefilled_promo_code=FIRST20" target="_blank" rel="noopener">Buy / 14-Day Trial ($15.99 w/ FIRST20 (reg. $39.99))</a>
         </div>
       </article>
       <article class="card" id="demo-2" style="border-left:4px solid #e2e4ea;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
           <span style="font-family:Consolas,monospace;font-size:11.5px;color:#e2e4ea;font-weight:700;">CHROMADEEP v4.3.0 // 12 ORGANIC SHAPES &amp; MONOLITH HARP</span>
-          <span class="pill" style="margin:0;">ChromaDeep · $19.99</span>
+          <span class="pill" style="margin:0;">ChromaDeep · $7.99 w/ FIRST20 (reg. $19.99)</span>
         </div>
         <h2 style="margin-top:4px;">Organic Shapes &amp; Fractal Lattice Morphogenesis</h2>
         <p style="color:var(--muted);font-size:13.5px;margin-bottom:10px;"><strong>Render Liner Notes &amp; Transcript:</strong> 0:00–0:03.2 Preset #01 Basalt Origami Pure Spine (GROWTH 0%) -&gt; 0:03.2+ Live GROWTH 0%-&gt;92% across Fibonacci Spiral, Julia Fractal &amp; Klein Manifold (PER-NOTE DNA ON)</p>
@@ -693,13 +699,13 @@
         </audio>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
           <a class="btn" href="../plugins/chromadeep/">Inspect ChromaDeep Specs &rarr;</a>
-          <a class="btn btn-blue" href="https://buy.stripe.com/eVq6oH7Yg4l8bVmd2nbwk09?prefilled_promo_code=FIRST20" target="_blank" rel="noopener">Buy / 14-Day Trial ($19.99)</a>
+          <a class="btn btn-blue" href="https://buy.stripe.com/eVq6oH7Yg4l8bVmd2nbwk09?prefilled_promo_code=FIRST20" target="_blank" rel="noopener">Buy / 14-Day Trial ($7.99 w/ FIRST20 (reg. $19.99))</a>
         </div>
       </article>
       <article class="card" id="demo-3" style="border-left:4px solid var(--cyan);">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
           <span style="font-family:Consolas,monospace;font-size:11.5px;color:var(--cyan);font-weight:700;">CHROMACORE v2.9.8 // REAL VST2 RENDER</span>
-          <span class="pill" style="margin:0;">ChromaCore · $39.99</span>
+          <span class="pill" style="margin:0;">ChromaCore · $15.99 w/ FIRST20 (reg. $39.99)</span>
         </div>
         <h2 style="margin-top:4px;">Deep Dark C-Minor Pad Sequence</h2>
         <p style="color:var(--muted);font-size:13.5px;margin-bottom:10px;"><strong>Render Liner Notes &amp; Transcript:</strong> Preset #10: Celestial Dark Matter (A=440.00 Hz Pure Tuning • Cm9 -&gt; Abmaj7 -&gt; Fm9 -&gt; G7sus4)</p>
@@ -709,13 +715,13 @@
         </audio>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
           <a class="btn" href="../plugins/chromacore/">Inspect ChromaCore Specs &rarr;</a>
-          <a class="btn btn-blue" href="https://buy.stripe.com/aFa4gzfqI5pce3ugezbwk05?prefilled_promo_code=FIRST20" target="_blank" rel="noopener">Buy / 14-Day Trial ($39.99)</a>
+          <a class="btn btn-blue" href="https://buy.stripe.com/aFa4gzfqI5pce3ugezbwk05?prefilled_promo_code=FIRST20" target="_blank" rel="noopener">Buy / 14-Day Trial ($15.99 w/ FIRST20 (reg. $39.99))</a>
         </div>
       </article>
       <article class="card" id="demo-4" style="border-left:4px solid var(--cyan);">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
           <span style="font-family:Consolas,monospace;font-size:11.5px;color:var(--cyan);font-weight:700;">CHROMACORE v2.9.8 // REAL VST2 RENDER</span>
-          <span class="pill" style="margin:0;">ChromaCore · $39.99</span>
+          <span class="pill" style="margin:0;">ChromaCore · $15.99 w/ FIRST20 (reg. $39.99)</span>
         </div>
         <h2 style="margin-top:4px;">Neon Dystopia Detuned Reese Bass</h2>
         <p style="color:var(--muted);font-size:13.5px;margin-bottom:10px;"><strong>Render Liner Notes &amp; Transcript:</strong> Preset #24: Neon Dystopia Reese Bass (Symmetric +/-12c Concert-Pitch Reese + Dual Ladder Sweep)</p>
@@ -725,13 +731,13 @@
         </audio>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
           <a class="btn" href="../plugins/chromacore/">Inspect ChromaCore Specs &rarr;</a>
-          <a class="btn btn-blue" href="https://buy.stripe.com/aFa4gzfqI5pce3ugezbwk05?prefilled_promo_code=FIRST20" target="_blank" rel="noopener">Buy / 14-Day Trial ($39.99)</a>
+          <a class="btn btn-blue" href="https://buy.stripe.com/aFa4gzfqI5pce3ugezbwk05?prefilled_promo_code=FIRST20" target="_blank" rel="noopener">Buy / 14-Day Trial ($15.99 w/ FIRST20 (reg. $39.99))</a>
         </div>
       </article>
       <article class="card" id="demo-5" style="border-left:4px solid #f2bc42;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
           <span style="font-family:Consolas,monospace;font-size:11.5px;color:#f2bc42;font-weight:700;">CHROMAVERB v3.4.0 // DRY vs. WET</span>
-          <span class="pill" style="margin:0;">ChromaVerb · $24.99</span>
+          <span class="pill" style="margin:0;">ChromaVerb · $9.99 w/ FIRST20 (reg. $24.99)</span>
         </div>
         <h2 style="margin-top:4px;">Dry Pluck -&gt; Lush Eclipse Scoring Hall</h2>
         <p style="color:var(--muted);font-size:13.5px;margin-bottom:10px;"><strong>Render Liner Notes &amp; Transcript:</strong> 0:00–0:04.7 Glass Pluck + Light ChromaDelay -&gt; 0:04.8+ Real ChromaVerb v3.4.0 Studio Hall Bloom</p>
@@ -741,13 +747,13 @@
         </audio>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
           <a class="btn" href="../plugins/chromaverb/">Inspect ChromaVerb Specs &rarr;</a>
-          <a class="btn btn-blue" href="https://buy.stripe.com/aFacN5guM04S4sU1jFbwk08?prefilled_promo_code=FIRST20" target="_blank" rel="noopener">Buy / 14-Day Trial ($24.99)</a>
+          <a class="btn btn-blue" href="https://buy.stripe.com/aFacN5guM04S4sU1jFbwk08?prefilled_promo_code=FIRST20" target="_blank" rel="noopener">Buy / 14-Day Trial ($9.99 w/ FIRST20 (reg. $24.99))</a>
         </div>
       </article>
       <article class="card" id="demo-6" style="border-left:4px solid #e24756;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
           <span style="font-family:Consolas,monospace;font-size:11.5px;color:#e24756;font-weight:700;">CHROMADRIVE v1.2.1 // DRY -&gt; CYBER COMB -&gt; ACID</span>
-          <span class="pill" style="margin:0;">ChromaDrive · $19.99</span>
+          <span class="pill" style="margin:0;">ChromaDrive · $7.99 w/ FIRST20 (reg. $19.99)</span>
         </div>
         <h2 style="margin-top:4px;">Clean Bass -&gt; Cyber Comb Growl &amp; Acid Scream</h2>
         <p style="color:var(--muted);font-size:13.5px;margin-bottom:10px;"><strong>Render Liner Notes &amp; Transcript:</strong> 0:00–0:03.7 Dry ChromaCore Bass -&gt; 0:03.7+ Preset #41 Cyber Comb Growl -&gt; 0:07.5+ Preset #42 Acid Filter Scream (BS.1770 MATCH ON)</p>
@@ -757,13 +763,13 @@
         </audio>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
           <a class="btn" href="../plugins/chromadrive/">Inspect ChromaDrive Specs &rarr;</a>
-          <a class="btn btn-blue" href="https://buy.stripe.com/cNi5kD0vOeZM2kMbYjbwk0b?prefilled_promo_code=FIRST20" target="_blank" rel="noopener">Buy / 14-Day Trial ($19.99)</a>
+          <a class="btn btn-blue" href="https://buy.stripe.com/cNi5kD0vOeZM2kMbYjbwk0b?prefilled_promo_code=FIRST20" target="_blank" rel="noopener">Buy / 14-Day Trial ($7.99 w/ FIRST20 (reg. $19.99))</a>
         </div>
       </article>
       <article class="card" id="demo-7" style="border-left:4px solid #c94a8d;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
           <span style="font-family:Consolas,monospace;font-size:11.5px;color:#c94a8d;font-weight:700;">CHROMADARKHEART v1.2.2 // DRY -&gt; SUB SLAM + DIVE</span>
-          <span class="pill" style="margin:0;">ChromaDarkHeart · $19.99</span>
+          <span class="pill" style="margin:0;">ChromaDarkHeart · $7.99 w/ FIRST20 (reg. $19.99)</span>
         </div>
         <h2 style="margin-top:4px;">Clean Bass -&gt; Organic Sub Slam + Live [SLAM DIVE]</h2>
         <p style="color:var(--muted);font-size:13.5px;margin-bottom:10px;"><strong>Render Liner Notes &amp; Transcript:</strong> 0:00–0:03.7 Dry ChromaCore Bass -&gt; 0:03.7+ Preset #40 Air-Tight Sub Slam (Organic Windkessel) -&gt; 0:07.5 Real [SLAM DIVE] Drop</p>
@@ -773,13 +779,13 @@
         </audio>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
           <a class="btn" href="../plugins/chromadarkheart/">Inspect ChromaDarkHeart Specs &rarr;</a>
-          <a class="btn btn-blue" href="https://buy.stripe.com/28EbJ16Uc3h40cE1jFbwk0c?prefilled_promo_code=FIRST20" target="_blank" rel="noopener">Buy / 14-Day Trial ($19.99)</a>
+          <a class="btn btn-blue" href="https://buy.stripe.com/28EbJ16Uc3h40cE1jFbwk0c?prefilled_promo_code=FIRST20" target="_blank" rel="noopener">Buy / 14-Day Trial ($7.99 w/ FIRST20 (reg. $19.99))</a>
         </div>
       </article>
       <article class="card" id="demo-8" style="border-left:4px solid #2db987;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
           <span style="font-family:Consolas,monospace;font-size:11.5px;color:#2db987;font-weight:700;">CHROMAMASTER v1.3.0 // DRY vs. MASTERED</span>
-          <span class="pill" style="margin:0;">ChromaMaster · $39.99</span>
+          <span class="pill" style="margin:0;">ChromaMaster · $15.99 w/ FIRST20 (reg. $39.99)</span>
         </div>
         <h2 style="margin-top:4px;">Unmastered Synth Mix -&gt; Club &amp; Festival Master</h2>
         <p style="color:var(--muted);font-size:13.5px;margin-bottom:10px;"><strong>Render Liner Notes &amp; Transcript:</strong> 0:00–0:04.0 Dry Pad+Bass Mix -&gt; 0:04.0+ Preset #5: Club &amp; Festival Heavy (4x True-Peak ISP Limiter + Mono Sub)</p>
@@ -789,7 +795,7 @@
         </audio>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
           <a class="btn" href="../plugins/chromamaster/">Inspect ChromaMaster Specs &rarr;</a>
-          <a class="btn btn-blue" href="https://buy.stripe.com/3cIdR9a6o7xkcZqfavbwk06?prefilled_promo_code=FIRST20" target="_blank" rel="noopener">Buy / 14-Day Trial ($39.99)</a>
+          <a class="btn btn-blue" href="https://buy.stripe.com/3cIdR9a6o7xkcZqfavbwk06?prefilled_promo_code=FIRST20" target="_blank" rel="noopener">Buy / 14-Day Trial ($15.99 w/ FIRST20 (reg. $39.99))</a>
         </div>
       </article>
     

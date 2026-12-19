@@ -2,7 +2,7 @@
 
 > 24 native 64-bit Windows VST3 and VST2 audio plugins for music production, mixing, sound design, and mastering — plus Chroma Pocket, a free 8-track mobile synth and groovebox for iPhone, Android, and Web.
 
-- **License Model**: Perpetual one-time purchase via live Stripe Checkout (`FIRST20` 60% off First 20 Founding Buyers: **$39.60** All-24 Suite = **$1.65/plugin**, **$3.99** singles; standard $99 suite / $9.99–$39.99 singles). Covers up to 3 workstations, activates once, then runs 100% offline forever. No subscriptions, no iLok/USB dongles.
+- **License Model**: Perpetual one-time purchase via live Stripe Checkout (`FIRST20` 60% off First 20 Founding Producers — hard cap of 20 redemptions on Stripe, then automatically reverts to $99.00: **$39.60** All-24 Suite = **$1.65/plugin**, **$3.99** singles; standard $99.00 suite / $9.99–$39.99 singles). Instant `CHRM-V2` perpetual key appears on screen in 1 second after Stripe checkout (Card, Apple Pay, Google Pay, Klarna, Cash App, Crypto). Covers up to 3 Windows PCs offline forever with a 14-day no-questions refund guarantee. Zero subscriptions, zero iLok.
 - **Live Stripe Suite Checkout (FIRST20 Pre-Applied)**: https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FIRST20
 - **Free Plugins ($0 Forever)**: ChromaWidener, ChromaTransientShaper, and Chroma Pocket (mobile & browser beat maker).
 - **Built-In Trial**: Every paid plugin includes an unrestricted 14-day built-in trial with zero credit card or account signup required (`ChromaUpdater.exe`).
@@ -30,37 +30,37 @@
 ## All 24 Windows VST3 & VST2 Plugins
 
 ### Synthesizers
-- [ChromaCore (v3.0.0, $39.99)](https://haidood.github.io/chroma-release/plugins/chromacore/): Hyper-Kinetic Wavetable, FM, Resampler & Performer Workstation (256 Presets)
-- [ChromaX (v3.1.0, $24.99)](https://haidood.github.io/chroma-release/plugins/chromax/): Flagship Synthesizer with 3D Keycaps & LED Jewels
-- [ChromaPulse (v3.6.1, $24.99)](https://haidood.github.io/chroma-release/plugins/chromapulse/): 16-Pad Drum & Step-Sequenced Ratchet Rhythm Workstation
-- [ChromaVeyra (v0.2.0, Price unavailable)](https://haidood.github.io/chroma-release/plugins/chromaveyra/): Vocal & Sample-Chop Sequencer Instrument (128 Rhythm Patterns, VST3)
-- [ChromaDeep (v5.1.1, $19.99)](https://haidood.github.io/chroma-release/plugins/chromadeep/): Analog, Acoustic & Human Resonance Synthesizer (440 Presets)
+- [ChromaCore (v3.0.0, $15.99 w/ FIRST20 (reg. $39.99))](https://haidood.github.io/chroma-release/plugins/chromacore/): Hyper-Kinetic Wavetable, FM, Resampler & Performer Workstation (256 Presets)
+- [ChromaX (v3.1.0, $9.99 w/ FIRST20 (reg. $24.99))](https://haidood.github.io/chroma-release/plugins/chromax/): Flagship Synthesizer with 3D Keycaps & LED Jewels
+- [ChromaPulse (v3.6.1, $9.99 w/ FIRST20 (reg. $24.99))](https://haidood.github.io/chroma-release/plugins/chromapulse/): 16-Pad Drum & Step-Sequenced Ratchet Rhythm Workstation
+- [ChromaVeyra (v0.2.0, Included in All-24 Suite ($39.60 w/ FIRST20))](https://haidood.github.io/chroma-release/plugins/chromaveyra/): Vocal & Sample-Chop Sequencer Instrument (128 Rhythm Patterns, VST3)
+- [ChromaDeep (v5.1.1, $7.99 w/ FIRST20 (reg. $19.99))](https://haidood.github.io/chroma-release/plugins/chromadeep/): Analog, Acoustic & Human Resonance Synthesizer (440 Presets)
 
 ### Reverb & Delay
-- [ChromaVerb (v3.6.1, $24.99)](https://haidood.github.io/chroma-release/plugins/chromaverb/): Architectural Multi-Room FDN Reverb, Grand Halls, Cathedrals & Shimmer
-- [ChromaDelay (v3.2.0, $9.99)](https://haidood.github.io/chroma-release/plugins/chromadelay/): 8-Engine Spatial, Reverse & Freeze Stereo Delay (128 Presets)
+- [ChromaVerb (v3.6.1, $9.99 w/ FIRST20 (reg. $24.99))](https://haidood.github.io/chroma-release/plugins/chromaverb/): Architectural Multi-Room FDN Reverb, Grand Halls, Cathedrals & Shimmer
+- [ChromaDelay (v3.2.0, $3.99 w/ FIRST20 (reg. $9.99))](https://haidood.github.io/chroma-release/plugins/chromadelay/): 8-Engine Spatial, Reverse & Freeze Stereo Delay (128 Presets)
 
 ### Dynamics & Saturation
-- [ChromaDrive (v1.2.1, $19.99)](https://haidood.github.io/chroma-release/plugins/chromadrive/): Phase-Coherent 4-Band Multiband Distortion & Filter-Drive Reactor
-- [ChromaDarkHeart (v1.2.2, $19.99)](https://haidood.github.io/chroma-release/plugins/chromadarkheart/): Living Organ Bio-Analog & Human-Engine Mandelbrot Bitcrusher / Dive
-- [ChromaCrush (v1.0.0, $9.99)](https://haidood.github.io/chroma-release/plugins/chromacrush/): Dual-Stage Spectral & Analog Bitcrusher + ADAA Waveshaper
-- [ChromaShave (v0.1.1, Price unavailable)](https://haidood.github.io/chroma-release/plugins/chromashave/): Clip-Residue Tuned Air & Adaptive Sub-Bass Shaper (24 Presets)
-- [ChromaComp (v3.1.0, $9.99)](https://haidood.github.io/chroma-release/plugins/chromacomp/): Analog VCA / Opto Bus & Mastering Compressor with 24-Band EQ
+- [ChromaDrive (v1.2.1, $7.99 w/ FIRST20 (reg. $19.99))](https://haidood.github.io/chroma-release/plugins/chromadrive/): Phase-Coherent 4-Band Multiband Distortion & Filter-Drive Reactor
+- [ChromaDarkHeart (v1.2.2, $7.99 w/ FIRST20 (reg. $19.99))](https://haidood.github.io/chroma-release/plugins/chromadarkheart/): Living Organ Bio-Analog & Human-Engine Mandelbrot Bitcrusher / Dive
+- [ChromaCrush (v1.0.0, $3.99 w/ FIRST20 (reg. $9.99))](https://haidood.github.io/chroma-release/plugins/chromacrush/): Dual-Stage Spectral & Analog Bitcrusher + ADAA Waveshaper
+- [ChromaShave (v0.1.1, Included in All-24 Suite ($39.60 w/ FIRST20))](https://haidood.github.io/chroma-release/plugins/chromashave/): Clip-Residue Tuned Air & Adaptive Sub-Bass Shaper (24 Presets)
+- [ChromaComp (v3.1.0, $3.99 w/ FIRST20 (reg. $9.99))](https://haidood.github.io/chroma-release/plugins/chromacomp/): Analog VCA / Opto Bus & Mastering Compressor with 24-Band EQ
 - [ChromaTransientShaper (v3.0.0, FREE ($0))](https://haidood.github.io/chroma-release/plugins/chromatransientshaper/): Differential Envelope Transient Designer
-- [ChromaDesigner (v3.0.0, $9.99)](https://haidood.github.io/chroma-release/plugins/chromadesigner/): Dual 500-Series Modular Analog Saturation & Tone Rack
+- [ChromaDesigner (v3.0.0, $3.99 w/ FIRST20 (reg. $9.99))](https://haidood.github.io/chroma-release/plugins/chromadesigner/): Dual 500-Series Modular Analog Saturation & Tone Rack
 
 ### Modulation & Rhythm
-- [ChromaMirror (v1.0.0, Price unavailable)](https://haidood.github.io/chroma-release/plugins/chromamirror/): Negative Harmony & Modal Audio Mirror (96 Presets)
-- [ChromaPolygonal (v1.1.1, Price unavailable)](https://haidood.github.io/chroma-release/plugins/chromapolygonal/): Playable Polygon Morphing Resonator & Waveguide Chamber (96 Presets)
-- [ChromaFhaser (v3.2.0, $9.99)](https://haidood.github.io/chroma-release/plugins/chromafhaser/): 40-Stage Phaser, BBD Chorus, Tri-Ensemble & Formant Processor (160 Presets)
-- [ChromaScramble (v3.1.0, $9.99)](https://haidood.github.io/chroma-release/plugins/chromascramble/): 10-Module MSEG Rhythmic Glitch & Multi-FX Sequencer
-- [ChromaSlice (v3.0.0, $9.99)](https://haidood.github.io/chroma-release/plugins/chromaslice/): Rhythmic Chopper, Transient Gate & Noise Suppressor
-- [ChromaLattice (v1.1.1, Price unavailable)](https://haidood.github.io/chroma-release/plugins/chromalattice/): Generative Mathematical MIDI Sequencer & Instrument FX (8 Formulas, 96 Presets)
+- [ChromaMirror (v1.0.0, Included in All-24 Suite ($39.60 w/ FIRST20))](https://haidood.github.io/chroma-release/plugins/chromamirror/): Negative Harmony & Modal Audio Mirror (96 Presets)
+- [ChromaPolygonal (v1.1.1, Included in All-24 Suite ($39.60 w/ FIRST20))](https://haidood.github.io/chroma-release/plugins/chromapolygonal/): Playable Polygon Morphing Resonator & Waveguide Chamber (96 Presets)
+- [ChromaFhaser (v3.2.0, $3.99 w/ FIRST20 (reg. $9.99))](https://haidood.github.io/chroma-release/plugins/chromafhaser/): 40-Stage Phaser, BBD Chorus, Tri-Ensemble & Formant Processor (160 Presets)
+- [ChromaScramble (v3.1.0, $3.99 w/ FIRST20 (reg. $9.99))](https://haidood.github.io/chroma-release/plugins/chromascramble/): 10-Module MSEG Rhythmic Glitch & Multi-FX Sequencer
+- [ChromaSlice (v3.0.0, $3.99 w/ FIRST20 (reg. $9.99))](https://haidood.github.io/chroma-release/plugins/chromaslice/): Rhythmic Chopper, Transient Gate & Noise Suppressor
+- [ChromaLattice (v1.1.1, Included in All-24 Suite ($39.60 w/ FIRST20))](https://haidood.github.io/chroma-release/plugins/chromalattice/): Generative Mathematical MIDI Sequencer & Instrument FX (8 Formulas, 96 Presets)
 
 ### Vocal & Stereo Field
-- [ChromaVoice (v4.3.1, $29.99)](https://haidood.github.io/chroma-release/plugins/chromavoice/): Astral Slate Zero-Crackle Live DSP, 5ms Live Tracking, Zero-Lag Hard-Tune & Harmonies
+- [ChromaVoice (v4.3.1, $11.99 w/ FIRST20 (reg. $29.99))](https://haidood.github.io/chroma-release/plugins/chromavoice/): Astral Slate Zero-Crackle Live DSP, 5ms Live Tracking, Zero-Lag Hard-Tune & Harmonies
 - [ChromaWidener (v3.1.0, FREE ($0))](https://haidood.github.io/chroma-release/plugins/chromawidener/): Phase-Safe Multiband Spatializer & Stereo Widener
 
 ### Mastering
-- [ChromaEQ (v1.1.1, $19.99)](https://haidood.github.io/chroma-release/plugins/chromaeq/): 8-Band Surgical & Natural-Phase M/S Dynamic Studio Equalizer
-- [ChromaMaster (v1.3.0, $39.99)](https://haidood.github.io/chroma-release/plugins/chromamaster/): Whole-Song Mastering Workstation (64 Categorized Presets, Reorderable 6-Slot Chain, Custom Ref Match, Lin-Phase EQ, Bark Tamer & 4x TP)
+- [ChromaEQ (v1.1.1, $7.99 w/ FIRST20 (reg. $19.99))](https://haidood.github.io/chroma-release/plugins/chromaeq/): 8-Band Surgical & Natural-Phase M/S Dynamic Studio Equalizer
+- [ChromaMaster (v1.3.0, $15.99 w/ FIRST20 (reg. $39.99))](https://haidood.github.io/chroma-release/plugins/chromamaster/): Whole-Song Mastering Workstation (64 Categorized Presets, Reorderable 6-Slot Chain, Custom Ref Match, Lin-Phase EQ, Bark Tamer & 4x TP)
