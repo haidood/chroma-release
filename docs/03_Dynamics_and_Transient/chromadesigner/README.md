@@ -1,24 +1,29 @@
-# ChromaDesigner (`v3.0.0`)
+# ChromaDesigner (`v3.1.0`)
 
-> **Dual 500-Series Modular Analog Saturation & Tone Rack**  
-> Dual-slot 500-series hardware saturation processor modeling discrete console transformers, triode tubes, and harmonic exciter circuits.
+> **Dual-Band Transient & Sustain Shaper / Acoustic De-Roomer**  
+> Surgical 500-series component sculptor that separates punchy attacks from room reverb and tonal sustain — adding drum snap, vocal de-rooming, warm stereo sustain bloom, sidechain targeting, and a transparent soft-clip peak ceiling.
 
-### Plugin Interface (`v3.0.0`)
+### Plugin Interface (`v3.1.0`)
 
 ![ChromaDesigner Live Interface](../../assets/ChromaDesigner_Screen.png)
 
-![ChromaDesigner v3.0.0 Release Card](../../assets/ChromaDesigner_v3.0.0_Release_Card.png)
+![ChromaDesigner v3.1.0 Release Card](../../assets/ChromaDesigner_Screen.png)
 
 ---
 
 ## Tech-to-Music Translator (How It Actually Works in Plain English)
 
-### Even vs. Odd Harmonic Saturation
-Tubes and asymmetric transformers generate 'even-order' harmonics (octaves and fifths above the fundamental), which sound warm, round, and musical. Symmetric transistor/tape circuits generate 'odd-order' harmonics, which add grit, edge, and midrange bite.
+### Transient vs. Sustain Sculpting
+Transients are the initial snap and pick/stick attack of a sound, while sustain is the body and room reverb tail that follows. Shaping them independently lets you pull boxy room echoes out of vocals or add punchy crack to drums without fighting a compressor threshold.
 
 ---
 
 ## Version & Patch History
+
+- **[`v3.1.0` (2026-12-19) — Dual-Band Component Sculptor, Acoustic De-Roomer, Soft-Clip Ceiling & 30 Studio Presets](./v3.1.0_2026-12-19.md)**
+  - **Surgical De-Rooming & Transient Clarity**: Independently tighten noisy room tails or boost crisp stick/pick attack regardless of input level — with rock-solid unity bypass and clean low end.
+  - **Warm Stereo Sustain Bloom & Soft-Clip Peak Ceiling**: Add rich harmonic body and lush stereo depth to sustained tails while keeping hot peaks transparently tamed with zero DC drift.
+  - **Sidechain Focus, Solo Audition, External Aux 3/4 & A/B/C/D Banks**: Filter and audition the sidechain, key from another track, switch stereo-link or dual-mono, compare 4 slots instantly, and explore 30 studio presets.
 
 - **[`v3.0.0` (2026-11-21) — Astral Slate & Glacier Mist (P3) 500-Series Rack, 24-Preset Browser & Live D.E.T. Envelope](./v3.0.0_2026-11-21.md)**
   - **Live D.E.T. Envelope Diagram & Dual CV Meters**: Replaced the redundant `POWER` button with a live Differential Envelope response curve and Attack/Sustain CV meters, plus a full 24-preset header browser.
@@ -37,7 +42,7 @@ Tubes and asymmetric transformers generate 'even-order' harmonics (octaves and f
 
 ## Known Issues & Bug Reporting
 
-- None currently open in v2.9.0.
+- None currently open in v3.1.0.
 
 **Found a bug or weird preset behavior?**  
 Click the **`[ FEEDBACK ]`** button in the top-right header of the plugin! It automatically snapshots your patch, EQ curve, and screenshot, copies a diagnostic summary to your Clipboard (`Ctrl+V` ready for Discord), or opens a pre-filled [GitHub Bug Report](https://github.com/haidood/chroma-release/issues/new).

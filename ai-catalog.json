@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "organization": {
     "@type": "Organization",
     "@id": "https://haidood.github.io/chroma-release/#organization",
@@ -574,10 +574,10 @@
     {
       "id": "chromadesigner",
       "name": "ChromaDesigner",
-      "version": "v3.0.0",
+      "version": "v3.1.0",
       "category": "Dynamics & Saturation",
-      "type": "Dual 500-Series Modular Analog Saturation & Tone Rack",
-      "summary": "Dual-slot 500-series hardware saturation processor modeling discrete console transformers, triode tubes, and harmonic exciter circuits.",
+      "type": "Dual-Band Transient & Sustain Shaper / Acoustic De-Roomer",
+      "summary": "Surgical 500-series component sculptor that separates punchy attacks from room reverb and tonal sustain \u2014 adding drum snap, vocal de-rooming, warm stereo sustain bloom, sidechain targeting, and a transparent soft-clip peak ceiling.",
       "free": false,
       "price_usd": 9.99,
       "first20_price_usd": 3.99,
@@ -589,11 +589,11 @@
       "checkout_url": "https://buy.stripe.com/3cI14nguMdVIbVm7I3bwk0h?prefilled_promo_code=FIRST20",
       "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaDesigner_Screen.png",
       "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDesigner.vst3",
-      "sha256_vst3": "09407de33ae12893854f293750e0067adeb2b5b4c43f787d1dfd9ec7a61d70a4",
-      "bytes_vst3": 731648,
+      "sha256_vst3": "d1468785dba37678fd2fb3841e2af7b29120fa0ef3dabe6142fb27640ddfaa85",
+      "bytes_vst3": 761344,
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDesigner.dll",
-      "sha256_vst2": "6931b1498e9eab69be247e0771fb8dafc1fe7a4dcb673776e46c0addfd4ae7f7",
-      "bytes_vst2": 592384
+      "sha256_vst2": "e639bd3d1a69dc51b49fa59b155a1f6fdb45446fc596b4a6a7c12afd7a68ee66",
+      "bytes_vst2": 622592
     },
     {
       "id": "chromamirror",

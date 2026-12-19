@@ -1,12 +1,12 @@
 {
   "suite_name": "Chroma Audio Suite",
-  "suite_version": "2026.12.27",
-  "release_date": "2026-12-27",
+  "suite_version": "2026.12.28",
+  "release_date": "2026-12-28",
   "formats": [
     "VST3 (Steinberg VST 3.8.1 Official Validator Verified)",
     "VST2 (64-bit Windows)"
   ],
-  "notes": "Chroma Audio Suite 2026.12.27 — Machined Anodized Aluminum Hardware UI & Workflow Update: upgrades ChromaEQ v1.1.1 (anodized aluminum chassis, knurled dials & smoother one-swipe node/button clicking), ChromaLattice v1.1.1 (Instrument/MIDI Synth DAW categorization & dark hardware skin), and ChromaPolygonal v1.1.1 (unified brushed metal & Signal Amber hardware look).",
+  "notes": "Chroma Audio Suite 2026.12.28 — ChromaDesigner v3.1.0 Studio Update: upgrades ChromaDesigner with surgical dual-band transient & sustain shaping, acoustic de-rooming, warm stereo sustain bloom, transparent peak limiting, sidechain focus/solo & external sidechain support, dual-mono mode, A/B/C/D banks, and 30 studio presets.",
   "plugins": {
     "ChromaCore": {
       "version": "3.0.0",
@@ -87,10 +87,10 @@
       "notes": "ChromaWidener v3.1.0 (2026.12.16 — COMB-FREE HOLOGRAPHIC 3D STAGE): Upgrades all delay reads to 4-point Cubic Hermite interpolation, rebuilds Mono Spread into a comb-free 4-stage prime modulated allpass diffuser + dual-voice opposite micro-pitch shifter (+29x wider mono vocals/guitars w/ +/-0.23 dB mono-sum flatness across 6 octaves), adds true binaural front-to-back Depth early reflections w/ head-shadow filtering, Side-only 1st-order ADAA Air Silk exciter (-139 dB mono rejection), 48 dB/oct phase-coherent Sub-Bass Mono Anchor (-31.8 dB <100 Hz side collapse), Pearson-covariance Phase Recovery, Rule-16 zero-leak presets, and 32 studio presets (4.98% worst-case CPU)."
     },
     "ChromaDesigner": {
-      "version": "3.0.0",
-      "build": 20261121,
+      "version": "3.1.0",
+      "build": 20261216,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaDesigner.dll",
-      "notes": "ChromaDesigner v3.0.0 (2026.11.21): Full 2027 Astral Slate & Glacier Mist (P3) overhaul; added 24-preset header browser, fixed knob ticks piercing titles, sanitized +0.0 dB readouts, replaced redundant POWER button with live D.E.T. Envelope Response diagram & dual Attack/Sustain CV meters, SEH HostShield, Click-to-Type, CrashVault [RECOVER], FeedbackShield, and safe SW_HIDE close."
+      "notes": "ChromaDesigner v3.1.0: Surgical dual-band transient & sustain shaper with acoustic de-rooming, crisp transient clarity, warm stereo sustain bloom, transparent peak ceiling, sidechain focus filter & solo audition, external sidechain support, dual-mono mode, A/B/C/D comparison banks, and 30 studio presets."
     },
     "ChromaScramble": {
       "version": "3.1.0",

@@ -47,7 +47,7 @@
 - [ChromaShave (v0.1.1, Included in All-24 Suite ($39.60 w/ FIRST20))](https://haidood.github.io/chroma-release/plugins/chromashave/): Clip-Residue Tuned Air & Adaptive Sub-Bass Shaper (24 Presets)
 - [ChromaComp (v3.1.0, $3.99 w/ FIRST20 (reg. $9.99))](https://haidood.github.io/chroma-release/plugins/chromacomp/): Analog VCA / Opto Bus & Mastering Compressor with 24-Band EQ
 - [ChromaTransientShaper (v3.0.0, FREE ($0))](https://haidood.github.io/chroma-release/plugins/chromatransientshaper/): Differential Envelope Transient Designer
-- [ChromaDesigner (v3.0.0, $3.99 w/ FIRST20 (reg. $9.99))](https://haidood.github.io/chroma-release/plugins/chromadesigner/): Dual 500-Series Modular Analog Saturation & Tone Rack
+- [ChromaDesigner (v3.1.0, $3.99 w/ FIRST20 (reg. $9.99))](https://haidood.github.io/chroma-release/plugins/chromadesigner/): Dual-Band Transient & Sustain Shaper / Acoustic De-Roomer
 
 ### Modulation & Rhythm
 - [ChromaMirror (v1.0.0, Included in All-24 Suite ($39.60 w/ FIRST20))](https://haidood.github.io/chroma-release/plugins/chromamirror/): Negative Harmony & Modal Audio Mirror (96 Presets)

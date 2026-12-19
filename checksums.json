@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-18",
+  "generated": "2026-12-19",
   "algorithm": "SHA-256",
   "cdn_base": "https://chroma-cdn.chromaaudio.workers.dev",
   "verification_evidence": {
@@ -251,15 +251,15 @@
     {
       "key": "precompiled/ChromaDesigner.dll",
       "filename": "ChromaDesigner.dll",
-      "bytes": 592384,
-      "sha256": "6931b1498e9eab69be247e0771fb8dafc1fe7a4dcb673776e46c0addfd4ae7f7",
+      "bytes": 622592,
+      "sha256": "e639bd3d1a69dc51b49fa59b155a1f6fdb45446fc596b4a6a7c12afd7a68ee66",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDesigner.dll"
     },
     {
       "key": "precompiled/ChromaDesigner.vst3",
       "filename": "ChromaDesigner.vst3",
-      "bytes": 731648,
-      "sha256": "09407de33ae12893854f293750e0067adeb2b5b4c43f787d1dfd9ec7a61d70a4",
+      "bytes": 761344,
+      "sha256": "d1468785dba37678fd2fb3841e2af7b29120fa0ef3dabe6142fb27640ddfaa85",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDesigner.vst3"
     },
     {

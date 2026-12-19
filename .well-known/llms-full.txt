@@ -1,6 +1,6 @@
 # Chroma Audio Suite — Complete Reference (`llms-full.txt`)
 
-Updated: 2026-12-18 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2) | Companion App: iOS / Android / Web PWA
+Updated: 2026-12-19 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2) | Companion App: iOS / Android / Web PWA
 
 ## HTML & JSON Entry Points
 - **AI & Crawler HTML Reference Hub**: https://haidood.github.io/chroma-release/ai-index/
@@ -110,10 +110,10 @@ Updated: 2026-12-18 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Summary**: Level-independent transient shaper that lets you boost or tame drum attack snap and room sustain regardless of how loud or quiet the incoming hit is.
 - **Page**: https://haidood.github.io/chroma-release/plugins/chromatransientshaper/ | **Checkout**: https://chroma-cdn.chromaaudio.workers.dev/download/ChromaTransientShaper
 
-### ChromaDesigner (v3.0.0)
+### ChromaDesigner (v3.1.0)
 - **Category**: Dynamics & Saturation | **Price**: $3.99 w/ FIRST20 (reg. $9.99) | **SKU**: `CHRM-FX-DESIGNER`
-- **Tagline**: Dual 500-Series Modular Analog Saturation & Tone Rack
-- **Summary**: Dual-slot 500-series hardware saturation processor modeling discrete console transformers, triode tubes, and harmonic exciter circuits.
+- **Tagline**: Dual-Band Transient & Sustain Shaper / Acoustic De-Roomer
+- **Summary**: Surgical 500-series component sculptor that separates punchy attacks from room reverb and tonal sustain — adding drum snap, vocal de-rooming, warm stereo sustain bloom, sidechain targeting, and a transparent soft-clip peak ceiling.
 - **Page**: https://haidood.github.io/chroma-release/plugins/chromadesigner/ | **Checkout**: https://buy.stripe.com/3cI14nguMdVIbVm7I3bwk0h?prefilled_promo_code=FIRST20
 
 ### ChromaMirror (v1.0.0)
