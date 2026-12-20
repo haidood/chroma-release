@@ -36,7 +36,7 @@
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Windows 10, Windows 11 (64-bit VST3 & VST2)",
   "softwareVersion": "3.1.0",
-  "dateModified": "2026-12-19",
+  "dateModified": "2026-12-20",
   "url": "https://haidood.github.io/chroma-release/plugins/chromadesigner/",
   "image": "https://haidood.github.io/chroma-release/docs/assets/ChromaDesigner_Screen.png",
   "description": "Surgical 500-series component sculptor that separates punchy attacks from room reverb and tonal sustain \u2014 adding drum snap, vocal de-rooming, warm stereo sustain bloom, sidechain targeting, and a transparent soft-clip peak ceiling.",
@@ -105,7 +105,37 @@
     }
   ]
 }</script>
-
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "AudioObject",
+  "name": "ChromaDesigner: Boxy Room Drums -> Surgical De-Room & Stereo Sustain Bloom",
+  "description": "0:00\u20130:04.0 Boxy Room Mic (Bypass) -> 0:04.0\u20130:08.0 ChromaDesigner v3.1.0 De-Room & Snap (Sustain -18 dB, Attack +8.5 dB, Limit ON) -> 0:08.0\u20130:12.0 Warm Stereo Sustain Bloom (+10.5 dB)",
+  "contentUrl": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaDesigner_DeRoom_Dry_vs_Wet.mp3",
+  "encodingFormat": "audio/mpeg",
+  "transcript": "CHROMADESIGNER v3.1.0 // DRY ROOM -> DE-ROOM -> BLOOM \u2014 0:00\u20130:04.0 Boxy Room Mic (Bypass) -> 0:04.0\u20130:08.0 ChromaDesigner v3.1.0 De-Room & Snap (Sustain -18 dB, Attack +8.5 dB, Limit ON) -> 0:08.0\u20130:12.0 Warm Stereo Sustain Bloom (+10.5 dB)",
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://haidood.github.io/chroma-release/#organization",
+    "name": "Chroma Audio LLC",
+    "url": "https://haidood.github.io/chroma-release/",
+    "sameAs": [
+      "https://x.com/ChromaAudio",
+      "https://github.com/haidood/chroma-release",
+      "https://github.com/haidood/scoop-chroma-audio",
+      "https://github.com/haidood/awesome-free-vst-plugins",
+      "https://github.com/haidood/ChomaAudioSuite",
+      "https://chroma-cdn.chromaaudio.workers.dev/",
+      "https://chroma-cdn.chromaaudio.workers.dev/buy",
+      "https://haidood.github.io/chroma-release/server.json",
+      "https://soundcloud.com/chromaaudiosuite"
+    ]
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "ChromaDesigner",
+    "url": "https://haidood.github.io/chroma-release/plugins/chromadesigner/"
+  }
+}</script>
 <style>
       :root { --bg:#040507; --panel:#0e1118; --hdr:#080a0f; --border:#28303d; --text:#eaeff5; --muted:#b4c0ce; --cyan:#6ec3e4; --green:#2db987; --gold:#f6d379; }
       * { box-sizing:border-box; margin:0; padding:0; }
@@ -188,7 +218,7 @@
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <span style="font-family:Consolas,monospace;font-size:12px;color:var(--cyan);">DYNAMICS &amp; SATURATION // v3.1.0 // STEINBERG VST 3.8.1 + VST2</span>
-        <span class="pill" style="margin:0;"><time datetime="2026-12-19">Updated 2026-12-19</time></span>
+        <span class="pill" style="margin:0;"><time datetime="2026-12-20">Updated 2026-12-20</time></span>
       </div>
       <h1>ChromaDesigner — Dual-Band Transient &amp; Sustain Shaper / Acoustic De-Roomer</h1>
       <p style="color:var(--muted);margin-bottom:12px;">Surgical 500-series component sculptor that separates punchy attacks from room reverb and tonal sustain — adding drum snap, vocal de-rooming, warm stereo sustain bloom, sidechain targeting, and a transparent soft-clip peak ceiling.</p>
@@ -211,6 +241,17 @@
       <img class="hero" src="../../docs/assets/ChromaDesigner_Screen.png" alt="ChromaDesigner VST3 Interface">
     </div>
     
+    <h2>Bit-Exact Audio Demo — Direct ChromaDesigner VST Output</h2>
+    
+      <div class="card" style="border-left:3px solid #f59e0b;padding:16px;margin-bottom:12px;">
+        <div style="font-family:Consolas,monospace;font-size:11px;color:#f59e0b;font-weight:700;margin-bottom:4px;">CHROMADESIGNER v3.1.0 // DRY ROOM -&gt; DE-ROOM -&gt; BLOOM</div>
+        <div style="font-weight:700;font-size:15px;margin-bottom:4px;">Boxy Room Drums -&gt; Surgical De-Room &amp; Stereo Sustain Bloom</div>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:8px;"><strong>Transcript:</strong> 0:00–0:04.0 Boxy Room Mic (Bypass) -&gt; 0:04.0–0:08.0 ChromaDesigner v3.1.0 De-Room &amp; Snap (Sustain -18 dB, Attack +8.5 dB, Limit ON) -&gt; 0:08.0–0:12.0 Warm Stereo Sustain Bloom (+10.5 dB)</div>
+        <audio controls preload="metadata" style="width:100%;height:36px;filter:invert(0.92) hue-rotate(180deg) contrast(0.95);border-radius:6px;">
+          <source src="../../docs/assets/audio/ChromaDesigner_DeRoom_Dry_vs_Wet.mp3" type="audio/mpeg">
+          <a href="../../docs/assets/audio/ChromaDesigner_DeRoom_Dry_vs_Wet.mp3">Download MP3 Demo</a>
+        </audio>
+      </div>
     <div class="card"><h2>What is ChromaDesigner and what makes it stand out?</h2><p style="color:var(--muted);font-size:14.5px;">ChromaDesigner is a dual-band transient &amp; sustain shaper / acoustic de-roomer for Windows DAWs. Surgical 500-series component sculptor that separates punchy attacks from room reverb and tonal sustain — adding drum snap, vocal de-rooming, warm stereo sustain bloom, sidechain targeting, and a transparent soft-clip peak ceiling. Key architecture includes Transient vs. Sustain Sculpting: Transients are the initial snap</p></div><div class="card"><h2>Which DAWs support ChromaDesigner and how does licensing work?</h2><p style="color:var(--muted);font-size:14.5px;">ChromaDesigner runs natively in 64-bit Windows VST 3.8.1 and VST2 hosts (Ableton Live, FL Studio, Reaper, Cubase, Studio One, and Bitwig). A $3.99 w/ FIRST20 (reg. $9.99) perpetual license unlocks 3 workstations offline forever, and a 14-day unrestricted trial is built in.</p></div>
     <h2>Musical Highlights &amp; Plain-English Architecture</h2>
     <div class="card" style="padding:14px;margin-bottom:10px;border-left:3px solid var(--cyan);"><div style="font-weight:700;margin-bottom:4px;">Transient vs. Sustain Sculpting</div><div style="font-size:13.5px;color:var(--muted);">Transients are the initial snap and pick/stick attack of a sound, while sustain is the body and room reverb tail that follows. Shaping them independently lets you pull boxy room echoes out of vocals or add punchy crack to drums without fighting a compressor threshold.</div></div>

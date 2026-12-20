@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "organization": {
     "@type": "Organization",
     "@id": "https://haidood.github.io/chroma-release/#organization",
@@ -885,6 +885,20 @@
       "title": "Clean Bass -> Organic Sub Slam + Live [SLAM DIVE]",
       "badge": "CHROMADARKHEART v1.2.2 // DRY -> SUB SLAM + DIVE",
       "transcript": "0:00\u20130:03.7 Dry ChromaCore Bass -> 0:03.7+ Preset #40 Air-Tight Sub Slam (Organic Windkessel) -> 0:07.5 Real [SLAM DIVE] Drop"
+    },
+    {
+      "mp3_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaDesigner_DeRoom_Dry_vs_Wet.mp3",
+      "pluginId": "chromadesigner",
+      "title": "Boxy Room Drums -> Surgical De-Room & Stereo Sustain Bloom",
+      "badge": "CHROMADESIGNER v3.1.0 // DRY ROOM -> DE-ROOM -> BLOOM",
+      "transcript": "0:00\u20130:04.0 Boxy Room Mic (Bypass) -> 0:04.0\u20130:08.0 ChromaDesigner v3.1.0 De-Room & Snap (Sustain -18 dB, Attack +8.5 dB, Limit ON) -> 0:08.0\u20130:12.0 Warm Stereo Sustain Bloom (+10.5 dB)"
+    },
+    {
+      "mp3_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaMirror_NegativeHarmony_Dry_vs_Wet.mp3",
+      "pluginId": "chromamirror",
+      "title": "Live Chords -> Real-Time Dark Negative Harmony Reflection",
+      "badge": "CHROMAMIRROR v1.0.0 // DRY vs. NEGATIVE HARMONY",
+      "transcript": "0:00\u20130:08.0 Dry Original Chord Progression -> 0:08.0+ ChromaMirror Negative Harmony Reflection (Formant Lock + Sub Lock ON)"
     },
     {
       "mp3_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaMaster_Mix_Dry_vs_Wet.mp3",

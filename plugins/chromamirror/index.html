@@ -36,7 +36,7 @@
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Windows 10, Windows 11 (64-bit VST3 & VST2)",
   "softwareVersion": "1.0.0",
-  "dateModified": "2026-12-19",
+  "dateModified": "2026-12-20",
   "url": "https://haidood.github.io/chroma-release/plugins/chromamirror/",
   "image": "https://haidood.github.io/chroma-release/docs/assets/ChromaMirror_Screen.png",
   "description": "Flip any melody, chord or full loop into its negative-harmony or modal mirror image in real time. Drums and transients stay untouched, vocals keep their natural tone, and 96 presets in MIRROR VAULT cover everything from dark film re-harmonization to bright counter-melodies.",
@@ -98,7 +98,37 @@
     }
   ]
 }</script>
-
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "AudioObject",
+  "name": "ChromaMirror: Live Chords -> Real-Time Dark Negative Harmony Reflection",
+  "description": "0:00\u20130:08.0 Dry Original Chord Progression -> 0:08.0+ ChromaMirror Negative Harmony Reflection (Formant Lock + Sub Lock ON)",
+  "contentUrl": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaMirror_NegativeHarmony_Dry_vs_Wet.mp3",
+  "encodingFormat": "audio/mpeg",
+  "transcript": "CHROMAMIRROR v1.0.0 // DRY vs. NEGATIVE HARMONY \u2014 0:00\u20130:08.0 Dry Original Chord Progression -> 0:08.0+ ChromaMirror Negative Harmony Reflection (Formant Lock + Sub Lock ON)",
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://haidood.github.io/chroma-release/#organization",
+    "name": "Chroma Audio LLC",
+    "url": "https://haidood.github.io/chroma-release/",
+    "sameAs": [
+      "https://x.com/ChromaAudio",
+      "https://github.com/haidood/chroma-release",
+      "https://github.com/haidood/scoop-chroma-audio",
+      "https://github.com/haidood/awesome-free-vst-plugins",
+      "https://github.com/haidood/ChomaAudioSuite",
+      "https://chroma-cdn.chromaaudio.workers.dev/",
+      "https://chroma-cdn.chromaaudio.workers.dev/buy",
+      "https://haidood.github.io/chroma-release/server.json",
+      "https://soundcloud.com/chromaaudiosuite"
+    ]
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "ChromaMirror",
+    "url": "https://haidood.github.io/chroma-release/plugins/chromamirror/"
+  }
+}</script>
 <style>
       :root { --bg:#040507; --panel:#0e1118; --hdr:#080a0f; --border:#28303d; --text:#eaeff5; --muted:#b4c0ce; --cyan:#6ec3e4; --green:#2db987; --gold:#f6d379; }
       * { box-sizing:border-box; margin:0; padding:0; }
@@ -181,7 +211,7 @@
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <span style="font-family:Consolas,monospace;font-size:12px;color:var(--cyan);">MODULATION &amp; RHYTHM // v1.0.0 // STEINBERG VST 3.8.1 + VST2</span>
-        <span class="pill" style="margin:0;"><time datetime="2026-12-19">Updated 2026-12-19</time></span>
+        <span class="pill" style="margin:0;"><time datetime="2026-12-20">Updated 2026-12-20</time></span>
       </div>
       <h1>ChromaMirror — Negative Harmony &amp; Modal Audio Mirror (96 Presets)</h1>
       <p style="color:var(--muted);margin-bottom:12px;">Flip any melody, chord or full loop into its negative-harmony or modal mirror image in real time. Drums and transients stay untouched, vocals keep their natural tone, and 96 presets in MIRROR VAULT cover everything from dark film re-harmonization to bright counter-melodies.</p>
@@ -204,6 +234,17 @@
       <img class="hero" src="../../docs/assets/ChromaMirror_Screen.png" alt="ChromaMirror VST3 Interface">
     </div>
     
+    <h2>Bit-Exact Audio Demo — Direct ChromaMirror VST Output</h2>
+    
+      <div class="card" style="border-left:3px solid #38bdf8;padding:16px;margin-bottom:12px;">
+        <div style="font-family:Consolas,monospace;font-size:11px;color:#38bdf8;font-weight:700;margin-bottom:4px;">CHROMAMIRROR v1.0.0 // DRY vs. NEGATIVE HARMONY</div>
+        <div style="font-weight:700;font-size:15px;margin-bottom:4px;">Live Chords -&gt; Real-Time Dark Negative Harmony Reflection</div>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:8px;"><strong>Transcript:</strong> 0:00–0:08.0 Dry Original Chord Progression -&gt; 0:08.0+ ChromaMirror Negative Harmony Reflection (Formant Lock + Sub Lock ON)</div>
+        <audio controls preload="metadata" style="width:100%;height:36px;filter:invert(0.92) hue-rotate(180deg) contrast(0.95);border-radius:6px;">
+          <source src="../../docs/assets/audio/ChromaMirror_NegativeHarmony_Dry_vs_Wet.mp3" type="audio/mpeg">
+          <a href="../../docs/assets/audio/ChromaMirror_NegativeHarmony_Dry_vs_Wet.mp3">Download MP3 Demo</a>
+        </audio>
+      </div>
     <div class="card"><h2>What is ChromaMirror and what makes it stand out?</h2><p style="color:var(--muted);font-size:14.5px;">ChromaMirror is a negative harmony &amp; modal audio mirror (96 presets) for Windows DAWs. Flip any melody, chord or full loop into its negative-harmony or modal mirror image in real time. Drums and transients stay untouched, vocals keep their natural tone, and 96 presets in MIRROR VAULT cover everything from dark film re-harmonization to bright counter-melodies.</p></div><div class="card"><h2>Which DAWs support ChromaMirror and how does licensing work?</h2><p style="color:var(--muted);font-size:14.5px;">ChromaMirror is available for Windows in VST3 and VST2 formats. No standalone store listing is available.</p></div>
     <h2>Musical Highlights &amp; Plain-English Architecture</h2>
     
