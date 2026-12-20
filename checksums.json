@@ -148,8 +148,22 @@
       ]
     }
   },
-  "file_count": 63,
+  "file_count": 65,
   "files": [
+    {
+      "key": "precompiled/Chroma27.dll",
+      "filename": "Chroma27.dll",
+      "bytes": 555008,
+      "sha256": "ccb84ed07b73e56816ff328e55d39f38884450d619a9c1541c19e6ec2fcd4595",
+      "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/Chroma27.dll"
+    },
+    {
+      "key": "precompiled/Chroma27.vst3",
+      "filename": "Chroma27.vst3",
+      "bytes": 691200,
+      "sha256": "cf336aea33014e8d892e720da57953d295b3ac18cef5eff1bd3138aa02f5ed80",
+      "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/Chroma27.vst3"
+    },
     {
       "key": "precompiled/ChromaComp.dll",
       "filename": "ChromaComp.dll",
@@ -335,15 +349,15 @@
     {
       "key": "precompiled/ChromaMirror.dll",
       "filename": "ChromaMirror.dll",
-      "bytes": 666624,
-      "sha256": "2eec94d670740c559d9a4e6e1591c550e42e821f2ece01274906c0a0f176b80b",
+      "bytes": 668672,
+      "sha256": "789b4f0d653711ef91256dcc0dbc940fd6f83b6b56301aa60dfdcf142b4385ce",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaMirror.dll"
     },
     {
       "key": "precompiled/ChromaMirror.vst3",
       "filename": "ChromaMirror.vst3",
-      "bytes": 806912,
-      "sha256": "ff88288664f72fa017889d9eace24dac0b6c3023fead8f4c7b7b92681103d8bd",
+      "bytes": 809472,
+      "sha256": "9c297096fe5d3b38e0e5929ef96ffadf6a94f0e361197c78551b5b943b143c97",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaMirror.vst3"
     },
     {
@@ -454,15 +468,15 @@
     {
       "key": "precompiled/ChromaShave.dll",
       "filename": "ChromaShave.dll",
-      "bytes": 646144,
-      "sha256": "e9ee960a497e37777c7e6f2b27088f0cbebe058af82b57432bef8c1d2e040dcc",
+      "bytes": 647680,
+      "sha256": "68c85b28a1543eb1cbb3fe544ba552815204fa1a56b0f7fd8f3d5eed94adfc34",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaShave.dll"
     },
     {
       "key": "precompiled/ChromaShave.vst3",
       "filename": "ChromaShave.vst3",
-      "bytes": 784896,
-      "sha256": "7f59e08ee8466a3d39286738a95531529300b332317e46f66ec5a1fb79c3cb3d",
+      "bytes": 786432,
+      "sha256": "c26d07e38f4849716202cef1c6aa8847f31dfd05b1b015b622a70f7ea39ec8cc",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaShave.vst3"
     },
     {

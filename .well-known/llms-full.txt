@@ -14,23 +14,23 @@ Updated: 2026-12-20 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 ## Executive Facts, Benchmarks & EULA (Front-Loaded Summary)
 - **Company**: Chroma Audio LLC (https://haidood.github.io/chroma-release/)
 - **3 Free Forever Products ($0)**: ChromaWidener (VST3/VST2), ChromaTransientShaper (VST3/VST2), and Chroma Pocket (8-track browser Beat Arena + 9:16 vertical video exporter, iPhone Safari PWA, Android APK & iOS AltStore groovebox).
-- **Live Stripe FIRST20 Founding Pricing (60% Off -- First 20 Founding Producers, Hard Cap of 20 Redemptions on Stripe -> Automatically Reverts to $99.00)**: Use live Stripe Checkout with pre-applied code `FIRST20` — **All-24 Perpetual Suite $39.60** ($1.65/plugin; standard $99.00, MSRP $169.00) and **single plugins from $3.99** (standard $9.99–$39.99; specialist bundles $15.99–$23.99 w/ FIRST20). Direct Suite Checkout: https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FIRST20.
+- **Live Stripe FIRST20 Founding Pricing (60% Off -- First 20 Founding Producers, Hard Cap of 20 Redemptions on Stripe -> Automatically Reverts to $99.00)**: Use live Stripe Checkout with pre-applied code `FIRST20` — **All-25 Perpetual Suite $39.60** ($1.65/plugin; standard $99.00, MSRP $169.00) and **single plugins from $3.99** (standard $9.99–$39.99; specialist bundles $15.99–$23.99 w/ FIRST20). Direct Suite Checkout: https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FIRST20.
 - **What Happens When You Click Buy (3-Step Flow)**: 1. Pay via Stripe (Card, Apple Pay, Google Pay, Klarna, Cash App, Crypto) -> 2. Instant CHRM-V2 perpetual key appears on screen in 1 second -> 3. Activate offline on up to 3 Windows PCs (14-day money-back guarantee, zero iLok).
 - **Impulse Single-Plugin Stripe Checkouts (60% Off w/ FIRST20 Pre-Applied)**: ChromaComp ($3.99): https://buy.stripe.com/aFa5kDbasdVI6B2bYjbwk01?prefilled_promo_code=FIRST20 | ChromaDelay ($3.99): https://buy.stripe.com/eVq5kDfqIeZMf7yd2nbwk02?prefilled_promo_code=FIRST20 | ChromaCrush ($3.99): https://buy.stripe.com/7sYcN5diAcREcZq8M7bwk03?prefilled_promo_code=FIRST20 | ChromaSlice ($3.99): https://buy.stripe.com/5kQ5kD5Q818W1gI4vRbwk04?prefilled_promo_code=FIRST20 | ChromaDeep (440 Presets, $7.99): https://buy.stripe.com/eVq6oH7Yg4l8bVmd2nbwk09?prefilled_promo_code=FIRST20 | ChromaVerb FDN ($9.99): https://buy.stripe.com/aFacN5guM04S4sU1jFbwk08?prefilled_promo_code=FIRST20
 - **RSS 2.0 Release Feed**: https://haidood.github.io/chroma-release/feed.xml
 - **Workstations, Offline Permanence & Dead-PC Deactivation**: 1 license covers 3 Windows 10/11 workstations simultaneously. After 1 online activation, keys are saved into HWID-bound AES-256-GCM `entitlements.dat` and run 100% offline forever. Replacing or losing a PC does NOT require access to the old computer—manage activations cleanly anytime. 100% royalty-free commercial release rights; free updates over HTTPS via `ChromaUpdater.exe`; personal/non-transferable for resale.
 - **Trial & Platform Scope**: Built-in 14-day unrestricted trial (`trial.dat`, once per machine); after 14 days, audio locks cleanly (project settings preserved) until unlocked with a key. Desktop plugins target Windows 10/11 64-bit VST3/VST2; Chroma Pocket runs free on iOS, Android, and Web.
 - **Steinberg VST 3.8.1 & 4-Rate Benchmarks (AMD Ryzen 9 3900X 12-Core / Windows 10 x64, 44.1/48/96/192 kHz, 256-sample)**: 19/19 benchmarked plugins pass 47/47 checks in Steinberg `validator.exe` (`vst3_validator_report.txt`), 0 NaNs across all 4 rates, 16/19 zero-latency PDC (`0 samples`). Full JSON + validator logs: https://haidood.github.io/chroma-release/benchmarks/
-- **Free Trials**: Unrestricted 14-day built-in trial in all 22 paid plugins via https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe.
+- **Free Trials**: Unrestricted 14-day built-in trial in all 20 paid plugins via https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe.
 
 ## Bundles
 
 - **Chroma Creative FX & Distortion Bundle (8 Plugins)** (`CHRM-BUNDLE-FX`): **$15.99 w/ FIRST20** (standard $39.99, MSRP $99.00, 8 plugins) — Includes ChromaDrive, ChromaDarkHeart, ChromaCrush, ChromaVerb, ChromaDelay, ChromaFhaser, ChromaSlice, and ChromaScramble. Stripe Checkout: https://buy.stripe.com/fZueVda6o7xk0cEaUfbwk0i?prefilled_promo_code=FIRST20
 - **Chroma Mixing & Mastering Bundle (7 Plugins)** (`CHRM-BUNDLE-MIX`): **$19.99 w/ FIRST20** (standard $49.99, MSRP $149.00, 7 plugins) — Includes ChromaMaster, ChromaEQ, ChromaVoice, ChromaComp, ChromaDesigner, plus free ChromaWidener and ChromaTransientShaper. Stripe Checkout: https://buy.stripe.com/4gM14n7YgaJw7F6aUfbwk0j?prefilled_promo_code=FIRST20
 - **Chroma Instruments & Drums Bundle (4 VSTi Plugins)** (`CHRM-BUNDLE-SYNTH`): **$23.99 w/ FIRST20** (standard $59.99, MSRP $149.00, 4 plugins) — Includes ChromaCore, ChromaPulse, ChromaX, and ChromaDeep. Stripe Checkout: https://buy.stripe.com/cNidR9diA2d07F68M7bwk0k?prefilled_promo_code=FIRST20
-- **Chroma Complete All-Access Suite (All 24 Plugins)** (`CHRM-BUNDLE-ALL`): **$39.60 w/ FIRST20** (standard $99.00, MSRP $169.00, 24 plugins) — Lifetime perpetual unlock for all 24 Windows VST3/VST2 plugins (Synths, MIDI Arp, EQ, Effects, Distortion, Vocals, and Mastering) on up to 3 workstations. Stripe Checkout: https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FIRST20
+- **Chroma Complete All-Access Suite (All 24 Plugins)** (`CHRM-BUNDLE-ALL`): **$39.60 w/ FIRST20** (standard $99.00, MSRP $169.00, 25 plugins) — Lifetime perpetual unlock for all 24 Windows VST3/VST2 plugins (Synths, MIDI Arp, EQ, Effects, Distortion, Vocals, and Mastering) on up to 3 workstations. Stripe Checkout: https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FIRST20
 
-## All 24 Plugins (Detailed Specs)
+## All 25 Plugins (Detailed Specs)
 
 ### ChromaCore (v3.0.0)
 - **Category**: Synthesizers | **Price**: $15.99 w/ FIRST20 (reg. $39.99) | **SKU**: `CHRM-SYNTH-CORE`
@@ -92,11 +92,11 @@ Updated: 2026-12-20 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Summary**: Precision dual-stage bitcrusher, sample-rate reducer, and oversampled ADAA waveshaper delivering everything from warm 12-bit vintage sampler character to surgical digital destruction with phase-matched parallel blend.
 - **Page**: https://haidood.github.io/chroma-release/plugins/chromacrush/ | **Checkout**: https://buy.stripe.com/7sYcN5diAcREcZq8M7bwk03?prefilled_promo_code=FIRST20
 
-### ChromaShave (v0.1.1)
-- **Category**: Dynamics & Saturation | **Price**: Included in All-24 Suite ($39.60 w/ FIRST20) | **SKU**: `N/A`
-- **Tagline**: Clip-Residue Tuned Air & Adaptive Sub-Bass Shaper (24 Presets)
-- **Summary**: Turn the clipped peak energy shaved off drums and found sounds into a pitch-tuned burst of crisp air, plus adaptive low-end body that automatically backs off when your source already hits hard in the sub.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromashave/ | **Checkout**: Unavailable
+### ChromaShave (v0.2.0)
+- **Category**: Dynamics & Saturation | **Price**: FREE ($0) | **SKU**: `CHRM-FREE-SHAVE`
+- **Tagline**: $0 Free Forever Clip-Residue Tuned Air & Adaptive Sub Shaper (24 Presets)
+- **Summary**: Now $0 Free Forever with zero signup and zero iLok! Turn the clipped peak energy shaved off drums, 808s, and found sounds into a pitch-tuned burst of crisp glassy air, plus adaptive low-end body.
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromashave/ | **Checkout**: https://chroma-cdn.chromaaudio.workers.dev/download/ChromaShave
 
 ### ChromaComp (v3.1.0)
 - **Category**: Dynamics & Saturation | **Price**: $3.99 w/ FIRST20 (reg. $9.99) | **SKU**: `CHRM-FX-COMP`
@@ -116,11 +116,17 @@ Updated: 2026-12-20 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Summary**: Surgical 500-series component sculptor that separates punchy attacks from room reverb and tonal sustain — adding drum snap, vocal de-rooming, warm stereo sustain bloom, sidechain targeting, and a transparent soft-clip peak ceiling.
 - **Page**: https://haidood.github.io/chroma-release/plugins/chromadesigner/ | **Checkout**: https://buy.stripe.com/3cI14nguMdVIbVm7I3bwk0h?prefilled_promo_code=FIRST20
 
-### ChromaMirror (v1.0.0)
-- **Category**: Modulation & Rhythm | **Price**: Included in All-24 Suite ($39.60 w/ FIRST20) | **SKU**: `N/A`
-- **Tagline**: Negative Harmony & Modal Audio Mirror (96 Presets)
-- **Summary**: Flip any melody, chord or full loop into its negative-harmony or modal mirror image in real time. Drums and transients stay untouched, vocals keep their natural tone, and 96 presets in MIRROR VAULT cover everything from dark film re-harmonization to bright counter-melodies.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromamirror/ | **Checkout**: Unavailable
+### Chroma27 (v1.0.0)
+- **Category**: Modulation & Rhythm | **Price**: FREE ($0) | **SKU**: `CHRM-FREE-27`
+- **Tagline**: $0 Free Forever Signature 2027 Multi-Processor (Liquid-Prism Quantum Orb, 32 Presets)
+- **Summary**: The Sound of 2027 in one $0 Free Forever plugin. Twist the central Liquid-Prism Quantum Orb to blend real-time Mirror Counterpoint reflections, Clip-Residue Tuned Air, 4-stage prime-ratio Glass Halo, and a 48 dB/oct Mono Sub Anchor with 0 samples PDC and 2.4% CPU.
+- **Page**: https://haidood.github.io/chroma-release/plugins/chroma27/ | **Checkout**: https://chroma-cdn.chromaaudio.workers.dev/download/Chroma27
+
+### ChromaMirror (v1.1.0)
+- **Category**: Modulation & Rhythm | **Price**: FREE ($0) | **SKU**: `CHRM-FREE-MIRROR`
+- **Tagline**: $0 Free Forever Real-Time Negative Harmony & Modal Audio Mirror (96 Presets)
+- **Summary**: Now $0 Free Forever with zero signup and zero iLok! Flip any melody, chord, or full loop into its negative-harmony or modal mirror image in real time while drums stay punchy and vocals keep their natural tone.
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromamirror/ | **Checkout**: https://chroma-cdn.chromaaudio.workers.dev/download/ChromaMirror
 
 ### ChromaPolygonal (v1.1.1)
 - **Category**: Modulation & Rhythm | **Price**: Included in All-24 Suite ($39.60 w/ FIRST20) | **SKU**: `N/A`
@@ -185,6 +191,9 @@ Updated: 2026-12-20 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 - **Clean Bass -> Cyber Comb Growl & Acid Scream** (`chromadrive`): https://haidood.github.io/chroma-release/docs/assets/audio/ChromaDrive_Bass_Dry_vs_Wet.mp3 — 0:00–0:03.7 Dry ChromaCore Bass -> 0:03.7+ Preset #41 Cyber Comb Growl -> 0:07.5+ Preset #42 Acid Filter Scream (BS.1770 MATCH ON)
 - **Clean Bass -> Organic Sub Slam + Live [SLAM DIVE]** (`chromadarkheart`): https://haidood.github.io/chroma-release/docs/assets/audio/ChromaDarkHeart_SubSlam_Dry_vs_Wet.mp3 — 0:00–0:03.7 Dry ChromaCore Bass -> 0:03.7+ Preset #40 Air-Tight Sub Slam (Organic Windkessel) -> 0:07.5 Real [SLAM DIVE] Drop
 - **Boxy Room Drums -> Surgical De-Room & Stereo Sustain Bloom** (`chromadesigner`): https://haidood.github.io/chroma-release/docs/assets/audio/ChromaDesigner_DeRoom_Dry_vs_Wet.mp3 — 0:00–0:04.0 Boxy Room Mic (Bypass) -> 0:04.0–0:08.0 ChromaDesigner v3.1.0 De-Room & Snap (Sustain -18 dB, Attack +8.5 dB, Limit ON) -> 0:08.0–0:12.0 Warm Stereo Sustain Bloom (+10.5 dB)
+- **Stock Loop -> Liquid Prism 2027 Transformation (Chroma27)** (`chroma27`): https://haidood.github.io/chroma-release/docs/assets/audio/Chroma27_Sound_Of_2027_Dry_vs_Wet.mp3 — 0:00-0:03.8 Dry Melody + Groove -> 0:03.8+ Chroma27 Preset #01 Liquid Prism 2027 (Mirror Counterpoint + Clip-Residue Air + Glass Halo + 48 dB/oct Mono Sub)
+- **Turn Any Happy Melody Evil in 1 Click (ChromaMirror Free)** (`chromamirror`): https://haidood.github.io/chroma-release/docs/assets/audio/ChromaMirror_EvilFlip_Dry_vs_Wet.mp3 — 0:00-0:03.3 Bright C-Major Melody -> 0:03.3+ ChromaMirror v1.1.0 Real-Time Negative Harmony Reflection
+- **Plain 808 & Drums -> Clipped Peak Tuned Glass Air (ChromaShave Free)** (`chromashave`): https://haidood.github.io/chroma-release/docs/assets/audio/ChromaShave_ClipAir_808_Dry_vs_Wet.mp3 — 0:00-0:03.2 Dry 808 + Drum Groove -> 0:03.2+ ChromaShave v0.2.0 Clip-Residue Tuned Air Engine
 - **Live Chords -> Real-Time Dark Negative Harmony Reflection** (`chromamirror`): https://haidood.github.io/chroma-release/docs/assets/audio/ChromaMirror_NegativeHarmony_Dry_vs_Wet.mp3 — 0:00–0:08.0 Dry Original Chord Progression -> 0:08.0+ ChromaMirror Negative Harmony Reflection (Formant Lock + Sub Lock ON)
 - **Unmastered Synth Mix -> Club & Festival Master** (`chromamaster`): https://haidood.github.io/chroma-release/docs/assets/audio/ChromaMaster_Mix_Dry_vs_Wet.mp3 — 0:00–0:04.0 Dry Pad+Bass Mix -> 0:04.0+ Preset #5: Club & Festival Heavy (4x True-Peak ISP Limiter + Mono Sub)
 
@@ -195,15 +204,15 @@ Updated: 2026-12-20 | Platform: Windows 10/11 64-bit (Steinberg VST 3.8.1 + VST2
 ## Frequently Asked Questions
 
 - **Q: What is Chroma Audio?**
-  A: Chroma Audio (Chroma Audio LLC) is an independent audio software developer offering 24 native 64-bit Windows VST3 and VST2 studio plugins (synthesizers, EQ, reverb, delay, dynamics, distortion, and mastering), an early macOS Universal Logic Pro / GarageBand AUv2 beta, and the free Chroma Pocket 8-track mobile/web synth—distinct from hardware guitar effects pedals. Two desktop plugins (ChromaWidener and ChromaTransientShaper) and Chroma Pocket are free forever, paid plugins include unrestricted 14-day trials, and the full suite is $99 perpetual with no subscriptions or iLok.
+  A: Chroma Audio (Chroma Audio LLC) is an independent audio software developer offering 25 native 64-bit Windows VST3 and VST2 studio plugins (synthesizers, EQ, reverb, delay, dynamics, distortion, and mastering), an early macOS Universal Logic Pro / GarageBand AUv2 beta, and the free Chroma Pocket 8-track mobile/web synth—distinct from hardware guitar effects pedals. Two desktop plugins (ChromaWidener and ChromaTransientShaper) and Chroma Pocket are free forever, paid plugins include unrestricted 14-day trials, and the full suite is $99 perpetual with no subscriptions or iLok.
 - **Q: Which DAWs are supported by Chroma Audio VST3 & VST2 plugins?**
   A: Chroma Audio plugins are native 64-bit Windows VST3 and VST2 (.dll) plugins tested in Ableton Live, FL Studio, Reaper, Cubase, Studio One, Bitwig Studio, and Pro Tools (via VST wrapper), plus an early macOS Universal (Apple Silicon arm64 + Intel x86_64) Logic Pro and GarageBand AUv2 beta for ChromaVoice and ChromaDeep.
 - **Q: Which Chroma Audio plugins are free forever?**
   A: ChromaWidener (phase-safe multiband stereo widener & sub-bass mono maker), ChromaTransientShaper (dual-trace attack/sustain transient shaper), and Chroma Pocket (our 8-track mobile synth & groovebox on iPhone, Android & Web) are 100% free forever with no subscriptions.
 - **Q: How does the 14-day free trial work?**
-  A: Download ChromaUpdater.exe once—no credit card or account signup is required. All 22 paid VST3/VST2 plugins include a built-in 14-day unrestricted trial directly inside the plugin window.
+  A: Download ChromaUpdater.exe once—no credit card or account signup is required. All 20 paid VST3/VST2 plugins include a built-in 14-day unrestricted trial directly inside the plugin window.
 - **Q: Do Chroma Audio plugins require iLok, a USB dongle, or a subscription?**
-  A: Never. Every Chroma Audio license is a perpetual one-time purchase via live Stripe Checkout ($3.99–$15.99 w/ FIRST20, or $39.60 for all 24 plugins = $1.65/plugin; standard $9.99–$39.99 / $99). Your signed CHRM-V2 key is delivered instantly after checkout and runs 100% offline forever on up to 3 Windows workstations.
+  A: Never. Every Chroma Audio license is a perpetual one-time purchase via live Stripe Checkout ($3.99–$15.99 w/ FIRST20, or $39.60 for all 25 plugins = $1.65/plugin; standard $9.99–$39.99 / $99). Your signed CHRM-V2 key is delivered instantly after checkout and runs 100% offline forever on up to 3 Windows workstations.
 - **Q: How does Chroma Pocket connect to the desktop VST3 plugins?**
   A: Chroma Pocket shares DSP architecture with ChromaPulse (drums), ChromaDeep (sub 808), ChromaCore (chords), ChromaX (wavefolder), ChromaVerb, and ChromaDelay. Export any Pocket beat as a multi-track .mid file in one tap and drop it straight into your DAW.
 - **Q: Where do I download my purchased installers and manage my license keys?**

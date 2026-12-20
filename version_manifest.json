@@ -1,12 +1,12 @@
 {
   "suite_name": "Chroma Audio Suite",
-  "suite_version": "2026.12.28",
-  "release_date": "2026-12-28",
+  "suite_version": "2026.12.29",
+  "release_date": "2026-12-29",
   "formats": [
     "VST3 (Steinberg VST 3.8.1 Official Validator Verified)",
     "VST2 (64-bit Windows)"
   ],
-  "notes": "Chroma Audio Suite 2026.12.28 — ChromaDesigner v3.1.0 Studio Update: upgrades ChromaDesigner with surgical dual-band transient & sustain shaping, acoustic de-rooming, warm stereo sustain bloom, transparent peak limiting, sidechain focus/solo & external sidechain support, dual-mono mode, A/B/C/D banks, and 30 studio presets.",
+  "notes": "Chroma Audio Suite 2026.12.29 — THE SOUND OF 2027 DROP: Introduces Chroma27 v1.0.0 ($0 Free Forever signature Negative-Mirror + Clip-Residue Air + Glass Halo + Sub-Anchor FX), unlocks ChromaMirror v1.1.0 (Real-Time Negative Harmony) and ChromaShave v0.2.0 (Clip-Residue Tuned Air) as permanent $0 Free Forever downloads alongside ChromaWidener and ChromaTransientShaper (5 Free Forever zero-iLok Windows VST3/VST2 plugins), and launches the free Chroma 2027 Starter Pack.",
   "plugins": {
     "ChromaCore": {
       "version": "3.0.0",
@@ -129,10 +129,10 @@
       "notes": "ChromaEQ v1.1.1: Bead-blasted anodized aluminum hardware skin with knurled metal dials and sunken readouts, plus smoother clicking (one-swipe click-drag band creation, 24px node hit targets, vertical Q drag on filters/notches, rapid click response, and live button hover)."
     },
     "ChromaMirror": {
-      "version": "1.0.0",
-      "build": 20261221,
+      "version": "1.1.0",
+      "build": 20261229,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaMirror.dll",
-      "notes": "ChromaMirror v1.0.0: Real-time polyphonic Negative Harmony and modal audio mirror with transient protection, formant lock, live Circle-of-Fifths reflection axis, recessed hardware chassis dials, auto-key detection, M/S counterpoint routing, and 96 studio presets in MIRROR VAULT."
+      "notes": "ChromaMirror v1.1.0 ($0 FREE FOREVER EDITION): Now 100% free forever with zero signup and zero license key required! Real-time polyphonic Negative Harmony and modal audio mirror with transient protection, formant lock, live Circle-of-Fifths reflection axis, auto-key detection, M/S counterpoint routing, and 96 studio presets in MIRROR VAULT."
     },
     "ChromaPolygonal": {
       "version": "1.1.1",
@@ -141,10 +141,10 @@
       "notes": "ChromaPolygonal v1.1.1: Unified bead-blasted aluminum hardware chassis, tactile LED switches, 24-flute knurled metal knobs, and disciplined brushed silver & Signal Amber studio colorways alongside playable live MIDI pitch tracking."
     },
     "ChromaShave": {
-      "version": "0.1.1",
-      "build": 20261223,
+      "version": "0.2.0",
+      "build": 20261229,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaShave.dll",
-      "notes": "ChromaShave v0.1.1: Clip-residue tuned air and adaptive sub-bass processor that turns shaved peak energy into pitched noise bursts for punchy drums and found sounds, featuring 24 presets in SHAVE VAULT and BS.1770 loudness matching."
+      "notes": "ChromaShave v0.2.0 ($0 FREE FOREVER EDITION): Now 100% free forever with zero signup and zero license key required! Clip-residue tuned air and adaptive sub-bass processor that turns shaved peak energy into pitched noise bursts for punchy drums, 808s, and found sounds, featuring 24 presets in SHAVE VAULT and BS.1770 loudness matching."
     },
     "ChromaVeyra": {
       "version": "0.2.0",
@@ -157,6 +157,12 @@
       "build": 20261227,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaLattice.dll",
       "notes": "ChromaLattice v1.1.1: Now properly categorized as a VST Instrument/MIDI Generator (so DAWs load it cleanly on MIDI/Instrument tracks for MIDI Out routing) with an authentic dark anodized aluminum chassis, knurled knobs, and Signal Amber accents."
+    },
+    "Chroma27": {
+      "version": "1.0.0",
+      "build": 20261229,
+      "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/Chroma27.dll",
+      "notes": "Chroma27 v1.0.0 ($0 FREE FOREVER — THE SOUND OF 2027): Signature 1-orb futuristic multi-processor combining real-time Mirror Counterpoint pitch reflections, Clip-Residue Tuned Air (Shave), Prime-Ratio Modulated Glass Halo, and 48 dB/oct Mono Sub Anchor with 2x ADAA punch, BS.1770 Auto-Gain Match, and 32 curated presets in the in-canvas 27 VAULT browser."
     }
   }
 }

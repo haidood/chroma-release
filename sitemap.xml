@@ -9,7 +9,7 @@
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png</image:loc>
-      <image:title>Chroma Audio Suite — 24 Windows VST3 &amp; VST2 Plugins</image:title>
+      <image:title>Chroma Audio Suite — 25 Windows VST3 &amp; VST2 Plugins</image:title>
     </image:image>
   </url>
   <url>
@@ -69,7 +69,7 @@
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png</image:loc>
-      <image:title>Chroma Audio AI &amp; Crawler Reference Hub — All 24 VST3 Plugins</image:title>
+      <image:title>Chroma Audio AI &amp; Crawler Reference Hub — All 25 VST3 Plugins</image:title>
     </image:image>
   </url>
   <url>
@@ -90,6 +90,16 @@
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png</image:loc>
       <image:title>Chroma Audio Creator Partner Program — Free All-24 Suite NFR &amp; 62% Rev-Share</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://haidood.github.io/chroma-release/2027/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/Chroma27_Screen.png</image:loc>
+      <image:title>THE SOUND OF 2027 — Free Chroma27, ChromaMirror &amp; ChromaShave VST3 + 2027 Starter Pack</image:title>
     </image:image>
   </url>
   <url>
@@ -479,7 +489,7 @@
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaShave_Screen.png</image:loc>
-      <image:title>ChromaShave (v0.1.1) — Clip-Residue Tuned Air &amp; Adaptive Sub-Bass Shaper (24 Presets)</image:title>
+      <image:title>ChromaShave (v0.2.0) — $0 Free Forever Clip-Residue Tuned Air &amp; Adaptive Sub Shaper (24 Presets)</image:title>
     </image:image>
   </url>
   <url>
@@ -513,13 +523,23 @@
     </image:image>
   </url>
   <url>
+    <loc>https://haidood.github.io/chroma-release/plugins/chroma27/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/Chroma27_Screen.png</image:loc>
+      <image:title>Chroma27 (v1.0.0) — $0 Free Forever Signature 2027 Multi-Processor (Liquid-Prism Quantum Orb, 32 Presets)</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromamirror/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaMirror_Screen.png</image:loc>
-      <image:title>ChromaMirror (v1.0.0) — Negative Harmony &amp; Modal Audio Mirror (96 Presets)</image:title>
+      <image:title>ChromaMirror (v1.1.0) — $0 Free Forever Real-Time Negative Harmony &amp; Modal Audio Mirror (96 Presets)</image:title>
     </image:image>
   </url>
   <url>
