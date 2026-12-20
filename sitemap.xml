@@ -93,6 +93,16 @@
     </image:image>
   </url>
   <url>
+    <loc>https://haidood.github.io/chroma-release/press/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaDesigner_Screen.png</image:loc>
+      <image:title>Chroma Audio Official Press &amp; Reviewer Media Kit (EPK) — 24 Native C++ Windows VST3/VST2 Plugins</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://haidood.github.io/chroma-release/why/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
