@@ -53,10 +53,15 @@
     }
   },
   "free_forever": [
-    "ChromaWidener",
+    "ChromaWidener (Windows VST3/VST2 + Free Universal macOS AU & VST3)",
     "ChromaTransientShaper",
     "Chroma Pocket"
   ],
+  "platforms": {
+    "windows": "Windows 10/11 64-bit \u2014 all 25 Steinberg VST 3.8.1 & VST2 plugins",
+    "macos": "Universal macOS (Apple Silicon M1-M4 arm64 + Intel x86_64) \u2014 12 AUv2 components (auval verified, Cocoa UI, 1,376 presets) + 11 VST3 bundles (47/47 Steinberg VST 3.8 validated, matching Windows FUIDs) + Free Forever ChromaWidener AU & VST3",
+    "mobile_web": "Chroma Pocket ($0 forever \u2014 iOS Safari PWA / AltStore IPA, Android APK, Web)"
+  },
   "verification": {
     "checksums_json_url": "https://chroma-cdn.chromaaudio.workers.dev/checksums.json",
     "verify_api_url": "https://chroma-cdn.chromaaudio.workers.dev/api/verify",
@@ -203,18 +208,120 @@
       ]
     }
   },
-  "macos_beta": {
-    "status": "live_beta",
-    "format": "AUv2 Universal Binary (Apple Silicon arm64 + Intel x86_64)",
-    "hosts": "Apple Logic Pro & GarageBand",
-    "included_plugins": [
-      "ChromaVoice",
-      "ChromaDeep"
+  "macos_universal_suite": {
+    "status": "live",
+    "architectures": [
+      "arm64 (Apple Silicon M1-M4)",
+      "x86_64 (Intel)"
     ],
-    "download_url": "https://haidood.github.io/chroma-release/download/macos/Chroma-Logic-Voice-Deep.zip",
-    "sha256": "88c2dd43b05840855c3d481cd9e9a070f07a80acc2ee8a00b11d234253673d04",
-    "bytes": 919267,
-    "signing_note": "Ad-hoc signed beta; Apple Developer notarized DMG & Pro Tools Avid AAX are planned milestones."
+    "au_suite_dmg": {
+      "label": "macOS Universal AU Suite (12 Plugins .dmg)",
+      "format": "AUv2 (.component) Universal Binary (arm64 + x86_64)",
+      "plugin_count": 12,
+      "included_plugins": [
+        "ChromaWidener",
+        "ChromaEQ",
+        "ChromaVerb",
+        "ChromaComp",
+        "ChromaDelay",
+        "ChromaMaster",
+        "ChromaDrive",
+        "ChromaShave",
+        "ChromaVoice FX",
+        "ChromaVoice",
+        "ChromaDeep",
+        "ChromaPulse"
+      ],
+      "presets": 1376,
+      "ui": "Native Cocoa UI",
+      "verification": "Apple auval verified",
+      "hosts": [
+        "Logic Pro",
+        "GarageBand",
+        "Ableton Live",
+        "Studio One",
+        "REAPER"
+      ],
+      "download_url": "https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaAudio_macOS_Universal_AU_Suite.dmg",
+      "size_mb": 2.83,
+      "bytes": 2831010
+    },
+    "vst3_suite_dmg": {
+      "label": "macOS Universal VST3 Suite (11 Plugins .dmg)",
+      "format": "VST3 (.vst3) Universal Binary (arm64 + x86_64)",
+      "plugin_count": 11,
+      "included_plugins": [
+        "ChromaWidener",
+        "ChromaEQ",
+        "ChromaVerb",
+        "ChromaComp",
+        "ChromaDelay",
+        "ChromaMaster",
+        "ChromaDrive",
+        "ChromaShave",
+        "ChromaVoice",
+        "ChromaDeep",
+        "ChromaPulse"
+      ],
+      "verification": "47/47 Steinberg VST 3.8 validator verified; matching Windows FUIDs",
+      "hosts": [
+        "Ableton Live",
+        "FL Studio Mac",
+        "Cubase",
+        "REAPER",
+        "Bitwig Studio",
+        "Studio One"
+      ],
+      "download_url": "https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaAudio_macOS_Universal_VST3_Suite.dmg",
+      "size_mb": 3.61,
+      "bytes": 3614045
+    },
+    "free_widener_zip": {
+      "label": "Free Mac ChromaWidener (AU + VST3 .zip)",
+      "format": "AUv2 (.component) + VST3 (.vst3) Universal Binary (arm64 + x86_64)",
+      "price_usd": 0.0,
+      "signup_required": false,
+      "download_url": "https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaWidener_macOS_Free_Universal.zip",
+      "size_kb": 432,
+      "bytes": 432212
+    }
+  },
+  "macos_beta": {
+    "status": "live_universal_suite",
+    "format": "AUv2 (.component) + VST3 (.vst3) Universal Binary (Apple Silicon M1-M4 arm64 + Intel x86_64)",
+    "hosts": "Logic Pro, GarageBand, Ableton Live, FL Studio Mac, Cubase, REAPER, Bitwig Studio, Studio One",
+    "included_au_plugins": [
+      "ChromaWidener",
+      "ChromaEQ",
+      "ChromaVerb",
+      "ChromaComp",
+      "ChromaDelay",
+      "ChromaMaster",
+      "ChromaDrive",
+      "ChromaShave",
+      "ChromaVoice FX",
+      "ChromaVoice",
+      "ChromaDeep",
+      "ChromaPulse"
+    ],
+    "included_vst3_plugins": [
+      "ChromaWidener",
+      "ChromaEQ",
+      "ChromaVerb",
+      "ChromaComp",
+      "ChromaDelay",
+      "ChromaMaster",
+      "ChromaDrive",
+      "ChromaShave",
+      "ChromaVoice",
+      "ChromaDeep",
+      "ChromaPulse"
+    ],
+    "au_suite_dmg_url": "https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaAudio_macOS_Universal_AU_Suite.dmg",
+    "vst3_suite_dmg_url": "https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaAudio_macOS_Universal_VST3_Suite.dmg",
+    "free_widener_zip_url": "https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaWidener_macOS_Free_Universal.zip",
+    "download_url": "https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaAudio_macOS_Universal_AU_Suite.dmg",
+    "verification": "12 AUv2 components auval verified (Cocoa UI, 1,376 presets) + 11 VST3 bundles 47/47 Steinberg VST 3.8 validator verified with matching Windows FUIDs."
   },
   "bundles": [
     {
@@ -981,6 +1088,9 @@
     "stats_url": "https://chroma-cdn.chromaaudio.workers.dev/stats",
     "dashboard_url": "https://chroma-cdn.chromaaudio.workers.dev/dashboard",
     "manifest_url": "https://chroma-cdn.chromaaudio.workers.dev/version_manifest.json",
+    "macos_au_suite_url": "https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaAudio_macOS_Universal_AU_Suite.dmg",
+    "macos_vst3_suite_url": "https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaAudio_macOS_Universal_VST3_Suite.dmg",
+    "macos_widener_free_url": "https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaWidener_macOS_Free_Universal.zip",
     "android_apk_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaPocket_v0.3.0_Android.apk",
     "mcp_endpoint": "https://chroma-cdn.chromaaudio.workers.dev/mcp",
     "mcp_discovery": "https://chroma-cdn.chromaaudio.workers.dev/.well-known/mcp.json",

@@ -2,8 +2,8 @@
   "schema_version": "v1",
   "name_for_human": "Chroma Audio Suite",
   "name_for_model": "chroma_audio_suite",
-  "description_for_human": "25 native 64-bit Windows VST3/VST2 studio plugins (2 free forever, $9.99-$39.99 singles, $99 All-25 suite) plus Chroma Pocket ($0 mobile synth).",
-  "description_for_model": "Catalog of 25 Steinberg VST 3.8.1 and VST2 Windows plugins by Chroma Audio LLC, including perpetual licensing, 14-day unrestricted trials via ChromaUpdater.exe, 2 free plugins, Chroma Pocket ($0 iOS/Android/Web synth), and 8 compiled DLL MP3 audio demos.",
+  "description_for_human": "25 native 64-bit Windows VST3/VST2 plugins + Universal macOS AUv2 & VST3 Suite (Apple Silicon M1-M4 & Intel: 12 AUs auval verified + 11 VST3s 47/47 Steinberg validated; $39.60 w/ FIRST20, $3.99 singles, free forever ChromaWidener Win+Mac) plus Chroma Pocket ($0 mobile synth).",
+  "description_for_model": "Catalog of 25 Windows x64 VST 3.8.1/VST2 plugins and Universal macOS Apple Silicon + Intel AUv2 (12 auval verified) and VST3 (11 47/47 Steinberg validated, matching Windows FUIDs) plugins by Chroma Audio LLC, with perpetual Stripe FIRST20 licensing ($39.60 suite / $3.99 singles), 14-day trials, free forever ChromaWidener (Win + Mac AU/VST3) and ChromaTransientShaper, and Chroma Pocket ($0 iOS/Android/Web synth).",
   "auth": {
     "type": "none"
   },

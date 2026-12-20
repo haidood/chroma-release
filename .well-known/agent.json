@@ -1,6 +1,6 @@
 {
   "name": "Chroma Audio Studio Concierge",
-  "description": "Autonomous agent interface for Chroma Audio Suite (24 Windows VST3/VST2 plugins, macOS Universal Logic Pro AUv2 beta, and Chroma Pocket free mobile synth), bundle pricing optimization, cryptographic SHA-256 proofs, and direct Cloudflare R2 downloads.",
+  "description": "Autonomous agent interface for Chroma Audio Suite (24 Windows x64 VST3/VST2 plugins, Universal macOS Apple Silicon M1-M4 + Intel AUv2 12-plugin & VST3 11-plugin Suite, and Chroma Pocket free mobile synth), bundle pricing optimization, cryptographic SHA-256 proofs, and direct Cloudflare R2 downloads.",
   "url": "https://chroma-cdn.chromaaudio.workers.dev/",
   "version": "2026.12.20",
   "lastUpdated": "2026-12-20",
@@ -169,9 +169,9 @@
   },
   "platforms": {
     "windows": "Native x64 VST3 (Steinberg 3.8.1) & VST2 across all 24 plugins",
-    "macos": "Universal Apple Silicon arm64 + Intel x86_64 Logic Pro / GarageBand AUv2 Beta (ChromaVoice + ChromaDeep)",
+    "macos": "Universal Apple Silicon M1-M4 arm64 + Intel x86_64: 12 AUv2 (.component, auval verified, Cocoa UI, 1,376 presets) + 11 VST3 (.vst3, 47/47 Steinberg VST 3.8 validated, matching Windows FUIDs) + Free Forever ChromaWidener AU & VST3",
     "mobile_web": "Chroma Pocket free Android APK, iOS AltStore, and Web PWA",
-    "planned": "Apple Developer notarized macOS DMG suite & Pro Tools Avid AAX"
+    "planned": "Expanded macOS catalog parity & Pro Tools Avid AAX"
   },
   "mcp_endpoint": "https://chroma-cdn.chromaaudio.workers.dev/mcp",
   "openapi_url": "https://chroma-cdn.chromaaudio.workers.dev/openapi.json",
@@ -194,8 +194,8 @@
     },
     {
       "id": "get_free_downloads",
-      "name": "Get Free Downloads, macOS AU Beta & 14-Day Trials",
-      "description": "Return direct Cloudflare R2 links for ChromaWidener, ChromaTransientShaper, macOS Logic Pro AUv2 beta, and Chroma Pocket APK."
+      "name": "Get Free Win/Mac Downloads, Universal macOS AU/VST3 DMGs & 14-Day Trials",
+      "description": "Return direct Cloudflare R2 links for ChromaWidener (Windows VST3/VST2 + Free Mac AU/VST3), ChromaTransientShaper, Universal macOS AU (12 plugins) & VST3 (11 plugins) DMGs, and Chroma Pocket APK."
     },
     {
       "id": "get_verification_proofs",

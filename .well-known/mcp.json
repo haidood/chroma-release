@@ -1,7 +1,7 @@
 {
   "schema_version": "2025-03-26",
   "name": "Chroma Audio MCP Server",
-  "description": "Read-only Model Context Protocol server for searching 24 Chroma Audio VST3/VST2 plugins, recommending chains, calculating $99 bundle savings, fetching free downloads (including macOS Logic Pro AUv2 beta), verifying SHA-256 & Steinberg validator evidence, and inspecting live CDN telemetry.",
+  "description": "Read-only Model Context Protocol server for searching 24 Chroma Audio Windows VST3/VST2 plugins + Universal macOS AUv2 (12 auval verified) & VST3 (11 47/47 Steinberg validated) Suite, recommending chains, calculating FIRST20 ($39.60 suite / $3.99 singles) savings, fetching free Win + Mac downloads, verifying SHA-256 & validator evidence, and inspecting live CDN telemetry.",
   "endpoint": "https://chroma-cdn.chromaaudio.workers.dev/mcp",
   "transport": "streamable-http",
   "auth": {
