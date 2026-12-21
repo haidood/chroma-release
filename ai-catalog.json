@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "organization": {
     "@type": "Organization",
     "@id": "https://haidood.github.io/chroma-release/#organization",
@@ -7,6 +7,7 @@
     "url": "https://haidood.github.io/chroma-release/",
     "sameAs": [
       "https://x.com/ChromaAudio",
+      "https://discord.gg/EEk72TVFf",
       "https://github.com/haidood/chroma-release",
       "https://github.com/haidood/scoop-chroma-audio",
       "https://github.com/haidood/awesome-free-vst-plugins",
