@@ -16,7 +16,7 @@
 <link rel="alternate" type="application/json" title="Official MCP Server Registry" href="https://haidood.github.io/chroma-release/server.json">
 <link rel="alternate" type="application/rss+xml" title="Chroma Audio Suite Releases (RSS)" href="https://haidood.github.io/chroma-release/feed.xml">
 <link rel="me" href="https://x.com/ChromaAudio">
-<link rel="me" href="https://discord.gg/EEk72TVFf">
+<link rel="me" href="https://discord.gg/PkSZBJ6uTU">
 <link rel="me" href="https://github.com/haidood/chroma-release">
 <link rel="me" href="https://github.com/haidood/scoop-chroma-audio">
 <link rel="me" href="https://github.com/haidood/awesome-free-vst-plugins">
@@ -55,7 +55,7 @@
   },
   "sameAs": [
     "https://x.com/ChromaAudio",
-    "https://discord.gg/EEk72TVFf",
+    "https://discord.gg/PkSZBJ6uTU",
     "https://github.com/haidood/chroma-release",
     "https://github.com/haidood/scoop-chroma-audio",
     "https://github.com/haidood/awesome-free-vst-plugins",
@@ -72,7 +72,7 @@
     "url": "https://haidood.github.io/chroma-release/",
     "sameAs": [
       "https://x.com/ChromaAudio",
-      "https://discord.gg/EEk72TVFf",
+      "https://discord.gg/PkSZBJ6uTU",
       "https://github.com/haidood/chroma-release",
       "https://github.com/haidood/scoop-chroma-audio",
       "https://github.com/haidood/awesome-free-vst-plugins",
@@ -334,7 +334,7 @@
   ],
   "sameAs": [
     "https://x.com/ChromaAudio",
-    "https://discord.gg/EEk72TVFf",
+    "https://discord.gg/PkSZBJ6uTU",
     "https://github.com/haidood/chroma-release",
     "https://github.com/haidood/scoop-chroma-audio",
     "https://github.com/haidood/awesome-free-vst-plugins",
@@ -1900,7 +1900,7 @@
       <a class="hw-btn" style="background:linear-gradient(180deg,#f0be4a,#b77e14);border-color:#ffe08a;color:#0b0d12;font-weight:800;" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15" target="_blank" rel="noopener">48H FLASH SUITE ($15.00)</a>
       <button class="hw-btn" style="border-color:var(--ice-cyan);color:var(--ice-cyan);" onclick="showHotkeysPortal()">HOTKEYS</button>
       <button class="hw-btn" onclick="showFeedbackPortal()">[ FEEDBACK ]</button>
-      <a class="hw-btn" style="border-color:#7289da;color:#d6e0ff;background:linear-gradient(180deg,rgba(88,101,242,0.28),rgba(52,61,158,0.34));" href="https://discord.gg/EEk72TVFf" target="_blank" rel="noopener">DISCORD</a>
+      <a class="hw-btn" style="border-color:#7289da;color:#d6e0ff;background:linear-gradient(180deg,rgba(88,101,242,0.28),rgba(52,61,158,0.34));" href="https://discord.gg/PkSZBJ6uTU" target="_blank" rel="noopener">DISCORD</a>
       <a class="hw-btn" style="border-color:#5b7391;color:#d6e8ff;" href="https://x.com/ChromaAudio" target="_blank" rel="noopener">X @ChromaAudio</a>
       <a class="hw-btn hw-btn-update" href="https://github.com/haidood/chroma-release" target="_blank" rel="noopener">GITHUB</a>
     </div>
@@ -2018,7 +2018,7 @@
       <footer class="portal-footer" aria-label="Chroma Audio Official Links">
         <span>Chroma Audio LLC &middot; Native 64-Bit C++ VST3 &amp; VST2 Studio Suite &middot; Perpetual Offline Licensing</span>
         <div class="portal-footer-links">
-          <a class="hw-btn" style="border-color:#7289da;color:#d6e0ff;" href="https://discord.gg/EEk72TVFf" target="_blank" rel="noopener">Studio Discord</a>
+          <a class="hw-btn" style="border-color:#7289da;color:#d6e0ff;" href="https://discord.gg/PkSZBJ6uTU" target="_blank" rel="noopener">Studio Discord</a>
           <a class="hw-btn" style="border-color:#5b7391;color:#d6e8ff;" href="https://x.com/ChromaAudio" target="_blank" rel="noopener">X @ChromaAudio</a>
           <a class="hw-btn" href="https://github.com/haidood/chroma-release" target="_blank" rel="noopener">GitHub Releases</a>
           <a class="hw-btn" href="https://github.com/haidood/scoop-chroma-audio" target="_blank" rel="noopener">Scoop Bucket</a>
@@ -5957,20 +5957,88 @@ function showFeedbackPortal() {
   const c = document.getElementById("content");
   c.innerHTML = `
     <div class="hero-box">
-      <div class="hero-type">DIAGNOSTICS &amp; TELEMETRY SHIELD</div>
-      <div class="hero-title">1-Click In-Plugin [FEEDBACK] &amp; Protected Diagnostic Relay</div>
+      <div class="hero-type">DIRECT STUDIO SUPPORT &amp; DIAGNOSTIC RELAY</div>
+      <div class="hero-title">Send Feedback Straight to the ChromaAudio Studio Discord</div>
       <div class="hero-summary">
-        Clicking <strong>[ FEEDBACK ]</strong> in the top-right header of any Chroma plugin captures your active patch telemetry, Host Shield crash log, and UI snapshot locally and copies a clean report straight to your Windows Clipboard (<code>Ctrl+V</code> ready). Remote private telemetry is hardware rate-limited to <strong>1 ping per 12 hours per machine</strong> with zero public endpoints.
+        Drop a bug report, mix question, DAW quirk, or pasted in-plugin <strong>[ FEEDBACK ]</strong> snapshot below. Messages route through our rate-limited Cloudflare CDN relay straight into <strong>#support-feedback</strong> inside the ChromaAudio Discord server with zero exposed tokens.
       </div>
     </div>
     <div class="feedback-box">
-      <div style="font-weight:700;margin-bottom:6px;">Local Diagnostic Scratchpad (Paste with Ctrl+V to inspect before sharing):</div>
-      <textarea id="diagBox" class="diag-input" placeholder="Click [FEEDBACK] inside any Chroma plugin, then press Ctrl+V here to inspect your diagnostic report..."></textarea>
-      <div style="display:flex;gap:12px;">
-        <button class="hw-btn" onclick="showSuiteOverview()">&larr; Return to Suite Overview</button>
-      </div>
+      <form id="chromaFeedbackForm" onsubmit="return submitChromaFeedbackForm(event)" style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
+          <div>
+            <label for="fbContact" style="display:block;font-size:12px;color:var(--text-steel);margin-bottom:4px;">Your Name, Discord Handle, or Email (optional)</label>
+            <input id="fbContact" type="text" maxlength="120" placeholder="@handle or you@studio.com" style="width:100%;padding:9px 11px;border-radius:6px;border:1px solid var(--border-gunmetal);background:#0a0d14;color:#eaf2ff;font-size:13px;">
+          </div>
+          <div>
+            <label for="fbPlugin" style="display:block;font-size:12px;color:var(--text-steel);margin-bottom:4px;">Plugin or Area</label>
+            <select id="fbPlugin" style="width:100%;padding:9px 11px;border-radius:6px;border:1px solid var(--border-gunmetal);background:#0a0d14;color:#eaf2ff;font-size:13px;">
+              <option value="Suite / General">Suite / General</option>
+              <option value="macOS Universal AU/VST3">macOS Universal AU / VST3</option>
+              <option value="Windows x64 VST3/VST2">Windows x64 VST3 / VST2</option>
+              <option value="ChromaDeep">ChromaDeep</option>
+              <option value="ChromaCore">ChromaCore</option>
+              <option value="ChromaVerb">ChromaVerb</option>
+              <option value="ChromaWidener">ChromaWidener</option>
+              <option value="ChromaPulse">ChromaPulse</option>
+              <option value="ChromaPocket">Chroma Pocket Mobile</option>
+              <option value="Licensing / Order Key">Licensing / Order Key</option>
+            </select>
+          </div>
+          <div>
+            <label for="fbDaw" style="display:block;font-size:12px;color:var(--text-steel);margin-bottom:4px;">DAW &amp; OS (optional)</label>
+            <input id="fbDaw" type="text" maxlength="100" placeholder="FL Studio / Ableton / Logic Pro, Win11 or macOS" style="width:100%;padding:9px 11px;border-radius:6px;border:1px solid var(--border-gunmetal);background:#0a0d14;color:#eaf2ff;font-size:13px;">
+          </div>
+        </div>
+        <div>
+          <label for="diagBox" style="display:block;font-weight:700;margin-bottom:6px;">Message or Pasted In-Plugin [FEEDBACK] Diagnostic Report:</label>
+          <textarea id="diagBox" class="diag-input" required maxlength="1800" placeholder="Type your question, feature request, or press Ctrl+V to paste a plugin [FEEDBACK] snapshot..."></textarea>
+        </div>
+        <div id="fbStatus" style="font-size:13px;min-height:20px;color:#8ad4ff;"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+          <button id="fbSubmitBtn" type="submit" class="hw-btn" style="background:linear-gradient(180deg,#5865f2,#3f4bc4);border-color:#8b96ff;color:#fff;padding:9px 18px;font-weight:700;">Send Directly to #support-feedback</button>
+          <a class="hw-btn" style="border-color:#7289da;color:#d6e0ff;" href="https://discord.gg/PkSZBJ6uTU" target="_blank" rel="noopener">Join ChromaAudio Discord</a>
+          <button type="button" class="hw-btn" onclick="showSuiteOverview()">&larr; Return to Suite Overview</button>
+        </div>
+      </form>
     </div>
   `;
+}
+
+async function submitChromaFeedbackForm(ev) {
+  ev.preventDefault();
+  const btn = document.getElementById("fbSubmitBtn");
+  const st = document.getElementById("fbStatus");
+  const msgEl = document.getElementById("diagBox");
+  const contact = (document.getElementById("fbContact")?.value || "").trim();
+  const plugin = (document.getElementById("fbPlugin")?.value || "Suite / General").trim();
+  const daw = (document.getElementById("fbDaw")?.value || "").trim();
+  const message = (msgEl?.value || "").trim();
+  if (!message || message.length < 3) {
+    if (st) { st.style.color = "#ff9f9f"; st.textContent = "Enter a message or diagnostic report first."; }
+    return false;
+  }
+  if (btn) btn.disabled = true;
+  if (st) { st.style.color = "#8ad4ff"; st.textContent = "Routing via Cloudflare CDN to #support-feedback..."; }
+  try {
+    const r = await fetch("https://chroma-cdn.chromaaudio.workers.dev/api/feedback", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ contact, plugin, daw, message, source: "storefront_feedback_portal" })
+    });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok && d.ok) {
+      if (st) { st.style.color = "#6cf0be"; st.textContent = "Delivered straight to #support-feedback in ChromaAudio Discord."; }
+      if (msgEl) msgEl.value = "";
+    } else {
+      if (st) { st.style.color = "#ff9f9f"; st.textContent = d.error || "Could not deliver right now. Try again or join Discord directly."; }
+    }
+  } catch (err) {
+    if (st) { st.style.color = "#ff9f9f"; st.textContent = "Network error while sending. Try again or join Discord directly."; }
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+  return false;
 }
 
 const AUDIO_DEMOS = [
@@ -6405,7 +6473,7 @@ function showSuiteOverview() {
     <footer class="portal-footer" aria-label="Chroma Audio Official Links">
       <span>Chroma Audio LLC &middot; Native 64-Bit C++ VST3 &amp; VST2 Studio Suite &middot; Perpetual Offline Licensing</span>
       <div class="portal-footer-links">
-        <a class="hw-btn" style="border-color:#7289da;color:#d6e0ff;" href="https://discord.gg/EEk72TVFf" target="_blank" rel="noopener">Studio Discord</a>
+        <a class="hw-btn" style="border-color:#7289da;color:#d6e0ff;" href="https://discord.gg/PkSZBJ6uTU" target="_blank" rel="noopener">Studio Discord</a>
         <a class="hw-btn" style="border-color:#5b7391;color:#d6e8ff;" href="https://x.com/ChromaAudio" target="_blank" rel="noopener">X @ChromaAudio</a>
         <a class="hw-btn" href="https://github.com/haidood/chroma-release" target="_blank" rel="noopener">GitHub Releases</a>
         <a class="hw-btn" href="https://github.com/haidood/scoop-chroma-audio" target="_blank" rel="noopener">Scoop Bucket</a>
