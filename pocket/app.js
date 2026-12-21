@@ -10,8 +10,8 @@ import {
 } from './presets.js';
 import { ChromaWebEngine } from './engine.js';
 
-const POCKET_VERSION = '0.3.0';
-const POCKET_BUILD = 9;
+const POCKET_VERSION = '0.3.5';
+const POCKET_BUILD = 10;
 const CLOUD_API_BASE = 'https://chroma-pocket-beats.chromaaudio.workers.dev';
 const CLIENT_PLATFORM = /iPad|iPhone|iPod/i.test(navigator.userAgent) ? 'IOS' : 'WEB';
 const SUITE_URL = 'https://haidood.github.io/chroma-release/';
@@ -492,6 +492,23 @@ function buildTrackStrip() {
   });
 }
 
+const PAD_KEYS = ['Z', 'X', 'C', 'V', 'B', 'N', 'M', ',', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K'];
+let padStrumActive = false;
+let padStrumLastIdx = -1;
+
+function firePadIndex(i, btnEl) {
+  const trIdx = engine.activeTrackIdx;
+  const res = engine.triggerLivePad(trIdx, i, 0.94);
+  if (btnEl) {
+    const cls = res.recordedStep >= 0 ? 'rec-flash' : 'lit';
+    btnEl.classList.add(cls);
+    setTimeout(() => btnEl.classList.remove(cls), 145);
+  }
+  if (res.recordedStep >= 0 && activeTab === 1) {
+    updateSeqPlayhead();
+  }
+}
+
 function buildPads() {
   padGrid.innerHTML = '';
   const trIdx = engine.activeTrackIdx;
@@ -499,18 +516,33 @@ function buildPads() {
   for (let i = 0; i < 16; i++) {
     const btn = document.createElement('button');
     btn.className = 'pad-btn';
-    const note = isDrum ? (36 + i) : engine.scaleNoteForPad(i);
+    btn.dataset.padIdx = String(i);
+    const note = isDrum ? (36 + i) : engine.scaleNoteForPad(i, trIdx);
     const nName = `${NOTE_NAMES[note % 12]}${Math.floor(note / 12) - 1}`;
-    btn.innerHTML = `${isDrum ? `HIT ${i + 1}` : nName}<span>${CHROMA_TRACK_META[trIdx].name}</span>`;
+    btn.innerHTML = `<span class="kb-hint">${PAD_KEYS[i]}</span>${isDrum ? `HIT ${i + 1}` : nName}<span>${CHROMA_TRACK_META[trIdx].name}</span>`;
     btn.onpointerdown = (e) => {
       e.preventDefault();
-      btn.classList.add('lit');
-      engine.triggerLivePad(trIdx, i, 0.94);
-      setTimeout(() => btn.classList.remove('lit'), 130);
+      padStrumActive = true;
+      padStrumLastIdx = i;
+      firePadIndex(i, btn);
     };
     padGrid.appendChild(btn);
   }
 }
+
+// Slide / strum smoothly across scale-locked pads with finger or mouse
+padGrid.addEventListener('pointermove', (e) => {
+  if (!padStrumActive) return;
+  const el = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.pad-btn');
+  if (!el || el.parentElement !== padGrid) return;
+  const idx = parseInt(el.dataset.padIdx || '-1', 10);
+  if (idx >= 0 && idx !== padStrumLastIdx) {
+    padStrumLastIdx = idx;
+    firePadIndex(idx, el);
+  }
+});
+window.addEventListener('pointerup', () => { padStrumActive = false; padStrumLastIdx = -1; });
+window.addEventListener('pointercancel', () => { padStrumActive = false; padStrumLastIdx = -1; });
 
 let seqCells = [];
 function buildSeq() {
@@ -1783,6 +1815,126 @@ function refreshUi() {
 }
 
 playBtn.onclick = () => { engine.setPlaying(!engine.isPlaying); refreshUi(); };
+
+const recOverdubBtn = document.getElementById('recOverdubBtn');
+const flipLickBtn = document.getElementById('flipLickBtn');
+const hdrFlipBtn = document.getElementById('hdrFlipBtn');
+const swapPatchBtn = document.getElementById('swapPatchBtn');
+const octDownBtn = document.getElementById('octDownBtn');
+const octUpBtn = document.getElementById('octUpBtn');
+const undoLickBtn = document.getElementById('undoLickBtn');
+const clrPadTrkBtn = document.getElementById('clrPadTrkBtn');
+
+function updateRecBtnUi() {
+  if (!recOverdubBtn) return;
+  recOverdubBtn.classList.toggle('rec-on', engine.isRecording);
+  recOverdubBtn.textContent = engine.isRecording ? 'REC ON' : 'REC LIVE';
+}
+
+function toggleLiveRec() {
+  engine.isRecording = !engine.isRecording;
+  if (engine.isRecording && !engine.isPlaying) {
+    engine.setPlaying(true);
+  }
+  if (engine.isRecording && CHROMA_TRACK_META[engine.activeTrackIdx].isDrum && masterKnobMode) {
+    engine.activeTrackIdx = 6;
+    masterKnobMode = false;
+    buildTrackStrip();
+    buildPads();
+    syncKnobs();
+  }
+  updateRecBtnUi();
+  refreshUi();
+  if (engine.isRecording) {
+    showArenaToast('LIVE REC ON: tap, slide pads, or press Z-M / A-K to record into loop', 'cyan');
+  }
+}
+
+function triggerFlipLick(cyclePatch = true) {
+  if (engine.activeTrackIdx < 4) {
+    engine.activeTrackIdx = 6;
+  }
+  masterKnobMode = false;
+  const info = engine.flipLick(engine.activeTrackIdx, cyclePatch);
+  if (!engine.isPlaying) engine.setPlaying(true);
+  buildTrackStrip();
+  buildPads();
+  buildSeq();
+  syncKnobs();
+  refreshUi();
+  showArenaToast(`FLIPPED ${info.trackName}: ${info.patchName}`, 'green');
+}
+
+if (recOverdubBtn) recOverdubBtn.onclick = toggleLiveRec;
+if (flipLickBtn) flipLickBtn.onclick = () => triggerFlipLick(true);
+if (hdrFlipBtn) hdrFlipBtn.onclick = () => triggerFlipLick(true);
+if (swapPatchBtn) {
+  swapPatchBtn.onclick = () => {
+    if (masterKnobMode) masterKnobMode = false;
+    const tr = engine.tracks[engine.activeTrackIdx];
+    const nextVar = (tr.soundVariant + 1) % 20;
+    const lbl = engine.selectSoundVariant(false, nextVar);
+    buildTrackStrip();
+    refreshUi();
+    showArenaToast(lbl, 'cyan');
+  };
+}
+if (octDownBtn) {
+  octDownBtn.onclick = () => {
+    engine.padOctaveShift = Math.max(-1, (engine.padOctaveShift || 0) - 1);
+    buildPads();
+    showArenaToast(`Pad Octave: ${engine.padOctaveShift >= 0 ? '+' : ''}${engine.padOctaveShift}`, 'cyan');
+  };
+}
+if (octUpBtn) {
+  octUpBtn.onclick = () => {
+    engine.padOctaveShift = Math.min(1, (engine.padOctaveShift || 0) + 1);
+    buildPads();
+    showArenaToast(`Pad Octave: ${engine.padOctaveShift >= 0 ? '+' : ''}${engine.padOctaveShift}`, 'cyan');
+  };
+}
+if (undoLickBtn) {
+  undoLickBtn.onclick = () => {
+    if (engine.undoLick()) {
+      buildSeq();
+      buildPads();
+      refreshUi();
+      showArenaToast('Restored previous lick', 'cyan');
+    } else {
+      showArenaToast('Nothing to undo yet', 'cyan');
+    }
+  };
+}
+if (clrPadTrkBtn) {
+  clrPadTrkBtn.onclick = () => {
+    engine.clearPattern(engine.activeTrackIdx);
+    buildSeq();
+    showArenaToast(`Cleared ${CHROMA_TRACK_META[engine.activeTrackIdx].name} pattern`, 'cyan');
+  };
+}
+
+// Instant desktop keyboard playing (Z-M / A-K = 16 scale-locked pads, Space = Play, R = Live REC, L = Flip Lick)
+window.addEventListener('keydown', (e) => {
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  const tag = (e.target?.tagName || '').toUpperCase();
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  if (e.code === 'Space') {
+    e.preventDefault();
+    engine.setPlaying(!engine.isPlaying);
+    refreshUi();
+    return;
+  }
+  const keyUp = (e.key || '').toUpperCase();
+  if (keyUp === 'R') { e.preventDefault(); toggleLiveRec(); return; }
+  if (keyUp === 'L') { e.preventDefault(); triggerFlipLick(true); return; }
+  const padIdx = PAD_KEYS.indexOf(keyUp);
+  if (padIdx >= 0) {
+    e.preventDefault();
+    const btn = padGrid.querySelector(`[data-pad-idx="${padIdx}"]`);
+    firePadIndex(padIdx, btn);
+  }
+});
+
 rndBtn.onclick = () => {
   engine.randomizeAll();
   grooveBtn.textContent = 'RND // CUSTOM';

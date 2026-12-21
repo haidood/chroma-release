@@ -37,13 +37,19 @@ export class ChromaWebEngine {
     this.noiseBuffer = null;
 
     this.isPlaying = false;
+    this.isRecording = false;
     this.bpm = 124;
     this.swing = 0.08;
     this.rootMidi = 48;
     this.scaleIdx = 0;
-    this.activeTrackIdx = 0;
+    this.activeTrackIdx = 6;
+    this.padOctaveShift = 0;
     this.currentGrooveIdx = 0;
     this.currentStep = 0;
+    this._lastBassFreq = 0;
+    this._lastLeadFreq = 0;
+    this._lickUndo = null;
+    this._lickCounter = 0;
 
     this.verbMix = 0.34;
     this.verbSize = 0.72;
@@ -130,16 +136,35 @@ export class ChromaWebEngine {
     this._updateFoldCurve();
 
     this.comp = c.createDynamicsCompressor();
-    this.comp.threshold.value = -8;
-    this.comp.knee.value = 6;
-    this.comp.ratio.value = 6;
-    this.comp.attack.value = 0.004;
-    this.comp.release.value = 0.12;
+    this.comp.threshold.value = -10;
+    this.comp.knee.value = 8;
+    this.comp.ratio.value = 4.5;
+    this.comp.attack.value = 0.008;
+    this.comp.release.value = 0.14;
+
+    // Master studio polish EQ (sub-tight low shelf + crisp top air shelf) + soft-clip loudness limiter
+    this.masterLowShelf = c.createBiquadFilter();
+    this.masterLowShelf.type = 'lowshelf';
+    this.masterLowShelf.frequency.value = 78;
+    this.masterLowShelf.gain.value = 2.2;
+
+    this.masterAirShelf = c.createBiquadFilter();
+    this.masterAirShelf.type = 'highshelf';
+    this.masterAirShelf.frequency.value = 6800;
+    this.masterAirShelf.gain.value = 2.8;
+
+    this.masterMakeup = c.createGain();
+    this.masterMakeup.gain.value = 1.28;
+
+    this.masterClip = c.createWaveShaper();
+    this.masterClip.oversample = '2x';
+    this._initVoiceShaperCurves();
+    this.masterClip.curve = this.masterClipCurve;
 
     this.analyser = c.createAnalyser();
     this.analyser.fftSize = 512;
 
-    // Master chain: masterIn -> dry/fold -> masterFilter -> (+ Sub-Slam parallel <220Hz triode) -> comp -> analyser -> destination
+    // Master chain: masterIn -> dry/fold -> masterFilter -> (+ Sub-Slam parallel <220Hz triode) -> EQ -> comp -> makeup -> soft-clip -> analyser -> destination
     this.subSplitterLP = c.createBiquadFilter();
     this.subSplitterLP.type = 'lowpass';
     this.subSplitterLP.frequency.value = 220;
@@ -161,13 +186,17 @@ export class ChromaWebEngine {
     this.masterShaper.connect(this.masterFoldWet);
     this.masterDryGain.connect(this.masterFilter);
     this.masterFoldWet.connect(this.masterFilter);
-    this.masterFilter.connect(this.comp);
+    this.masterFilter.connect(this.masterLowShelf);
     this.masterFilter.connect(this.subSplitterLP);
     this.subSplitterLP.connect(this.subSlamShaper);
     this.subSlamShaper.connect(this.subSlamDC);
     this.subSlamDC.connect(this.subSlamGain);
-    this.subSlamGain.connect(this.comp);
-    this.comp.connect(this.analyser);
+    this.subSlamGain.connect(this.masterLowShelf);
+    this.masterLowShelf.connect(this.masterAirShelf);
+    this.masterAirShelf.connect(this.comp);
+    this.comp.connect(this.masterMakeup);
+    this.masterMakeup.connect(this.masterClip);
+    this.masterClip.connect(this.analyser);
     this.analyser.connect(c.destination);
 
     // Stereo algorithmic Hadamard-like Convolver Reverb
@@ -223,6 +252,21 @@ export class ChromaWebEngine {
     });
 
     this.syncAudioParams();
+  }
+
+  _initVoiceShaperCurves() {
+    const mk = (fn, n = 512) => {
+      const a = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        const x = (i / (n - 1)) * 2 - 1;
+        a[i] = fn(x);
+      }
+      return a;
+    };
+    this.masterClipCurve = mk((x) => Math.tanh(x * 1.45) / Math.tanh(1.45));
+    this.kickDriveCurve = mk((x) => Math.tanh(x * 2.45 + 0.08) * 0.96);
+    this.bassDriveCurve = mk((x) => Math.tanh(x * 2.9 + 0.12) * 0.92);
+    this.foldLeadCurve = mk((x) => Math.sin(x * 4.2) * 0.68 + Math.tanh(x * 2.2) * 0.34);
   }
 
   _updateSubSlamCurve() {
@@ -383,18 +427,35 @@ export class ChromaWebEngine {
     }
   }
 
-  scaleNoteForPad(padIdx) {
+  scaleNoteForPad(padIdx, trackIdx = this.activeTrackIdx) {
     const iv = MUSICAL_SCALES[this.scaleIdx].intervals;
     const deg = padIdx % iv.length;
     const oct = Math.floor(padIdx / iv.length);
-    return Math.max(24, Math.min(96, this.rootMidi + oct * 12 + iv[deg]));
+    const trackOct = trackIdx === 4 ? -12 : trackIdx === 6 ? 12 : 0;
+    const userOct = (this.padOctaveShift || 0) * 12;
+    return Math.max(24, Math.min(96, this.rootMidi + trackOct + userOct + oct * 12 + iv[deg]));
+  }
+
+  _quantizedRecStep() {
+    if (!this.ctx || !this.isPlaying) return this.currentStep & 15;
+    const stepDur = (60 / Math.max(60, Math.min(185, this.bpm))) * 0.25;
+    const remaining = this._nextStepTime - this.ctx.currentTime;
+    const cur = (this._schedStep + 15) & 15;
+    return remaining < stepDur * 0.45 ? (this._schedStep & 15) : cur;
   }
 
   triggerLivePad(trackIdx, padIdx, velocity = 0.92) {
     this.ensureAudio();
     const t = Math.max(0, Math.min(7, trackIdx));
-    const note = CHROMA_TRACK_META[t].isDrum ? (36 + padIdx) : this.scaleNoteForPad(padIdx);
-    this._triggerTrackChordAware(t, note, velocity, this.ctx.currentTime + 0.005);
+    const note = CHROMA_TRACK_META[t].isDrum ? (36 + padIdx) : this.scaleNoteForPad(padIdx, t);
+    this._triggerTrackChordAware(t, note, velocity, this.ctx.currentTime + 0.004);
+    let recordedStep = -1;
+    if (this.isRecording && this.isPlaying) {
+      recordedStep = this._quantizedRecStep();
+      this.patternNotes[t][recordedStep] = note;
+      this.patternVels[t][recordedStep] = Math.max(0.65, Math.min(1.0, velocity));
+    }
+    return { note, recordedStep };
   }
 
   _fireStepAt(step, when) {
@@ -496,32 +557,50 @@ export class ChromaWebEngine {
     const splitMul = this._pitchSplitMul(note, tIdx, tr.meta.isDrum);
 
     if (tr.meta.isDrum) {
-      if (tIdx === 0) { // KICK (kits 0..19)
-        const baseHz = [44, 52, 64, 48, 56, 42, 49, 60, 50, 54, 45, 46, 58, 53, 55, 44, 51, 62, 50, 57][kit] || 48;
+      if (tIdx === 0) { // KICK (kits 0..19) — punch body + beater transient + warm saturation
+        const baseHz = [43, 52, 62, 48, 56, 41, 46, 58, 50, 54, 44, 45, 57, 52, 54, 43, 50, 62, 49, 55][kit] || 46;
         const startHz = baseHz * Math.pow(2, (note - 36) / 24) * splitMul * this._atonalFreqMul(note, 0, true, tr.atonality);
-        const tail = ([0.26, 0.18, 0.12, 0.19, 0.16, 0.30, 0.26, 0.14, 0.18, 0.15, 0.24, 0.28, 0.20, 0.14, 0.15, 0.25, 0.30, 0.12, 0.18, 0.19][kit] || 0.22) * decScale;
+        const tail = ([0.30, 0.20, 0.14, 0.22, 0.18, 0.34, 0.30, 0.16, 0.20, 0.17, 0.26, 0.32, 0.22, 0.16, 0.17, 0.28, 0.34, 0.14, 0.21, 0.22][kit] || 0.24) * decScale;
+        const isHard = kit === 3 || kit === 5 || kit === 9 || kit === 11 || kit === 16 || kit === 18;
         const osc = c.createOscillator();
         const g = c.createGain();
-        osc.type = (kit === 3 || kit === 9 || kit === 16) ? 'sawtooth' : (kit === 18 ? 'triangle' : 'sine');
-        osc.frequency.setValueAtTime(startHz + 185 + tr.toneOrFold * 80, when);
-        osc.frequency.exponentialRampToValueAtTime(Math.max(24, startHz), when + 0.065);
+        const drv = c.createWaveShaper();
+        drv.curve = this.kickDriveCurve;
+        osc.type = (kit === 3 || kit === 9 || kit === 16) ? 'sawtooth' : (kit === 11 || kit === 18 ? 'triangle' : 'sine');
+        osc.frequency.setValueAtTime(startHz * (isHard ? 4.8 : 3.9) + 140 + tr.toneOrFold * 110, when);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(26, startHz * 1.15), when + 0.028);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(24, startHz), when + 0.085);
         g.gain.setValueAtTime(0.001, when);
-        g.gain.linearRampToValueAtTime(vel * (kit === 16 ? 1.1 : 0.95), when + 0.004);
+        g.gain.linearRampToValueAtTime(vel * (isHard ? 1.15 : 1.02), when + 0.003);
         g.gain.exponentialRampToValueAtTime(0.001, when + tail);
-        osc.connect(g);
+        osc.connect(drv);
+        drv.connect(g);
         g.connect(tr.gainNode);
         osc.start(when);
         osc.stop(when + tail + 0.03);
-      } else if (tIdx === 1) { // SNARE
-        const tail = 0.16 * decScale;
-        const baseF = (185 + (kit % 5) * 18) * splitMul * (1 + hash * atCurve * 0.18);
+
+        // Beater click transient so kicks cut cleanly on phone and laptop speakers
+        const clk = c.createOscillator();
+        const cg = c.createGain();
+        clk.type = 'triangle';
+        clk.frequency.setValueAtTime((kit === 1 || kit === 6 || kit === 13 ? 2800 : 1850) * splitMul, when);
+        clk.frequency.exponentialRampToValueAtTime(240, when + 0.014);
+        cg.gain.setValueAtTime(vel * (isHard ? 0.42 : 0.28), when);
+        cg.gain.exponentialRampToValueAtTime(0.001, when + 0.016);
+        clk.connect(cg);
+        cg.connect(tr.gainNode);
+        clk.start(when);
+        clk.stop(when + 0.02);
+      } else if (tIdx === 1) { // SNARE — punch body + crisp mid-crack + bright wire snap
+        const tail = (0.15 + (kit === 4 || kit === 10 || kit === 12 ? 0.05 : 0)) * decScale;
+        const baseF = (178 + (kit % 6) * 19) * splitMul * (1 + hash * atCurve * 0.18);
         const osc = c.createOscillator();
         const og = c.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(baseF * 1.45, when);
-        osc.frequency.exponentialRampToValueAtTime(Math.max(55, baseF), when + 0.05);
-        og.gain.setValueAtTime(vel * 0.45, when);
-        og.gain.exponentialRampToValueAtTime(0.001, when + tail * 0.7);
+        osc.type = (kit === 3 || kit === 9) ? 'square' : 'triangle';
+        osc.frequency.setValueAtTime(baseF * 2.1, when);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(55, baseF), when + 0.022);
+        og.gain.setValueAtTime(vel * 0.56, when);
+        og.gain.exponentialRampToValueAtTime(0.001, when + Math.min(0.11, tail * 0.65));
         osc.connect(og); og.connect(tr.gainNode);
         osc.start(when); osc.stop(when + tail);
 
@@ -529,26 +608,47 @@ export class ChromaWebEngine {
         nz.buffer = this.noiseBuffer;
         const hp = c.createBiquadFilter();
         hp.type = 'highpass';
-        hp.frequency.setValueAtTime(Math.max(250, Math.min(14000, (1100 + tr.cutoff * 1800) * splitMul)), when);
-        hp.Q.setValueAtTime(0.7 + tr.resonance * 4.5, when);
+        hp.frequency.setValueAtTime(Math.max(350, Math.min(14000, (1350 + tr.cutoff * 2100) * splitMul)), when);
+        hp.Q.setValueAtTime(0.9 + tr.resonance * 4.5, when);
+        const crack = c.createBiquadFilter();
+        crack.type = 'peaking';
+        crack.frequency.setValueAtTime(2400, when);
+        crack.gain.setValueAtTime(5.0, when);
         const ng = c.createGain();
-        ng.gain.setValueAtTime(vel * (0.45 + tr.toneOrFold * 0.35), when);
+        ng.gain.setValueAtTime(vel * (0.58 + tr.toneOrFold * 0.35), when);
         ng.gain.exponentialRampToValueAtTime(0.001, when + tail);
-        nz.connect(hp); hp.connect(ng); ng.connect(tr.gainNode);
+        nz.connect(hp); hp.connect(crack); crack.connect(ng); ng.connect(tr.gainNode);
         nz.start(when); nz.stop(when + tail + 0.02);
-      } else if (tIdx === 2) { // HIHAT
-        const tail = (0.045 + tr.decay * 0.07) * (kit === 1 || kit === 8 || kit === 14 ? 1.3 : 1.0);
+      } else if (tIdx === 2) { // HIHAT — metallic 808/909 harmonic shimmer + crisp air noise
+        const tail = (0.042 + tr.decay * 0.075) * (kit === 1 || kit === 8 || kit === 14 ? 1.35 : 1.0);
         const nz = c.createBufferSource();
         nz.buffer = this.noiseBuffer;
         const bp = c.createBiquadFilter();
         bp.type = 'highpass';
-        bp.frequency.setValueAtTime(Math.max(1200, Math.min(16000, (4200 + tr.cutoff * 4000) * splitMul * (1 + hash * atCurve * 0.18))), when);
-        bp.Q.setValueAtTime(0.7 + tr.resonance * 4.0, when);
+        bp.frequency.setValueAtTime(Math.max(2200, Math.min(16000, (5400 + tr.cutoff * 4200) * splitMul * (1 + hash * atCurve * 0.18))), when);
+        bp.Q.setValueAtTime(0.8 + tr.resonance * 3.8, when);
         const ng = c.createGain();
         ng.gain.setValueAtTime(vel * 0.36, when);
         ng.gain.exponentialRampToValueAtTime(0.001, when + tail);
         nz.connect(bp); bp.connect(ng); ng.connect(tr.gainNode);
         nz.start(when); nz.stop(when + tail + 0.02);
+
+        // Metallic ring pair for authentic 808/909 sizzle
+        const m1 = c.createOscillator();
+        const m2 = c.createOscillator();
+        const mBp = c.createBiquadFilter();
+        const mg = c.createGain();
+        m1.type = 'square'; m2.type = 'square';
+        const mShift = (1 + (kit % 4) * 0.08) * splitMul;
+        m1.frequency.setValueAtTime(3420 * mShift, when);
+        m2.frequency.setValueAtTime(5210 * mShift, when);
+        mBp.type = 'highpass';
+        mBp.frequency.setValueAtTime(6200, when);
+        mg.gain.setValueAtTime(vel * 0.11, when);
+        mg.gain.exponentialRampToValueAtTime(0.001, when + tail * 0.85);
+        m1.connect(mBp); m2.connect(mBp); mBp.connect(mg); mg.connect(tr.gainNode);
+        m1.start(when); m2.start(when);
+        m1.stop(when + tail + 0.015); m2.stop(when + tail + 0.015);
       } else if (kit === 15) { // MEMPHIS COWBELL
         const tail = 0.18 * decScale;
         const o1 = c.createOscillator();
@@ -795,59 +895,314 @@ export class ChromaWebEngine {
       return;
     }
 
-    // SYNTH TRACKS (4, 6, 7)
-    const freq = Math.max(28, Math.min(7000, midiToHz(note) * splitMul * this._atonalFreqMul(note, tIdx, false, tr.atonality)));
-    const atk = tIdx === 7 ? 0.08 : 0.007;
-    const dur = tIdx === 7 ? (0.65 + tr.decay * 1.4) : tIdx === 4 ? (0.22 + tr.decay * 0.65) : (0.18 + tr.decay * 0.75);
-
-    const osc1 = c.createOscillator();
-    const osc2 = c.createOscillator();
-    const flt = c.createBiquadFilter();
-    const g = c.createGain();
-
-    flt.type = 'lowpass';
-    const fcBase = tIdx === 4 ? 110 : 180;
-    const fcPeak = fcBase + tr.cutoff * tr.cutoff * (tIdx === 4 ? 3400 : 7800);
-    flt.frequency.setValueAtTime(fcPeak, when);
-    flt.frequency.exponentialRampToValueAtTime(Math.max(70, fcBase + fcPeak * 0.22), when + dur * 0.85);
-    flt.Q.setValueAtTime((kit === 1 && tIdx === 4) ? 7.5 : (0.8 + tr.resonance * 10.0 + tr.toneOrFold * 1.8), when);
-
+    // TRACK 5 (tIdx === 4): Dedicated 20-Patch SUB 808 / Bass Engine (glide, 808 punch drop, 303 acid, FM log drum, stereo Reese)
     if (tIdx === 4) {
-      osc1.type = kit === 1 || kit === 2 || kit === 4 ? 'sawtooth' : kit === 7 || kit === 9 ? 'sine' : 'triangle';
-      osc2.type = kit === 3 || kit === 11 ? 'sine' : 'sawtooth';
-      osc1.frequency.setValueAtTime(freq, when);
-      const ratio2 = kit === 11 || at > 0.35 ? (1.414 + at * 0.35) : (kit === 2 || kit === 4 ? 1.008 : 2.0);
-      osc2.frequency.setValueAtTime(freq * ratio2, when);
-    } else if (tIdx === 6) {
-      osc1.type = kit === 6 || kit === 10 ? 'sawtooth' : 'triangle';
-      osc2.type = 'sine';
-      osc1.frequency.setValueAtTime(freq, when);
-      osc2.frequency.setValueAtTime(freq * (1.5 + at * 0.618 + (kit === 11 ? 0.23 : 0)), when);
-    } else {
-      osc1.type = kit === 3 || kit === 7 ? 'sawtooth' : 'sine';
-      osc2.type = 'triangle';
-      osc1.frequency.setValueAtTime(freq, when);
-      osc2.frequency.setValueAtTime(freq * (kit === 1 || kit === 6 ? 2.0 : 1.009 + at * 0.414), when);
+      const freq = Math.max(26, Math.min(900, midiToHz(note) * splitMul * this._atonalFreqMul(note, 4, false, tr.atonality)));
+      const prevF = this._lastBassFreq > 20 ? this._lastBassFreq : freq;
+      this._lastBassFreq = freq;
+      const tone = tr.toneOrFold;
+      const cut = tr.cutoff;
+      const dur = (kit === 0 || kit === 6 || kit === 19 ? 0.34 : kit === 7 || kit === 8 || kit === 13 ? 0.20 : 0.26) + tr.decay * 0.72;
+      const flt = c.createBiquadFilter();
+      flt.type = 'lowpass';
+      const shaper = c.createWaveShaper();
+      shaper.curve = this.bassDriveCurve;
+      const g = c.createGain();
+      const oscs = [];
+      const addB = (type, fStart, fEnd, glideSec, gainVal, det = 0, panVal = 0) => {
+        const o = c.createOscillator();
+        const og = c.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(Math.max(24, fStart), when);
+        if (glideSec > 0 && Math.abs(fStart - fEnd) > 0.5) {
+          o.frequency.exponentialRampToValueAtTime(Math.max(24, fEnd), when + glideSec);
+        }
+        if (det) o.detune.setValueAtTime(det, when);
+        og.gain.value = gainVal;
+        if (panVal !== 0) {
+          const p = c.createStereoPanner();
+          p.pan.value = panVal;
+          o.connect(og); og.connect(p); p.connect(flt);
+        } else {
+          o.connect(og); og.connect(flt);
+        }
+        oscs.push(o);
+        return { o, og };
+      };
+
+      const fcPeak = 130 + cut * cut * 3800;
+      flt.frequency.setValueAtTime(fcPeak, when);
+      flt.frequency.exponentialRampToValueAtTime(Math.max(65, 95 + cut * 520), when + dur * 0.85);
+      flt.Q.setValueAtTime(0.9 + tr.resonance * 10.5, when);
+
+      if (kit === 0 || kit === 6 || kit === 9 || kit === 19) {
+        // DEEP 808 / DRILL GLIDE / SUB SINE DRIVE / DISTORTED 808 BLOW
+        const glideStart = kit === 6 ? prevF : freq * (kit === 19 ? 3.2 : 2.4);
+        const glideTime = kit === 6 ? 0.085 : 0.036;
+        addB('sine', glideStart, freq, glideTime, 0.92);
+        addB('triangle', glideStart, freq, glideTime, kit === 19 || kit === 9 ? 0.45 : 0.22);
+        if (kit === 19) {
+          addB('sawtooth', freq * 2, freq * 2, 0, 0.20);
+          flt.frequency.setValueAtTime(320 + cut * 2800, when);
+        }
+      } else if (kit === 1) {
+        // ACID 303 SQUELCH
+        addB('sawtooth', prevF, freq, 0.032, 0.72);
+        addB('square', freq * 0.5, freq * 0.5, 0, 0.24);
+        flt.Q.setValueAtTime(10.5 + tr.resonance * 7.0, when);
+        flt.frequency.setValueAtTime(220 + cut * cut * 5400, when);
+        flt.frequency.exponentialRampToValueAtTime(Math.max(90, 120 + cut * 260), when + Math.min(dur, 0.22));
+      } else if (kit === 2 || kit === 4 || kit === 10 || kit === 15) {
+        // REESE DETUNE / NEURO GROWL / HOOVER / OCTAVE SAW
+        const spread = kit === 4 ? 26 : 18;
+        addB('sawtooth', prevF, freq, kit === 10 ? 0.075 : 0.025, 0.42, -spread, -0.35);
+        addB('sawtooth', prevF, freq, kit === 10 ? 0.075 : 0.025, 0.42, spread, 0.35);
+        addB('sine', freq * 0.5, freq * 0.5, 0, 0.42);
+        if (kit === 15) addB('sawtooth', freq * 2, freq * 2, 0, 0.24);
+        flt.Q.setValueAtTime(kit === 4 ? 4.8 : 2.4 + tr.resonance * 6.0, when);
+      } else if (kit === 3 || kit === 7 || kit === 8 || kit === 18) {
+        // FM PUNCH / AMAPIANO LOG DRUM / DONK / SLAP FM
+        const mod = c.createOscillator();
+        const modG = c.createGain();
+        const ratio = kit === 7 ? 2.0 : kit === 8 ? 3.0 : kit === 18 ? 4.0 : 1.5;
+        mod.type = 'sine';
+        mod.frequency.setValueAtTime(freq * ratio, when);
+        modG.gain.setValueAtTime(freq * (kit === 7 ? 3.2 : 2.4 + tone * 2.5), when);
+        modG.gain.exponentialRampToValueAtTime(1.0, when + (kit === 7 ? 0.065 : 0.11));
+        const { o: car } = addB('sine', kit === 7 ? freq * 2.2 : freq, freq, 0.028, 0.90);
+        mod.connect(modG); modG.connect(car.frequency);
+        oscs.push(mod);
+        flt.frequency.setValueAtTime(420 + cut * cut * 4200, when);
+      } else if (kit === 14) {
+        // GARAGE WOBBLE SUB
+        addB('sawtooth', freq, freq, 0, 0.55, -8);
+        addB('sine', freq, freq, 0, 0.65);
+        const lfo = c.createOscillator();
+        const lfoG = c.createGain();
+        lfo.frequency.value = (this.bpm / 60) * 2.0;
+        lfoG.gain.value = 380 + tone * 900;
+        lfo.connect(lfoG); lfoG.connect(flt.frequency);
+        oscs.push(lfo);
+        flt.Q.setValueAtTime(5.2, when);
+      } else if (kit === 16) {
+        // TALKING FORMANT BASS
+        addB('sawtooth', freq, freq, 0, 0.68, -6);
+        addB('square', freq * 0.5, freq * 0.5, 0, 0.36);
+        flt.type = 'bandpass';
+        flt.frequency.setValueAtTime(520 + cut * 1400, when);
+        flt.frequency.exponentialRampToValueAtTime(280 + cut * 500, when + dur * 0.7);
+        flt.Q.setValueAtTime(4.5 + tone * 4.0, when);
+      } else {
+        // ORGAN SUB / ATONAL RING / LADDER FAT / PLUCK FUNK / TAPE UPRIGHT
+        addB(kit === 5 || kit === 17 ? 'sine' : 'sawtooth', freq, freq, 0, 0.62, -5);
+        addB('triangle', freq * (kit === 5 ? 2.0 : kit === 11 ? 1.414 : 1.005), freq * (kit === 5 ? 2.0 : kit === 11 ? 1.414 : 1.005), 0, 0.44, 5);
+        if (kit === 13) flt.frequency.exponentialRampToValueAtTime(140, when + 0.12);
+      }
+
+      const level = 0.46 * vel;
+      g.gain.setValueAtTime(0.0001, when);
+      g.gain.linearRampToValueAtTime(level, when + 0.004);
+      g.gain.setTargetAtTime(0.0001, when + 0.015, Math.max(0.055, dur * 0.36));
+
+      flt.connect(shaper);
+      shaper.connect(g);
+      g.connect(tr.gainNode);
+      oscs.forEach((o) => { o.start(when); o.stop(when + dur + 0.06); });
+      return;
     }
 
-    const level = (tIdx === 7 ? 0.18 : 0.36) * vel;
+    // TRACK 7 (tIdx === 6): Dedicated 20-Patch FOLD X Lead & Lick Engine (true West-Coast Wavefolder, FM Plucks, Formant, G-Funk Glide, Sync)
+    if (tIdx === 6) {
+      const freq = Math.max(48, Math.min(7200, midiToHz(note) * splitMul * this._atonalFreqMul(note, 6, false, tr.atonality)));
+      const prevF = this._lastLeadFreq > 40 ? this._lastLeadFreq : freq;
+      this._lastLeadFreq = freq;
+      const tone = tr.toneOrFold;
+      const cut = tr.cutoff;
+      let atk = 0.005;
+      let dur = 0.22 + tr.decay * 0.78;
+      const flt = c.createBiquadFilter();
+      flt.type = 'lowpass';
+      const hpf = c.createBiquadFilter();
+      hpf.type = 'highpass';
+      hpf.frequency.setValueAtTime(180, when);
+      const g = c.createGain();
+      const oscs = [];
+      let outNode = flt;
+
+      const addL = (type, fStart, fEnd, glideSec, gainVal, det = 0, panVal = 0, dest = flt) => {
+        const o = c.createOscillator();
+        const og = c.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(Math.max(40, fStart), when);
+        if (glideSec > 0 && Math.abs(fStart - fEnd) > 0.5) {
+          o.frequency.exponentialRampToValueAtTime(Math.max(40, fEnd), when + glideSec);
+        }
+        if (det) o.detune.setValueAtTime(det, when);
+        og.gain.value = gainVal;
+        if (panVal !== 0) {
+          const p = c.createStereoPanner();
+          p.pan.value = panVal;
+          o.connect(og); og.connect(p); p.connect(dest);
+        } else {
+          o.connect(og); og.connect(dest);
+        }
+        oscs.push(o);
+        return { o, og };
+      };
+
+      const fcPeak = 420 + cut * cut * 9600;
+      flt.frequency.setValueAtTime(fcPeak, when);
+      flt.frequency.exponentialRampToValueAtTime(Math.max(220, 320 + cut * 1800), when + dur * 0.8);
+      flt.Q.setValueAtTime(1.1 + tr.resonance * 9.5, when);
+
+      if (kit === 0) {
+        // WESTCOAST FOLD — real West-Coast sin() wavefolder with animated drive envelope
+        const pre = c.createGain();
+        pre.gain.setValueAtTime(0.65 + tone * 1.45, when);
+        pre.gain.exponentialRampToValueAtTime(0.35 + tone * 0.35, when + dur * 0.75);
+        const fold = c.createWaveShaper();
+        fold.oversample = '2x';
+        fold.curve = this.foldLeadCurve;
+        addL('triangle', prevF, freq, 0.025, 0.85, 0, -0.15, pre);
+        addL('sine', freq * 2, freq * 2, 0, 0.25, 4, 0.15, pre);
+        pre.connect(fold);
+        fold.connect(flt);
+      } else if (kit === 1 || kit === 5 || kit === 7 || kit === 14 || kit === 16) {
+        // GLASS PLUCK / METALLIC HARP / KALIMBA WOOD / PLUCKED KOTO / CRYSTAL VIBRAPHONE
+        atk = 0.002;
+        dur = (kit === 7 || kit === 14 ? 0.18 : 0.28) + tr.decay * 0.65;
+        const ratios = { 1: 3.0, 5: 2.756, 7: 4.0, 14: 2.0, 16: 3.5 };
+        const mod = c.createOscillator();
+        const modG = c.createGain();
+        mod.type = 'sine';
+        mod.frequency.setValueAtTime(freq * (ratios[kit] || 3.0), when);
+        modG.gain.setValueAtTime(freq * (1.2 + tone * 2.8), when);
+        modG.gain.exponentialRampToValueAtTime(0.5, when + (kit === 14 ? 0.045 : 0.095));
+        const { o: carL } = addL(kit === 14 ? 'sawtooth' : 'sine', freq, freq, 0, 0.56, -4, -0.25);
+        const { o: carR } = addL('triangle', freq, freq, 0, 0.44, 4, 0.25);
+        mod.connect(modG); modG.connect(carL.frequency); modG.connect(carR.frequency);
+        oscs.push(mod);
+      } else if (kit === 2 || kit === 18) {
+        // VOCAL FORMANT / SAX REED SYNTH
+        atk = 0.024;
+        const f1 = c.createBiquadFilter();
+        const f2 = c.createBiquadFilter();
+        f1.type = 'bandpass'; f1.frequency.setValueAtTime(kit === 2 ? 780 : 620, when); f1.Q.value = 4.2;
+        f2.type = 'bandpass'; f2.frequency.setValueAtTime(kit === 2 ? 2150 : 1650, when); f2.Q.value = 5.0;
+        const src = c.createGain();
+        addL('sawtooth', prevF, freq, 0.045, 0.65, -5, 0, src);
+        addL('sawtooth', prevF, freq, 0.045, 0.55, 6, 0, src);
+        src.connect(f1); src.connect(f2);
+        f1.connect(flt); f2.connect(flt);
+      } else if (kit === 3 || kit === 11 || kit === 19) {
+        // COSMIC BELL / XENOMORPH BELL / SOLAR ARPEGGIO
+        atk = 0.002; dur = 0.36 + tr.decay * 1.1;
+        const mod = c.createOscillator();
+        const modG = c.createGain();
+        mod.type = 'sine';
+        mod.frequency.setValueAtTime(freq * (kit === 11 ? 3.414 : 2.414), when);
+        modG.gain.setValueAtTime(freq * (1.4 + tone * 2.6), when);
+        modG.gain.exponentialRampToValueAtTime(1.0, when + 0.24);
+        const { o: c1 } = addL('sine', freq, freq, 0, 0.50, -6, -0.35);
+        const { o: c2 } = addL('sine', freq * (kit === 19 ? 2.0 : 1.003), freq * (kit === 19 ? 2.0 : 1.003), 0, 0.45, 6, 0.35);
+        mod.connect(modG); modG.connect(c1.frequency); modG.connect(c2.frequency);
+        oscs.push(mod);
+      } else if (kit === 4 || kit === 9 || kit === 17) {
+        // LASER ZAP / GLITCH BIT / CHIPTUNE SQUARE LEAD
+        atk = 0.002;
+        const f0 = kit === 4 ? freq * 3.8 : freq;
+        addL('square', f0, freq, kit === 4 ? 0.055 : 0, 0.46, 0, -0.18);
+        addL('square', f0 * 2, freq * 2, kit === 4 ? 0.055 : 0, 0.22, kit === 9 ? 24 : 4, 0.18);
+      } else if (kit === 15) {
+        // PORTA G-FUNK WHINE — smooth 105ms monophonic portamento glide + vibrato
+        atk = 0.012; dur = 0.32 + tr.decay * 0.90;
+        const { o: gf1 } = addL('sine', prevF, freq, 0.105, 0.72, 0, -0.1);
+        const { o: gf2 } = addL('triangle', prevF, freq, 0.105, 0.36, 5, 0.1);
+        const vib = c.createOscillator();
+        const vibG = c.createGain();
+        vib.frequency.value = 5.8; vibG.gain.value = freq * 0.012;
+        vib.connect(vibG); vibG.connect(gf1.frequency); vibG.connect(gf2.frequency);
+        oscs.push(vib);
+      } else if (kit === 8 || kit === 12) {
+        // BOWED CRYSTAL / SILK FLUTE LEAD
+        atk = 0.048; dur = 0.34 + tr.decay * 0.95;
+        const { o: fl1 } = addL(kit === 12 ? 'sine' : 'triangle', prevF, freq, 0.035, 0.62, -4, -0.2);
+        addL('sine', freq * 2, freq * 2, 0, 0.22, 4, 0.2);
+        const vib = c.createOscillator();
+        const vibG = c.createGain();
+        vib.frequency.value = 5.2; vibG.gain.value = freq * 0.009;
+        vib.connect(vibG); vibG.connect(fl1.frequency);
+        oscs.push(vib);
+      } else {
+        // ACID ARP PLUCK (6) / HARMONIC SAW (10) / SYNC SCREAM LEAD (13)
+        addL('sawtooth', prevF, freq, kit === 13 ? 0.04 : 0.015, 0.38, -14, -0.35);
+        addL('sawtooth', prevF, freq, kit === 13 ? 0.04 : 0.015, 0.38, 14, 0.35);
+        addL('sawtooth', freq * (kit === 13 ? 1.5 : 2.0), freq * (kit === 13 ? 1.5 : 2.0), 0, 0.24, 3, 0);
+        if (kit === 6 || kit === 13) flt.Q.setValueAtTime(6.5 + tr.resonance * 6.0, when);
+      }
+
+      const level = 0.34 * vel;
+      g.gain.setValueAtTime(0.0001, when);
+      g.gain.linearRampToValueAtTime(level, when + atk);
+      g.gain.setTargetAtTime(0.0001, when + atk, Math.max(0.05, dur * 0.34));
+
+      outNode.connect(hpf);
+      hpf.connect(g);
+      g.connect(tr.gainNode);
+      oscs.forEach((o) => { o.start(when); o.stop(when + dur + 0.07); });
+      return;
+    }
+
+    // TRACK 8 (tIdx === 7): Lush Stereo ATMOS Pad Engine (180Hz HPF + stereo spread + shimmer/choir/warble)
+    const freq = Math.max(40, Math.min(6000, midiToHz(note) * splitMul * this._atonalFreqMul(note, 7, false, tr.atonality)));
+    const atk = 0.14;
+    const dur = 0.72 + tr.decay * 1.5;
+    const flt = c.createBiquadFilter();
+    const hpf = c.createBiquadFilter();
+    hpf.type = 'highpass';
+    hpf.frequency.setValueAtTime(180, when);
+    const g = c.createGain();
+    const oscs = [];
+    const addA = (type, f, gainVal, det, panVal) => {
+      const o = c.createOscillator();
+      const og = c.createGain();
+      const p = c.createStereoPanner();
+      o.type = type;
+      o.frequency.setValueAtTime(f, when);
+      if (det) o.detune.setValueAtTime(det, when);
+      og.gain.value = gainVal;
+      p.pan.value = panVal;
+      o.connect(og); og.connect(p); p.connect(flt);
+      oscs.push(o);
+      return o;
+    };
+
+    flt.type = (kit === 0 || kit === 15) ? 'bandpass' : 'lowpass';
+    flt.frequency.setValueAtTime(280 + tr.cutoff * tr.cutoff * 4800, when);
+    flt.Q.setValueAtTime((kit === 0 || kit === 15) ? 2.2 : 0.9 + tr.resonance * 6.0, when);
+
+    const isShimmer = kit === 1 || kit === 4 || kit === 6 || kit === 13 || kit === 15;
+    const isWarble = kit === 2 || kit === 9 || kit === 16;
+    const oL = addA(kit === 3 || kit === 7 || kit === 12 ? 'sawtooth' : 'triangle', freq, 0.36, -13, -0.45);
+    const oR = addA('sine', freq * (isShimmer ? 2.0 : 1.003), 0.34, 13, 0.45);
+    if (kit === 19) addA('sine', freq * 1.5, 0.24, 0, 0);
+    if (isWarble) {
+      const lfo = c.createOscillator();
+      const lfoG = c.createGain();
+      lfo.frequency.value = 1.4; lfoG.gain.value = freq * 0.011;
+      lfo.connect(lfoG); lfoG.connect(oL.frequency); lfoG.connect(oR.frequency);
+      oscs.push(lfo);
+    }
+
+    const level = 0.16 * vel;
     g.gain.setValueAtTime(0.0001, when);
     g.gain.linearRampToValueAtTime(level, when + atk);
-    g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+    g.gain.setTargetAtTime(0.0001, when + atk, Math.max(0.18, dur * 0.42));
 
-    const g2 = c.createGain();
-    g2.gain.value = 0.45;
-
-    osc1.connect(flt);
-    osc2.connect(g2);
-    g2.connect(flt);
-    flt.connect(g);
+    flt.connect(hpf);
+    hpf.connect(g);
     g.connect(tr.gainNode);
-
-    osc1.start(when);
-    osc2.start(when);
-    osc1.stop(when + dur + 0.03);
-    osc2.stop(when + dur + 0.03);
+    oscs.forEach((o) => { o.start(when); o.stop(when + dur + 0.12); });
   }
 
   currentPatchLabel(masterMode) {
@@ -935,6 +1290,77 @@ export class ChromaWebEngine {
     Object.entries(p.atmos).forEach(([s, n]) => { this.patternNotes[7][+s] = n; });
 
     this.syncAudioParams();
+  }
+
+  flipLick(targetTrack = null, cyclePatch = false) {
+    // Flip a fresh, musically phrased call-and-response lick without erasing drums, BPM, or scale
+    const t = (targetTrack !== null && targetTrack >= 4 && targetTrack <= 7)
+      ? targetTrack
+      : (this.activeTrackIdx >= 4 && this.activeTrackIdx <= 7 ? this.activeTrackIdx : 6);
+    const tr = this.tracks[t];
+    this._lickUndo = {
+      trackIdx: t,
+      notes: Int32Array.from(this.patternNotes[t]),
+      vels: Float32Array.from(this.patternVels[t]),
+      soundVariant: tr.soundVariant
+    };
+    const iv = MUSICAL_SCALES[this.scaleIdx].intervals;
+    const baseOct = t === 4 ? (this.rootMidi - 12) : t === 6 ? (this.rootMidi + 12) : this.rootMidi;
+    const grooves = [
+      [0, 2, 3, 6, 8, 10, 11, 14],      // Syncopated trap/house hook
+      [0, 3, 5, 7, 10, 12, 14, 15],     // Bouncy call-and-response
+      [0, 2, 4, 7, 8, 11, 13, 14],      // UKG / 2-step melodic skip
+      [0, 1, 4, 6, 9, 10, 12, 15],      // Acid / electro pocket riff
+      [0, 3, 6, 8, 11, 14],             // Sparse memorable anthem motif
+      [0, 2, 3, 5, 8, 10, 12, 14, 15],  // Funky pentatonic lead run
+      [2, 4, 7, 10, 12, 13, 15],        // Off-beat turnaround lick
+      [0, 4, 6, 7, 10, 12, 14]          // Drill / G-funk glide phrase
+    ];
+    const contours = [
+      [0, 2, 4, 2, 5, 4, 2, 0],
+      [0, 4, 3, 2, 0, 5, 4, 6],
+      [4, 2, 0, 2, 4, 6, 5, 4],
+      [0, 1, 2, 4, 5, 4, 2, 1],
+      [0, 0, 4, 3, 2, 5, 4, 7],
+      [2, 4, 5, 4, 2, 0, 3, 2]
+    ];
+    this._lickCounter = (this._lickCounter + 1) % 9999;
+    const rhythm = grooves[(this._lickCounter + Math.floor(Math.random() * grooves.length)) % grooves.length];
+    const contour = contours[Math.floor(Math.random() * contours.length)];
+    const octJumpStep = rhythm[Math.floor(Math.random() * rhythm.length)];
+
+    this.patternNotes[t].fill(0);
+    rhythm.forEach((step, idx) => {
+      const cDeg = contour[idx % contour.length];
+      const degIdx = cDeg % iv.length;
+      let octBoost = Math.floor(cDeg / iv.length) * 12;
+      if (step === octJumpStep && t !== 4 && Math.random() < 0.65) octBoost += 12;
+      const midi = Math.max(28, Math.min(88, baseOct + octBoost + iv[degIdx]));
+      this.patternNotes[t][step] = midi;
+      this.patternVels[t][step] = (idx === 0 || step % 4 === 0) ? 0.96 : (0.72 + Math.random() * 0.22);
+    });
+
+    if (cyclePatch) {
+      const punchyLeadPatches = [0, 1, 3, 5, 6, 7, 10, 13, 14, 15, 16, 17, 19];
+      const punchyBassPatches = [0, 1, 2, 3, 4, 6, 7, 14, 18, 19];
+      const pool = t === 4 ? punchyBassPatches : t === 6 ? punchyLeadPatches : [0, 1, 2, 3, 6, 8, 9, 12, 13, 17];
+      const nextChoices = pool.filter((v) => v !== tr.soundVariant);
+      tr.soundVariant = nextChoices[Math.floor(Math.random() * nextChoices.length)] ?? ((tr.soundVariant + 1) % 20);
+    }
+    tr.muted = false;
+    this.syncAudioParams();
+    return { trackIdx: t, trackName: CHROMA_TRACK_META[t].name, patchName: SYNTH_PATCH_NAMES[t - 4][tr.soundVariant] };
+  }
+
+  undoLick() {
+    if (!this._lickUndo) return false;
+    const u = this._lickUndo;
+    this.patternNotes[u.trackIdx].set(u.notes);
+    this.patternVels[u.trackIdx].set(u.vels);
+    this.tracks[u.trackIdx].soundVariant = u.soundVariant;
+    this._lickUndo = null;
+    this.syncAudioParams();
+    return true;
   }
 
   randomizeAll() {
