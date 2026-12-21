@@ -10,8 +10,8 @@ import {
 } from './presets.js';
 import { ChromaWebEngine } from './engine.js';
 
-const POCKET_VERSION = '0.3.5';
-const POCKET_BUILD = 10;
+const POCKET_VERSION = '0.3.6';
+const POCKET_BUILD = 11;
 const CLOUD_API_BASE = 'https://chroma-pocket-beats.chromaaudio.workers.dev';
 const CLIENT_PLATFORM = /iPad|iPhone|iPod/i.test(navigator.userAgent) ? 'IOS' : 'WEB';
 const SUITE_URL = 'https://haidood.github.io/chroma-release/';
@@ -212,14 +212,22 @@ function createKnob(label, defVal, accent, formatter, onChange) {
   return state;
 }
 
-const kCutoff = createKnob('CUTOFF', 0.92, '#EDF2F8', (v) => `${Math.round(110 + v * v * 16500)}Hz`, (v) => {
-  if (masterKnobMode) engine.masterCutoff = v;
-  else engine.tracks[engine.activeTrackIdx].cutoff = v;
+const kCutoff = createKnob('CUTOFF', 0.92, '#EDF2F8', (v) => fmtFilterHz(v), (v) => {
+  if (masterKnobMode) {
+    engine.masterCutoff = v;
+    syncGlobalFilterBar();
+  } else {
+    engine.tracks[engine.activeTrackIdx].cutoff = v;
+  }
   engine.syncAudioParams();
 });
 const kReso = createKnob('RESO', 0.24, '#EDF2F8', (v) => `${Math.round(v * 100)}%`, (v) => {
-  if (masterKnobMode) engine.masterResonance = v;
-  else engine.tracks[engine.activeTrackIdx].resonance = v;
+  if (masterKnobMode) {
+    engine.masterResonance = v;
+    syncGlobalFilterBar();
+  } else {
+    engine.tracks[engine.activeTrackIdx].resonance = v;
+  }
   engine.syncAudioParams();
 });
 const kFold = createKnob('FOLD', 0.08, '#EDF2F8', (v) => `${Math.round(v * 100)}%`, (v) => {
@@ -269,6 +277,35 @@ function syncKnobs() {
     kSpace.value = tr.reverbSend;
   }
   [kCutoff, kReso, kFold, kAtonal, kSwing, kSpace].forEach((k) => k.draw());
+  syncGlobalFilterBar();
+}
+
+const globalCutSlider = document.getElementById('globalCutSlider');
+const globalResoSlider = document.getElementById('globalResoSlider');
+const globalCutVal = document.getElementById('globalCutVal');
+function fmtFilterHz(norm) {
+  const hz = Math.round(85 + norm * norm * 17900);
+  return hz >= 1000 ? `${(hz / 1000).toFixed(1)}kHz` : `${hz}Hz`;
+}
+function syncGlobalFilterBar() {
+  if (globalCutSlider) globalCutSlider.value = String(Math.round((engine.masterCutoff ?? 0.92) * 100));
+  if (globalResoSlider) globalResoSlider.value = String(Math.round((engine.masterResonance ?? 0.24) * 100));
+  if (globalCutVal) globalCutVal.textContent = fmtFilterHz(engine.masterCutoff ?? 0.92);
+}
+if (globalCutSlider) {
+  globalCutSlider.oninput = () => {
+    engine.masterCutoff = Number(globalCutSlider.value) / 100;
+    engine.syncAudioParams();
+    if (globalCutVal) globalCutVal.textContent = fmtFilterHz(engine.masterCutoff);
+    if (masterKnobMode) { kCutoff.value = engine.masterCutoff; kCutoff.draw(); }
+  };
+}
+if (globalResoSlider) {
+  globalResoSlider.oninput = () => {
+    engine.masterResonance = Number(globalResoSlider.value) / 100;
+    engine.syncAudioParams();
+    if (masterKnobMode) { kReso.value = engine.masterResonance; kReso.draw(); }
+  };
 }
 
 // ==================== CRYSTALLINE STAGE ====================
@@ -495,6 +532,8 @@ function buildTrackStrip() {
 const PAD_KEYS = ['Z', 'X', 'C', 'V', 'B', 'N', 'M', ',', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K'];
 let padStrumActive = false;
 let padStrumLastIdx = -1;
+let padFilterMode = false;
+let padDragFlt = null;
 
 function firePadIndex(i, btnEl) {
   const trIdx = engine.activeTrackIdx;
@@ -512,27 +551,63 @@ function firePadIndex(i, btnEl) {
 function buildPads() {
   padGrid.innerHTML = '';
   const trIdx = engine.activeTrackIdx;
+  const tr = engine.tracks[trIdx];
   const isDrum = CHROMA_TRACK_META[trIdx].isDrum;
   for (let i = 0; i < 16; i++) {
     const btn = document.createElement('button');
-    btn.className = 'pad-btn';
+    btn.className = `pad-btn ${padFilterMode ? 'flt-mode' : ''}`;
     btn.dataset.padIdx = String(i);
     const note = isDrum ? (36 + i) : engine.scaleNoteForPad(i, trIdx);
     const nName = `${NOTE_NAMES[note % 12]}${Math.floor(note / 12) - 1}`;
-    btn.innerHTML = `<span class="kb-hint">${PAD_KEYS[i]}</span>${isDrum ? `HIT ${i + 1}` : nName}<span>${CHROMA_TRACK_META[trIdx].name}</span>`;
+    const pCut = tr.padCutoffs ? tr.padCutoffs[i] : 1.0;
+    const subTxt = padFilterMode ? `FLT ${fmtFilterHz(pCut)}` : CHROMA_TRACK_META[trIdx].name;
+    btn.innerHTML = `<span class="kb-hint">${PAD_KEYS[i]}</span>${isDrum ? `HIT ${i + 1}` : nName}<span>${subTxt}</span><div class="pad-flt-bar"><div class="pad-flt-fill" style="width:${Math.round(pCut * 100)}%"></div></div>`;
+    let lastPadTap = 0;
     btn.onpointerdown = (e) => {
       e.preventDefault();
+      if (padFilterMode) {
+        const now = Date.now();
+        if (now - lastPadTap < 280) {
+          engine.setPadFilter(trIdx, i, 1.0);
+          buildPads();
+          firePadIndex(i, padGrid.querySelector(`[data-pad-idx="${i}"]`));
+          lastPadTap = 0;
+          return;
+        }
+        lastPadTap = now;
+        btn.setPointerCapture(e.pointerId);
+        padDragFlt = { idx: i, btn, startY: e.clientY, startVal: tr.padCutoffs ? tr.padCutoffs[i] : 1.0, lastTrig: 0 };
+        firePadIndex(i, btn);
+        return;
+      }
       padStrumActive = true;
       padStrumLastIdx = i;
       firePadIndex(i, btn);
     };
+    btn.onpointermove = (e) => {
+      if (!padDragFlt || padDragFlt.idx !== i) return;
+      const dy = padDragFlt.startY - e.clientY;
+      const nv = engine.setPadFilter(trIdx, i, padDragFlt.startVal + dy / 95);
+      const fill = btn.querySelector('.pad-flt-fill');
+      const sp = btn.querySelector('span:not(.kb-hint)');
+      if (fill) fill.style.width = `${Math.round(nv * 100)}%`;
+      if (sp) sp.textContent = `FLT ${fmtFilterHz(nv)}`;
+      const now = Date.now();
+      if (now - padDragFlt.lastTrig > 140) {
+        padDragFlt.lastTrig = now;
+        engine.triggerLivePad(trIdx, i, 0.85);
+      }
+    };
+    const endPadFlt = () => { if (padDragFlt && padDragFlt.idx === i) padDragFlt = null; };
+    btn.onpointerup = endPadFlt;
+    btn.onpointercancel = endPadFlt;
     padGrid.appendChild(btn);
   }
 }
 
 // Slide / strum smoothly across scale-locked pads with finger or mouse
 padGrid.addEventListener('pointermove', (e) => {
-  if (!padStrumActive) return;
+  if (!padStrumActive || padFilterMode) return;
   const el = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.pad-btn');
   if (!el || el.parentElement !== padGrid) return;
   const idx = parseInt(el.dataset.padIdx || '-1', 10);
@@ -541,8 +616,8 @@ padGrid.addEventListener('pointermove', (e) => {
     firePadIndex(idx, el);
   }
 });
-window.addEventListener('pointerup', () => { padStrumActive = false; padStrumLastIdx = -1; });
-window.addEventListener('pointercancel', () => { padStrumActive = false; padStrumLastIdx = -1; });
+window.addEventListener('pointerup', () => { padStrumActive = false; padStrumLastIdx = -1; padDragFlt = null; });
+window.addEventListener('pointercancel', () => { padStrumActive = false; padStrumLastIdx = -1; padDragFlt = null; });
 
 let seqCells = [];
 function buildSeq() {
@@ -1819,6 +1894,7 @@ playBtn.onclick = () => { engine.setPlaying(!engine.isPlaying); refreshUi(); };
 const recOverdubBtn = document.getElementById('recOverdubBtn');
 const flipLickBtn = document.getElementById('flipLickBtn');
 const hdrFlipBtn = document.getElementById('hdrFlipBtn');
+const padFltBtn = document.getElementById('padFltBtn');
 const swapPatchBtn = document.getElementById('swapPatchBtn');
 const octDownBtn = document.getElementById('octDownBtn');
 const octUpBtn = document.getElementById('octUpBtn');
@@ -1836,9 +1912,8 @@ function toggleLiveRec() {
   if (engine.isRecording && !engine.isPlaying) {
     engine.setPlaying(true);
   }
-  if (engine.isRecording && CHROMA_TRACK_META[engine.activeTrackIdx].isDrum && masterKnobMode) {
+  if (engine.isRecording && CHROMA_TRACK_META[engine.activeTrackIdx].isDrum) {
     engine.activeTrackIdx = 6;
-    masterKnobMode = false;
     buildTrackStrip();
     buildPads();
     syncKnobs();
@@ -1854,7 +1929,7 @@ function triggerFlipLick(cyclePatch = true) {
   if (engine.activeTrackIdx < 4) {
     engine.activeTrackIdx = 6;
   }
-  masterKnobMode = false;
+  // Keep masterKnobMode intact so Global Filter + Crystal XY stay live!
   const info = engine.flipLick(engine.activeTrackIdx, cyclePatch);
   if (!engine.isPlaying) engine.setPlaying(true);
   buildTrackStrip();
@@ -1868,9 +1943,22 @@ function triggerFlipLick(cyclePatch = true) {
 if (recOverdubBtn) recOverdubBtn.onclick = toggleLiveRec;
 if (flipLickBtn) flipLickBtn.onclick = () => triggerFlipLick(true);
 if (hdrFlipBtn) hdrFlipBtn.onclick = () => triggerFlipLick(true);
+if (padFltBtn) {
+  padFltBtn.onclick = () => {
+    padFilterMode = !padFilterMode;
+    padFltBtn.classList.toggle('flt-on', padFilterMode);
+    padFltBtn.textContent = padFilterMode ? 'PAD FLT ON' : 'PAD FLT';
+    buildPads();
+    showArenaToast(
+      padFilterMode
+        ? 'PAD FILTER MODE: drag up/down on any pad to dial its own cutoff (double-tap resets)'
+        : 'PAD PLAY MODE: tap or slide across pads to play',
+      'cyan'
+    );
+  };
+}
 if (swapPatchBtn) {
   swapPatchBtn.onclick = () => {
-    if (masterKnobMode) masterKnobMode = false;
     const tr = engine.tracks[engine.activeTrackIdx];
     const nextVar = (tr.soundVariant + 1) % 20;
     const lbl = engine.selectSoundVariant(false, nextVar);

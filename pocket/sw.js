@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chroma-pocket-v0.3.5-lick';
+const CACHE_NAME = 'chroma-pocket-v0.3.6-filters';
 const ASSETS = [
   './',
   './index.html',

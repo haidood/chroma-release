@@ -254,6 +254,48 @@
     }
     @keyframes recPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
 
+    .lick-btn.flt-on {
+      background: #103242;
+      border-color: #38e8ff;
+      color: #ffffff;
+      box-shadow: 0 0 10px rgba(56, 232, 255, 0.45);
+    }
+    .global-flt-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: #0E121B;
+      border: 1px solid var(--border-steel);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-family: var(--mono);
+      font-size: 9px;
+      color: var(--text-titanium);
+    }
+    .global-flt-bar label { white-space: nowrap; font-weight: 800; color: #f6d887; letter-spacing: 0.4px; }
+    .global-flt-bar input[type=range] { flex: 1; min-width: 60px; accent-color: #f0ca6e; height: 14px; margin: 0; }
+    .global-flt-bar .gflt-val { min-width: 48px; text-align: right; color: var(--text-platinum); font-weight: 700; }
+    .pad-btn .pad-flt-bar {
+      position: absolute;
+      left: 3px;
+      right: 3px;
+      bottom: 2px;
+      height: 3px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .pad-btn .pad-flt-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #38e8ff, #3ce0a8);
+      width: 100%;
+    }
+    .pad-btn.flt-mode {
+      border-color: rgba(56, 232, 255, 0.55);
+      cursor: ns-resize;
+    }
+
     .pad-grid {
       flex: 1;
       min-height: 112px;
@@ -550,7 +592,7 @@
   <div class="header panel">
     <div class="brand" id="brandBtn" title="Share & App Info">
       <div class="brand-title">CHROMA <span>POCKET</span></div>
-      <div class="brand-sub">v0.3.5 // 8-TRACK ⓘ</div>
+      <div class="brand-sub">v0.3.6 // 8-TRACK ⓘ</div>
     </div>
     <canvas id="scopeCanvas"></canvas>
     <button class="pill-btn" id="playBtn" style="min-width:62px;">▶ PLAY</button>
@@ -598,9 +640,17 @@
       <canvas id="crystalCanvas"></canvas>
       <div class="knob-deck" id="knobDeck"></div>
       <div class="pad-deck">
+        <div class="global-flt-bar">
+          <label for="globalCutSlider">GLOBAL FLT</label>
+          <input id="globalCutSlider" type="range" min="0" max="100" value="92" />
+          <span class="gflt-val" id="globalCutVal">15.2kHz</span>
+          <label for="globalResoSlider" style="color:#7ce8ff;">RES</label>
+          <input id="globalResoSlider" type="range" min="0" max="100" value="24" style="max-width:74px;accent-color:#38e8ff;" />
+        </div>
         <div class="lick-bar" id="lickBar">
           <button class="lick-btn" id="recOverdubBtn" title="Live Quantized Overdub Record (Key: R)">REC LIVE</button>
           <button class="lick-btn gold" id="flipLickBtn" title="Generate a fresh melody lick on the active synth track (Key: L)">FLIP LICK</button>
+          <button class="lick-btn cyan" id="padFltBtn" title="Drag vertically on any individual pad to set its own filter cutoff">PAD FLT</button>
           <button class="lick-btn cyan" id="swapPatchBtn" title="Cycle lead or bass patch for instant new sound">NEXT SOUND</button>
           <button class="lick-btn" id="octDownBtn" title="Shift pads down 1 octave">OCT-</button>
           <button class="lick-btn" id="octUpBtn" title="Shift pads up 1 octave">OCT+</button>

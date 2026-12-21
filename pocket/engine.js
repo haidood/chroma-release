@@ -76,8 +76,8 @@ export class ChromaWebEngine {
       meta: m,
       volume: [0.86, 0.72, 0.50, 0.62, 0.78, 0.56, 0.54, 0.48][m.index],
       pan: [0, -0.10, 0.18, -0.18, 0, 0, 0.14, 0][m.index],
-      cutoff: [0.62, 0.75, 0.88, 0.80, 0.36, 0.58, 0.64, 0.48][m.index],
-      resonance: [0.22, 0.24, 0.20, 0.24, 0.26, 0.24, 0.30, 0.22][m.index],
+      cutoff: [0.96, 0.96, 0.98, 0.96, 0.80, 0.88, 0.92, 0.84][m.index],
+      resonance: [0.16, 0.16, 0.14, 0.16, 0.20, 0.18, 0.22, 0.16][m.index],
       toneOrFold: [0.42, 0.28, 0.28, 0.28, 0.36, 0.28, 0.58, 0.28][m.index],
       atonality: 0.0,
       decay: [0.48, 0.36, 0.22, 0.34, 0.55, 0.52, 0.42, 0.76][m.index],
@@ -89,6 +89,8 @@ export class ChromaWebEngine {
       pitchSemi: 0,
       muted: false,
       soundVariant: 0,
+      padCutoffs: Float32Array.from({ length: 16 }, () => 1.0),
+      filterNode: null,
       driveShaper: null,
       gainNode: null,
       panNode: null,
@@ -103,6 +105,7 @@ export class ChromaWebEngine {
 
     this.patternNotes = Array.from({ length: 8 }, () => new Int32Array(16));
     this.patternVels = Array.from({ length: 8 }, () => Float32Array.from({ length: 16 }, () => 0.9));
+    this.patternPads = Array.from({ length: 8 }, () => Int8Array.from({ length: 16 }, () => -1));
 
     this._timerId = null;
     this._nextStepTime = 0;
@@ -164,7 +167,7 @@ export class ChromaWebEngine {
     this.analyser = c.createAnalyser();
     this.analyser.fftSize = 512;
 
-    // Master chain: masterIn -> dry/fold -> masterFilter -> (+ Sub-Slam parallel <220Hz triode) -> EQ -> comp -> makeup -> soft-clip -> analyser -> destination
+    // Master chain: masterIn -> dry/fold -> EQ -> masterFilter (Global) -> (+ Sub-Slam <220Hz triode) -> comp -> makeup -> soft-clip -> analyser -> destination
     this.subSplitterLP = c.createBiquadFilter();
     this.subSplitterLP.type = 'lowpass';
     this.subSplitterLP.frequency.value = 220;
@@ -184,16 +187,16 @@ export class ChromaWebEngine {
     this.masterIn.connect(this.masterDryGain);
     this.masterIn.connect(this.masterShaper);
     this.masterShaper.connect(this.masterFoldWet);
-    this.masterDryGain.connect(this.masterFilter);
-    this.masterFoldWet.connect(this.masterFilter);
-    this.masterFilter.connect(this.masterLowShelf);
+    this.masterDryGain.connect(this.masterLowShelf);
+    this.masterFoldWet.connect(this.masterLowShelf);
+    this.masterLowShelf.connect(this.masterAirShelf);
+    this.masterAirShelf.connect(this.masterFilter);
+    this.masterFilter.connect(this.comp);
     this.masterFilter.connect(this.subSplitterLP);
     this.subSplitterLP.connect(this.subSlamShaper);
     this.subSlamShaper.connect(this.subSlamDC);
     this.subSlamDC.connect(this.subSlamGain);
-    this.subSlamGain.connect(this.masterLowShelf);
-    this.masterLowShelf.connect(this.masterAirShelf);
-    this.masterAirShelf.connect(this.comp);
+    this.subSlamGain.connect(this.comp);
     this.comp.connect(this.masterMakeup);
     this.masterMakeup.connect(this.masterClip);
     this.masterClip.connect(this.analyser);
@@ -217,9 +220,11 @@ export class ChromaWebEngine {
     const ch = this.noiseBuffer.getChannelData(0);
     for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
 
-    // Per-track busses + dedicated per-sample drive & ping-pong delay
+    // Per-track busses + dedicated real-time per-track filter, drive & ping-pong delay
     this.tracks.forEach((tr) => {
       tr.gainNode = c.createGain();
+      tr.filterNode = c.createBiquadFilter();
+      tr.filterNode.type = 'lowpass';
       tr.driveShaper = c.createWaveShaper();
       tr.driveShaper.oversample = '2x';
       tr.panNode = c.createStereoPanner();
@@ -233,7 +238,8 @@ export class ChromaWebEngine {
       tr.dlyFilter.type = 'lowpass';
       const merger = c.createChannelMerger(2);
 
-      tr.gainNode.connect(tr.driveShaper);
+      tr.gainNode.connect(tr.filterNode);
+      tr.filterNode.connect(tr.driveShaper);
       tr.driveShaper.connect(tr.panNode);
       tr.panNode.connect(this.masterIn);
       tr.panNode.connect(tr.vSendNode);
@@ -333,9 +339,9 @@ export class ChromaWebEngine {
   syncAudioParams() {
     if (!this.ctx) return;
     const t = this.ctx.currentTime;
-    const fc = 110 + this.masterCutoff * this.masterCutoff * 16500;
-    this.masterFilter.frequency.setTargetAtTime(Math.min(18000, fc), t, 0.02);
-    this.masterFilter.Q.setTargetAtTime(0.6 + this.masterResonance * 11.0 + (1 - this.masterCutoff) * 1.4, t, 0.02);
+    const fc = 85 + this.masterCutoff * this.masterCutoff * 17900;
+    this.masterFilter.frequency.setTargetAtTime(Math.min(18500, fc), t, 0.015);
+    this.masterFilter.Q.setTargetAtTime(0.6 + this.masterResonance * 12.0 + (1 - this.masterCutoff) * 1.4, t, 0.015);
 
     const fw = Math.min(0.75, this.masterFold * 0.7);
     this.masterDryGain.gain.setTargetAtTime(1 - fw * 0.55, t, 0.02);
@@ -357,6 +363,13 @@ export class ChromaWebEngine {
 
     this.tracks.forEach((tr) => {
       tr.gainNode.gain.setTargetAtTime(tr.muted ? 0 : tr.volume * 0.72, t, 0.015);
+      if (tr.filterNode) {
+        const tCut = Math.max(0, Math.min(1, tr.cutoff ?? 0.92));
+        const tFc = 95 + tCut * tCut * 17900;
+        const tQ = 0.7 + Math.max(0, Math.min(1, tr.resonance ?? 0.16)) * 11.5;
+        tr.filterNode.frequency.setTargetAtTime(Math.min(18500, tFc), t, 0.015);
+        tr.filterNode.Q.setTargetAtTime(tQ, t, 0.015);
+      }
       tr.panNode.pan.setTargetAtTime(tr.pan, t, 0.015);
       tr.vSendNode.gain.setTargetAtTime(tr.reverbSend * 0.65, t, 0.02);
       tr.dSendNode.gain.setTargetAtTime(tr.delaySend * 0.65, t, 0.02);
@@ -444,16 +457,31 @@ export class ChromaWebEngine {
     return remaining < stepDur * 0.45 ? (this._schedStep & 15) : cur;
   }
 
+  setPadFilter(trackIdx, padIdx, cutoffNorm) {
+    const tr = this.tracks[trackIdx];
+    if (!tr || !tr.padCutoffs || padIdx < 0 || padIdx > 15) return 1.0;
+    const val = Math.max(0.05, Math.min(1.0, cutoffNorm));
+    tr.padCutoffs[padIdx] = val;
+    return val;
+  }
+
+  resetPadFilters(trackIdx) {
+    const tr = this.tracks[trackIdx];
+    if (tr && tr.padCutoffs) tr.padCutoffs.fill(1.0);
+  }
+
   triggerLivePad(trackIdx, padIdx, velocity = 0.92) {
     this.ensureAudio();
     const t = Math.max(0, Math.min(7, trackIdx));
-    const note = CHROMA_TRACK_META[t].isDrum ? (36 + padIdx) : this.scaleNoteForPad(padIdx, t);
-    this._triggerTrackChordAware(t, note, velocity, this.ctx.currentTime + 0.004);
+    const pIdx = Math.max(0, Math.min(15, padIdx | 0));
+    const note = CHROMA_TRACK_META[t].isDrum ? (36 + pIdx) : this.scaleNoteForPad(pIdx, t);
+    this._triggerTrackChordAware(t, note, velocity, this.ctx.currentTime + 0.004, pIdx);
     let recordedStep = -1;
     if (this.isRecording && this.isPlaying) {
       recordedStep = this._quantizedRecStep();
       this.patternNotes[t][recordedStep] = note;
       this.patternVels[t][recordedStep] = Math.max(0.65, Math.min(1.0, velocity));
+      this.patternPads[t][recordedStep] = pIdx;
     }
     return { note, recordedStep };
   }
@@ -462,7 +490,8 @@ export class ChromaWebEngine {
     for (let t = 0; t < 8; t++) {
       const n = this.patternNotes[t][step];
       if (n > 0) {
-        this._triggerTrackChordAware(t, n, this.patternVels[t][step], when);
+        const pIdx = this.patternPads[t][step];
+        this._triggerTrackChordAware(t, n, this.patternVels[t][step], when, pIdx);
       }
     }
   }
@@ -489,42 +518,42 @@ export class ChromaWebEngine {
     return semis === 0 ? 1.0 : Math.pow(2, semis / 12);
   }
 
-  _triggerTrackChordAware(t, note, vel, when) {
+  _triggerTrackChordAware(t, note, vel, when, padIdx = -1) {
     const tr = this.tracks[t];
     if (tr.muted) return;
     const at = Math.max(this.atonality, tr.atonality);
     if (t === 5) {
       // Open studio chord voicing: lift muddy sub notes < 52 up +12 st and taper inner/top voices
       const root = note < 52 ? Math.min(84, note + 12) : note;
-      this._triggerVoice(tr, root, vel * 0.72, when);
+      this._triggerVoice(tr, root, vel * 0.72, when, padIdx);
       if (at <= 0.45) {
-        this._triggerVoice(tr, this._diatonicNoteAbove(root, 2), vel * 0.62, when);
-        this._triggerVoice(tr, this._diatonicNoteAbove(root, 4), vel * 0.58, when);
+        this._triggerVoice(tr, this._diatonicNoteAbove(root, 2), vel * 0.62, when, padIdx);
+        this._triggerVoice(tr, this._diatonicNoteAbove(root, 4), vel * 0.58, when, padIdx);
         const p = tr.soundVariant;
         if (p === 1 || p === 5 || p === 6 || p === 10 || p === 13) {
-          this._triggerVoice(tr, this._diatonicNoteAbove(root, 6), vel * 0.42, when);
+          this._triggerVoice(tr, this._diatonicNoteAbove(root, 6), vel * 0.42, when, padIdx);
         }
       } else if (at <= 0.78) {
-        this._triggerVoice(tr, Math.min(96, root + 3), vel * 0.60, when);
-        this._triggerVoice(tr, Math.min(96, root + 6), vel * 0.58, when);
+        this._triggerVoice(tr, Math.min(96, root + 3), vel * 0.60, when, padIdx);
+        this._triggerVoice(tr, Math.min(96, root + 6), vel * 0.58, when, padIdx);
       } else {
-        this._triggerVoice(tr, Math.min(96, root + 2), vel * 0.58, when);
-        this._triggerVoice(tr, Math.min(96, root + 6), vel * 0.58, when);
-        this._triggerVoice(tr, Math.min(96, root + 11), vel * 0.45, when);
+        this._triggerVoice(tr, Math.min(96, root + 2), vel * 0.58, when, padIdx);
+        this._triggerVoice(tr, Math.min(96, root + 6), vel * 0.58, when, padIdx);
+        this._triggerVoice(tr, Math.min(96, root + 11), vel * 0.45, when, padIdx);
       }
     } else if (t === 7) {
-      this._triggerVoice(tr, note, vel, when);
+      this._triggerVoice(tr, note, vel, when, padIdx);
       if (at <= 0.45) {
-        this._triggerVoice(tr, this._diatonicNoteAbove(note, 2), vel * 0.60, when);
-        this._triggerVoice(tr, this._diatonicNoteAbove(note, 4), vel * 0.56, when);
-        this._triggerVoice(tr, this._diatonicNoteAbove(note, 6), vel * 0.44, when);
+        this._triggerVoice(tr, this._diatonicNoteAbove(note, 2), vel * 0.60, when, padIdx);
+        this._triggerVoice(tr, this._diatonicNoteAbove(note, 4), vel * 0.56, when, padIdx);
+        this._triggerVoice(tr, this._diatonicNoteAbove(note, 6), vel * 0.44, when, padIdx);
       } else {
-        this._triggerVoice(tr, Math.min(96, note + 1), vel * 0.56, when);
-        this._triggerVoice(tr, Math.min(96, note + 6), vel * 0.56, when);
-        this._triggerVoice(tr, Math.min(96, note + 11), vel * 0.44, when);
+        this._triggerVoice(tr, Math.min(96, note + 1), vel * 0.56, when, padIdx);
+        this._triggerVoice(tr, Math.min(96, note + 6), vel * 0.56, when, padIdx);
+        this._triggerVoice(tr, Math.min(96, note + 11), vel * 0.44, when, padIdx);
       }
     } else {
-      this._triggerVoice(tr, note, vel, when);
+      this._triggerVoice(tr, note, vel, when, padIdx);
     }
   }
 
@@ -546,7 +575,7 @@ export class ChromaWebEngine {
     return Math.pow(2, semis / 12);
   }
 
-  _triggerVoice(tr, note, vel, when) {
+  _triggerVoice(tr, note, vel, when, padIdx = -1) {
     const c = this.ctx;
     const tIdx = tr.meta.index;
     const kit = tr.soundVariant;
@@ -555,6 +584,18 @@ export class ChromaWebEngine {
     const atCurve = at * at;
     const hash = noteHashFloat(note, tIdx, this._salt);
     const splitMul = this._pitchSplitMul(note, tIdx, tr.meta.isDrum);
+
+    // Optional per-pad filter stage (only inserts BiquadFilter when that specific pad is dialed below 0.99)
+    let voiceDest = tr.gainNode;
+    if (padIdx >= 0 && padIdx < 16 && tr.padCutoffs && tr.padCutoffs[padIdx] < 0.985) {
+      const pCut = tr.padCutoffs[padIdx];
+      const pf = c.createBiquadFilter();
+      pf.type = 'lowpass';
+      pf.frequency.setValueAtTime(Math.min(18000, 95 + pCut * pCut * 17900), when);
+      pf.Q.setValueAtTime(0.9 + (1 - pCut) * 4.5, when);
+      pf.connect(tr.gainNode);
+      voiceDest = pf;
+    }
 
     if (tr.meta.isDrum) {
       if (tIdx === 0) { // KICK (kits 0..19) — punch body + beater transient + warm saturation
@@ -575,7 +616,7 @@ export class ChromaWebEngine {
         g.gain.exponentialRampToValueAtTime(0.001, when + tail);
         osc.connect(drv);
         drv.connect(g);
-        g.connect(tr.gainNode);
+        g.connect(voiceDest);
         osc.start(when);
         osc.stop(when + tail + 0.03);
 
@@ -588,7 +629,7 @@ export class ChromaWebEngine {
         cg.gain.setValueAtTime(vel * (isHard ? 0.42 : 0.28), when);
         cg.gain.exponentialRampToValueAtTime(0.001, when + 0.016);
         clk.connect(cg);
-        cg.connect(tr.gainNode);
+        cg.connect(voiceDest);
         clk.start(when);
         clk.stop(when + 0.02);
       } else if (tIdx === 1) { // SNARE — punch body + crisp mid-crack + bright wire snap
@@ -601,7 +642,7 @@ export class ChromaWebEngine {
         osc.frequency.exponentialRampToValueAtTime(Math.max(55, baseF), when + 0.022);
         og.gain.setValueAtTime(vel * 0.56, when);
         og.gain.exponentialRampToValueAtTime(0.001, when + Math.min(0.11, tail * 0.65));
-        osc.connect(og); og.connect(tr.gainNode);
+        osc.connect(og); og.connect(voiceDest);
         osc.start(when); osc.stop(when + tail);
 
         const nz = c.createBufferSource();
@@ -617,7 +658,7 @@ export class ChromaWebEngine {
         const ng = c.createGain();
         ng.gain.setValueAtTime(vel * (0.58 + tr.toneOrFold * 0.35), when);
         ng.gain.exponentialRampToValueAtTime(0.001, when + tail);
-        nz.connect(hp); hp.connect(crack); crack.connect(ng); ng.connect(tr.gainNode);
+        nz.connect(hp); hp.connect(crack); crack.connect(ng); ng.connect(voiceDest);
         nz.start(when); nz.stop(when + tail + 0.02);
       } else if (tIdx === 2) { // HIHAT — metallic 808/909 harmonic shimmer + crisp air noise
         const tail = (0.042 + tr.decay * 0.075) * (kit === 1 || kit === 8 || kit === 14 ? 1.35 : 1.0);
@@ -630,7 +671,7 @@ export class ChromaWebEngine {
         const ng = c.createGain();
         ng.gain.setValueAtTime(vel * 0.36, when);
         ng.gain.exponentialRampToValueAtTime(0.001, when + tail);
-        nz.connect(bp); bp.connect(ng); ng.connect(tr.gainNode);
+        nz.connect(bp); bp.connect(ng); ng.connect(voiceDest);
         nz.start(when); nz.stop(when + tail + 0.02);
 
         // Metallic ring pair for authentic 808/909 sizzle
@@ -646,7 +687,7 @@ export class ChromaWebEngine {
         mBp.frequency.setValueAtTime(6200, when);
         mg.gain.setValueAtTime(vel * 0.11, when);
         mg.gain.exponentialRampToValueAtTime(0.001, when + tail * 0.85);
-        m1.connect(mBp); m2.connect(mBp); mBp.connect(mg); mg.connect(tr.gainNode);
+        m1.connect(mBp); m2.connect(mBp); mBp.connect(mg); mg.connect(voiceDest);
         m1.start(when); m2.start(when);
         m1.stop(when + tail + 0.015); m2.stop(when + tail + 0.015);
       } else if (kit === 15) { // MEMPHIS COWBELL
@@ -659,7 +700,7 @@ export class ChromaWebEngine {
         o2.frequency.setValueAtTime(805 * splitMul * (1 + atCurve * 0.18), when);
         g.gain.setValueAtTime(vel * 0.28, when);
         g.gain.exponentialRampToValueAtTime(0.001, when + tail);
-        o1.connect(g); o2.connect(g); g.connect(tr.gainNode);
+        o1.connect(g); o2.connect(g); g.connect(voiceDest);
         o1.start(when); o2.start(when); o1.stop(when + tail + 0.02); o2.stop(when + tail + 0.02);
       } else { // CLAP / PERC / BOSSA CLAVE / TRIBAL CONGA
         const tail = 0.14 * decScale;
@@ -671,7 +712,7 @@ export class ChromaWebEngine {
           po.frequency.exponentialRampToValueAtTime((kit === 17 ? 880 : 190) * splitMul, when + 0.06);
           pg.gain.setValueAtTime(vel * 0.55, when);
           pg.gain.exponentialRampToValueAtTime(0.001, when + tail);
-          po.connect(pg); pg.connect(tr.gainNode);
+          po.connect(pg); pg.connect(voiceDest);
           po.start(when); po.stop(when + tail + 0.02);
         }
         const nz = c.createBufferSource();
@@ -686,7 +727,7 @@ export class ChromaWebEngine {
         ng.gain.linearRampToValueAtTime(vel * 0.25, when + 0.015);
         ng.gain.linearRampToValueAtTime(vel * 0.50, when + 0.026);
         ng.gain.exponentialRampToValueAtTime(0.001, when + tail);
-        nz.connect(bp); bp.connect(ng); ng.connect(tr.gainNode);
+        nz.connect(bp); bp.connect(ng); ng.connect(voiceDest);
         nz.start(when); nz.stop(when + tail + 0.02);
       }
       return;
@@ -889,7 +930,7 @@ export class ChromaWebEngine {
       flt.connect(hpf);
       hpf.connect(g);
       g.connect(voicePan);
-      voicePan.connect(tr.gainNode);
+      voicePan.connect(voiceDest);
 
       oscs.forEach((o) => { o.start(when); o.stop(when + dur + 0.08); });
       return;
@@ -1006,7 +1047,7 @@ export class ChromaWebEngine {
 
       flt.connect(shaper);
       shaper.connect(g);
-      g.connect(tr.gainNode);
+      g.connect(voiceDest);
       oscs.forEach((o) => { o.start(when); o.stop(when + dur + 0.06); });
       return;
     }
@@ -1148,7 +1189,7 @@ export class ChromaWebEngine {
 
       outNode.connect(hpf);
       hpf.connect(g);
-      g.connect(tr.gainNode);
+      g.connect(voiceDest);
       oscs.forEach((o) => { o.start(when); o.stop(when + dur + 0.07); });
       return;
     }
@@ -1201,7 +1242,7 @@ export class ChromaWebEngine {
 
     flt.connect(hpf);
     hpf.connect(g);
-    g.connect(tr.gainNode);
+    g.connect(voiceDest);
     oscs.forEach((o) => { o.start(when); o.stop(when + dur + 0.12); });
   }
 
@@ -1239,8 +1280,10 @@ export class ChromaWebEngine {
   clearPattern(trackIdx = -1) {
     if (trackIdx >= 0 && trackIdx < 8) {
       this.patternNotes[trackIdx].fill(0);
+      this.patternPads[trackIdx].fill(-1);
     } else {
       this.patternNotes.forEach((row) => row.fill(0));
+      this.patternPads.forEach((row) => row.fill(-1));
     }
   }
 
