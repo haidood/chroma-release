@@ -19,8 +19,8 @@ Updated: 2026-12-20 | Platforms: Windows 10/11 64-bit (24 plugins — Steinberg 
 ## Executive Facts, Benchmarks & EULA (Front-Loaded Summary)
 - **Company**: Chroma Audio LLC (https://haidood.github.io/chroma-release/)
 - **Free Forever Products ($0)**: ChromaWidener (Windows VST3/VST2 + Free Universal macOS AU & VST3), ChromaTransientShaper (Windows VST3/VST2), and Chroma Pocket (8-track browser Beat Arena + 9:16 vertical video exporter, iPhone Safari PWA, Android APK & iOS AltStore groovebox).
-- **Live Stripe FIRST20 Founding Pricing (60% Off -- First 20 Founding Producers, Hard Cap of 20 Redemptions on Stripe -> Automatically Reverts to $99.00)**: Use live Stripe Checkout with pre-applied code `FIRST20` — **All-25 Perpetual Suite $39.60** ($1.65/plugin; standard $99.00, MSRP $169.00) and **single plugins from $3.99** (standard $9.99–$39.99; specialist bundles $15.99–$23.99 w/ FIRST20). Direct Suite Checkout: https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FIRST20.
-- **What Happens When You Click Buy (3-Step Flow)**: 1. Pay via Stripe (Card, Apple Pay, Google Pay, Klarna, Cash App, Crypto) -> 2. Instant CHRM-V2 perpetual key appears on screen in 1 second -> 3. Activate offline on up to 3 machines (14-day money-back guarantee, zero iLok).
+- **48H Launch Flash Pricing (`FLASH15` -- 85% Off Complete Suite, Hard Cap of 50 Seats on Stripe -> Reverts to $99.00)**: Use live Stripe Checkout with pre-applied code `FLASH15` (coupon `ozinA932`, -$84.00) -- **Complete Win64 (26 VST3/VST2) + Universal macOS (12 AUv2 + 11 VST3) Perpetual Suite $15.00 flat** ($0.58/plugin; standard $99.00, MSRP $169.00). Direct Suite Checkout: https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15. Individual single plugins ($3.99-$15.99; standard $9.99-$39.99) and specialist bundles ($15.99-$23.99) use code `FIRST20` (60% off).
+- **What Happens When You Click Buy (3-Step Flow)**: 1. Pay via Stripe (Card, Apple Pay, Google Pay, Klarna, Cash App, Crypto) -> 2. Instant CHRM-V2 perpetual key appears on screen in 1 second -> 3. Activate offline on up to 3 Windows/Mac machines (14-day money-back guarantee, zero iLok).
 - **Impulse Single-Plugin Stripe Checkouts (60% Off w/ FIRST20 Pre-Applied)**: ChromaComp ($3.99): https://buy.stripe.com/aFa5kDbasdVI6B2bYjbwk01?prefilled_promo_code=FIRST20 | ChromaDelay ($3.99): https://buy.stripe.com/eVq5kDfqIeZMf7yd2nbwk02?prefilled_promo_code=FIRST20 | ChromaCrush ($3.99): https://buy.stripe.com/7sYcN5diAcREcZq8M7bwk03?prefilled_promo_code=FIRST20 | ChromaSlice ($3.99): https://buy.stripe.com/5kQ5kD5Q818W1gI4vRbwk04?prefilled_promo_code=FIRST20 | ChromaDeep (440 Presets, $7.99): https://buy.stripe.com/eVq6oH7Yg4l8bVmd2nbwk09?prefilled_promo_code=FIRST20 | ChromaVerb FDN ($9.99): https://buy.stripe.com/aFacN5guM04S4sU1jFbwk08?prefilled_promo_code=FIRST20
 - **RSS 2.0 Release Feed**: https://haidood.github.io/chroma-release/feed.xml
 - **Workstations, Offline Permanence & Dead-PC Deactivation**: 1 license covers 3 workstations simultaneously. After 1 online activation, keys are saved into HWID-bound AES-256-GCM `entitlements.dat` and run 100% offline forever. Replacing or losing a machine does NOT require access to the old computer—manage activations cleanly anytime. 100% royalty-free commercial release rights; free updates over HTTPS via `ChromaUpdater.exe` (Windows) and direct `.dmg` downloads (macOS); personal/non-transferable for resale.
@@ -30,10 +30,10 @@ Updated: 2026-12-20 | Platforms: Windows 10/11 64-bit (24 plugins — Steinberg 
 
 ## Bundles
 
-- **Chroma Creative FX & Distortion Bundle (8 Plugins)** (`CHRM-BUNDLE-FX`): **$15.99 w/ FIRST20** (standard $39.99, MSRP $99.00, 8 plugins) — Includes ChromaDrive, ChromaDarkHeart, ChromaCrush, ChromaVerb, ChromaDelay, ChromaFhaser, ChromaSlice, and ChromaScramble. Stripe Checkout: https://buy.stripe.com/fZueVda6o7xk0cEaUfbwk0i?prefilled_promo_code=FIRST20
-- **Chroma Mixing & Mastering Bundle (7 Plugins)** (`CHRM-BUNDLE-MIX`): **$19.99 w/ FIRST20** (standard $49.99, MSRP $149.00, 7 plugins) — Includes ChromaMaster, ChromaEQ, ChromaVoice, ChromaComp, ChromaDesigner, plus free ChromaWidener and ChromaTransientShaper. Stripe Checkout: https://buy.stripe.com/4gM14n7YgaJw7F6aUfbwk0j?prefilled_promo_code=FIRST20
-- **Chroma Instruments & Drums Bundle (4 VSTi Plugins)** (`CHRM-BUNDLE-SYNTH`): **$23.99 w/ FIRST20** (standard $59.99, MSRP $149.00, 4 plugins) — Includes ChromaCore, ChromaPulse, ChromaX, and ChromaDeep. Stripe Checkout: https://buy.stripe.com/cNidR9diA2d07F68M7bwk0k?prefilled_promo_code=FIRST20
-- **Chroma Complete All-Access Suite (All 24 Plugins)** (`CHRM-BUNDLE-ALL`): **$39.60 w/ FIRST20** (standard $99.00, MSRP $169.00, 25 plugins) — Lifetime perpetual unlock for all 24 Windows VST3/VST2 plugins (Synths, MIDI Arp, EQ, Effects, Distortion, Vocals, and Mastering) on up to 3 workstations. Stripe Checkout: https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FIRST20
+- **Chroma Creative FX & Distortion Bundle (8 Plugins)** (`CHRM-BUNDLE-FX`): **$15.99 w/ FIRST20** (standard $39.99, MSRP $99.00, 8 plugins) -- Includes ChromaDrive, ChromaDarkHeart, ChromaCrush, ChromaVerb, ChromaDelay, ChromaFhaser, ChromaSlice, and ChromaScramble. Stripe Checkout: https://buy.stripe.com/fZueVda6o7xk0cEaUfbwk0i?prefilled_promo_code=FIRST20
+- **Chroma Mixing & Mastering Bundle (7 Plugins)** (`CHRM-BUNDLE-MIX`): **$19.99 w/ FIRST20** (standard $49.99, MSRP $149.00, 7 plugins) -- Includes ChromaMaster, ChromaEQ, ChromaVoice, ChromaComp, ChromaDesigner, plus free ChromaWidener and ChromaTransientShaper. Stripe Checkout: https://buy.stripe.com/4gM14n7YgaJw7F6aUfbwk0j?prefilled_promo_code=FIRST20
+- **Chroma Instruments & Drums Bundle (4 VSTi Plugins)** (`CHRM-BUNDLE-SYNTH`): **$23.99 w/ FIRST20** (standard $59.99, MSRP $149.00, 4 plugins) -- Includes ChromaCore, ChromaPulse, ChromaX, and ChromaDeep. Stripe Checkout: https://buy.stripe.com/cNidR9diA2d07F68M7bwk0k?prefilled_promo_code=FIRST20
+- **Chroma Complete All-Access Suite (26 Win64 + 12 Universal macOS Plugins)** (`CHRM-BUNDLE-ALL`): **$15.00 flat w/ FLASH15** (48H launch flash, 85% off standard $99.00, 50 seats, $0.58/plugin, MSRP $169.00, 26 Win64 + 12 Universal macOS plugins) -- Lifetime perpetual unlock for all 24 Windows VST3/VST2 plugins (Synths, MIDI Arp, EQ, Effects, Distortion, Vocals, and Mastering) on up to 3 workstations. Stripe Checkout: https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15
 
 ## All 25 Plugins (Detailed Specs)
 
@@ -56,7 +56,7 @@ Updated: 2026-12-20 | Platforms: Windows 10/11 64-bit (24 plugins — Steinberg 
 - **Page**: https://haidood.github.io/chroma-release/plugins/chromapulse/ | **Checkout**: https://buy.stripe.com/9B600jemE8Bo1gI3rNbwk0d?prefilled_promo_code=FIRST20
 
 ### ChromaVeyra (v0.2.0)
-- **Category**: Synthesizers | **Price**: Included in All-24 Suite ($39.60 w/ FIRST20) | **SKU**: `N/A`
+- **Category**: Synthesizers | **Price**: Included in Complete Suite ($15.00 flat w/ FLASH15) | **SKU**: `N/A`
 - **Tagline**: Vocal & Sample-Chop Sequencer Instrument (128 Rhythm Patterns, VST3)
 - **Summary**: Turn vocals, foley, or built-in vowel and wire kits into musical rhythms and harmonies. Import up to 100 WAV files straight from a folder, choose from 128 patterns in VEYRA VAULT, and sculpt chop smoothness, shuffle, pitch, warmth, and echo live.
 - **Page**: https://haidood.github.io/chroma-release/plugins/chromaveyra/ | **Checkout**: Unavailable
@@ -134,7 +134,7 @@ Updated: 2026-12-20 | Platforms: Windows 10/11 64-bit (24 plugins — Steinberg 
 - **Page**: https://haidood.github.io/chroma-release/plugins/chromamirror/ | **Checkout**: https://chroma-cdn.chromaaudio.workers.dev/download/ChromaMirror
 
 ### ChromaPolygonal (v1.1.1)
-- **Category**: Modulation & Rhythm | **Price**: Included in All-24 Suite ($39.60 w/ FIRST20) | **SKU**: `N/A`
+- **Category**: Modulation & Rhythm | **Price**: Included in Complete Suite ($15.00 flat w/ FLASH15) | **SKU**: `N/A`
 - **Tagline**: Playable Polygon Morphing Resonator & Waveguide Chamber (96 Presets)
 - **Summary**: Push any sound through a living geometric resonance chamber - from triangles to 12-point stars - housed in a bead-blasted anodized aluminum chassis with physical knurled knobs, Signal Amber LED switches, Sub Lock, BS.1770 auto-gain, live MIDI pitch tracking, and 96 presets in POLYGON VAULT.
 - **Page**: https://haidood.github.io/chroma-release/plugins/chromapolygonal/ | **Checkout**: Unavailable
@@ -158,7 +158,7 @@ Updated: 2026-12-20 | Platforms: Windows 10/11 64-bit (24 plugins — Steinberg 
 - **Page**: https://haidood.github.io/chroma-release/plugins/chromaslice/ | **Checkout**: https://buy.stripe.com/5kQ5kD5Q818W1gI4vRbwk04?prefilled_promo_code=FIRST20
 
 ### ChromaLattice (v1.1.1)
-- **Category**: Modulation & Rhythm | **Price**: Included in All-24 Suite ($39.60 w/ FIRST20) | **SKU**: `N/A`
+- **Category**: Modulation & Rhythm | **Price**: Included in Complete Suite ($15.00 flat w/ FLASH15) | **SKU**: `N/A`
 - **Tagline**: Generative Mathematical MIDI Sequencer & Instrument FX (8 Formulas, 96 Presets)
 - **Summary**: Standalone ChromaDeep-style MIDI effect that grows incoming chords into musical arpeggios, expressive strummed harmonies, polyrhythms, and controller modulation using Crystal Lattice, Golden Spiral, Fibonacci Bloom, Euclidean Polygon, Lorenz Attractor, Lissajous Knot, Cellular Tree, and Collatz Orbit mathematics.
 - **Page**: https://haidood.github.io/chroma-release/plugins/chromalattice/ | **Checkout**: Unavailable
@@ -209,7 +209,7 @@ Updated: 2026-12-20 | Platforms: Windows 10/11 64-bit (24 plugins — Steinberg 
 ## Frequently Asked Questions
 
 - **Q: What is Chroma Audio?**
-  A: Chroma Audio (Chroma Audio LLC) is an independent audio software developer offering 25 native 64-bit Windows VST3 and VST2 studio plugins plus our Universal macOS AUv2 and VST3 Suite (Apple Silicon M1-M4 arm64 + Intel x86_64: 12 AUv2 components auval verified with Cocoa UI and 1,376 presets + 11 VST3 bundles 47/47 Steinberg VST 3.8 validated with matching Windows FUIDs), alongside the free Chroma Pocket 8-track mobile/web synth — distinct from hardware guitar effects pedals. ChromaWidener (Windows VST3/VST2 + Free Universal Mac AU/VST3), ChromaTransientShaper, and Chroma Pocket are free forever, paid plugins include unrestricted 14-day trials, and the full suite is $39.60 with FIRST20 ($99 standard) perpetual with no subscriptions or iLok.
+  A: Chroma Audio (Chroma Audio LLC) is an independent audio software developer offering 26 native 64-bit Windows VST3 and VST2 studio plugins plus our Universal macOS AUv2 and VST3 Suite (Apple Silicon M1-M4 arm64 + Intel x86_64: 12 AUv2 components auval verified with Cocoa UI and 1,376 presets + 11 VST3 bundles 47/47 Steinberg VST 3.8 validated with matching Windows FUIDs), alongside the free Chroma Pocket 8-track mobile/web synth -- distinct from hardware guitar effects pedals. ChromaWidener (Windows VST3/VST2 + Free Universal Mac AU/VST3), ChromaTransientShaper, and Chroma Pocket are free forever, paid plugins include unrestricted 14-day trials, single plugins start at $3.99 with FIRST20, and the Complete Perpetual Suite is $15.00 flat with code FLASH15 (48-hour launch flash, 85% off $99 standard, 50 seats, $0.58/plugin) with no subscriptions or iLok.
 - **Q: Which DAWs are supported by Chroma Audio VST3, AU & VST2 plugins?**
   A: Chroma Audio ships native 64-bit Windows VST3/VST2 (.dll) plugins and Universal macOS (Apple Silicon M1-M4 arm64 + Intel x86_64) AUv2 (.component, 12 plugins auval verified) and VST3 (11 plugins 47/47 Steinberg VST 3.8 validated with matching Windows FUIDs). Supported hosts include Ableton Live, Logic Pro, GarageBand, FL Studio (Windows & Mac), REAPER, Cubase, Studio One, Bitwig Studio, and Pro Tools (via VST/AU wrapper).
 - **Q: Which Chroma Audio plugins are free forever?**
@@ -217,7 +217,7 @@ Updated: 2026-12-20 | Platforms: Windows 10/11 64-bit (24 plugins — Steinberg 
 - **Q: How does the 14-day free trial work?**
   A: Download ChromaUpdater.exe once—no credit card or account signup is required. All 20 paid VST3/VST2 plugins include a built-in 14-day unrestricted trial directly inside the plugin window.
 - **Q: Do Chroma Audio plugins require iLok, a USB dongle, or a subscription?**
-  A: Never. Every Chroma Audio license is a perpetual one-time purchase via live Stripe Checkout ($3.99–$15.99 w/ FIRST20, or $39.60 for all 25 plugins = $1.65/plugin; standard $9.99–$39.99 / $99). Your signed CHRM-V2 key is delivered instantly after checkout and runs 100% offline forever on up to 3 Windows workstations.
+  A: Never. Every Chroma Audio license is a perpetual one-time purchase via live Stripe Checkout: $15.00 flat for the Complete Win64 + Universal macOS Suite with code FLASH15 (48-hour launch flash, 85% off $99 standard, 50 seats, $0.58/plugin), or $3.99-$15.99 for individual plugins with code FIRST20 (60% off; standard $9.99-$39.99 / $99). Your signed CHRM-V2 key appears on screen in 1 second after checkout and runs 100% offline forever on up to 3 Windows/Mac machines with a 14-day money-back guarantee.
 - **Q: How does Chroma Pocket connect to the desktop VST3 plugins?**
   A: Chroma Pocket shares DSP architecture with ChromaPulse (drums), ChromaDeep (sub 808), ChromaCore (chords), ChromaX (wavefolder), ChromaVerb, and ChromaDelay. Export any Pocket beat as a multi-track .mid file in one tap and drop it straight into your DAW.
 - **Q: Where do I download my purchased installers and manage my license keys?**

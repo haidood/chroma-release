@@ -102,10 +102,10 @@
     },
     {
       "@type": "Question",
-      "name": "What is included in the $99.00 All-25 Suite and how does FIRST20 work?",
+      "name": "What is included in the Complete Suite and how does the $15.00 FLASH15 offer work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Single plugins range from $9.99 to $39.99, or you can own all 25 plugins forever for $99.00 one-time across up to 3 PCs. Use code FIRST20 at checkout (First 20 Founding Buyers) for 60% off\u2014bringing single FX down to $3.99 and the full All-25 Suite to $39.60 ($1.65/plugin)."
+        "text": "Single plugins range from $9.99 to $39.99 ($3.99-$15.99 w/ FIRST20), or you can grab the Complete Win64 (26 VST3/VST2) + Universal macOS (12 AUv2 + 11 VST3) Perpetual Suite forever across up to 3 Windows/Mac machines for $15.00 flat ($0.58/plugin) with 48H Launch Flash code FLASH15 (85% off $99.00, hard-capped at 50 seats on Stripe)."
       }
     }
   ]
@@ -166,7 +166,9 @@
       .video-reels-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; }
       .video-reel-card { background:#06090f; border:1px solid var(--border); border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:8px; }
       .video-reel-el { width:100%; aspect-ratio:9 / 16; max-height:380px; border-radius:6px; background:#030508; display:block; border:1px solid rgba(110,195,228,0.24); object-fit:contain; }
-      .buy-steps-strip { margin-top:12px; padding:11px 14px; border-radius:7px; border:1px solid rgba(60,224,168,0.34); border-left:3px solid #3ce0a8; background:linear-gradient(90deg,rgba(11,24,23,0.92),rgba(10,14,21,0.96)); display:flex; flex-direction:column; gap:6px; }
+      .flash15-primary-cta { display:flex; align-items:center; justify-content:center; width:100%; margin-top:12px; padding:13px 18px; border-radius:8px; border:1.5px solid #ffe08a; background:linear-gradient(180deg,#f0be4a,#b77e14); color:#0b0d12 !important; font-weight:800; font-size:13.5px; letter-spacing:0.25px; line-height:1.35; text-align:center; text-decoration:none !important; box-shadow:0 6px 22px rgba(240,190,74,0.28); transition:transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease; }
+      .flash15-primary-cta:hover { filter:brightness(1.07); transform:translateY(-1px); box-shadow:0 8px 26px rgba(240,190,74,0.42); }
+      .buy-steps-strip { margin-top:10px; padding:11px 14px; border-radius:7px; border:1px solid rgba(60,224,168,0.34); border-left:3px solid #3ce0a8; background:linear-gradient(90deg,rgba(11,24,23,0.92),rgba(10,14,21,0.96)); display:flex; flex-direction:column; gap:6px; }
       .buy-steps-hdr { font-family:Consolas,monospace; font-size:11px; font-weight:700; letter-spacing:0.55px; color:#6cf0be; text-transform:uppercase; }
       .buy-steps-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
       .buy-step-cell { display:flex; align-items:flex-start; gap:6px; font-size:12.5px; color:var(--muted); line-height:1.4; }
@@ -185,7 +187,7 @@
       <a class="btn" href="../obs-vst-plugins/">OBS VST2s</a>
       <a class="btn" href="../esports-music/">DMCA-Free Music</a>
       <a class="btn" href="../pocket/">Free Browser Synth</a>
-      <a class="btn btn-gold" href="../#store">Store ($39.60 Suite)</a>
+      <a class="btn btn-gold" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15" target="_blank" rel="noopener">48H Flash Suite ($15.00)</a>
     </div>
   </nav>
   <main class="wrap">
@@ -196,7 +198,7 @@
       <div class="studio-pulse" id="chroma-studio-pulse" aria-live="polite"><span class="studio-pulse-dot" aria-hidden="true"></span><span class="studio-pulse-text" id="chroma-studio-pulse-text">Free Native VST3/VST2 · Zero iLok · 47/47 Steinberg Validated</span></div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;">
         <a class="btn btn-green" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe">Download Suite Installer (2 Free + 14-Day Trials)</a>
-        <a class="btn btn-gold" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FIRST20" target="_blank" rel="noopener">Own All 25 Plugins Forever ($39.60 w/ FIRST20) &rarr;</a>
+        <a class="btn btn-gold" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15" target="_blank" rel="noopener">48H Flash Complete Suite ($15.00 Flat w/ FLASH15) &rarr;</a>
         <a class="btn btn-blue" href="../pocket/">Sketch Loops Free in Browser &rarr;</a>
       </div>
     </div>
@@ -240,22 +242,22 @@
       </div>
     </div>
 
-    <div class="founder-strip" aria-label="Perpetual Studio Ownership Offer">
-      <div class="founder-eyebrow">FIRST 20 FOUNDING PRODUCERS // 60% OFF WITH CODE FIRST20 (HARD CAP OF 20 REDEMPTIONS &rarr; REVERTS TO $99) &middot; 3 WINDOWS PCS OFFLINE</div>
+    <div class="founder-strip" aria-label="48H Launch Flash Perpetual Studio Ownership Offer">
+      <div class="founder-eyebrow">48H LAUNCH FLASH // 85% OFF $99 WITH CODE FLASH15 (50 SEATS HARD CAP &rarr; REVERTS TO $99) &middot; 3 WINDOWS/MAC MACHINES OFFLINE</div>
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
-        <h2 style="margin:0;border:0;padding:0;font-size:19px;">Singles from $3.99 &middot; All-25 Suite $39.60 &mdash; 60% Off First 20 Founding Producers</h2>
-        <button id="chroma-copy-founder-game" type="button" class="code-copy-btn" title="Copy FIRST20 discount code">CODE: FIRST20 (Copy)</button>
+        <h2 style="margin:0;border:0;padding:0;font-size:19px;">Singles from $3.99 (FIRST20) &middot; Complete Win64 + macOS Suite $15.00 Flat (FLASH15)</h2>
+        <button id="chroma-copy-founder-game" type="button" class="code-copy-btn" title="Copy FLASH15 discount code">CODE: FLASH15 (Copy)</button>
       </div>
-      <p style="color:var(--muted);font-size:13.5px;margin-bottom:12px;">Use code <code>FIRST20</code> at checkout (hard cap of 20 redemptions on Stripe &mdash; automatically reverts to $99) for <strong style="color:var(--gold);">60% off</strong>&mdash;single SFX tools from <strong style="color:var(--gold);">$3.99</strong> or the entire All-25 Perpetual Suite for <strong style="color:var(--gold);">$39.60</strong> ($1.65/plugin). Zero subscriptions, zero iLok, offline activation on up to 3 Windows PCs, and 100% royalty-free commercial audio.</p>
+      <p style="color:var(--muted);font-size:13.5px;margin-bottom:12px;">Use code <code>FLASH15</code> at checkout (48H Launch Flash hard-capped at 50 seats on Stripe &mdash; reverts to $99) for <strong style="color:var(--gold);">85% off</strong> the Complete 26 Win64 + 12 Universal macOS Perpetual Suite at <strong style="color:var(--gold);">$15.00 flat</strong> ($0.58/plugin), or grab single SFX tools from <strong style="color:var(--gold);">$3.99</strong> w/ <code>FIRST20</code>. Zero subscriptions, zero iLok, offline activation on up to 3 Windows/Mac machines, and 100% royalty-free commercial audio.</p>
       <div style="display:flex;flex-wrap:wrap;gap:10px;">
-        <a class="btn btn-gold" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FIRST20" target="_blank" rel="noopener">Unlock All 25 Plugins -- $39.60 (FIRST20) &rarr;</a>
+        <a class="btn btn-gold" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15" target="_blank" rel="noopener">Claim 48H Flash Suite -- $15.00 Flat (FLASH15) &rarr;</a>
         <a class="btn" href="../#store">Browse All 25 Singles ($3.99 &ndash; $15.99 w/ FIRST20) &rarr;</a>
       </div>
-      <div class="buy-steps-strip" role="note" aria-label="What happens when you click Buy"><div class="buy-steps-hdr">WHAT HAPPENS WHEN YOU CLICK BUY</div><div class="buy-steps-grid"><div class="buy-step-cell"><span class="buy-step-num">1.</span><span><strong>Pay via Stripe</strong> (Card, Apple Pay, Google Pay, Klarna, Cash App, Crypto) &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">2.</span><span><strong>Instant CHRM-V2 perpetual key</strong> appears on screen in 1 second &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">3.</span><span><strong>Activate offline</strong> on up to 3 Windows PCs (14-day money-back guarantee, zero iLok).</span></div></div></div>
+      <a class="flash15-primary-cta" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15" target="_blank" rel="noopener"><span>48H LAUNCH FLASH: $15.00 FLAT (85% OFF $99 -- CODE FLASH15, 50 SEATS) -- ALL 26 WIN64 + 12 UNIVERSAL macOS PLUGINS FOREVER &rarr;</span></a><div class="buy-steps-strip" role="note" aria-label="What happens when you click Buy"><div class="buy-steps-hdr">WHAT HAPPENS WHEN YOU CLICK BUY</div><div class="buy-steps-grid"><div class="buy-step-cell"><span class="buy-step-num">1.</span><span><strong>Pay via Stripe</strong> (Card, Apple Pay, Google Pay, Klarna, Cash App, Crypto) &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">2.</span><span><strong>Instant CHRM-V2 perpetual key</strong> appears on screen in 1 second &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">3.</span><span><strong>Activate offline</strong> on up to 3 Windows/Mac machines (14-day money-back guarantee, zero iLok).</span></div></div></div>
     </div>
 
     <h2 style="margin:18px 0 10px;">Game Audio VST3 Plugins &mdash; Frequently Asked Questions</h2>
-    <div class="card"><h3>Are sound effects and music made with Chroma Audio plugins 100% royalty-free for commercial games?</h3><p style="color:var(--muted);font-size:14px;">Yes. Every sound effect, UI click, ambient zone, and soundtrack you render with Chroma Audio plugins is 100% royalty-free for indie games, commercial Steam or console launches, game jams, trailers, and client projects with zero ongoing royalties.</p></div><div class="card"><h3>Do Chroma Audio plugins require iLok, background DRM, or monthly subscriptions?</h3><p style="color:var(--muted);font-size:14px;">Never. Every plugin is a one-time perpetual license (or $0 forever for ChromaWidener and ChromaTransientShaper) that runs completely offline on up to 3 Windows machines with zero iLok dongles, zero subscriptions, and zero always-online checks.</p></div><div class="card"><h3>Which game engines and DAWs work with Chroma Audio VST3 and VST2 plugins?</h3><p style="color:var(--muted);font-size:14px;">Render WAV or loop stems from any 64-bit Windows DAW (Reaper, Ableton Live, FL Studio, Cubase, Studio One, Bitwig) and drop them straight into Unity, Unreal Engine, Godot, FMOD, or Wwise. You can also sketch instant loops in your browser with Chroma Pocket ($0) and export MIDI to your DAW.</p></div><div class="card"><h3>What is included in the $99.00 All-25 Suite and how does FIRST20 work?</h3><p style="color:var(--muted);font-size:14px;">Single plugins range from $9.99 to $39.99, or you can own all 25 plugins forever for $99.00 one-time across up to 3 PCs. Use code FIRST20 at checkout (First 20 Founding Buyers) for 60% off—bringing single FX down to $3.99 and the full All-25 Suite to $39.60 ($1.65/plugin).</p></div>
+    <div class="card"><h3>Are sound effects and music made with Chroma Audio plugins 100% royalty-free for commercial games?</h3><p style="color:var(--muted);font-size:14px;">Yes. Every sound effect, UI click, ambient zone, and soundtrack you render with Chroma Audio plugins is 100% royalty-free for indie games, commercial Steam or console launches, game jams, trailers, and client projects with zero ongoing royalties.</p></div><div class="card"><h3>Do Chroma Audio plugins require iLok, background DRM, or monthly subscriptions?</h3><p style="color:var(--muted);font-size:14px;">Never. Every plugin is a one-time perpetual license (or $0 forever for ChromaWidener and ChromaTransientShaper) that runs completely offline on up to 3 Windows machines with zero iLok dongles, zero subscriptions, and zero always-online checks.</p></div><div class="card"><h3>Which game engines and DAWs work with Chroma Audio VST3 and VST2 plugins?</h3><p style="color:var(--muted);font-size:14px;">Render WAV or loop stems from any 64-bit Windows DAW (Reaper, Ableton Live, FL Studio, Cubase, Studio One, Bitwig) and drop them straight into Unity, Unreal Engine, Godot, FMOD, or Wwise. You can also sketch instant loops in your browser with Chroma Pocket ($0) and export MIDI to your DAW.</p></div><div class="card"><h3>What is included in the Complete Suite and how does the $15.00 FLASH15 offer work?</h3><p style="color:var(--muted);font-size:14px;">Single plugins range from $9.99 to $39.99 ($3.99-$15.99 w/ FIRST20), or you can grab the Complete Win64 (26 VST3/VST2) + Universal macOS (12 AUv2 + 11 VST3) Perpetual Suite forever across up to 3 Windows/Mac machines for $15.00 flat ($0.58/plugin) with 48H Launch Flash code FLASH15 (85% off $99.00, hard-capped at 50 seats on Stripe).</p></div>
     <script>
     (function(){
       var copyBtn = document.getElementById('chroma-copy-founder-game');
@@ -264,11 +266,11 @@
         var orig = copyBtn.getAttribute('data-orig') || copyBtn.textContent;
         copyBtn.setAttribute('data-orig', orig);
         var done = function(){
-          copyBtn.textContent = 'COPIED FIRST20';
+          copyBtn.textContent = 'COPIED FLASH15';
           setTimeout(function(){ copyBtn.textContent = orig; }, 2200);
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText('FIRST20').then(done).catch(done);
+          navigator.clipboard.writeText('FLASH15').then(done).catch(done);
         } else {
           done();
         }
@@ -347,7 +349,7 @@
         <a class="pill" href="../low-cpu-vst3-synths-fl-studio/">Low-CPU Synths</a>
         <a class="pill" href="../neurofunk-dnb-bass-vst-plugins/">Neurofunk &amp; DnB Bass</a>
         <a class="pill" href="../free-browser-beat-maker-tiktok/">Browser Beat Maker</a>
-        <a class="pill" href="../budget-mixing-mastering-vst-bundle/">Mixing Bundle ($39.60)</a>
+        <a class="pill" href="../budget-mixing-mastering-vst-bundle/">Complete Suite ($15.00 FLASH15)</a>
         <a class="pill" href="../dynamic-mid-side-eq-vst3/">Dynamic M/S EQ</a>
         <a class="pill" href="../low-latency-live-vocal-pitch-vst/">5ms Vocal Pitch VST</a>
         <a class="pill" href="../multiband-distortion-saturation-vst/">Multiband Distortion</a>

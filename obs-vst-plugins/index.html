@@ -105,7 +105,7 @@
       "name": "How much does the broadcast voice chain cost after the 14-day free trial?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Every paid Chroma Audio plugin includes a built-in 14-day unrestricted trial with no credit card required. Single perpetual FX start at $9.99 ($3.99 with code FIRST20 for the first 20 founding buyers), or unlock all 25 plugins forever across up to 3 PCs for $99.00 ($39.60 = $1.65/plugin with FIRST20)."
+        "text": "Every paid Chroma Audio plugin includes a built-in 14-day unrestricted trial with no credit card required. Single perpetual FX start at $9.99 ($3.99 with code FIRST20), or unlock the Complete Win64 (26 VST3/VST2) + Universal macOS (12 AUv2 + 11 VST3) Suite forever across up to 3 Windows/Mac machines for $15.00 flat ($0.58/plugin) with 48H Launch Flash code FLASH15 (85% off $99.00, 50 seats)."
       }
     }
   ]
@@ -166,7 +166,9 @@
       .video-reels-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; }
       .video-reel-card { background:#06090f; border:1px solid var(--border); border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:8px; }
       .video-reel-el { width:100%; aspect-ratio:9 / 16; max-height:380px; border-radius:6px; background:#030508; display:block; border:1px solid rgba(110,195,228,0.24); object-fit:contain; }
-      .buy-steps-strip { margin-top:12px; padding:11px 14px; border-radius:7px; border:1px solid rgba(60,224,168,0.34); border-left:3px solid #3ce0a8; background:linear-gradient(90deg,rgba(11,24,23,0.92),rgba(10,14,21,0.96)); display:flex; flex-direction:column; gap:6px; }
+      .flash15-primary-cta { display:flex; align-items:center; justify-content:center; width:100%; margin-top:12px; padding:13px 18px; border-radius:8px; border:1.5px solid #ffe08a; background:linear-gradient(180deg,#f0be4a,#b77e14); color:#0b0d12 !important; font-weight:800; font-size:13.5px; letter-spacing:0.25px; line-height:1.35; text-align:center; text-decoration:none !important; box-shadow:0 6px 22px rgba(240,190,74,0.28); transition:transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease; }
+      .flash15-primary-cta:hover { filter:brightness(1.07); transform:translateY(-1px); box-shadow:0 8px 26px rgba(240,190,74,0.42); }
+      .buy-steps-strip { margin-top:10px; padding:11px 14px; border-radius:7px; border:1px solid rgba(60,224,168,0.34); border-left:3px solid #3ce0a8; background:linear-gradient(90deg,rgba(11,24,23,0.92),rgba(10,14,21,0.96)); display:flex; flex-direction:column; gap:6px; }
       .buy-steps-hdr { font-family:Consolas,monospace; font-size:11px; font-weight:700; letter-spacing:0.55px; color:#6cf0be; text-transform:uppercase; }
       .buy-steps-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
       .buy-step-cell { display:flex; align-items:flex-start; gap:6px; font-size:12.5px; color:var(--muted); line-height:1.4; }
@@ -189,7 +191,7 @@
       <a class="btn" href="../free-vst-plugins/">Free VST3s</a>
       <a class="btn" href="../esports-music/">DMCA-Free Music</a>
       <a class="btn" href="../game-audio-vst/">Game Audio</a>
-      <a class="btn btn-gold" href="../#store">Store ($39.60 Suite)</a>
+      <a class="btn btn-gold" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15" target="_blank" rel="noopener">48H Flash Suite ($15.00)</a>
     </div>
   </nav>
   <main class="wrap">
@@ -201,7 +203,7 @@
       <div style="display:flex;flex-wrap:wrap;gap:10px;">
         <a class="btn btn-green" href="#free-obs-dlls">Grab 2 Free OBS .dll Plugins ($0)</a>
         <a class="btn btn-blue" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe">Download 1-Click Installer (Free + 14-Day Trials)</a>
-        <a class="btn btn-gold" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FIRST20" target="_blank" rel="noopener">Unlock All 25 Plugins ($39.60 w/ FIRST20) &rarr;</a>
+        <a class="btn btn-gold" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15" target="_blank" rel="noopener">48H Flash Complete Suite ($15.00 Flat w/ FLASH15) &rarr;</a>
       </div>
     </div>
 
@@ -282,22 +284,22 @@
       </div>
     </div>
 
-    <div class="founder-strip" aria-label="First 20 Founding Producers Launch Offer">
-      <div class="founder-eyebrow">FIRST 20 FOUNDING PRODUCERS // 60% OFF WITH CODE FIRST20 (HARD CAP OF 20 REDEMPTIONS &rarr; AUTOMATICALLY REVERTS TO $99)</div>
+    <div class="founder-strip" aria-label="48H Launch Flash: $15.00 Flat Complete Suite Offer">
+      <div class="founder-eyebrow">48H LAUNCH FLASH // 85% OFF $99 WITH CODE FLASH15 (50 SEATS HARD CAP &rarr; REVERTS TO $99)</div>
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
-        <h2 style="margin:0;border:0;padding:0;font-size:19px;">Single Broadcast FX from $3.99 &mdash; Or All 25 Plugins Forever for $39.60</h2>
-        <button id="chroma-copy-founder-obs" type="button" class="code-copy-btn" title="Copy FIRST20 discount code">CODE: FIRST20 (Copy)</button>
+        <h2 style="margin:0;border:0;padding:0;font-size:19px;">Single Broadcast FX from $3.99 (FIRST20) &mdash; Or Complete 26 Win64 + 12 macOS Suite Forever for $15.00 Flat</h2>
+        <button id="chroma-copy-founder-obs" type="button" class="code-copy-btn" title="Copy FLASH15 discount code">CODE: FLASH15 (Copy)</button>
       </div>
-      <p style="color:var(--muted);font-size:13.5px;margin-bottom:12px;">Own your audio tools outright with zero monthly subscriptions, zero iLok, and offline licensing on up to 3 Windows PCs. Hard cap of 20 redemptions on Stripe &mdash; automatically reverts to $99.</p>
+      <p style="color:var(--muted);font-size:13.5px;margin-bottom:12px;">Own your audio tools outright with zero monthly subscriptions, zero iLok, and offline licensing on up to 3 Windows/Mac machines. 48H Launch Flash hard-capped at 50 seats on Stripe &mdash; automatically reverts to $99.</p>
       <div style="display:flex;flex-wrap:wrap;gap:10px;">
-        <a class="btn btn-gold" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FIRST20" target="_blank" rel="noopener">Unlock All 25 Plugins -- $39.60 (FIRST20) &rarr;</a>
+        <a class="btn btn-gold" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15" target="_blank" rel="noopener">Claim 48H Flash Suite -- $15.00 Flat (FLASH15) &rarr;</a>
         <a class="btn btn-green" href="../esports-music/">Free DMCA-Free Stream Music Pack ($0) &rarr;</a>
       </div>
-      <div class="buy-steps-strip" role="note" aria-label="What happens when you click Buy"><div class="buy-steps-hdr">WHAT HAPPENS WHEN YOU CLICK BUY</div><div class="buy-steps-grid"><div class="buy-step-cell"><span class="buy-step-num">1.</span><span><strong>Pay via Stripe</strong> (Card, Apple Pay, Google Pay, Klarna, Cash App, Crypto) &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">2.</span><span><strong>Instant CHRM-V2 perpetual key</strong> appears on screen in 1 second &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">3.</span><span><strong>Activate offline</strong> on up to 3 Windows PCs (14-day money-back guarantee, zero iLok).</span></div></div></div>
+      <a class="flash15-primary-cta" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15" target="_blank" rel="noopener"><span>48H LAUNCH FLASH: $15.00 FLAT (85% OFF $99 -- CODE FLASH15, 50 SEATS) -- ALL 26 WIN64 + 12 UNIVERSAL macOS PLUGINS FOREVER &rarr;</span></a><div class="buy-steps-strip" role="note" aria-label="What happens when you click Buy"><div class="buy-steps-hdr">WHAT HAPPENS WHEN YOU CLICK BUY</div><div class="buy-steps-grid"><div class="buy-step-cell"><span class="buy-step-num">1.</span><span><strong>Pay via Stripe</strong> (Card, Apple Pay, Google Pay, Klarna, Cash App, Crypto) &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">2.</span><span><strong>Instant CHRM-V2 perpetual key</strong> appears on screen in 1 second &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">3.</span><span><strong>Activate offline</strong> on up to 3 Windows/Mac machines (14-day money-back guarantee, zero iLok).</span></div></div></div>
     </div>
 
     <h2 style="margin:18px 0 10px;">OBS Studio VST2 Plugins &mdash; Frequently Asked Questions</h2>
-    <div class="card"><h3>Which folder does OBS Studio scan for 64-bit Windows VST2 plugins?</h3><p style="color:var(--muted);font-size:14px;">OBS Studio on 64-bit Windows automatically scans C:\Program Files\VSTPlugins\ for 64-bit VST2 (.dll) files. Drop ChromaTransientShaper.dll, ChromaWidener.dll, ChromaComp.dll, or ChromaVoice.dll into that folder, restart OBS, and select them under Audio Filters -&gt; VST 2.x Plug-in.</p></div><div class="card"><h3>Are ChromaTransientShaper and ChromaWidener really free forever for OBS?</h3><p style="color:var(--muted);font-size:14px;">Yes. Both ChromaTransientShaper.dll and ChromaWidener.dll are $0 forever with zero subscriptions, zero iLok dongles, and zero watermarks or time limits. Grab the direct .dll files immediately with zero signup.</p></div><div class="card"><h3>Does ChromaEQ work inside OBS Studio or video editing suites?</h3><p style="color:var(--muted);font-size:14px;">OBS Studio natively loads VST2 (.dll) plugins like ChromaTransientShaper.dll, ChromaWidener.dll, ChromaComp.dll, and ChromaVoice.dll. ChromaEQ is an 8-band stereo and dynamic VST3 equalizer built for post-production and editing suites like DaVinci Resolve, Premiere, and Reaper.</p></div><div class="card"><h3>How much does the broadcast voice chain cost after the 14-day free trial?</h3><p style="color:var(--muted);font-size:14px;">Every paid Chroma Audio plugin includes a built-in 14-day unrestricted trial with no credit card required. Single perpetual FX start at $9.99 ($3.99 with code FIRST20 for the first 20 founding buyers), or unlock all 25 plugins forever across up to 3 PCs for $99.00 ($39.60 = $1.65/plugin with FIRST20).</p></div>
+    <div class="card"><h3>Which folder does OBS Studio scan for 64-bit Windows VST2 plugins?</h3><p style="color:var(--muted);font-size:14px;">OBS Studio on 64-bit Windows automatically scans C:\Program Files\VSTPlugins\ for 64-bit VST2 (.dll) files. Drop ChromaTransientShaper.dll, ChromaWidener.dll, ChromaComp.dll, or ChromaVoice.dll into that folder, restart OBS, and select them under Audio Filters -&gt; VST 2.x Plug-in.</p></div><div class="card"><h3>Are ChromaTransientShaper and ChromaWidener really free forever for OBS?</h3><p style="color:var(--muted);font-size:14px;">Yes. Both ChromaTransientShaper.dll and ChromaWidener.dll are $0 forever with zero subscriptions, zero iLok dongles, and zero watermarks or time limits. Grab the direct .dll files immediately with zero signup.</p></div><div class="card"><h3>Does ChromaEQ work inside OBS Studio or video editing suites?</h3><p style="color:var(--muted);font-size:14px;">OBS Studio natively loads VST2 (.dll) plugins like ChromaTransientShaper.dll, ChromaWidener.dll, ChromaComp.dll, and ChromaVoice.dll. ChromaEQ is an 8-band stereo and dynamic VST3 equalizer built for post-production and editing suites like DaVinci Resolve, Premiere, and Reaper.</p></div><div class="card"><h3>How much does the broadcast voice chain cost after the 14-day free trial?</h3><p style="color:var(--muted);font-size:14px;">Every paid Chroma Audio plugin includes a built-in 14-day unrestricted trial with no credit card required. Single perpetual FX start at $9.99 ($3.99 with code FIRST20), or unlock the Complete Win64 (26 VST3/VST2) + Universal macOS (12 AUv2 + 11 VST3) Suite forever across up to 3 Windows/Mac machines for $15.00 flat ($0.58/plugin) with 48H Launch Flash code FLASH15 (85% off $99.00, 50 seats).</p></div>
     <script>
     (function(){
       var copyBtn = document.getElementById('chroma-copy-founder-obs');
@@ -306,11 +308,11 @@
         var orig = copyBtn.getAttribute('data-orig') || copyBtn.textContent;
         copyBtn.setAttribute('data-orig', orig);
         var done = function(){
-          copyBtn.textContent = 'COPIED FIRST20';
+          copyBtn.textContent = 'COPIED FLASH15';
           setTimeout(function(){ copyBtn.textContent = orig; }, 2200);
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText('FIRST20').then(done).catch(done);
+          navigator.clipboard.writeText('FLASH15').then(done).catch(done);
         } else {
           done();
         }
@@ -389,7 +391,7 @@
         <a class="pill" href="../low-cpu-vst3-synths-fl-studio/">Low-CPU Synths</a>
         <a class="pill" href="../neurofunk-dnb-bass-vst-plugins/">Neurofunk &amp; DnB Bass</a>
         <a class="pill" href="../free-browser-beat-maker-tiktok/">Browser Beat Maker</a>
-        <a class="pill" href="../budget-mixing-mastering-vst-bundle/">Mixing Bundle ($39.60)</a>
+        <a class="pill" href="../budget-mixing-mastering-vst-bundle/">Complete Suite ($15.00 FLASH15)</a>
         <a class="pill" href="../dynamic-mid-side-eq-vst3/">Dynamic M/S EQ</a>
         <a class="pill" href="../low-latency-live-vocal-pitch-vst/">5ms Vocal Pitch VST</a>
         <a class="pill" href="../multiband-distortion-saturation-vst/">Multiband Distortion</a>
