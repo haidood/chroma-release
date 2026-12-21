@@ -508,7 +508,7 @@
   .content {
     flex: 1;
     overflow-y: auto;
-    padding: 32px 44px;
+    padding: 20px 38px 32px 38px;
     max-width: 1180px;
   }
   .hero-box {
@@ -556,6 +556,236 @@
   @media (max-width: 640px) {
     .studio-pulse { border-radius: 8px; min-height: 42px; }
     .studio-pulse-text { white-space: normal; }
+  }
+  .atf-hero {
+    margin: 0 0 16px 0;
+    padding: 18px 20px 15px 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(246, 211, 121, 0.45);
+    border-left: 4px solid #f6d379;
+    background: linear-gradient(155deg, rgba(22, 27, 39, 0.98), rgba(9, 12, 19, 0.99));
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .atf-eyebrow-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: Consolas, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.45px;
+    color: #f6d379;
+    text-transform: uppercase;
+  }
+  .atf-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.25px;
+    color: var(--text-platinum);
+  }
+  .atf-sub {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.48;
+    color: var(--text-titanium);
+  }
+  .atf-cta-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .atf-cta-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border-radius: 7px;
+    border: 1.5px solid #ffe08a;
+    background: linear-gradient(180deg, #f0be4a, #b77e14);
+    color: #0b0d12 !important;
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none !important;
+    box-shadow: 0 6px 20px rgba(240, 190, 74, 0.25);
+    transition: transform 0.14s ease, filter 0.14s ease;
+  }
+  .atf-cta-primary:hover {
+    filter: brightness(1.07);
+    transform: translateY(-1px);
+  }
+  .atf-cta-free {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border-radius: 7px;
+    border: 1.5px solid #3ce0a8;
+    background: linear-gradient(180deg, #24a879, #197856);
+    color: #ffffff !important;
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none !important;
+    box-shadow: 0 6px 18px rgba(36, 168, 121, 0.22);
+    transition: transform 0.14s ease, filter 0.14s ease;
+  }
+  .atf-cta-free:hover {
+    filter: brightness(1.07);
+    transform: translateY(-1px);
+  }
+  .atf-demo-strip {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(110, 195, 228, 0.38);
+    background: linear-gradient(180deg, rgba(12, 18, 28, 0.96), rgba(7, 10, 16, 0.98));
+    align-items: center;
+  }
+  .atf-audio-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .atf-demo-label {
+    font-family: Consolas, monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #3ce0a8;
+    text-transform: uppercase;
+  }
+  .atf-audio-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .atf-play-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 1.5px solid #5bb5dc;
+    background: linear-gradient(180deg, #2a8cc0, #195476);
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: filter 0.14s ease, transform 0.14s ease;
+  }
+  .atf-play-btn:hover {
+    filter: brightness(1.09);
+    transform: translateY(-1px);
+  }
+  .atf-play-btn.is-playing {
+    border-color: #3ce0a8;
+    background: linear-gradient(180deg, #24a879, #176b4c);
+  }
+  .atf-audio-meta {
+    font-size: 12px;
+    color: var(--text-titanium);
+    line-height: 1.38;
+  }
+  .atf-audio-el {
+    width: 100%;
+    height: 32px;
+    filter: invert(0.92) hue-rotate(180deg) contrast(0.95);
+    border-radius: 6px;
+  }
+  .atf-video-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .atf-video-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .atf-video-el {
+    width: 100%;
+    max-height: 148px;
+    border-radius: 7px;
+    border: 1px solid rgba(110, 195, 228, 0.34);
+    background: #04060a;
+    display: block;
+    object-fit: cover;
+  }
+  .atf-human-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(114, 137, 218, 0.45);
+    border-left: 4px solid #7289da;
+    background: linear-gradient(90deg, rgba(24, 29, 48, 0.92), rgba(12, 15, 23, 0.96));
+  }
+  .atf-human-copy {
+    flex: 1 1 360px;
+  }
+  .atf-human-eyebrow {
+    font-family: Consolas, monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #a7b8ff;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .atf-human-text {
+    font-size: 12.8px;
+    line-height: 1.48;
+    color: #e2eaf8;
+  }
+  .atf-human-text a {
+    color: #9db2ff;
+    font-weight: 700;
+    text-decoration: underline;
+  }
+  .atf-human-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .atf-trust-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: Consolas, monospace;
+    font-size: 11px;
+    color: var(--text-titanium);
+  }
+  @media (max-width: 860px) {
+    .atf-cta-row { grid-template-columns: 1fr; }
+    .atf-demo-strip { grid-template-columns: 1fr; }
+    .atf-title { font-size: 20px; }
   }
   .founder-bar {
     margin-top: 14px;
@@ -1888,7 +2118,7 @@
   <div class="top-ribbon">
     <div class="brand-group">
       <button class="hw-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Browse Plugins" onclick="toggleMobileMenu()">MENU</button>
-      <div class="top-logo-link" title="Chroma Audio — Home" onclick="showSuiteOverview()">
+      <div class="top-logo-link" title="Chroma Audio Home" onclick="showSuiteOverview()">
         <img id="topBrandLogo" class="top-logo-img" src="docs/assets/chroma_logo.svg" alt="Chroma Audio">
       </div>
       <div class="suite-badge">WIN x64 + MACOS UNIVERSAL // VST3 · AU · VST2</div>
@@ -1910,29 +2140,81 @@
   <div class="workspace">
     <div class="sidebar" id="sidebar"></div>
     <div class="content" id="content">
+      <section class="atf-hero" role="region" aria-label="Chroma Audio Suite Overview and Instant DSP Demo">
+        <div class="atf-eyebrow-row">
+          <span>WINDOWS x64 (26 VST3 + VST2) / UNIVERSAL MACOS (12 AUv2 + 11 VST3) / ZERO ILOK</span>
+          <span>48H LAUNCH FLASH: $15.00 FLAT (50 SEATS) &middot; <button type="button" class="founder-code-pill" onclick="copyFounderCode(this)" title="Click to copy FLASH15">FLASH15 (Copy)</button></span>
+        </div>
+        <div>
+          <h1 class="atf-title">26 Native C++ Plugins. Real Hardware Sound. $15.00 Flat.</h1>
+          <p class="atf-sub">Perpetual offline licenses across 3 Windows or macOS machines (Apple Silicon M1-M4 &amp; Intel). Hear the compiled C++ DSP below in 2 seconds, grab the free plugins with zero signup, or claim the complete suite for $15.00 flat with code <strong>FLASH15</strong> ($0.58/plugin, 85% off $99).</p>
+        </div>
+        <div class="atf-cta-row">
+          <a class="atf-cta-primary" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15" target="_blank" rel="noopener">Claim Complete Win64 + Universal macOS Suite ($15.00 Flat, Code FLASH15) &rarr;</a>
+          <a class="atf-cta-free" href="free-vst-plugins/">Download Free Forever Plugins ($0, Zero Signup) &rarr;</a>
+        </div>
+        <div class="atf-demo-strip" aria-label="1-Click Playable Compiled C++ Audio and Video Demo">
+          <div class="atf-audio-box">
+            <div class="atf-demo-label">HEAR THE COMPILED C++ DSP IN 2 SECONDS (ZERO AUTOPLAY)</div>
+            <div class="atf-audio-controls">
+              <button type="button" id="heroAudioPlayBtn" class="atf-play-btn" onclick="toggleHeroDemoAudio()">
+                <svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><polygon points="2,1 11,6 2,11"/></svg>
+                <span>Play 48s Suite Audio Demo</span>
+              </button>
+              <span class="atf-audio-meta">11 real compiled VST plugins: ChromaCore, ChromaDeep, ChromaPulse, ChromaDrive, ChromaVerb, ChromaMaster.</span>
+            </div>
+            <audio id="heroDemoAudio" class="atf-audio-el" controls preload="metadata">
+              <source src="docs/assets/audio/ChromaAudio_Suite_Hero_Showcase.mp3?v=4" type="audio/mpeg">
+            </audio>
+          </div>
+          <div class="atf-video-box">
+            <div class="atf-video-hdr">
+              <span class="atf-demo-label" style="color:var(--ice-cyan);">32s SUITE VIDEO SHOWCASE (REAL GUI + DSP)</span>
+              <button type="button" id="heroVideoPlayBtn" class="hw-btn" style="padding:3px 9px;font-size:11px;border-color:var(--ice-cyan);color:#d6f2ff;" onclick="toggleHeroDemoVideo()">Play Video</button>
+            </div>
+            <video id="heroDemoVideo" class="atf-video-el" controls playsinline preload="metadata" poster="docs/assets/ChromaAudio_Suite_Hero.png" src="https://chroma-cdn.chromaaudio.workers.dev/assets/videos/ChromaAudio_Suite_Showcase_16x9.mp4"></video>
+          </div>
+        </div>
+        <div class="atf-human-card" role="note" aria-label="Human Builder Transparency Note">
+          <div class="atf-human-copy">
+            <div class="atf-human-eyebrow">BUILT BY A REAL PRODUCER / FULL TRANSPARENCY</div>
+            <div class="atf-human-text">
+              Built solo by Tim (10+ years producing, native C++ DSP). Outreach uses AI tools; jump into the <a href="https://discord.gg/PkSZBJ6uTU" target="_blank" rel="noopener">ChromaAudio Studio Discord</a> to talk directly to Tim, share screens, roast beats, or test live builds.
+            </div>
+          </div>
+          <div class="atf-human-actions">
+            <a class="hw-btn" style="background:linear-gradient(180deg,#5865f2,#3f4bc4);border-color:#8b96ff;color:#fff;padding:7px 13px;font-size:12px;font-weight:700;" href="https://discord.gg/PkSZBJ6uTU" target="_blank" rel="noopener">Join Studio Discord &rarr;</a>
+            <button type="button" class="hw-btn" style="padding:7px 12px;font-size:12px;" onclick="showFeedbackPortal()">[ FEEDBACK ]</button>
+          </div>
+        </div>
+        <div class="atf-trust-line">
+          <span>1-Second Instant CHRM-V2 Key via Stripe &middot; 3 Machines Offline &middot; 14-Day Money-Back Guarantee &middot; Zero Subscriptions &middot; Singles from $3.99 (FIRST20)</span>
+          <a class="pocket-tiktok-pill" href="https://haidood.github.io/chroma-release/pocket/" target="_blank" rel="noopener">Free Beat Arena + 1-Click 9:16 Video &rarr;</a>
+        </div>
+      </section>
       <div class="founder-bar" style="margin-top:0;margin-bottom:14px;" role="region" aria-label="48H Launch Flash: $15.00 Flat Complete Win64 + Universal macOS Suite (Code FLASH15, 50 Seats)">
         <div class="founder-bar-top">
           <div class="founder-headline">
-            <strong style="color:#f6d379;">48H LAUNCH FLASH: $15.00 FLAT (85% OFF $99 -- CODE FLASH15, 50 SEATS) -- ALL 26 WIN64 + 12 UNIVERSAL macOS PLUGINS FOREVER:</strong>
+            <strong style="color:#f6d379;">48H LAUNCH FLASH: $15.00 FLAT (85% OFF $99, CODE FLASH15, 50 SEATS) | ALL 26 WIN64 + 12 UNIVERSAL macOS PLUGINS FOREVER:</strong>
             Code <button type="button" class="founder-code-pill" onclick="copyFounderCode(this)" title="Click to copy FLASH15">FLASH15 (Copy)</button>
-            &mdash; <strong>Complete Suite $15.00</strong> <span style="color:var(--text-steel);text-decoration:line-through;">$99.00</span> ($0.58/plugin) &middot;
+            &middot; <strong>Complete Suite $15.00</strong> <span style="color:var(--text-steel);text-decoration:line-through;">$99.00</span> ($0.58/plugin) &middot;
             <strong>Singles from $3.99 (FIRST20)</strong> <span style="color:var(--text-steel);text-decoration:line-through;">$9.99</span>.
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-            <a class="hw-btn" style="background:linear-gradient(180deg,#f0be4a,#b77e14);border-color:#ffe08a;color:#0b0d12;padding:7px 14px;font-size:12.5px;font-weight:800;white-space:nowrap;" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15" target="_blank" rel="noopener">48H Flash Suite -- $15.00 (FLASH15) &rarr;</a>
+            <a class="hw-btn" style="background:linear-gradient(180deg,#f0be4a,#b77e14);border-color:#ffe08a;color:#0b0d12;padding:7px 14px;font-size:12.5px;font-weight:800;white-space:nowrap;" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15" target="_blank" rel="noopener">48H Flash Suite: $15.00 (FLASH15) &rarr;</a>
             <a class="hw-btn" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;padding:7px 14px;font-size:12.5px;white-space:nowrap;" href="free-vst-plugins/">Free VST3 Plugins ($0) &rarr;</a>
-            <a class="hw-btn x-share-btn" style="padding:7px 14px;font-size:12.5px;" href="https://x.com/intent/tweet?text=Check%20out%20%40ChromaAudio%20--%2024%20native%2064-bit%20Windows%20VST3%2FVST2%20plugins%20(2%20free%20forever%2C%20zero%20iLok%2C%2047%2F47%20Steinberg%20VST%203.8.1%20validated)&amp;url=https%3A%2F%2Fhaidood.github.io%2Fchroma-release%2F" target="_blank" rel="noopener noreferrer" aria-label="Share Chroma Audio on X (@ChromaAudio)"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2H21.5l-7.11 8.13L22.75 22h-6.54l-5.12-6.7L5.22 22H1.96l7.61-8.7L1.5 2h6.7l4.63 6.12L18.244 2zm-1.14 18h1.8L7.23 3.9H5.3L17.104 20z"/></svg><span>Share on X (@ChromaAudio)</span></a>
+            <a class="hw-btn x-share-btn" style="padding:7px 14px;font-size:12.5px;" href="https://x.com/intent/tweet?text=Check%20out%20%40ChromaAudio%3A%2026%20native%2064-bit%20Windows%20VST3%2FVST2%20%2B%2012%20Universal%20macOS%20plugins%20(free%20forever%20plugins%2C%20zero%20iLok%2C%2047%2F47%20Steinberg%20VST%203.8.1%20validated)&amp;url=https%3A%2F%2Fhaidood.github.io%2Fchroma-release%2F" target="_blank" rel="noopener noreferrer" aria-label="Share Chroma Audio on X (@ChromaAudio)"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2H21.5l-7.11 8.13L22.75 22h-6.54l-5.12-6.7L5.22 22H1.96l7.61-8.7L1.5 2h6.7l4.63 6.12L18.244 2zm-1.14 18h1.8L7.23 3.9H5.3L17.104 20z"/></svg><span>Share on X (@ChromaAudio)</span></a>
           </div>
         </div>
-        <div class="ab-deck" id="chroma-ab-deck" role="region" aria-label="Interactive WebAudio Live A/B Audition Deck"><div class="ab-deck-top"><div class="ab-deck-title-wrap"><div class="ab-deck-eyebrow"><span class="ab-deck-led" aria-hidden="true"></span><span>HEAR IT RIGHT NOW // LIVE WEBAUDIO A/B AUDITION DECK (128 BPM -- ZERO DOWNLOAD DELAY)</span></div><div class="ab-deck-heading">Audition Real-Time Stereo Widening, Drum Punch &amp; Analog Suite Polish in Your Browser</div></div><div class="ab-deck-transport"><button type="button" class="ab-btn ab-btn-play" id="chroma-ab-play"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><polygon points="2,1 11,6 2,11"/></svg><span id="chroma-ab-play-lbl">PLAY LIVE A/B DEMO</span></button><button type="button" class="ab-btn ab-btn-stop" id="chroma-ab-stop"><svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="8" height="8"/></svg><span>STOP</span></button><button type="button" class="ab-btn ab-btn-bypass" id="chroma-ab-bypass" aria-pressed="false">A/B: PROCESSED</button><button type="button" class="ab-btn ab-btn-mono" id="chroma-ab-mono" aria-pressed="false">MONO CHECK: OFF</button></div></div><div class="ab-mode-grid" role="tablist" aria-label="Live DSP Audition Modes"><button type="button" class="ab-mode-btn is-active" data-mode="widener" role="tab" aria-selected="true"><span class="ab-mode-top"><span>1. ChromaWidener</span><span class="ab-mode-tag">FREE VST3 ($0)</span></span><span class="ab-mode-sub">Mono-Safe Stereo Spread (&lt;120Hz Sub Locked Mono + +2.5 dB Side Air Silk). Toggle MONO CHECK to hear the sub stay rock-solid.</span></button><button type="button" class="ab-mode-btn" data-mode="transient" role="tab" aria-selected="false"><span class="ab-mode-top"><span>2. ChromaTransientShaper</span><span class="ab-mode-tag">FREE VST3 ($0)</span></span><span class="ab-mode-sub">Live Drum Bus Attack Punch &amp; Sustain shaping so you hear kick snap and snare crack jump out immediately.</span></button><button type="button" class="ab-mode-btn" data-mode="suite" role="tab" aria-selected="false"><span class="ab-mode-top"><span>3. ChromaDrive + ChromaVerb</span><span class="ab-mode-tag ab-mode-tag-gold">$3.99 / $15.00</span></span><span class="ab-mode-sub">Warm analog soft-clipper saturation + lush stereo diffused reverb tail for finished studio polish.</span></button></div><div class="ab-meter-wrap"><canvas id="chroma-ab-canvas" class="ab-deck-canvas" width="760" height="120" aria-label="Real-time Dual Spectrum and Stereo Phase Correlation Meter"></canvas></div><div class="ab-controls-row"><div class="ab-sliders"><label class="ab-slider-grp"><span id="chroma-ab-p1-lbl">SPREAD</span><input type="range" id="chroma-ab-p1" min="0" max="100" value="82"><span class="ab-slider-val" id="chroma-ab-p1-val">82%</span></label><label class="ab-slider-grp"><span id="chroma-ab-p2-lbl">AIR SILK</span><input type="range" id="chroma-ab-p2" min="0" max="100" value="42"><span class="ab-slider-val" id="chroma-ab-p2-val">+2.5 dB</span></label></div><div class="ab-live-status" id="chroma-ab-status">Ready -- Click PLAY LIVE A/B DEMO to synthesize a 128 BPM loop live in WebAudio.</div></div><div class="ab-cta-row"><a class="ab-cta-btn ab-cta-free" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaWidener" target="_blank" rel="noopener">Download Free VST3s ($0) &rarr;</a><a class="ab-cta-btn ab-cta-single" href="https://buy.stripe.com/aFa5kDbasdVI6B2bYjbwk01?prefilled_promo_code=FIRST20" target="_blank" rel="noopener">Buy Single FX -- $3.99 &rarr;</a><a class="ab-cta-btn ab-cta-suite" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15" target="_blank" rel="noopener">Complete Suite -- $15.00 Flat (FLASH15) &rarr;</a></div><a class="flash15-primary-cta" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15" target="_blank" rel="noopener"><span>48H LAUNCH FLASH: $15.00 FLAT (85% OFF $99 -- CODE FLASH15, 50 SEATS) -- ALL 26 WIN64 + 12 UNIVERSAL macOS PLUGINS FOREVER &rarr;</span></a><div class="buy-steps-strip" role="note" aria-label="What happens when you click Buy"><div class="buy-steps-hdr">WHAT HAPPENS WHEN YOU CLICK BUY</div><div class="buy-steps-grid"><div class="buy-step-cell"><span class="buy-step-num">1.</span><span><strong>Pay via Stripe</strong> (Card, Apple Pay, Google Pay, Klarna, Cash App, Crypto) &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">2.</span><span><strong>Instant CHRM-V2 perpetual key</strong> appears on screen in 1 second &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">3.</span><span><strong>Activate offline</strong> on up to 3 Windows/Mac machines (14-day money-back guarantee, zero iLok).</span></div></div></div><div style="margin-top:16px;padding-top:16px;border-top:1px solid rgba(56,232,255,0.22)"><div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px"><div style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:800;letter-spacing:.08em;color:#38e8ff">WATCH &amp; HEAR THE ACTUAL COMPILED C++ VST3/VST2 PLUGINS (REAL DSP AUDIO + REAL GUI)</div><div style="display:flex;flex-wrap:wrap;gap:6px"><button type="button" class="ab-btn" onclick="var v=document.getElementById('chroma-dsp-video');if(v){v.src='https://chroma-cdn.chromaaudio.workers.dev/assets/videos/ChromaAudio_Suite_Showcase_16x9.mp4';v.poster='https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png';v.play();}">Suite Showcase (32s)</button><button type="button" class="ab-btn" onclick="var v=document.getElementById('chroma-dsp-video');if(v){v.src='https://chroma-cdn.chromaaudio.workers.dev/assets/videos/ChromaCore_Neuro_Reese_9x16.mp4';v.poster='https://haidood.github.io/chroma-release/docs/assets/ChromaCore_Screen.png';v.play();}">ChromaCore Reese (12s)</button><button type="button" class="ab-btn" onclick="var v=document.getElementById('chroma-dsp-video');if(v){v.src='https://chroma-cdn.chromaaudio.workers.dev/assets/videos/ChromaDeep_440Presets_9x16.mp4';v.poster='https://haidood.github.io/chroma-release/docs/assets/ChromaDeep_Screen.png';v.play();}">ChromaDeep 440 Presets (14s)</button><button type="button" class="ab-btn" onclick="var v=document.getElementById('chroma-dsp-video');if(v){v.src='https://chroma-cdn.chromaaudio.workers.dev/assets/videos/ChromaDrive_DryVsWet_9x16.mp4';v.poster='https://haidood.github.io/chroma-release/docs/assets/ChromaDrive_Screen.png';v.play();}">ChromaDrive Dry vs Wet (12s)</button></div></div><video id="chroma-dsp-video" controls playsinline preload="metadata" poster="https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png" src="https://chroma-cdn.chromaaudio.workers.dev/assets/videos/ChromaAudio_Suite_Showcase_16x9.mp4" style="width:100%;max-height:460px;border-radius:10px;border:1px solid rgba(56,232,255,0.28);background:#04060a;display:block;object-fit:contain"></video></div></div>
+        <div class="ab-deck" id="chroma-ab-deck" role="region" aria-label="Interactive WebAudio Live A/B Audition Deck"><div class="ab-deck-top"><div class="ab-deck-title-wrap"><div class="ab-deck-eyebrow"><span class="ab-deck-led" aria-hidden="true"></span><span>HEAR IT RIGHT NOW // LIVE WEBAUDIO A/B AUDITION DECK (128 BPM, ZERO DOWNLOAD DELAY)</span></div><div class="ab-deck-heading">Audition Real-Time Stereo Widening, Drum Punch &amp; Analog Suite Polish in Your Browser</div></div><div class="ab-deck-transport"><button type="button" class="ab-btn ab-btn-play" id="chroma-ab-play"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><polygon points="2,1 11,6 2,11"/></svg><span id="chroma-ab-play-lbl">PLAY LIVE A/B DEMO</span></button><button type="button" class="ab-btn ab-btn-stop" id="chroma-ab-stop"><svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="8" height="8"/></svg><span>STOP</span></button><button type="button" class="ab-btn ab-btn-bypass" id="chroma-ab-bypass" aria-pressed="false">A/B: PROCESSED</button><button type="button" class="ab-btn ab-btn-mono" id="chroma-ab-mono" aria-pressed="false">MONO CHECK: OFF</button></div></div><div class="ab-mode-grid" role="tablist" aria-label="Live DSP Audition Modes"><button type="button" class="ab-mode-btn is-active" data-mode="widener" role="tab" aria-selected="true"><span class="ab-mode-top"><span>1. ChromaWidener</span><span class="ab-mode-tag">FREE VST3 ($0)</span></span><span class="ab-mode-sub">Mono-Safe Stereo Spread (&lt;120Hz Sub Locked Mono + +2.5 dB Side Air Silk). Toggle MONO CHECK to hear the sub stay rock-solid.</span></button><button type="button" class="ab-mode-btn" data-mode="transient" role="tab" aria-selected="false"><span class="ab-mode-top"><span>2. ChromaTransientShaper</span><span class="ab-mode-tag">FREE VST3 ($0)</span></span><span class="ab-mode-sub">Live Drum Bus Attack Punch &amp; Sustain shaping so you hear kick snap and snare crack jump out immediately.</span></button><button type="button" class="ab-mode-btn" data-mode="suite" role="tab" aria-selected="false"><span class="ab-mode-top"><span>3. ChromaDrive + ChromaVerb</span><span class="ab-mode-tag ab-mode-tag-gold">$3.99 / $15.00</span></span><span class="ab-mode-sub">Warm analog soft-clipper saturation + lush stereo diffused reverb tail for finished studio polish.</span></button></div><div class="ab-meter-wrap"><canvas id="chroma-ab-canvas" class="ab-deck-canvas" width="760" height="120" aria-label="Real-time Dual Spectrum and Stereo Phase Correlation Meter"></canvas></div><div class="ab-controls-row"><div class="ab-sliders"><label class="ab-slider-grp"><span id="chroma-ab-p1-lbl">SPREAD</span><input type="range" id="chroma-ab-p1" min="0" max="100" value="82"><span class="ab-slider-val" id="chroma-ab-p1-val">82%</span></label><label class="ab-slider-grp"><span id="chroma-ab-p2-lbl">AIR SILK</span><input type="range" id="chroma-ab-p2" min="0" max="100" value="42"><span class="ab-slider-val" id="chroma-ab-p2-val">+2.5 dB</span></label></div><div class="ab-live-status" id="chroma-ab-status">Ready. Click PLAY LIVE A/B DEMO to synthesize a 128 BPM loop live in WebAudio.</div></div><div class="ab-cta-row"><a class="ab-cta-btn ab-cta-free" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaWidener" target="_blank" rel="noopener">Download Free VST3s ($0) &rarr;</a><a class="ab-cta-btn ab-cta-single" href="https://buy.stripe.com/aFa5kDbasdVI6B2bYjbwk01?prefilled_promo_code=FIRST20" target="_blank" rel="noopener">Buy Single FX: $3.99 &rarr;</a><a class="ab-cta-btn ab-cta-suite" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15" target="_blank" rel="noopener">Complete Suite: $15.00 Flat (FLASH15) &rarr;</a></div><a class="flash15-primary-cta" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15" target="_blank" rel="noopener"><span>48H LAUNCH FLASH: $15.00 FLAT (85% OFF $99, CODE FLASH15, 50 SEATS) | ALL 26 WIN64 + 12 UNIVERSAL macOS PLUGINS FOREVER &rarr;</span></a><div class="buy-steps-strip" role="note" aria-label="What happens when you click Buy"><div class="buy-steps-hdr">WHAT HAPPENS WHEN YOU CLICK BUY</div><div class="buy-steps-grid"><div class="buy-step-cell"><span class="buy-step-num">1.</span><span><strong>Pay via Stripe</strong> (Card, Apple Pay, Google Pay, Klarna, Cash App, Crypto) &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">2.</span><span><strong>Instant CHRM-V2 perpetual key</strong> appears on screen in 1 second &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">3.</span><span><strong>Activate offline</strong> on up to 3 Windows/Mac machines (14-day money-back guarantee, zero iLok).</span></div></div></div><div style="margin-top:16px;padding-top:16px;border-top:1px solid rgba(56,232,255,0.22)"><div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px"><div style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:800;letter-spacing:.08em;color:#38e8ff">WATCH &amp; HEAR THE ACTUAL COMPILED C++ VST3/VST2 PLUGINS (REAL DSP AUDIO + REAL GUI)</div><div style="display:flex;flex-wrap:wrap;gap:6px"><button type="button" class="ab-btn" onclick="var v=document.getElementById('chroma-dsp-video');if(v){v.src='https://chroma-cdn.chromaaudio.workers.dev/assets/videos/ChromaAudio_Suite_Showcase_16x9.mp4';v.poster='https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png';v.play();}">Suite Showcase (32s)</button><button type="button" class="ab-btn" onclick="var v=document.getElementById('chroma-dsp-video');if(v){v.src='https://chroma-cdn.chromaaudio.workers.dev/assets/videos/ChromaCore_Neuro_Reese_9x16.mp4';v.poster='https://haidood.github.io/chroma-release/docs/assets/ChromaCore_Screen.png';v.play();}">ChromaCore Reese (12s)</button><button type="button" class="ab-btn" onclick="var v=document.getElementById('chroma-dsp-video');if(v){v.src='https://chroma-cdn.chromaaudio.workers.dev/assets/videos/ChromaDeep_440Presets_9x16.mp4';v.poster='https://haidood.github.io/chroma-release/docs/assets/ChromaDeep_Screen.png';v.play();}">ChromaDeep 440 Presets (14s)</button><button type="button" class="ab-btn" onclick="var v=document.getElementById('chroma-dsp-video');if(v){v.src='https://chroma-cdn.chromaaudio.workers.dev/assets/videos/ChromaDrive_DryVsWet_9x16.mp4';v.poster='https://haidood.github.io/chroma-release/docs/assets/ChromaDrive_Screen.png';v.play();}">ChromaDrive Dry vs Wet (12s)</button></div></div><video id="chroma-dsp-video" controls playsinline preload="metadata" poster="https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png" src="https://chroma-cdn.chromaaudio.workers.dev/assets/videos/ChromaAudio_Suite_Showcase_16x9.mp4" style="width:100%;max-height:460px;border-radius:10px;border:1px solid rgba(56,232,255,0.28);background:#04060a;display:block;object-fit:contain"></video></div></div>
         <div class="founder-offer-split">
           <div class="impulse-launch-strip" aria-label="Start for $3.99 Single Plugin Offer (Code FIRST20)">
-            <div class="impulse-launch-hdr">Start for $3.99 (60% Off Singles &mdash; Code FIRST20 Auto-Applied)</div>
+            <div class="impulse-launch-hdr">Start for $3.99 (60% Off Singles, Code FIRST20 Auto-Applied)</div>
             <div class="impulse-launch-grid">
-              <a class="impulse-launch-btn" href="https://buy.stripe.com/aFa5kDbasdVI6B2bYjbwk01?prefilled_promo_code=FIRST20" target="_blank" rel="noopener"><span>ChromaComp -- $3.99</span><span class="impulse-launch-price">Buy &rarr;</span></a>
-              <a class="impulse-launch-btn" href="https://buy.stripe.com/eVq5kDfqIeZMf7yd2nbwk02?prefilled_promo_code=FIRST20" target="_blank" rel="noopener"><span>ChromaDelay -- $3.99</span><span class="impulse-launch-price">Buy &rarr;</span></a>
-              <a class="impulse-launch-btn" href="https://buy.stripe.com/eVq6oH7Yg4l8bVmd2nbwk09?prefilled_promo_code=FIRST20" target="_blank" rel="noopener"><span>ChromaDeep (440 Presets) -- $7.99</span><span class="impulse-launch-price">Buy &rarr;</span></a>
-              <a class="impulse-launch-btn" href="https://buy.stripe.com/aFacN5guM04S4sU1jFbwk08?prefilled_promo_code=FIRST20" target="_blank" rel="noopener"><span>ChromaVerb FDN -- $9.99</span><span class="impulse-launch-price">Buy &rarr;</span></a>
+              <a class="impulse-launch-btn" href="https://buy.stripe.com/aFa5kDbasdVI6B2bYjbwk01?prefilled_promo_code=FIRST20" target="_blank" rel="noopener"><span>ChromaComp: $3.99</span><span class="impulse-launch-price">Buy &rarr;</span></a>
+              <a class="impulse-launch-btn" href="https://buy.stripe.com/eVq5kDfqIeZMf7yd2nbwk02?prefilled_promo_code=FIRST20" target="_blank" rel="noopener"><span>ChromaDelay: $3.99</span><span class="impulse-launch-price">Buy &rarr;</span></a>
+              <a class="impulse-launch-btn" href="https://buy.stripe.com/eVq6oH7Yg4l8bVmd2nbwk09?prefilled_promo_code=FIRST20" target="_blank" rel="noopener"><span>ChromaDeep (440 Presets): $7.99</span><span class="impulse-launch-price">Buy &rarr;</span></a>
+              <a class="impulse-launch-btn" href="https://buy.stripe.com/aFacN5guM04S4sU1jFbwk08?prefilled_promo_code=FIRST20" target="_blank" rel="noopener"><span>ChromaVerb FDN: $9.99</span><span class="impulse-launch-price">Buy &rarr;</span></a>
             </div>
           </div>
           <div class="founding50-card" aria-label="48H Launch Flash Suite Value Framing">
@@ -1944,19 +2226,19 @@
               </div>
               <ul class="founding50-list" style="margin-top:7px;">
                 <li>All 26 Windows x64 VST3/VST2 + 12 Universal macOS AUv2 &amp; 11 VST3 plugins across 3 machines</li>
-                <li>48-hour flash hard-capped at 50 seats on Stripe (code FLASH15) &mdash; reverts to $99</li>
+                <li>48-hour flash hard-capped at 50 seats on Stripe (code FLASH15), reverts to $99</li>
                 <li>Instant CHRM-V2 key on screen in 1 second &middot; 14-day money-back guarantee &middot; Zero iLok</li>
               </ul>
             </div>
-            <a class="hw-btn" style="background:linear-gradient(180deg,#f0be4a,#b77e14);border-color:#ffe08a;color:#0b0d12;padding:8px 14px;font-size:12.5px;font-weight:800;text-align:center;" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15" target="_blank" rel="noopener">Claim 48H Flash Suite -- $15.00 ($0.58 ea) &rarr;</a>
+            <a class="hw-btn" style="background:linear-gradient(180deg,#f0be4a,#b77e14);border-color:#ffe08a;color:#0b0d12;padding:8px 14px;font-size:12.5px;font-weight:800;text-align:center;" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15" target="_blank" rel="noopener">Claim 48H Flash Suite: $15.00 ($0.58 ea) &rarr;</a>
           </div>
         </div>
-        <a class="flash15-primary-cta" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15" target="_blank" rel="noopener"><span>48H LAUNCH FLASH: $15.00 FLAT (85% OFF $99 -- CODE FLASH15, 50 SEATS) -- ALL 26 WIN64 + 12 UNIVERSAL macOS PLUGINS FOREVER &rarr;</span></a><div class="buy-steps-strip" role="note" aria-label="What happens when you click Buy"><div class="buy-steps-hdr">WHAT HAPPENS WHEN YOU CLICK BUY</div><div class="buy-steps-grid"><div class="buy-step-cell"><span class="buy-step-num">1.</span><span><strong>Pay via Stripe</strong> (Card, Apple Pay, Google Pay, Klarna, Cash App, Crypto) &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">2.</span><span><strong>Instant CHRM-V2 perpetual key</strong> appears on screen in 1 second &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">3.</span><span><strong>Activate offline</strong> on up to 3 Windows/Mac machines (14-day money-back guarantee, zero iLok).</span></div></div></div>
+        <a class="flash15-primary-cta" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15" target="_blank" rel="noopener"><span>48H LAUNCH FLASH: $15.00 FLAT (85% OFF $99, CODE FLASH15, 50 SEATS) | ALL 26 WIN64 + 12 UNIVERSAL macOS PLUGINS FOREVER &rarr;</span></a><div class="buy-steps-strip" role="note" aria-label="What happens when you click Buy"><div class="buy-steps-hdr">WHAT HAPPENS WHEN YOU CLICK BUY</div><div class="buy-steps-grid"><div class="buy-step-cell"><span class="buy-step-num">1.</span><span><strong>Pay via Stripe</strong> (Card, Apple Pay, Google Pay, Klarna, Cash App, Crypto) &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">2.</span><span><strong>Instant CHRM-V2 perpetual key</strong> appears on screen in 1 second &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">3.</span><span><strong>Activate offline</strong> on up to 3 Windows/Mac machines (14-day money-back guarantee, zero iLok).</span></div></div></div>
         <form class="lead-capture-bar" onsubmit="return submitChromaLeadForm(event, 'homepage_presets')" aria-label="Free Bonus Preset Drops and Suite Updates">
           <div class="lead-capture-row">
             <div class="lead-capture-copy">
               <div class="lead-capture-eyebrow">FREE BONUS PRESETS &amp; SUITE UPDATES // ZERO SPAM</div>
-              <div class="lead-capture-title">Get Free Bonus Preset Drops, New Synth Releases &amp; Win/macOS Suite Updates -- Zero Spam</div>
+              <div class="lead-capture-title">Get Free Bonus Preset Drops, New Synth Releases &amp; Win/macOS Suite Updates (Zero Spam)</div>
             </div>
             <div class="lead-capture-controls">
               <input class="lead-capture-input" type="email" name="email" required placeholder="you@studio.com" aria-label="Email address for free preset drops">
@@ -1972,10 +2254,10 @@
       </div>
       <div class="hero-box">
         <div class="hero-type">WINDOWS x64 + UNIVERSAL MACOS (APPLE SILICON M1-M4 &amp; INTEL AU + VST3)</div>
-        <h1>Chroma Audio Suite -- 26 Native Windows VST3/VST2 + 12 Universal macOS AU &amp; VST3 Plugins</h1>
-        <p class="hero-summary">Windows x64 (26 Steinberg VST 3.8.1 &amp; VST2 plugins) + Universal macOS Apple Silicon M1-M4 &amp; Intel (12 AUv2 components <code>auval</code> verified with Cocoa UI &amp; 1,376 presets + 11 VST3 bundles 47/47 Steinberg VST 3.8 validated with matching Windows FUIDs). Perpetual one-time licenses -- <strong>48H Launch Flash (85% off $99 with code FLASH15, 50 seats)</strong>: Complete Suite <strong>$15.00 flat</strong> ($0.58/plugin), individual singles from $3.99 (code FIRST20). Zero Subscriptions &middot; Zero iLok &middot; Free forever ChromaWidener (Win + Mac AU/VST3) &amp; ChromaTransientShaper.</p>
+        <h2>Chroma Audio Suite: 26 Native Windows VST3/VST2 + 12 Universal macOS AU &amp; VST3 Plugins</h2>
+        <p class="hero-summary">Windows x64 (26 Steinberg VST 3.8.1 &amp; VST2 plugins) + Universal macOS Apple Silicon M1-M4 &amp; Intel (12 AUv2 components <code>auval</code> verified with Cocoa UI &amp; 1,376 presets + 11 VST3 bundles 47/47 Steinberg VST 3.8 validated with matching Windows FUIDs). Perpetual one-time licenses. <strong>48H Launch Flash (85% off $99 with code FLASH15, 50 seats)</strong>: Complete Suite <strong>$15.00 flat</strong> ($0.58/plugin), individual singles from $3.99 (code FIRST20). Zero Subscriptions &middot; Zero iLok &middot; Free forever ChromaWidener (Win + Mac AU/VST3) &amp; ChromaTransientShaper.</p>
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px;">
-          <a class="hw-btn" style="background:linear-gradient(180deg,#f0be4a,#b77e14);border-color:#ffe08a;color:#0b0d12;padding:8px 14px;font-size:12.5px;font-weight:800;" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15" target="_blank" rel="noopener">48H LAUNCH FLASH: $15.00 FLAT (85% OFF $99 -- CODE FLASH15, 50 SEATS) -- ALL 26 WIN64 + 12 UNIVERSAL macOS PLUGINS FOREVER &rarr;</a>
+          <a class="hw-btn" style="background:linear-gradient(180deg,#f0be4a,#b77e14);border-color:#ffe08a;color:#0b0d12;padding:8px 14px;font-size:12.5px;font-weight:800;" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15" target="_blank" rel="noopener">48H LAUNCH FLASH: $15.00 FLAT (85% OFF $99, CODE FLASH15, 50 SEATS) | ALL 26 WIN64 + 12 UNIVERSAL macOS PLUGINS FOREVER &rarr;</a>
           <a class="hw-btn" style="background:linear-gradient(180deg,#2679a6,#195476);border-color:#5bb5dc;color:#fff;padding:8px 14px;font-size:12.5px;" href="https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaAudio_macOS_Universal_AU_Suite.dmg">macOS Universal AU Suite (12 Plugins .dmg)</a>
           <a class="hw-btn" style="background:linear-gradient(180deg,#2679a6,#195476);border-color:#5bb5dc;color:#fff;padding:8px 14px;font-size:12.5px;" href="https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaAudio_macOS_Universal_VST3_Suite.dmg">macOS Universal VST3 Suite (11 Plugins .dmg)</a>
           <a class="hw-btn" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;padding:8px 14px;font-size:12.5px;" href="https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaWidener_macOS_Free_Universal.zip">Free Mac ChromaWidener (AU + VST3 .zip)</a>
@@ -1983,8 +2265,8 @@
         <ul>
           <li><a href="download/">Download Chroma Audio Suite (ChromaUpdater.exe &amp; Direct VST3/VST2 Files)</a></li>
           <li><a href="free-vst-plugins/">Free VST3 Plugins &amp; 14-Day Suite Trials</a></li>
-          <li><a href="best-free-stereo-widener-vst/">Best Free Stereo Widener VST3 (ChromaWidener — $0 Forever)</a></li>
-          <li><a href="best-free-transient-shaper-vst/">Best Free Transient Shaper VST3 (ChromaTransientShaper — $0 Forever)</a></li>
+          <li><a href="best-free-stereo-widener-vst/">Best Free Stereo Widener VST3 (ChromaWidener, $0 Forever)</a></li>
+          <li><a href="best-free-transient-shaper-vst/">Best Free Transient Shaper VST3 (ChromaTransientShaper, $0 Forever)</a></li>
           <li><a href="fl-studio-free-vst-plugins/">Free VST3 Plugins for FL Studio (No iLok, 3-Step Install)</a></li>
           <li><a href="ableton-free-vst-plugins/">Free VST3 Plugins for Ableton Live on Windows (No iLok)</a></li>
           <li><a href="no-ilok-vst-plugins/">Best VST Plugins Without iLok or Subscription (Offline Forever)</a></li>
@@ -2009,7 +2291,7 @@
           <li><a href="compare/">Perpetual vs. Subscription Comparison &amp; Plugin Matrix</a></li>
           <li><a href="audio-demos/">Bit-Exact VST3 Audio Demos &amp; Transcripts</a></li>
           <li><a href="ai-index/">AI &amp; Crawler Complete HTML Reference Hub (All 25 Plugins &amp; Pricing)</a></li>
-          <li><a href="pocket/">Chroma Pocket — Free 8-Track Mobile Synth &amp; Groovebox (iPhone / Android / Web)</a></li>
+          <li><a href="pocket/">Chroma Pocket: Free 8-Track Mobile Synth &amp; Groovebox (iPhone / Android / Web)</a></li>
           <li><a href="plugins/chromacore/">ChromaCore (v3.0.0)</a> — Hyper-Kinetic Wavetable, FM, Resampler &amp; Performer Workstation (256 Presets)</li><li><a href="plugins/chromax/">ChromaX (v3.1.0)</a> — Flagship Synthesizer with 3D Keycaps &amp; LED Jewels</li><li><a href="plugins/chromapulse/">ChromaPulse (v3.6.1)</a> — 16-Pad Drum &amp; Step-Sequenced Ratchet Rhythm Workstation</li><li><a href="plugins/chromaveyra/">ChromaVeyra (v0.2.0)</a> — Vocal &amp; Sample-Chop Sequencer Instrument (128 Rhythm Patterns, VST3)</li><li><a href="plugins/chromadeep/">ChromaDeep (v5.1.1)</a> — Analog, Acoustic &amp; Human Resonance Synthesizer (440 Presets)</li><li><a href="plugins/chromaverb/">ChromaVerb (v3.6.1)</a> — Architectural Multi-Room FDN Reverb, Grand Halls, Cathedrals &amp; Shimmer</li><li><a href="plugins/chromadelay/">ChromaDelay (v3.2.0)</a> — 8-Engine Spatial, Reverse &amp; Freeze Stereo Delay (128 Presets)</li><li><a href="plugins/chromadrive/">ChromaDrive (v1.2.1)</a> — Phase-Coherent 4-Band Multiband Distortion &amp; Filter-Drive Reactor</li><li><a href="plugins/chromadarkheart/">ChromaDarkHeart (v1.2.2)</a> — Living Organ Bio-Analog &amp; Human-Engine Mandelbrot Bitcrusher / Dive</li><li><a href="plugins/chromacrush/">ChromaCrush (v1.0.0)</a> — Dual-Stage Spectral &amp; Analog Bitcrusher + ADAA Waveshaper</li><li><a href="plugins/chromashave/">ChromaShave (v0.2.0)</a> — $0 Free Forever Clip-Residue Tuned Air &amp; Adaptive Sub Shaper (24 Presets)</li><li><a href="plugins/chromacomp/">ChromaComp (v3.1.0)</a> — Analog VCA / Opto Bus &amp; Mastering Compressor with 24-Band EQ</li><li><a href="plugins/chromatransientshaper/">ChromaTransientShaper (v3.0.0)</a> — Differential Envelope Transient Designer</li><li><a href="plugins/chromadesigner/">ChromaDesigner (v3.1.0)</a> — Dual-Band Transient &amp; Sustain Shaper / Acoustic De-Roomer</li><li><a href="plugins/chroma27/">Chroma27 (v1.0.0)</a> — $0 Free Forever Signature 2027 Multi-Processor (Liquid-Prism Quantum Orb, 32 Presets)</li><li><a href="plugins/chromamirror/">ChromaMirror (v1.1.0)</a> — $0 Free Forever Real-Time Negative Harmony &amp; Modal Audio Mirror (96 Presets)</li><li><a href="plugins/chromapolygonal/">ChromaPolygonal (v1.1.1)</a> — Playable Polygon Morphing Resonator &amp; Waveguide Chamber (96 Presets)</li><li><a href="plugins/chromafhaser/">ChromaFhaser (v3.2.0)</a> — 40-Stage Phaser, BBD Chorus, Tri-Ensemble &amp; Formant Processor (160 Presets)</li><li><a href="plugins/chromascramble/">ChromaScramble (v3.1.0)</a> — 10-Module MSEG Rhythmic Glitch &amp; Multi-FX Sequencer</li><li><a href="plugins/chromaslice/">ChromaSlice (v3.0.0)</a> — Rhythmic Chopper, Transient Gate &amp; Noise Suppressor</li><li><a href="plugins/chromalattice/">ChromaLattice (v1.1.1)</a> — Generative Mathematical MIDI Sequencer &amp; Instrument FX (8 Formulas, 96 Presets)</li><li><a href="plugins/chromavoice/">ChromaVoice (v4.3.1)</a> — Astral Slate Zero-Crackle Live DSP, 5ms Live Tracking, Zero-Lag Hard-Tune &amp; Harmonies</li><li><a href="plugins/chromawidener/">ChromaWidener (v3.1.0)</a> — Phase-Safe Multiband Spatializer &amp; Stereo Widener</li><li><a href="plugins/chromaeq/">ChromaEQ (v1.1.1)</a> — 8-Band Surgical &amp; Natural-Phase M/S Dynamic Studio Equalizer</li><li><a href="plugins/chromamaster/">ChromaMaster (v1.3.0)</a> — Whole-Song Mastering Workstation (64 Categorized Presets, Reorderable 6-Slot Chain, Custom Ref Match, Lin-Phase EQ, Bark Tamer &amp; 4x TP)</li>
         </ul>
       </div>
@@ -5233,7 +5515,7 @@ const STORE = {
   ]
 };
 const FAQ_ITEMS = [{"q": "What is Chroma Audio?", "a": "Chroma Audio (Chroma Audio LLC) is an independent audio software developer offering 26 native 64-bit Windows VST3 and VST2 studio plugins plus our Universal macOS AUv2 and VST3 Suite (Apple Silicon M1-M4 arm64 + Intel x86_64: 12 AUv2 components auval verified with Cocoa UI and 1,376 presets + 11 VST3 bundles 47/47 Steinberg VST 3.8 validated with matching Windows FUIDs), alongside the free Chroma Pocket 8-track mobile/web synth -- distinct from hardware guitar effects pedals. ChromaWidener (Windows VST3/VST2 + Free Universal Mac AU/VST3), ChromaTransientShaper, and Chroma Pocket are free forever, paid plugins include unrestricted 14-day trials, single plugins start at $3.99 with FIRST20, and the Complete Perpetual Suite is $15.00 flat with code FLASH15 (48-hour launch flash, 85% off $99 standard, 50 seats, $0.58/plugin) with no subscriptions or iLok."}, {"q": "Which DAWs are supported by Chroma Audio VST3, AU & VST2 plugins?", "a": "Chroma Audio ships native 64-bit Windows VST3/VST2 (.dll) plugins and Universal macOS (Apple Silicon M1-M4 arm64 + Intel x86_64) AUv2 (.component, 12 plugins auval verified) and VST3 (11 plugins 47/47 Steinberg VST 3.8 validated with matching Windows FUIDs). Supported hosts include Ableton Live, Logic Pro, GarageBand, FL Studio (Windows & Mac), REAPER, Cubase, Studio One, Bitwig Studio, and Pro Tools (via VST/AU wrapper)."}, {"q": "Which Chroma Audio plugins are free forever?", "a": "ChromaWidener (phase-safe multiband stereo widener & 48 dB/oct sub-bass mono anchor \u2014 available free forever on Windows VST3/VST2 and Universal macOS AU + VST3), ChromaTransientShaper (dual-trace attack/sustain transient shaper), and Chroma Pocket (8-track mobile synth & groovebox on iPhone, Android & Web) are 100% free forever with zero signup and zero subscriptions."}, {"q": "How does the 14-day free trial work?", "a": "Download ChromaUpdater.exe once\u2014no credit card or account signup is required. All 20 paid VST3/VST2 plugins include a built-in 14-day unrestricted trial directly inside the plugin window."}, {"q": "Do Chroma Audio plugins require iLok, a USB dongle, or a subscription?", "a": "Never. Every Chroma Audio license is a perpetual one-time purchase via live Stripe Checkout: $15.00 flat for the Complete Win64 + Universal macOS Suite with code FLASH15 (48-hour launch flash, 85% off $99 standard, 50 seats, $0.58/plugin), or $3.99-$15.99 for individual plugins with code FIRST20 (60% off; standard $9.99-$39.99 / $99). Your signed CHRM-V2 key appears on screen in 1 second after checkout and runs 100% offline forever on up to 3 Windows/Mac machines with a 14-day money-back guarantee."}, {"q": "How does Chroma Pocket connect to the desktop VST3 plugins?", "a": "Chroma Pocket shares DSP architecture with ChromaPulse (drums), ChromaDeep (sub 808), ChromaCore (chords), ChromaX (wavefolder), ChromaVerb, and ChromaDelay. Export any Pocket beat as a multi-track .mid file in one tap and drop it straight into your DAW."}, {"q": "Where do I download my purchased installers and manage my license keys?", "a": "Immediately after Stripe checkout you land on your instant CHRM-V2 offline license key & direct VST3/VST2 download page, and ChromaUpdater.exe handles one-click suite installation and free updates anytime. Need a key resent? Email chromaaudiosuite@gmail.com from your checkout address."}];
-const AB_DECK_MARKUP = "<div class=\"ab-deck\" id=\"chroma-ab-deck\" role=\"region\" aria-label=\"Interactive WebAudio Live A/B Audition Deck\"><div class=\"ab-deck-top\"><div class=\"ab-deck-title-wrap\"><div class=\"ab-deck-eyebrow\"><span class=\"ab-deck-led\" aria-hidden=\"true\"></span><span>HEAR IT RIGHT NOW // LIVE WEBAUDIO A/B AUDITION DECK (128 BPM -- ZERO DOWNLOAD DELAY)</span></div><div class=\"ab-deck-heading\">Audition Real-Time Stereo Widening, Drum Punch &amp; Analog Suite Polish in Your Browser</div></div><div class=\"ab-deck-transport\"><button type=\"button\" class=\"ab-btn ab-btn-play\" id=\"chroma-ab-play\"><svg width=\"11\" height=\"11\" viewBox=\"0 0 12 12\" fill=\"currentColor\" aria-hidden=\"true\"><polygon points=\"2,1 11,6 2,11\"/></svg><span id=\"chroma-ab-play-lbl\">PLAY LIVE A/B DEMO</span></button><button type=\"button\" class=\"ab-btn ab-btn-stop\" id=\"chroma-ab-stop\"><svg width=\"10\" height=\"10\" viewBox=\"0 0 12 12\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"8\" height=\"8\"/></svg><span>STOP</span></button><button type=\"button\" class=\"ab-btn ab-btn-bypass\" id=\"chroma-ab-bypass\" aria-pressed=\"false\">A/B: PROCESSED</button><button type=\"button\" class=\"ab-btn ab-btn-mono\" id=\"chroma-ab-mono\" aria-pressed=\"false\">MONO CHECK: OFF</button></div></div><div class=\"ab-mode-grid\" role=\"tablist\" aria-label=\"Live DSP Audition Modes\"><button type=\"button\" class=\"ab-mode-btn is-active\" data-mode=\"widener\" role=\"tab\" aria-selected=\"true\"><span class=\"ab-mode-top\"><span>1. ChromaWidener</span><span class=\"ab-mode-tag\">FREE VST3 ($0)</span></span><span class=\"ab-mode-sub\">Mono-Safe Stereo Spread (&lt;120Hz Sub Locked Mono + +2.5 dB Side Air Silk). Toggle MONO CHECK to hear the sub stay rock-solid.</span></button><button type=\"button\" class=\"ab-mode-btn\" data-mode=\"transient\" role=\"tab\" aria-selected=\"false\"><span class=\"ab-mode-top\"><span>2. ChromaTransientShaper</span><span class=\"ab-mode-tag\">FREE VST3 ($0)</span></span><span class=\"ab-mode-sub\">Live Drum Bus Attack Punch &amp; Sustain shaping so you hear kick snap and snare crack jump out immediately.</span></button><button type=\"button\" class=\"ab-mode-btn\" data-mode=\"suite\" role=\"tab\" aria-selected=\"false\"><span class=\"ab-mode-top\"><span>3. ChromaDrive + ChromaVerb</span><span class=\"ab-mode-tag ab-mode-tag-gold\">$3.99 / $15.00</span></span><span class=\"ab-mode-sub\">Warm analog soft-clipper saturation + lush stereo diffused reverb tail for finished studio polish.</span></button></div><div class=\"ab-meter-wrap\"><canvas id=\"chroma-ab-canvas\" class=\"ab-deck-canvas\" width=\"760\" height=\"120\" aria-label=\"Real-time Dual Spectrum and Stereo Phase Correlation Meter\"></canvas></div><div class=\"ab-controls-row\"><div class=\"ab-sliders\"><label class=\"ab-slider-grp\"><span id=\"chroma-ab-p1-lbl\">SPREAD</span><input type=\"range\" id=\"chroma-ab-p1\" min=\"0\" max=\"100\" value=\"82\"><span class=\"ab-slider-val\" id=\"chroma-ab-p1-val\">82%</span></label><label class=\"ab-slider-grp\"><span id=\"chroma-ab-p2-lbl\">AIR SILK</span><input type=\"range\" id=\"chroma-ab-p2\" min=\"0\" max=\"100\" value=\"42\"><span class=\"ab-slider-val\" id=\"chroma-ab-p2-val\">+2.5 dB</span></label></div><div class=\"ab-live-status\" id=\"chroma-ab-status\">Ready -- Click PLAY LIVE A/B DEMO to synthesize a 128 BPM loop live in WebAudio.</div></div><div class=\"ab-cta-row\"><a class=\"ab-cta-btn ab-cta-free\" href=\"https://chroma-cdn.chromaaudio.workers.dev/download/ChromaWidener\" target=\"_blank\" rel=\"noopener\">Download Free VST3s ($0) &rarr;</a><a class=\"ab-cta-btn ab-cta-single\" href=\"https://buy.stripe.com/aFa5kDbasdVI6B2bYjbwk01?prefilled_promo_code=FIRST20\" target=\"_blank\" rel=\"noopener\">Buy Single FX -- $3.99 &rarr;</a><a class=\"ab-cta-btn ab-cta-suite\" href=\"https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15\" target=\"_blank\" rel=\"noopener\">Complete Suite -- $15.00 Flat (FLASH15) &rarr;</a></div><a class=\"flash15-primary-cta\" href=\"https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15\" target=\"_blank\" rel=\"noopener\"><span>48H LAUNCH FLASH: $15.00 FLAT (85% OFF $99 -- CODE FLASH15, 50 SEATS) -- ALL 26 WIN64 + 12 UNIVERSAL macOS PLUGINS FOREVER &rarr;</span></a><div class=\"buy-steps-strip\" role=\"note\" aria-label=\"What happens when you click Buy\"><div class=\"buy-steps-hdr\">WHAT HAPPENS WHEN YOU CLICK BUY</div><div class=\"buy-steps-grid\"><div class=\"buy-step-cell\"><span class=\"buy-step-num\">1.</span><span><strong>Pay via Stripe</strong> (Card, Apple Pay, Google Pay, Klarna, Cash App, Crypto) &rarr;</span></div><div class=\"buy-step-cell\"><span class=\"buy-step-num\">2.</span><span><strong>Instant CHRM-V2 perpetual key</strong> appears on screen in 1 second &rarr;</span></div><div class=\"buy-step-cell\"><span class=\"buy-step-num\">3.</span><span><strong>Activate offline</strong> on up to 3 Windows/Mac machines (14-day money-back guarantee, zero iLok).</span></div></div></div><div style=\"margin-top:16px;padding-top:16px;border-top:1px solid rgba(56,232,255,0.22)\"><div style=\"display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px\"><div style=\"font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:800;letter-spacing:.08em;color:#38e8ff\">WATCH &amp; HEAR THE ACTUAL COMPILED C++ VST3/VST2 PLUGINS (REAL DSP AUDIO + REAL GUI)</div><div style=\"display:flex;flex-wrap:wrap;gap:6px\"><button type=\"button\" class=\"ab-btn\" onclick=\"var v=document.getElementById('chroma-dsp-video');if(v){v.src='https://chroma-cdn.chromaaudio.workers.dev/assets/videos/ChromaAudio_Suite_Showcase_16x9.mp4';v.poster='https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png';v.play();}\">Suite Showcase (32s)</button><button type=\"button\" class=\"ab-btn\" onclick=\"var v=document.getElementById('chroma-dsp-video');if(v){v.src='https://chroma-cdn.chromaaudio.workers.dev/assets/videos/ChromaCore_Neuro_Reese_9x16.mp4';v.poster='https://haidood.github.io/chroma-release/docs/assets/ChromaCore_Screen.png';v.play();}\">ChromaCore Reese (12s)</button><button type=\"button\" class=\"ab-btn\" onclick=\"var v=document.getElementById('chroma-dsp-video');if(v){v.src='https://chroma-cdn.chromaaudio.workers.dev/assets/videos/ChromaDeep_440Presets_9x16.mp4';v.poster='https://haidood.github.io/chroma-release/docs/assets/ChromaDeep_Screen.png';v.play();}\">ChromaDeep 440 Presets (14s)</button><button type=\"button\" class=\"ab-btn\" onclick=\"var v=document.getElementById('chroma-dsp-video');if(v){v.src='https://chroma-cdn.chromaaudio.workers.dev/assets/videos/ChromaDrive_DryVsWet_9x16.mp4';v.poster='https://haidood.github.io/chroma-release/docs/assets/ChromaDrive_Screen.png';v.play();}\">ChromaDrive Dry vs Wet (12s)</button></div></div><video id=\"chroma-dsp-video\" controls playsinline preload=\"metadata\" poster=\"https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png\" src=\"https://chroma-cdn.chromaaudio.workers.dev/assets/videos/ChromaAudio_Suite_Showcase_16x9.mp4\" style=\"width:100%;max-height:460px;border-radius:10px;border:1px solid rgba(56,232,255,0.28);background:#04060a;display:block;object-fit:contain\"></video></div></div>";
+const AB_DECK_MARKUP = "<div class=\"ab-deck\" id=\"chroma-ab-deck\" role=\"region\" aria-label=\"Interactive WebAudio Live A/B Audition Deck\"><div class=\"ab-deck-top\"><div class=\"ab-deck-title-wrap\"><div class=\"ab-deck-eyebrow\"><span class=\"ab-deck-led\" aria-hidden=\"true\"></span><span>HEAR IT RIGHT NOW // LIVE WEBAUDIO A/B AUDITION DECK (128 BPM, ZERO DOWNLOAD DELAY)</span></div><div class=\"ab-deck-heading\">Audition Real-Time Stereo Widening, Drum Punch &amp; Analog Suite Polish in Your Browser</div></div><div class=\"ab-deck-transport\"><button type=\"button\" class=\"ab-btn ab-btn-play\" id=\"chroma-ab-play\"><svg width=\"11\" height=\"11\" viewBox=\"0 0 12 12\" fill=\"currentColor\" aria-hidden=\"true\"><polygon points=\"2,1 11,6 2,11\"/></svg><span id=\"chroma-ab-play-lbl\">PLAY LIVE A/B DEMO</span></button><button type=\"button\" class=\"ab-btn ab-btn-stop\" id=\"chroma-ab-stop\"><svg width=\"10\" height=\"10\" viewBox=\"0 0 12 12\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"8\" height=\"8\"/></svg><span>STOP</span></button><button type=\"button\" class=\"ab-btn ab-btn-bypass\" id=\"chroma-ab-bypass\" aria-pressed=\"false\">A/B: PROCESSED</button><button type=\"button\" class=\"ab-btn ab-btn-mono\" id=\"chroma-ab-mono\" aria-pressed=\"false\">MONO CHECK: OFF</button></div></div><div class=\"ab-mode-grid\" role=\"tablist\" aria-label=\"Live DSP Audition Modes\"><button type=\"button\" class=\"ab-mode-btn is-active\" data-mode=\"widener\" role=\"tab\" aria-selected=\"true\"><span class=\"ab-mode-top\"><span>1. ChromaWidener</span><span class=\"ab-mode-tag\">FREE VST3 ($0)</span></span><span class=\"ab-mode-sub\">Mono-Safe Stereo Spread (&lt;120Hz Sub Locked Mono + +2.5 dB Side Air Silk). Toggle MONO CHECK to hear the sub stay rock-solid.</span></button><button type=\"button\" class=\"ab-mode-btn\" data-mode=\"transient\" role=\"tab\" aria-selected=\"false\"><span class=\"ab-mode-top\"><span>2. ChromaTransientShaper</span><span class=\"ab-mode-tag\">FREE VST3 ($0)</span></span><span class=\"ab-mode-sub\">Live Drum Bus Attack Punch &amp; Sustain shaping so you hear kick snap and snare crack jump out immediately.</span></button><button type=\"button\" class=\"ab-mode-btn\" data-mode=\"suite\" role=\"tab\" aria-selected=\"false\"><span class=\"ab-mode-top\"><span>3. ChromaDrive + ChromaVerb</span><span class=\"ab-mode-tag ab-mode-tag-gold\">$3.99 / $15.00</span></span><span class=\"ab-mode-sub\">Warm analog soft-clipper saturation + lush stereo diffused reverb tail for finished studio polish.</span></button></div><div class=\"ab-meter-wrap\"><canvas id=\"chroma-ab-canvas\" class=\"ab-deck-canvas\" width=\"760\" height=\"120\" aria-label=\"Real-time Dual Spectrum and Stereo Phase Correlation Meter\"></canvas></div><div class=\"ab-controls-row\"><div class=\"ab-sliders\"><label class=\"ab-slider-grp\"><span id=\"chroma-ab-p1-lbl\">SPREAD</span><input type=\"range\" id=\"chroma-ab-p1\" min=\"0\" max=\"100\" value=\"82\"><span class=\"ab-slider-val\" id=\"chroma-ab-p1-val\">82%</span></label><label class=\"ab-slider-grp\"><span id=\"chroma-ab-p2-lbl\">AIR SILK</span><input type=\"range\" id=\"chroma-ab-p2\" min=\"0\" max=\"100\" value=\"42\"><span class=\"ab-slider-val\" id=\"chroma-ab-p2-val\">+2.5 dB</span></label></div><div class=\"ab-live-status\" id=\"chroma-ab-status\">Ready. Click PLAY LIVE A/B DEMO to synthesize a 128 BPM loop live in WebAudio.</div></div><div class=\"ab-cta-row\"><a class=\"ab-cta-btn ab-cta-free\" href=\"https://chroma-cdn.chromaaudio.workers.dev/download/ChromaWidener\" target=\"_blank\" rel=\"noopener\">Download Free VST3s ($0) &rarr;</a><a class=\"ab-cta-btn ab-cta-single\" href=\"https://buy.stripe.com/aFa5kDbasdVI6B2bYjbwk01?prefilled_promo_code=FIRST20\" target=\"_blank\" rel=\"noopener\">Buy Single FX: $3.99 &rarr;</a><a class=\"ab-cta-btn ab-cta-suite\" href=\"https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15\" target=\"_blank\" rel=\"noopener\">Complete Suite: $15.00 Flat (FLASH15) &rarr;</a></div><a class=\"flash15-primary-cta\" href=\"https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15\" target=\"_blank\" rel=\"noopener\"><span>48H LAUNCH FLASH: $15.00 FLAT (85% OFF $99, CODE FLASH15, 50 SEATS) | ALL 26 WIN64 + 12 UNIVERSAL macOS PLUGINS FOREVER &rarr;</span></a><div class=\"buy-steps-strip\" role=\"note\" aria-label=\"What happens when you click Buy\"><div class=\"buy-steps-hdr\">WHAT HAPPENS WHEN YOU CLICK BUY</div><div class=\"buy-steps-grid\"><div class=\"buy-step-cell\"><span class=\"buy-step-num\">1.</span><span><strong>Pay via Stripe</strong> (Card, Apple Pay, Google Pay, Klarna, Cash App, Crypto) &rarr;</span></div><div class=\"buy-step-cell\"><span class=\"buy-step-num\">2.</span><span><strong>Instant CHRM-V2 perpetual key</strong> appears on screen in 1 second &rarr;</span></div><div class=\"buy-step-cell\"><span class=\"buy-step-num\">3.</span><span><strong>Activate offline</strong> on up to 3 Windows/Mac machines (14-day money-back guarantee, zero iLok).</span></div></div></div><div style=\"margin-top:16px;padding-top:16px;border-top:1px solid rgba(56,232,255,0.22)\"><div style=\"display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px\"><div style=\"font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:800;letter-spacing:.08em;color:#38e8ff\">WATCH &amp; HEAR THE ACTUAL COMPILED C++ VST3/VST2 PLUGINS (REAL DSP AUDIO + REAL GUI)</div><div style=\"display:flex;flex-wrap:wrap;gap:6px\"><button type=\"button\" class=\"ab-btn\" onclick=\"var v=document.getElementById('chroma-dsp-video');if(v){v.src='https://chroma-cdn.chromaaudio.workers.dev/assets/videos/ChromaAudio_Suite_Showcase_16x9.mp4';v.poster='https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png';v.play();}\">Suite Showcase (32s)</button><button type=\"button\" class=\"ab-btn\" onclick=\"var v=document.getElementById('chroma-dsp-video');if(v){v.src='https://chroma-cdn.chromaaudio.workers.dev/assets/videos/ChromaCore_Neuro_Reese_9x16.mp4';v.poster='https://haidood.github.io/chroma-release/docs/assets/ChromaCore_Screen.png';v.play();}\">ChromaCore Reese (12s)</button><button type=\"button\" class=\"ab-btn\" onclick=\"var v=document.getElementById('chroma-dsp-video');if(v){v.src='https://chroma-cdn.chromaaudio.workers.dev/assets/videos/ChromaDeep_440Presets_9x16.mp4';v.poster='https://haidood.github.io/chroma-release/docs/assets/ChromaDeep_Screen.png';v.play();}\">ChromaDeep 440 Presets (14s)</button><button type=\"button\" class=\"ab-btn\" onclick=\"var v=document.getElementById('chroma-dsp-video');if(v){v.src='https://chroma-cdn.chromaaudio.workers.dev/assets/videos/ChromaDrive_DryVsWet_9x16.mp4';v.poster='https://haidood.github.io/chroma-release/docs/assets/ChromaDrive_Screen.png';v.play();}\">ChromaDrive Dry vs Wet (12s)</button></div></div><video id=\"chroma-dsp-video\" controls playsinline preload=\"metadata\" poster=\"https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png\" src=\"https://chroma-cdn.chromaaudio.workers.dev/assets/videos/ChromaAudio_Suite_Showcase_16x9.mp4\" style=\"width:100%;max-height:460px;border-radius:10px;border:1px solid rgba(56,232,255,0.28);background:#04060a;display:block;object-fit:contain\"></video></div></div>";
 const PROOF_BAR_TPL = "<section class=\"proof-bar\" aria-label=\"Independent Verification and Proof\"><div class=\"proof-bar-top\"><span class=\"proof-bar-eyebrow\">INDEPENDENT VERIFICATION &amp; PROOF // PUBLIC AUDIT TRAIL</span><span class=\"proof-bar-sub\">Verify binaries, validator logs &amp; package directories directly</span></div><div class=\"proof-bar-grid\"><a class=\"proof-badge\" href=\"__HUB_PREFIX__benchmarks/\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#3ce0a8\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/><path d=\"M9 12l2 2 4-4\"/></svg><span>47/47 Official Steinberg VST 3.8.1 Validator Pass</span></a><a class=\"proof-badge\" href=\"__HUB_PREFIX__download/\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#3ce0a8\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/><path d=\"M9 12l2 2 4-4\"/></svg><span>macOS Universal (M1-M4 &amp; Intel): 12 AU (auval) + 11 VST3 (47/47)</span></a><a class=\"proof-badge\" href=\"https://github.com/miskibin/awesome-free-vst\" target=\"_blank\" rel=\"noopener noreferrer\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#3ce0a8\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/><path d=\"M9 12l2 2 4-4\"/></svg><span>Auto-Tested Win64 VST3 (awesome-free-vst)</span></a><span class=\"proof-badge\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#3ce0a8\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/><path d=\"M9 12l2 2 4-4\"/></svg><span>Indexed on <a class=\"proof-inline-link\" href=\"https://github.com/haidood/scoop-chroma-audio\" target=\"_blank\" rel=\"noopener noreferrer\">Scoop Directory</a> &amp; <a class=\"proof-inline-link\" href=\"https://github.com/haidood/chroma-audio-mcp\" target=\"_blank\" rel=\"noopener noreferrer\">TensorBlock MCP</a></span></span><a class=\"proof-badge\" href=\"__HUB_PREFIX__checksums.json\" target=\"_blank\" rel=\"noopener noreferrer\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#3ce0a8\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/><path d=\"M9 12l2 2 4-4\"/></svg><span>SHA-256 Verified Binaries</span></a><a class=\"proof-badge proof-badge-gold\" href=\"https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15\" target=\"_blank\" rel=\"noopener noreferrer\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#3ce0a8\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/><path d=\"M9 12l2 2 4-4\"/></svg><span>1-Second Instant CHRM-V2 Key via Stripe ($15.00 FLASH15)</span></a></div></section>";
 const REVIEWS_CARD_MARKUP = "<section class=\"reviews-card\" id=\"chroma-reviews-section\" aria-label=\"Live Producer DAW Reviews\"><div class=\"reviews-hdr\"><div><div class=\"reviews-eyebrow\">COMMUNITY DAW REVIEWS // LIVE VERIFIED PRODUCER NOTES</div><h2 class=\"reviews-title\">Live Producer DAW Reviews</h2></div><div class=\"reviews-summary-pill\" id=\"chroma-reviews-summary\">Loading live DAW notes...</div></div><div id=\"chroma-reviews-list\"><div class=\"reviews-empty\">Tested Chroma in your DAW? Be the first to leave a verified DAW note below after testing any VST3/VST2 plugin in your session.</div></div><form class=\"review-form\" id=\"chroma-review-form\" data-source=\"index\" aria-label=\"Submit a Verified DAW Review\"><div class=\"review-form-heading\" id=\"chroma-review-form-heading\">Tested Chroma in your DAW? Be the first to leave a verified DAW note</div><div class=\"review-form-grid\"><div class=\"review-field\"><label for=\"chroma-rev-name\">Producer / Studio Name</label><input id=\"chroma-rev-name\" class=\"review-input\" type=\"text\" name=\"name\" required minlength=\"2\" maxlength=\"48\" placeholder=\"e.g. Alex M. / Northside Studio\"></div><div class=\"review-field\"><label for=\"chroma-rev-daw\">DAW Host</label><select id=\"chroma-rev-daw\" class=\"review-select\" name=\"daw\" required><option value=\"Ableton Live\">Ableton Live</option><option value=\"FL Studio\">FL Studio</option><option value=\"REAPER\">REAPER</option><option value=\"Cubase\">Cubase</option><option value=\"Studio One\">Studio One</option><option value=\"Bitwig Studio\">Bitwig Studio</option><option value=\"OBS Studio\">OBS Studio</option><option value=\"Audacity\">Audacity</option><option value=\"Other DAW\">Other DAW</option></select></div><div class=\"review-field\"><label for=\"chroma-rev-plugin\">Plugin Tested</label><select id=\"chroma-rev-plugin\" class=\"review-select\" name=\"plugin\" required><option value=\"All-25 Chroma Audio Suite\">All-25 Chroma Audio Suite</option><option value=\"ChromaWidener (Free VST3)\">ChromaWidener (Free VST3)</option><option value=\"ChromaTransientShaper (Free VST3)\">ChromaTransientShaper (Free VST3)</option><option value=\"ChromaCore\">ChromaCore</option><option value=\"ChromaX\">ChromaX</option><option value=\"ChromaPulse\">ChromaPulse</option><option value=\"ChromaVeyra\">ChromaVeyra</option><option value=\"ChromaDeep\">ChromaDeep</option><option value=\"ChromaVerb\">ChromaVerb</option><option value=\"ChromaDelay\">ChromaDelay</option><option value=\"ChromaDrive\">ChromaDrive</option><option value=\"ChromaDarkHeart\">ChromaDarkHeart</option><option value=\"ChromaCrush\">ChromaCrush</option><option value=\"ChromaShave\">ChromaShave</option><option value=\"ChromaComp\">ChromaComp</option><option value=\"ChromaDesigner\">ChromaDesigner</option><option value=\"Chroma27\">Chroma27</option><option value=\"ChromaMirror\">ChromaMirror</option><option value=\"ChromaPolygonal\">ChromaPolygonal</option><option value=\"ChromaFhaser\">ChromaFhaser</option><option value=\"ChromaScramble\">ChromaScramble</option><option value=\"ChromaSlice\">ChromaSlice</option><option value=\"ChromaLattice\">ChromaLattice</option><option value=\"ChromaVoice\">ChromaVoice</option><option value=\"ChromaEQ\">ChromaEQ</option><option value=\"ChromaMaster\">ChromaMaster</option><option value=\"Chroma Pocket\">Chroma Pocket</option></select></div></div><fieldset class=\"review-rating-fieldset\"><legend>Rating (1 to 5 Stars)</legend><div class=\"review-rating-row\"><label class=\"review-star-opt\"><input type=\"radio\" name=\"rating\" value=\"5\" checked><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"#f6d379\" aria-hidden=\"true\"><polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\"/></svg><span>5 / 5 Stars</span></label><label class=\"review-star-opt\"><input type=\"radio\" name=\"rating\" value=\"4\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"#f6d379\" aria-hidden=\"true\"><polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\"/></svg><span>4 / 5 Stars</span></label><label class=\"review-star-opt\"><input type=\"radio\" name=\"rating\" value=\"3\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"#f6d379\" aria-hidden=\"true\"><polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\"/></svg><span>3 / 5 Stars</span></label><label class=\"review-star-opt\"><input type=\"radio\" name=\"rating\" value=\"2\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"#f6d379\" aria-hidden=\"true\"><polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\"/></svg><span>2 / 5 Stars</span></label><label class=\"review-star-opt\"><input type=\"radio\" name=\"rating\" value=\"1\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"#f6d379\" aria-hidden=\"true\"><polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\"/></svg><span>1 / 5 Star</span></label></div></fieldset><div class=\"review-field\"><label for=\"chroma-rev-comment\">Verified DAW Session Note</label><textarea id=\"chroma-rev-comment\" class=\"review-textarea\" name=\"comment\" rows=\"3\" required minlength=\"8\" maxlength=\"400\" placeholder=\"Share real CPU load, audio character, stability, or workflow impressions from your DAW session...\"></textarea></div><div class=\"review-form-actions\"><button type=\"submit\" class=\"review-submit-btn\" id=\"chroma-rev-submit\">Submit Verified DAW Note &rarr;</button><span class=\"review-form-note\">Real producer notes only -- zero account or login required.</span></div><div class=\"review-form-status\" id=\"chroma-rev-status\" role=\"status\" aria-live=\"polite\"></div></form></section>";
 let activePluginId = "suite_overview";
@@ -5321,6 +5603,135 @@ function submitChromaLeadForm(evt, source) {
   return false;
 }
 
+function toggleHeroDemoAudio() {
+  const audio = document.getElementById("heroDemoAudio");
+  const video = document.getElementById("heroDemoVideo");
+  const abVid = document.getElementById("chroma-dsp-video");
+  if (!audio) return;
+  if (audio.paused) {
+    if (video && !video.paused) video.pause();
+    if (abVid && !abVid.paused) abVid.pause();
+    audio.play().catch(() => {});
+  } else {
+    audio.pause();
+  }
+}
+
+function toggleHeroDemoVideo() {
+  const video = document.getElementById("heroDemoVideo");
+  const audio = document.getElementById("heroDemoAudio");
+  if (!video) return;
+  if (video.paused) {
+    if (audio && !audio.paused) audio.pause();
+    video.play().catch(() => {});
+  } else {
+    video.pause();
+  }
+}
+
+function bindHeroDemoSync() {
+  const audio = document.getElementById("heroDemoAudio");
+  const aBtn = document.getElementById("heroAudioPlayBtn");
+  const video = document.getElementById("heroDemoVideo");
+  const vBtn = document.getElementById("heroVideoPlayBtn");
+  const syncAudioBtn = () => {
+    if (!audio || !aBtn) return;
+    const playing = !audio.paused && !audio.ended;
+    aBtn.classList.toggle("is-playing", playing);
+    const lbl = aBtn.querySelector("span");
+    if (lbl) lbl.textContent = playing ? "Pause Suite Audio Demo" : "Play 48s Suite Audio Demo";
+  };
+  const syncVideoBtn = () => {
+    if (!video || !vBtn) return;
+    const playing = !video.paused && !video.ended;
+    vBtn.textContent = playing ? "Pause Video" : "Play Video";
+  };
+  if (audio && !audio.dataset.bound) {
+    audio.dataset.bound = "1";
+    audio.addEventListener("play", () => {
+      if (video && !video.paused) video.pause();
+      const abVid = document.getElementById("chroma-dsp-video");
+      if (abVid && !abVid.paused) abVid.pause();
+      syncAudioBtn();
+    });
+    audio.addEventListener("pause", syncAudioBtn);
+    audio.addEventListener("ended", syncAudioBtn);
+  }
+  if (video && !video.dataset.bound) {
+    video.dataset.bound = "1";
+    video.addEventListener("play", () => {
+      if (audio && !audio.paused) audio.pause();
+      syncVideoBtn();
+    });
+    video.addEventListener("pause", syncVideoBtn);
+    video.addEventListener("ended", syncVideoBtn);
+  }
+  syncAudioBtn();
+  syncVideoBtn();
+}
+
+function renderAboveFoldHero(bundleHref, hubPrefix) {
+  const href = bundleHref || "https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15";
+  const freeHref = (hubPrefix || "") + "free-vst-plugins/";
+  const mediaPrefix = assetPrefix();
+  const audioSrc = mediaPrefix + "assets/audio/ChromaAudio_Suite_Hero_Showcase.mp3?v=4";
+  const posterSrc = mediaPrefix + "assets/ChromaAudio_Suite_Hero.png";
+  return `
+    <section class="atf-hero" role="region" aria-label="Chroma Audio Suite Overview and Instant DSP Demo">
+      <div class="atf-eyebrow-row">
+        <span>WINDOWS x64 (26 VST3 + VST2) / UNIVERSAL MACOS (12 AUv2 + 11 VST3) / ZERO ILOK</span>
+        <span>48H LAUNCH FLASH: $15.00 FLAT (50 SEATS) &middot; <button type="button" class="founder-code-pill" onclick="copyFounderCode(this)" title="Click to copy FLASH15">FLASH15 (Copy)</button></span>
+      </div>
+      <div>
+        <h1 class="atf-title">26 Native C++ Plugins. Real Hardware Sound. $15.00 Flat.</h1>
+        <p class="atf-sub">Perpetual offline licenses across 3 Windows or macOS machines (Apple Silicon M1-M4 &amp; Intel). Hear the compiled C++ DSP below in 2 seconds, grab the free plugins with zero signup, or claim the complete suite for $15.00 flat with code <strong>FLASH15</strong> ($0.58/plugin, 85% off $99).</p>
+      </div>
+      <div class="atf-cta-row">
+        <a class="atf-cta-primary" href="${href}" target="_blank" rel="noopener">Claim Complete Win64 + Universal macOS Suite ($15.00 Flat, Code FLASH15) &rarr;</a>
+        <a class="atf-cta-free" href="${freeHref}">Download Free Forever Plugins ($0, Zero Signup) &rarr;</a>
+      </div>
+      <div class="atf-demo-strip" aria-label="1-Click Playable Compiled C++ Audio and Video Demo">
+        <div class="atf-audio-box">
+          <div class="atf-demo-label">HEAR THE COMPILED C++ DSP IN 2 SECONDS (ZERO AUTOPLAY)</div>
+          <div class="atf-audio-controls">
+            <button type="button" id="heroAudioPlayBtn" class="atf-play-btn" onclick="toggleHeroDemoAudio()">
+              <svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><polygon points="2,1 11,6 2,11"/></svg>
+              <span>Play 48s Suite Audio Demo</span>
+            </button>
+            <span class="atf-audio-meta">11 real compiled VST plugins: ChromaCore, ChromaDeep, ChromaPulse, ChromaDrive, ChromaVerb, ChromaMaster.</span>
+          </div>
+          <audio id="heroDemoAudio" class="atf-audio-el" controls preload="metadata">
+            <source src="${audioSrc}" type="audio/mpeg">
+          </audio>
+        </div>
+        <div class="atf-video-box">
+          <div class="atf-video-hdr">
+            <span class="atf-demo-label" style="color:var(--ice-cyan);">32s SUITE VIDEO SHOWCASE (REAL GUI + DSP)</span>
+            <button type="button" id="heroVideoPlayBtn" class="hw-btn" style="padding:3px 9px;font-size:11px;border-color:var(--ice-cyan);color:#d6f2ff;" onclick="toggleHeroDemoVideo()">Play Video</button>
+          </div>
+          <video id="heroDemoVideo" class="atf-video-el" controls playsinline preload="metadata" poster="${posterSrc}" src="https://chroma-cdn.chromaaudio.workers.dev/assets/videos/ChromaAudio_Suite_Showcase_16x9.mp4"></video>
+        </div>
+      </div>
+      <div class="atf-human-card" role="note" aria-label="Human Builder Transparency Note">
+        <div class="atf-human-copy">
+          <div class="atf-human-eyebrow">BUILT BY A REAL PRODUCER / FULL TRANSPARENCY</div>
+          <div class="atf-human-text">
+            Built solo by Tim (10+ years producing, native C++ DSP). Outreach uses AI tools; jump into the <a href="https://discord.gg/PkSZBJ6uTU" target="_blank" rel="noopener">ChromaAudio Studio Discord</a> to talk directly to Tim, share screens, roast beats, or test live builds.
+          </div>
+        </div>
+        <div class="atf-human-actions">
+          <a class="hw-btn" style="background:linear-gradient(180deg,#5865f2,#3f4bc4);border-color:#8b96ff;color:#fff;padding:7px 13px;font-size:12px;font-weight:700;" href="https://discord.gg/PkSZBJ6uTU" target="_blank" rel="noopener">Join Studio Discord &rarr;</a>
+          <button type="button" class="hw-btn" style="padding:7px 12px;font-size:12px;" onclick="showFeedbackPortal()">[ FEEDBACK ]</button>
+        </div>
+      </div>
+      <div class="atf-trust-line">
+        <span>1-Second Instant CHRM-V2 Key via Stripe &middot; 3 Machines Offline &middot; 14-Day Money-Back Guarantee &middot; Zero Subscriptions &middot; Singles from $3.99 (FIRST20)</span>
+        <a class="pocket-tiktok-pill" href="https://haidood.github.io/chroma-release/pocket/" target="_blank" rel="noopener">Free Beat Arena + 1-Click 9:16 Video &rarr;</a>
+      </div>
+    </section>
+  `;
+}
+
 function renderFoundingLaunchBar(bundleHref, extraStyle = "", includeAbDeck = false) {
   const href = bundleHref || "https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15";
   const freeHref = (window.location.pathname.includes("/docs/")) ? "../free-vst-plugins/" : "free-vst-plugins/";
@@ -5329,26 +5740,26 @@ function renderFoundingLaunchBar(bundleHref, extraStyle = "", includeAbDeck = fa
     <div class="founder-bar" style="${extraStyle}" role="region" aria-label="48H Launch Flash: $15.00 Flat Complete Win64 + Universal macOS Suite (Code FLASH15, 50 Seats)">
       <div class="founder-bar-top">
         <div class="founder-headline">
-          <strong style="color:#f6d379;">48H LAUNCH FLASH: $15.00 FLAT (85% OFF $99 -- CODE FLASH15, 50 SEATS) -- ALL 26 WIN64 + 12 UNIVERSAL macOS PLUGINS FOREVER:</strong>
+          <strong style="color:#f6d379;">48H LAUNCH FLASH: $15.00 FLAT (85% OFF $99, CODE FLASH15, 50 SEATS) | ALL 26 WIN64 + 12 UNIVERSAL macOS PLUGINS FOREVER:</strong>
           Code <button type="button" class="founder-code-pill" onclick="copyFounderCode(this)" title="Click to copy FLASH15">FLASH15 (Copy)</button>
-          &mdash; <strong>Complete Suite $15.00</strong> <span style="color:var(--text-steel);text-decoration:line-through;">$99.00</span> ($0.58/plugin) &middot;
+          &middot; <strong>Complete Suite $15.00</strong> <span style="color:var(--text-steel);text-decoration:line-through;">$99.00</span> ($0.58/plugin) &middot;
           <strong>Singles from $3.99 (FIRST20)</strong> <span style="color:var(--text-steel);text-decoration:line-through;">$9.99</span>.
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-          <a class="hw-btn" style="background:linear-gradient(180deg,#f0be4a,#b77e14);border-color:#ffe08a;color:#0b0d12;padding:7px 14px;font-size:12.5px;font-weight:800;white-space:nowrap;" href="${href}" target="_blank" rel="noopener">48H Flash Suite -- $15.00 (FLASH15) &rarr;</a>
+          <a class="hw-btn" style="background:linear-gradient(180deg,#f0be4a,#b77e14);border-color:#ffe08a;color:#0b0d12;padding:7px 14px;font-size:12.5px;font-weight:800;white-space:nowrap;" href="${href}" target="_blank" rel="noopener">48H Flash Suite: $15.00 (FLASH15) &rarr;</a>
           <a class="hw-btn" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;padding:7px 14px;font-size:12.5px;white-space:nowrap;" href="${freeHref}">Free VST3 Plugins ($0) &rarr;</a>
-          <a class="hw-btn x-share-btn" style="padding:7px 14px;font-size:12.5px;" href="https://x.com/intent/tweet?text=Check%20out%20%40ChromaAudio%20--%2024%20native%2064-bit%20Windows%20VST3%2FVST2%20plugins%20(2%20free%20forever%2C%20zero%20iLok%2C%2047%2F47%20Steinberg%20VST%203.8.1%20validated)&amp;url=https%3A%2F%2Fhaidood.github.io%2Fchroma-release%2F" target="_blank" rel="noopener noreferrer" aria-label="Share Chroma Audio on X (@ChromaAudio)"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2H21.5l-7.11 8.13L22.75 22h-6.54l-5.12-6.7L5.22 22H1.96l7.61-8.7L1.5 2h6.7l4.63 6.12L18.244 2zm-1.14 18h1.8L7.23 3.9H5.3L17.104 20z"/></svg><span>Share on X (@ChromaAudio)</span></a>
+          <a class="hw-btn x-share-btn" style="padding:7px 14px;font-size:12.5px;" href="https://x.com/intent/tweet?text=Check%20out%20%40ChromaAudio%3A%2026%20native%2064-bit%20Windows%20VST3%2FVST2%20%2B%2012%20Universal%20macOS%20plugins%20(free%20forever%20plugins%2C%20zero%20iLok%2C%2047%2F47%20Steinberg%20VST%203.8.1%20validated)&amp;url=https%3A%2F%2Fhaidood.github.io%2Fchroma-release%2F" target="_blank" rel="noopener noreferrer" aria-label="Share Chroma Audio on X (@ChromaAudio)"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2H21.5l-7.11 8.13L22.75 22h-6.54l-5.12-6.7L5.22 22H1.96l7.61-8.7L1.5 2h6.7l4.63 6.12L18.244 2zm-1.14 18h1.8L7.23 3.9H5.3L17.104 20z"/></svg><span>Share on X (@ChromaAudio)</span></a>
         </div>
       </div>
       ${abMarkup}
       <div class="founder-offer-split">
         <div class="impulse-launch-strip" aria-label="Start for $3.99 Single Plugin Offer (Code FIRST20)">
-          <div class="impulse-launch-hdr">Start for $3.99 (60% Off Singles &mdash; Code FIRST20 Auto-Applied)</div>
+          <div class="impulse-launch-hdr">Start for $3.99 (60% Off Singles, Code FIRST20 Auto-Applied)</div>
           <div class="impulse-launch-grid">
-            <a class="impulse-launch-btn" href="https://buy.stripe.com/aFa5kDbasdVI6B2bYjbwk01?prefilled_promo_code=FIRST20" target="_blank" rel="noopener"><span>ChromaComp -- $3.99</span><span class="impulse-launch-price">Buy &rarr;</span></a>
-            <a class="impulse-launch-btn" href="https://buy.stripe.com/eVq5kDfqIeZMf7yd2nbwk02?prefilled_promo_code=FIRST20" target="_blank" rel="noopener"><span>ChromaDelay -- $3.99</span><span class="impulse-launch-price">Buy &rarr;</span></a>
-            <a class="impulse-launch-btn" href="https://buy.stripe.com/eVq6oH7Yg4l8bVmd2nbwk09?prefilled_promo_code=FIRST20" target="_blank" rel="noopener"><span>ChromaDeep (440 Presets) -- $7.99</span><span class="impulse-launch-price">Buy &rarr;</span></a>
-            <a class="impulse-launch-btn" href="https://buy.stripe.com/aFacN5guM04S4sU1jFbwk08?prefilled_promo_code=FIRST20" target="_blank" rel="noopener"><span>ChromaVerb FDN -- $9.99</span><span class="impulse-launch-price">Buy &rarr;</span></a>
+            <a class="impulse-launch-btn" href="https://buy.stripe.com/aFa5kDbasdVI6B2bYjbwk01?prefilled_promo_code=FIRST20" target="_blank" rel="noopener"><span>ChromaComp: $3.99</span><span class="impulse-launch-price">Buy &rarr;</span></a>
+            <a class="impulse-launch-btn" href="https://buy.stripe.com/eVq5kDfqIeZMf7yd2nbwk02?prefilled_promo_code=FIRST20" target="_blank" rel="noopener"><span>ChromaDelay: $3.99</span><span class="impulse-launch-price">Buy &rarr;</span></a>
+            <a class="impulse-launch-btn" href="https://buy.stripe.com/eVq6oH7Yg4l8bVmd2nbwk09?prefilled_promo_code=FIRST20" target="_blank" rel="noopener"><span>ChromaDeep (440 Presets): $7.99</span><span class="impulse-launch-price">Buy &rarr;</span></a>
+            <a class="impulse-launch-btn" href="https://buy.stripe.com/aFacN5guM04S4sU1jFbwk08?prefilled_promo_code=FIRST20" target="_blank" rel="noopener"><span>ChromaVerb FDN: $9.99</span><span class="impulse-launch-price">Buy &rarr;</span></a>
           </div>
         </div>
         <div class="founding50-card" aria-label="48H Launch Flash Suite Value Framing">
@@ -5360,19 +5771,19 @@ function renderFoundingLaunchBar(bundleHref, extraStyle = "", includeAbDeck = fa
             </div>
             <ul class="founding50-list" style="margin-top:7px;">
               <li>All 26 Windows x64 VST3/VST2 + 12 Universal macOS AUv2 &amp; 11 VST3 plugins across 3 machines</li>
-              <li>48-hour flash hard-capped at 50 seats on Stripe (code FLASH15) &mdash; reverts to $99</li>
+              <li>48-hour flash hard-capped at 50 seats on Stripe (code FLASH15), reverts to $99</li>
               <li>Instant CHRM-V2 key on screen in 1 second &middot; 14-day money-back guarantee &middot; Zero iLok</li>
             </ul>
           </div>
-          <a class="hw-btn" style="background:linear-gradient(180deg,#f0be4a,#b77e14);border-color:#ffe08a;color:#0b0d12;padding:8px 14px;font-size:12.5px;font-weight:800;text-align:center;" href="${href}" target="_blank" rel="noopener">Claim 48H Flash Suite -- $15.00 ($0.58 ea) &rarr;</a>
+          <a class="hw-btn" style="background:linear-gradient(180deg,#f0be4a,#b77e14);border-color:#ffe08a;color:#0b0d12;padding:8px 14px;font-size:12.5px;font-weight:800;text-align:center;" href="${href}" target="_blank" rel="noopener">Claim 48H Flash Suite: $15.00 ($0.58 ea) &rarr;</a>
         </div>
       </div>
-      <a class="flash15-primary-cta" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15" target="_blank" rel="noopener"><span>48H LAUNCH FLASH: $15.00 FLAT (85% OFF $99 -- CODE FLASH15, 50 SEATS) -- ALL 26 WIN64 + 12 UNIVERSAL macOS PLUGINS FOREVER &rarr;</span></a><div class="buy-steps-strip" role="note" aria-label="What happens when you click Buy"><div class="buy-steps-hdr">WHAT HAPPENS WHEN YOU CLICK BUY</div><div class="buy-steps-grid"><div class="buy-step-cell"><span class="buy-step-num">1.</span><span><strong>Pay via Stripe</strong> (Card, Apple Pay, Google Pay, Klarna, Cash App, Crypto) &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">2.</span><span><strong>Instant CHRM-V2 perpetual key</strong> appears on screen in 1 second &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">3.</span><span><strong>Activate offline</strong> on up to 3 Windows/Mac machines (14-day money-back guarantee, zero iLok).</span></div></div></div>
+      <a class="flash15-primary-cta" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15" target="_blank" rel="noopener"><span>48H LAUNCH FLASH: $15.00 FLAT (85% OFF $99, CODE FLASH15, 50 SEATS) | ALL 26 WIN64 + 12 UNIVERSAL macOS PLUGINS FOREVER &rarr;</span></a><div class="buy-steps-strip" role="note" aria-label="What happens when you click Buy"><div class="buy-steps-hdr">WHAT HAPPENS WHEN YOU CLICK BUY</div><div class="buy-steps-grid"><div class="buy-step-cell"><span class="buy-step-num">1.</span><span><strong>Pay via Stripe</strong> (Card, Apple Pay, Google Pay, Klarna, Cash App, Crypto) &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">2.</span><span><strong>Instant CHRM-V2 perpetual key</strong> appears on screen in 1 second &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">3.</span><span><strong>Activate offline</strong> on up to 3 Windows/Mac machines (14-day money-back guarantee, zero iLok).</span></div></div></div>
       <form class="lead-capture-bar" onsubmit="return submitChromaLeadForm(event, 'homepage_presets')" aria-label="Free Bonus Preset Drops and Suite Updates">
         <div class="lead-capture-row">
           <div class="lead-capture-copy">
             <div class="lead-capture-eyebrow">FREE BONUS PRESETS &amp; SUITE UPDATES // ZERO SPAM</div>
-            <div class="lead-capture-title">Get Free Bonus Preset Drops, New Synth Releases &amp; Win/macOS Suite Updates -- Zero Spam</div>
+            <div class="lead-capture-title">Get Free Bonus Preset Drops, New Synth Releases &amp; Win/macOS Suite Updates (Zero Spam)</div>
           </div>
           <div class="lead-capture-controls">
             <input class="lead-capture-input" type="email" name="email" required placeholder="you@studio.com" aria-label="Email address for free preset drops">
@@ -5759,7 +6170,7 @@ function selectPlugin(pid, subView) {
         <button id="copyLinkBtn" class="hw-btn" style="padding:8px 12px;" onclick="copyPluginLink('${p.id}')">Copy Page Link</button>
         <span style="font-size:11.5px;color:var(--text-steel);margin-left:auto;">VST3 + VST2 (64-bit Win) &middot; 3 Workstations &middot; Offline Forever</span>
       </div>
-      <a class="flash15-primary-cta" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15" target="_blank" rel="noopener"><span>48H LAUNCH FLASH: $15.00 FLAT (85% OFF $99 -- CODE FLASH15, 50 SEATS) -- ALL 26 WIN64 + 12 UNIVERSAL macOS PLUGINS FOREVER &rarr;</span></a><div class="buy-steps-strip" role="note" aria-label="What happens when you click Buy"><div class="buy-steps-hdr">WHAT HAPPENS WHEN YOU CLICK BUY</div><div class="buy-steps-grid"><div class="buy-step-cell"><span class="buy-step-num">1.</span><span><strong>Pay via Stripe</strong> (Card, Apple Pay, Google Pay, Klarna, Cash App, Crypto) &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">2.</span><span><strong>Instant CHRM-V2 perpetual key</strong> appears on screen in 1 second &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">3.</span><span><strong>Activate offline</strong> on up to 3 Windows/Mac machines (14-day money-back guarantee, zero iLok).</span></div></div></div>
+      <a class="flash15-primary-cta" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15" target="_blank" rel="noopener"><span>48H LAUNCH FLASH: $15.00 FLAT (85% OFF $99, CODE FLASH15, 50 SEATS) | ALL 26 WIN64 + 12 UNIVERSAL macOS PLUGINS FOREVER &rarr;</span></a><div class="buy-steps-strip" role="note" aria-label="What happens when you click Buy"><div class="buy-steps-hdr">WHAT HAPPENS WHEN YOU CLICK BUY</div><div class="buy-steps-grid"><div class="buy-step-cell"><span class="buy-step-num">1.</span><span><strong>Pay via Stripe</strong> (Card, Apple Pay, Google Pay, Klarna, Cash App, Crypto) &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">2.</span><span><strong>Instant CHRM-V2 perpetual key</strong> appears on screen in 1 second &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">3.</span><span><strong>Activate offline</strong> on up to 3 Windows/Mac machines (14-day money-back guarantee, zero iLok).</span></div></div></div>
     `;
   }
 
@@ -6380,27 +6791,28 @@ function showSuiteOverview() {
   const hubPrefix = (window.location.pathname.includes("/docs/")) ? "../" : "";
 
   c.innerHTML = `
+    ${renderAboveFoldHero(allBundleUrl, hubPrefix)}
     ${renderFoundingLaunchBar(allBundleUrl, "margin-top:0;margin-bottom:14px;", true)}
     <div class="hero-box">
       <div class="hero-type">WINDOWS x64 (26 VST3 + VST2) // UNIVERSAL MACOS (APPLE SILICON M1-M4 &amp; INTEL AU + VST3)</div>
       <div class="hero-title"><span>Harmonic Color. Hardware Soul. Native Speed.</span></div>
       <div class="hero-summary">
-        Explore 26 Windows x64 VST3/VST2 plugins plus our new <strong>Universal macOS AUv2 &amp; VST3 Suite</strong> (Apple Silicon M1-M4 &amp; Intel: 12 AUv2 components <code>auval</code> verified with Cocoa UI &amp; 1,376 presets + 11 VST3 bundles 47/47 Steinberg VST 3.8 validated with matching Windows FUIDs). Start free forever ($0) or grab our <strong>48H Launch Flash: $15.00 flat (85% off $99 -- code FLASH15, 50 seats, $0.58/plugin)</strong> for the Complete Win64 + Universal macOS Suite forever (individual singles from $3.99 with code FIRST20).
+        Explore 26 Windows x64 VST3/VST2 plugins plus our new <strong>Universal macOS AUv2 &amp; VST3 Suite</strong> (Apple Silicon M1-M4 &amp; Intel: 12 AUv2 components <code>auval</code> verified with Cocoa UI &amp; 1,376 presets + 11 VST3 bundles 47/47 Steinberg VST 3.8 validated with matching Windows FUIDs). Start free forever ($0) or grab our <strong>48H Launch Flash: $15.00 flat (85% off $99, code FLASH15, 50 seats, $0.58/plugin)</strong> for the Complete Win64 + Universal macOS Suite forever (individual singles from $3.99 with code FIRST20).
       </div>
       <div class="studio-pulse" id="chroma-studio-pulse" aria-live="polite">
         <span class="studio-pulse-dot" aria-hidden="true"></span>
         <span class="studio-pulse-text" id="chroma-studio-pulse-text">${window.__chromaPulseText || "Windows x64 + Universal macOS (AU & VST3) · Zero iLok · 47/47 Steinberg Validated"}</span>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border-subtle);">
-        <a class="hw-btn" style="background:linear-gradient(180deg,#f0be4a,#b77e14);border-color:#ffe08a;color:#0b0d12;padding:9px 18px;font-size:13px;font-weight:800;" href="${allBundleUrl}" target="_blank" rel="noopener">48H Flash Suite -- $15.00 Flat (FLASH15) &rarr;</a>
+        <a class="hw-btn" style="background:linear-gradient(180deg,#f0be4a,#b77e14);border-color:#ffe08a;color:#0b0d12;padding:9px 18px;font-size:13px;font-weight:800;" href="${allBundleUrl}" target="_blank" rel="noopener">Claim Complete Suite ($15.00 Flat, FLASH15) &rarr;</a>
         <a class="hw-btn" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;padding:9px 18px;font-size:13px;" href="${hubPrefix}free-vst-plugins/">Free Plugins Hub ($0 Forever) &rarr;</a>
-        <a class="hw-btn x-share-btn" style="padding:9px 16px;font-size:13px;" href="https://x.com/intent/tweet?text=Check%20out%20%40ChromaAudio%20--%2024%20native%2064-bit%20Windows%20VST3%2FVST2%20plugins%20(2%20free%20forever%2C%20zero%20iLok%2C%2047%2F47%20Steinberg%20VST%203.8.1%20validated)&amp;url=https%3A%2F%2Fhaidood.github.io%2Fchroma-release%2F" target="_blank" rel="noopener noreferrer" aria-label="Share Chroma Audio on X (@ChromaAudio)"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2H21.5l-7.11 8.13L22.75 22h-6.54l-5.12-6.7L5.22 22H1.96l7.61-8.7L1.5 2h6.7l4.63 6.12L18.244 2zm-1.14 18h1.8L7.23 3.9H5.3L17.104 20z"/></svg><span>Share on X (@ChromaAudio)</span></a>
+        <a class="hw-btn x-share-btn" style="padding:9px 16px;font-size:13px;" href="https://x.com/intent/tweet?text=Check%20out%20%40ChromaAudio%3A%2026%20native%2064-bit%20Windows%20VST3%2FVST2%20%2B%2012%20Universal%20macOS%20plugins%20(free%20forever%20plugins%2C%20zero%20iLok%2C%2047%2F47%20Steinberg%20VST%203.8.1%20validated)&amp;url=https%3A%2F%2Fhaidood.github.io%2Fchroma-release%2F" target="_blank" rel="noopener noreferrer" aria-label="Share Chroma Audio on X (@ChromaAudio)"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2H21.5l-7.11 8.13L22.75 22h-6.54l-5.12-6.7L5.22 22H1.96l7.61-8.7L1.5 2h6.7l4.63 6.12L18.244 2zm-1.14 18h1.8L7.23 3.9H5.3L17.104 20z"/></svg><span>Share on X (@ChromaAudio)</span></a>
         <a class="hw-btn" style="background:linear-gradient(180deg,#2679a6,#195476);border-color:#5bb5dc;color:#fff;padding:9px 18px;font-size:13px;" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe">Suite Installer (Win x64)</a>
         <a class="hw-btn" style="background:linear-gradient(180deg,#2c3648,#1a202c);border-color:#89a8d0;color:#edf2f8;padding:9px 16px;font-size:13px;" href="https://haidood.github.io/chroma-release/pocket/" target="_blank" rel="noopener">Pocket Web / iPhone App</a>
         <button class="hw-btn" style="padding:9px 16px;font-size:13px;" onclick="showStorePortal()">Store &amp; $3.99 Singles &rarr;</button>
       </div>
       <div style="margin-top:14px;padding:12px 14px;background:#0a0e16;border:1px solid rgba(91,181,220,0.45);border-left:4px solid var(--ice-cyan);border-radius:8px;">
-        <div style="font-family:Consolas,monospace;font-size:11.5px;color:var(--ice-cyan);margin-bottom:6px;letter-spacing:0.4px;">NEW // UNIVERSAL MACOS (APPLE SILICON M1-M4 arm64 + INTEL x86_64) — AUv2 &amp; VST3</div>
+        <div style="font-family:Consolas,monospace;font-size:11.5px;color:var(--ice-cyan);margin-bottom:6px;letter-spacing:0.4px;">NEW // UNIVERSAL MACOS (APPLE SILICON M1-M4 arm64 + INTEL x86_64): AUv2 &amp; VST3</div>
         <div style="font-size:12.5px;color:var(--text-titanium);margin-bottom:10px;line-height:1.5;">
           <strong>12 AUv2 Components</strong> (Logic Pro / GarageBand / Ableton / Studio One / REAPER · <code>auval</code> verified · Cocoa UI · 1,376 presets · 2.83 MB) + <strong>11 VST3 Bundles</strong> (Ableton / FL Studio Mac / Cubase / REAPER / Bitwig / Studio One · 47/47 Steinberg VST 3.8 validated · matching Windows FUIDs · 3.61 MB) + <strong>Free Forever ChromaWidener Mac Pack</strong> (AU + VST3 · 432 KB · $0 zero signup).
         </div>
@@ -6410,11 +6822,11 @@ function showSuiteOverview() {
           <a class="hw-btn" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;padding:8px 14px;font-size:12.5px;" href="https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaWidener_macOS_Free_Universal.zip">Free Mac ChromaWidener (AU + VST3 .zip)</a>
         </div>
       </div>
-      <a class="flash15-primary-cta" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15" target="_blank" rel="noopener"><span>48H LAUNCH FLASH: $15.00 FLAT (85% OFF $99 -- CODE FLASH15, 50 SEATS) -- ALL 26 WIN64 + 12 UNIVERSAL macOS PLUGINS FOREVER &rarr;</span></a><div class="buy-steps-strip" role="note" aria-label="What happens when you click Buy"><div class="buy-steps-hdr">WHAT HAPPENS WHEN YOU CLICK BUY</div><div class="buy-steps-grid"><div class="buy-step-cell"><span class="buy-step-num">1.</span><span><strong>Pay via Stripe</strong> (Card, Apple Pay, Google Pay, Klarna, Cash App, Crypto) &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">2.</span><span><strong>Instant CHRM-V2 perpetual key</strong> appears on screen in 1 second &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">3.</span><span><strong>Activate offline</strong> on up to 3 Windows/Mac machines (14-day money-back guarantee, zero iLok).</span></div></div></div>
+      <a class="flash15-primary-cta" href="https://buy.stripe.com/dRm7sL1zS4l86B26DZbwk00?prefilled_promo_code=FLASH15" target="_blank" rel="noopener"><span>48H LAUNCH FLASH: $15.00 FLAT (85% OFF $99, CODE FLASH15, 50 SEATS) | ALL 26 WIN64 + 12 UNIVERSAL macOS PLUGINS FOREVER &rarr;</span></a><div class="buy-steps-strip" role="note" aria-label="What happens when you click Buy"><div class="buy-steps-hdr">WHAT HAPPENS WHEN YOU CLICK BUY</div><div class="buy-steps-grid"><div class="buy-step-cell"><span class="buy-step-num">1.</span><span><strong>Pay via Stripe</strong> (Card, Apple Pay, Google Pay, Klarna, Cash App, Crypto) &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">2.</span><span><strong>Instant CHRM-V2 perpetual key</strong> appears on screen in 1 second &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">3.</span><span><strong>Activate offline</strong> on up to 3 Windows/Mac machines (14-day money-back guarantee, zero iLok).</span></div></div></div>
     </div>
     ${PROOF_BAR_TPL.replace(/__HUB_PREFIX__/g, hubPrefix)}
     <img class="release-card-img" style="margin-top:0;" src="${heroPath}" alt="Chroma Audio Suite Overview">
-    ${renderAudioDemoDeck(AUDIO_DEMOS, "Listen Live — 8 Compiled Plugin Audio Demos (Direct DLL Audio)")}
+    ${renderAudioDemoDeck(AUDIO_DEMOS, "Listen Live: 8 Compiled Plugin Audio Demos (Direct DLL Audio)")}
     <div class="section-hdr" style="justify-content:space-between;">
       <span>Suite-Wide Pro Workflow &amp; Hotkeys</span>
       <button class="hw-btn" style="padding:4px 10px;font-size:11.5px;border-color:var(--ice-cyan);color:var(--ice-cyan);" onclick="showHotkeysPortal()">Open Full Hotkeys Reference &rarr;</button>
@@ -6483,6 +6895,7 @@ function showSuiteOverview() {
     </footer>
   `;
   c.scrollTop = 0;
+  bindHeroDemoSync();
   if (window.ChromaABDeck) window.ChromaABDeck.mount();
   if (window.ChromaReviews) window.ChromaReviews.mount();
 }
