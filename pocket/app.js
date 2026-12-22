@@ -876,14 +876,14 @@ function buildFxPane() {
   const suiteCard = document.createElement('div');
   suiteCard.className = 'card';
   suiteCard.innerHTML = `
-    <div class="card-hdr"><span>FINISH THIS BEAT IN YOUR DAW // 1-TAP .MID + VST3 SUITE</span></div>
+    <div class="card-hdr"><span>FINISH THIS BEAT IN YOUR DAW // 1-TAP .MID + 38 FREE PLUGINS (01/05)</span></div>
     <div class="muted-copy" style="margin-bottom:8px;">
-      Export all 8 tracks as a multi-track <code>.mid</code> file and load our full desktop VST3 engines in Ableton, FL Studio, or Reaper (<b>2 plugins free forever</b> + <b>14-day trials</b>).
+      Export all 8 tracks as a multi-track <code>.mid</code> file and unlock all 38 native Win64 + Universal macOS C++ plugins free through <b>01/05/2027</b> (zero card, zero iLok).
     </div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;">
-      <button class="pill-btn active" id="fxExportMidBtn" style="flex:1;min-width:140px;height:34px;">⬇ EXPORT .MID TO DAW</button>
-      <button class="pill-btn" id="fxEnginesBtn" style="flex:1;min-width:130px;height:34px;">See Desktop Engines ↗</button>
-      <a class="suite-link" style="flex:1;min-width:150px;" href="${SUITE_URL}#store?from=pocket" target="_blank" rel="noopener">Desktop Suite (19 VST3) ↗</a>
+      <button class="pill-btn active" id="fxExportMidBtn" style="flex:1;min-width:140px;height:34px;">EXPORT .MID TO DAW</button>
+      <a class="suite-link" style="flex:1;min-width:165px;border-color:#3ce0a8;color:#6cf0be;" href="https://chroma-cdn.chromaaudio.workers.dev/xmas" target="_blank" rel="noopener">Free 38-Plugin Pass (01/05)</a>
+      <button class="pill-btn" id="fxEnginesBtn" style="flex:1;min-width:125px;height:34px;">Desktop Engines</button>
     </div>
   `;
   fxPane.appendChild(suiteCard);
@@ -1692,10 +1692,18 @@ function exportBeatToMidiBytes() {
   const chunks = [];
   // Track 0: Tempo Meta
   const usPerQuarter = Math.max(200000, Math.min(1500000, Math.round(60000000 / Math.max(60, engine.bpm))));
-  chunks.push(makeTrackChunk([{
-    tick: 0, order: 0,
-    bytes: [0xff, 0x51, 0x03, (usPerQuarter >> 16) & 255, (usPerQuarter >> 8) & 255, usPerQuarter & 255]
-  }]));
+  const copyStr = 'Chroma Audio | 38 Plugins Free Until 01/05: https://chroma-cdn.chromaaudio.workers.dev/xmas';
+  const copyBytes = Array.from(copyStr).map((c) => c.charCodeAt(0) & 0x7f);
+  chunks.push(makeTrackChunk([
+    {
+      tick: 0, order: 0,
+      bytes: [0xff, 0x02, copyBytes.length, ...copyBytes]
+    },
+    {
+      tick: 0, order: 1,
+      bytes: [0xff, 0x51, 0x03, (usPerQuarter >> 16) & 255, (usPerQuarter >> 8) & 255, usPerQuarter & 255]
+    }
+  ]));
 
   const gmDrumNotes = [36, 38, 42, 39];
   for (let t = 0; t < 8; t++) {
