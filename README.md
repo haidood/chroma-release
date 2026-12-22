@@ -12,6 +12,8 @@
 
 | Platform | Edition | Direct Link | Notes |
 |---|---|---|---|
+> **A Holiday Gift to Producers Around the World:** This entire 26 Win64 + 12 Universal macOS C++ instrument suite and Chroma Pocket was built as a feat of magic and a gift from Tim to producers everywhere. Grab the free forever plugins and mobile synth with zero signup, test every paid engine free for 14 days, or claim the complete suite for $15 flat. Happy Holidays.
+
 | **Windows x64 (VST3 / VST2)** | **Desktop Suite (25 Plugins)** | [**Download `ChromaUpdater.exe`**](https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe) | Free forever (`ChromaWidener`, `ChromaTransientShaper`) + built-in **14-day free trial** on all 20 paid plugins (no signup needed) |
 | **macOS Universal AUv2 (Apple Silicon M1-M4 & Intel)** | **12 Plugins (.dmg, 2.83 MB)** | [**macOS Universal AU Suite (12 Plugins .dmg)**](https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaAudio_macOS_Universal_AU_Suite.dmg) | 12 AUv2 `.component` bundles (`auval` verified, Cocoa UI, 1,376 presets) for Logic Pro / GarageBand / Ableton / Studio One / REAPER |
 | **macOS Universal VST3 (Apple Silicon M1-M4 & Intel)** | **11 Plugins (.dmg, 3.61 MB)** | [**macOS Universal VST3 Suite (11 Plugins .dmg)**](https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaAudio_macOS_Universal_VST3_Suite.dmg) | 11 `.vst3` bundles (47/47 Steinberg VST 3.8 validator verified, matching Windows FUIDs) for Ableton / FL Studio Mac / Cubase / REAPER / Bitwig / Studio One |
