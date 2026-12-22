@@ -1,6 +1,6 @@
 # Chroma Audio Suite — Complete Reference (`llms-full.txt`)
 
-Updated: 2026-12-21 | Platforms: Windows 10/11 64-bit (24 plugins — Steinberg VST 3.8.1 + VST2) & Universal macOS Apple Silicon M1-M4 arm64 + Intel x86_64 (12 AUv2 auval verified + 11 VST3 47/47 Steinberg VST 3.8 validated) | Companion App: iOS / Android / Web PWA
+Updated: 2026-12-22 | Platforms: Windows 10/11 64-bit (24 plugins — Steinberg VST 3.8.1 + VST2) & Universal macOS Apple Silicon M1-M4 arm64 + Intel x86_64 (12 AUv2 auval verified + 11 VST3 47/47 Steinberg VST 3.8 validated) | Companion App: iOS / Android / Web PWA
 
 ## HTML & JSON Entry Points
 - **AI & Crawler HTML Reference Hub**: https://haidood.github.io/chroma-release/ai-index/
