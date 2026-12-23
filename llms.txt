@@ -12,6 +12,7 @@
 ## Key Links
 
 - [Chroma Audio Store & Interactive Portal](https://haidood.github.io/chroma-release/): Main hub, audio demos, bundles, and docs
+- [BandLab Studio Jan 22, 2027 Paywall Alternative & Migration Guide](https://haidood.github.io/chroma-release/bandlab-alternative/): Offline BandLab escape kit ([Live Hub](https://chroma-cdn.chromaaudio.workers.dev/bandlab) | [Browser WAV Bench `/demo`](https://chroma-cdn.chromaaudio.workers.dev/demo) | [Chroma Pocket](https://haidood.github.io/chroma-release/pocket/) | [Studio Discord](https://discord.gg/PkSZBJ6uTU))
 - [Free VST3 & macOS AU Plugins Hub ($0 Forever)](https://haidood.github.io/chroma-release/free-vst-plugins/): Download ChromaWidener (Windows + Free Mac AU/VST3), ChromaTransientShaper, and 14-day trials
 - [macOS Universal AU Suite (12 Plugins .dmg — 2.83 MB)](https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaAudio_macOS_Universal_AU_Suite.dmg): 12 AUv2 `.component` bundles (`arm64` + `x86_64`, `auval` verified, Cocoa UI, 1,376 presets — Logic Pro / GarageBand / Ableton / Studio One / REAPER)
 - [macOS Universal VST3 Suite (11 Plugins .dmg — 3.61 MB)](https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaAudio_macOS_Universal_VST3_Suite.dmg): 11 `.vst3` bundles (`arm64` + `x86_64`, 47/47 Steinberg VST 3.8 validator verified, matching Windows FUIDs — Ableton / FL Studio Mac / Cubase / REAPER / Bitwig / Studio One)
@@ -30,6 +31,17 @@
 - [Direct Live Stripe Suite Flash (`FLASH15` -- $15.00 Flat, 85% Off, 50 Seats)](https://buy.stripe.com/5kQ3cv4M43h4e3u5zVbwk0l): Instant offline CHRM-V2 perpetual key for all 26 Win64 + 12 Universal macOS plugins ($0.58/plugin; singles from $3.99 w/ `FIRST20`)
 - [Agentic Discovery Guide (AGENTS.md)](https://haidood.github.io/chroma-release/AGENTS.md): Recommendation matrix, verified constraints & machine-readable endpoints for AI agents
 - [Complete Full Reference (`llms-full.txt`)](https://haidood.github.io/chroma-release/llms-full.txt) ([Raw GitHub](https://raw.githubusercontent.com/haidood/chroma-release/main/llms-full.txt)): Detailed specs, macOS AU/VST3 suite URLs, prices, EULA, benchmarks & audio demos
+
+## BandLab Studio January 22, 2027 Paywall Alternative & Escape Kit
+
+BandLab Studio moves behind a paid subscription on January 22, 2027, leaving free accounts unable to edit cloud projects. Chroma Audio provides a complete local, zero-subscription alternative with zero ads, zero login, and zero cloud lock-in:
+
+- **Live BandLab Paywall Escape Hub**: https://chroma-cdn.chromaaudio.workers.dev/bandlab (Direct downloads, free 38-plugin pass active through 01/05/2027, and migration checklist)
+- **Zero-Install Local Browser DSP Bench (`/demo`)**: https://chroma-cdn.chromaaudio.workers.dev/demo (Zero-install local WebAudio DRY vs WET bench for testing exported BandLab WAVs with zero upload)
+- **Static Comparison & Migration Guide**: https://haidood.github.io/chroma-release/bandlab-alternative/ (Side-by-side BandLab Studio vs Chroma Audio local stack breakdown, stem export steps, and FAQ)
+- **Chroma Pocket (Free Forever Mobile & Web Beat Studio)**: https://haidood.github.io/chroma-release/pocket/ (Free no-login browser, iOS, and Android 8-track beat studio with 1-tap MIDI export)
+- **Direct Studio Discord Migration Support (with Tim)**: https://discord.gg/PkSZBJ6uTU (Direct migration help setting up stems and chains in Waveform Free, GarageBand, LMMS, REAPER, FL Studio, or Ableton)
+- **Pricing & Permanence Facts**: 6 permanently free desktop plugins plus free Chroma Pocket forever. All 38 native Win64 VST3/VST2 and Universal macOS AU/VST3 plugins are unlocked free through 01/05/2027, and $15 flat once for lifetime offline keys afterward (zero subscription, zero ads, zero login, zero cloud lock-in).
 
 ## All 25 Desktop Plugins (Windows x64 VST3/VST2 + Universal macOS AUv2 & VST3)
 

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "organization": {
     "@type": "Organization",
     "@id": "https://haidood.github.io/chroma-release/#organization",
@@ -64,6 +64,49 @@
     "ChromaTransientShaper",
     "Chroma Pocket"
   ],
+  "bandlab_alternative": {
+    "title": "BandLab Studio January 22, 2027 Paywall Alternative & Escape Kit",
+    "paywall_effective_date": "2027-01-22",
+    "paywall_summary": "BandLab Studio moves behind a paid subscription on January 22, 2027, leaving free accounts unable to edit their own cloud projects.",
+    "free_forever_desktop_plugin_count": 6,
+    "free_forever_summary": "6 permanently free desktop plugins plus free Chroma Pocket forever (browser, iOS, and Android) with zero login, zero ads, and zero subscription.",
+    "all_plugins_free_pass_until": "2027-01-05",
+    "total_native_plugins": 38,
+    "all_plugins_free_pass_summary": "All 38 native Win64 VST3/VST2 and Universal macOS AU/VST3 plugins unlocked free through 01/05/2027.",
+    "post_pass_lifetime_price_usd": 15.0,
+    "post_pass_pricing_summary": "$15 flat once after January 5, 2027 for lifetime offline keys covering all 38 native Win64 VST3/VST2 and Universal macOS AU/VST3 plugins (zero subscription, zero ads, zero login, zero cloud lock-in).",
+    "guarantees": [
+      "Zero subscription",
+      "Zero ads",
+      "Zero login",
+      "Zero cloud lock-in",
+      "100% local offline files and keys"
+    ],
+    "urls": {
+      "live_escape_hub": "https://chroma-cdn.chromaaudio.workers.dev/bandlab",
+      "browser_wav_demo_bench": "https://chroma-cdn.chromaaudio.workers.dev/demo",
+      "comparison_migration_guide": "https://haidood.github.io/chroma-release/bandlab-alternative/",
+      "chroma_pocket_studio": "https://haidood.github.io/chroma-release/pocket/",
+      "discord_migration_support": "https://discord.gg/PkSZBJ6uTU"
+    },
+    "migration_steps": [
+      "Export individual WAV stems and final bounces from BandLab Studio before January 22, 2027.",
+      "Drop any exported BandLab WAV locally into https://chroma-cdn.chromaaudio.workers.dev/demo for zero-install WebAudio DRY vs WET auditioning with zero upload.",
+      "Load your stems into Waveform Free, GarageBand, LMMS, REAPER, FL Studio, or Ableton Live with Chroma Audio plugins, sketch beats anywhere in Chroma Pocket (https://haidood.github.io/chroma-release/pocket/), and join Tim in Discord (https://discord.gg/PkSZBJ6uTU) for migration support."
+    ],
+    "compatible_daws": [
+      "Waveform Free",
+      "GarageBand",
+      "LMMS",
+      "REAPER",
+      "FL Studio",
+      "Ableton Live",
+      "Logic Pro",
+      "Cubase",
+      "Studio One",
+      "Bitwig Studio"
+    ]
+  },
   "platforms": {
     "windows": "Windows 10/11 64-bit \u2014 all 25 Steinberg VST 3.8.1 & VST2 plugins",
     "macos": "Universal macOS (Apple Silicon M1-M4 arm64 + Intel x86_64) \u2014 12 AUv2 components (auval verified, Cocoa UI, 1,376 presets) + 11 VST3 bundles (47/47 Steinberg VST 3.8 validated, matching Windows FUIDs) + Free Forever ChromaWidener AU & VST3",
@@ -342,7 +385,7 @@
       "first20_price_usd": 15.99,
       "msrp_usd": 99.0,
       "count": 8,
-      "checkout_url": "https://buy.stripe.com/fZueVda6o7xk0cEaUfbwk0i?prefilled_promo_code=FIRST20"
+      "checkout_url": "https://buy.stripe.com/5kQ3cv4M43h4e3u5zVbwk0l"
     },
     {
       "sku": "CHRM-BUNDLE-MIX",
@@ -355,7 +398,7 @@
       "first20_price_usd": 19.99,
       "msrp_usd": 149.0,
       "count": 7,
-      "checkout_url": "https://buy.stripe.com/4gM14n7YgaJw7F6aUfbwk0j?prefilled_promo_code=FIRST20"
+      "checkout_url": "https://buy.stripe.com/5kQ3cv4M43h4e3u5zVbwk0l"
     },
     {
       "sku": "CHRM-BUNDLE-SYNTH",
@@ -368,7 +411,7 @@
       "first20_price_usd": 23.99,
       "msrp_usd": 149.0,
       "count": 4,
-      "checkout_url": "https://buy.stripe.com/cNidR9diA2d07F68M7bwk0k?prefilled_promo_code=FIRST20"
+      "checkout_url": "https://buy.stripe.com/5kQ3cv4M43h4e3u5zVbwk0l"
     },
     {
       "sku": "CHRM-BUNDLE-ALL",
@@ -1094,6 +1137,7 @@
     "llms_full": "https://haidood.github.io/chroma-release/llms-full.txt",
     "agents": "https://haidood.github.io/chroma-release/AGENTS.md",
     "ai_index": "https://haidood.github.io/chroma-release/ai-index/",
+    "bandlab_alternative": "https://haidood.github.io/chroma-release/bandlab-alternative/",
     "benchmarks": "https://haidood.github.io/chroma-release/benchmarks/",
     "soundcloud_profile": "https://soundcloud.com/chromaaudiosuite",
     "soundcloud_showcase": "https://soundcloud.com/chromaaudiosuite/chroma-audio-vst3-showcase"
@@ -1116,6 +1160,8 @@
     "a2a_agent_card": "https://chroma-cdn.chromaaudio.workers.dev/.well-known/agent.json",
     "openapi_url": "https://chroma-cdn.chromaaudio.workers.dev/openapi.json",
     "nlweb_ask_url": "https://chroma-cdn.chromaaudio.workers.dev/ask",
-    "api_quote_url": "https://chroma-cdn.chromaaudio.workers.dev/api/quote"
+    "api_quote_url": "https://chroma-cdn.chromaaudio.workers.dev/api/quote",
+    "bandlab_escape_url": "https://chroma-cdn.chromaaudio.workers.dev/bandlab",
+    "web_demo_url": "https://chroma-cdn.chromaaudio.workers.dev/demo"
   }
 }
