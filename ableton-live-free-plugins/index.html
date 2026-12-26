@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free VST3 &amp; AU Plugins for Ableton Live (Windows &amp; macOS) | Chroma Audio</title>
+<meta name="description" content="Download 5 permanently free native C++ VST3 and macOS AUv2 plugins for Ableton Live 11 and 12 (Apple Silicon + Win64). Zero iLok, Homebrew 1-liner, live audio demos, and browser DSP preview.">
+<link rel="canonical" href="https://haidood.github.io/chroma-release/ableton-live-free-plugins/">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://haidood.github.io/chroma-release/sitemap.xml">
+<link rel="alternate" type="text/markdown" title="LLMs Index" href="https://haidood.github.io/chroma-release/llms.txt">
+<link rel="alternate" type="text/markdown" title="LLMs Full Spec" href="https://haidood.github.io/chroma-release/llms-full.txt">
+<link rel="alternate" type="application/json" title="Chroma Audio Catalog JSON" href="https://haidood.github.io/chroma-release/ai-catalog.json">
+<link rel="alternate" type="application/rss+xml" title="Chroma Audio Suite Releases (RSS)" href="https://haidood.github.io/chroma-release/feed.xml">
+<link rel="me" href="https://x.com/ChromaAudio">
+<link rel="me" href="https://discord.gg/PkSZBJ6uTU">
+<link rel="me" href="https://github.com/haidood/chroma-release">
+<link rel="me" href="https://github.com/haidood/homebrew-chroma-audio">
+<link rel="me" href="https://github.com/haidood/scoop-chroma-audio">
+<link rel="me" href="https://github.com/haidood/awesome-free-vst-plugins">
+<link rel="me" href="https://chroma-cdn.chromaaudio.workers.dev/">
+<link rel="me" href="https://soundcloud.com/chromaaudiosuite">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chroma Audio">
+<meta property="og:url" content="https://haidood.github.io/chroma-release/ableton-live-free-plugins/">
+<meta property="og:title" content="Free VST3 &amp; AU Plugins for Ableton Live (Windows &amp; macOS) | Chroma Audio">
+<meta property="og:description" content="Five permanently free VST3 and macOS AUv2 plugins for Ableton Live 11 and 12 with zero iLok, Apple Silicon + Win64 builds, Homebrew install, and direct compiled audio proof.">
+<meta property="og:image" content="https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ChromaAudio">
+<meta name="twitter:creator" content="@ChromaAudio">
+<meta name="twitter:title" content="Free VST3 &amp; AU Plugins for Ableton Live (Windows &amp; macOS) | Chroma Audio">
+<meta name="twitter:description" content="Ableton Live 11 and 12 VST3 &amp; macOS AUv2 scan guide, Homebrew 1-liner, 5 permanently free plugins, and full 38-plugin Win/Mac suite with zero iLok.">
+<meta name="twitter:image" content="https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Chroma Audio Suite for Ableton Live (VST3 & macOS AUv2)",
+  "applicationCategory": "MultimediaApplication",
+  "applicationSubCategory": "VST3 and Audio Unit v2 Plugins for Ableton Live",
+  "operatingSystem": "Windows 10, Windows 11 (64-bit), macOS (Apple Silicon M1-M4 arm64 and Intel x86_64)",
+  "softwareRequirements": "Ableton Live 11 or Ableton Live 12 (64-bit VST3, VST2, or macOS Audio Units v2)",
+  "softwareVersion": "2026.12",
+  "dateModified": "2026-12-26",
+  "url": "https://haidood.github.io/chroma-release/ableton-live-free-plugins/",
+  "downloadUrl": "https://haidood.github.io/chroma-release/download/",
+  "image": "https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png",
+  "description": "Native 64-bit C++ audio plugins verified for Ableton Live 11 and 12 on Windows x64 and Universal macOS (Apple Silicon and Intel). Includes 5 permanently free plugins (ChromaWidener, ChromaTransientShaper, ChromaShave, Chroma27, and ChromaMirror) and a full 38-plugin Win/Mac suite (26 Windows VST3/VST2 and 12 Universal macOS AUv2/VST3) with zero iLok and offline licensing.",
+  "featureList": [
+    "47/47 Steinberg VST 3.8.1 validator pass and Apple auval verified macOS AUv2",
+    "Native Apple Silicon (M1-M4 arm64), Intel macOS (x86_64), and Windows x64 support",
+    "One-line macOS Homebrew install via brew install --cask haidood/chroma-audio/chroma-audio-au-suite",
+    "Matching Windows and macOS VST3 FUIDs for clean Ableton Live cross-OS set recall",
+    "Spacebar transport pass-through, idle GUI CPU throttling, and zero iLok drivers"
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Chroma Audio Free Forever Tier (5 Desktop Plugins)",
+      "price": "0.00",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://haidood.github.io/chroma-release/free-vst-plugins/"
+    },
+    {
+      "@type": "Offer",
+      "name": "Indie Mix Pack (ChromaComp, ChromaDelay, ChromaVerb + Holiday WAV/MIDI Pack)",
+      "price": "5.00",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5"
+    },
+    {
+      "@type": "Offer",
+      "name": "Chroma Audio Complete Suite (26 Win64 + 12 Universal macOS Plugins)",
+      "price": "15.00",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://chroma-cdn.chromaaudio.workers.dev/buy"
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://haidood.github.io/chroma-release/#organization",
+    "name": "Chroma Audio LLC",
+    "url": "https://haidood.github.io/chroma-release/",
+    "sameAs": [
+      "https://x.com/ChromaAudio",
+      "https://discord.gg/PkSZBJ6uTU",
+      "https://github.com/haidood/chroma-release",
+      "https://github.com/haidood/homebrew-chroma-audio",
+      "https://github.com/haidood/scoop-chroma-audio",
+      "https://github.com/haidood/awesome-free-vst-plugins",
+      "https://chroma-cdn.chromaaudio.workers.dev/",
+      "https://chroma-cdn.chromaaudio.workers.dev/buy",
+      "https://soundcloud.com/chromaaudiosuite"
+    ]
+  }
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Chroma Audio Suite",
+      "item": "https://haidood.github.io/chroma-release/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Free VST3 & AU Plugins for Ableton Live",
+      "item": "https://haidood.github.io/chroma-release/ableton-live-free-plugins/"
+    }
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I scan Chroma Audio VST3 and AUv2 plugins in Ableton Live 11 and 12?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On Windows, run ChromaUpdater.exe or place .vst3 files in C:\\Program Files\\Common Files\\VST3\\, then open Ableton Live Settings > Plug-Ins, enable Use VST3 Plug-In System Folders, and click Rescan. On macOS, install the Universal AUv2 components into ~/Library/Audio/Plug-Ins/Components/ (or install via Homebrew) and optional VST3 bundles into ~/Library/Audio/Plug-Ins/VST3/, then enable Use Audio Units v2 and Use VST3 Plug-In System Folders in Live Settings > Plug-Ins and click Rescan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I install Chroma Audio macOS AUv2 plugins with Homebrew?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run brew install --cask haidood/chroma-audio/chroma-audio-au-suite in Terminal on Apple Silicon (M1-M4 arm64) or Intel (x86_64) macOS. It installs the 12 auval-verified Universal AUv2 .component bundles directly so Ableton Live 11 and 12 detect them on the next plugin rescan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Chroma Audio plugins are permanently free for Ableton Live?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Five desktop plugins are permanently free with no signup, no subscription, and no iLok: ChromaWidener (Windows VST3/VST2 and Universal macOS AU/VST3), ChromaTransientShaper, ChromaShave, Chroma27, and ChromaMirror. All other plugins in the 38-plugin Windows and macOS suite include an unrestricted 14-day trial."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I open an Ableton Live project across both Windows and macOS without losing plugin settings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The 11 Universal macOS VST3 bundles share matching FUIDs with their Windows x64 VST3 counterparts, so Ableton Live projects saved with Chroma Audio VST3 instances recall cleanly when moved between macOS and Windows workstations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is included in the $5 Indie Mix Pack and the $15 Complete Suite?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both are one-time offline licenses valid on up to 3 Windows or macOS machines with zero iLok, zero subscriptions, and a 14-day refund. The $5 Indie Mix Pack unlocks ChromaComp, ChromaDelay, ChromaVerb, and the 15.97 MB Holiday WAV/MIDI Pack. The $15 Complete Suite unlocks all 26 Windows x64 VST3/VST2 plugins, all 12 Universal macOS AUv2/VST3 plugins (38 total builds), and the Holiday WAV/MIDI Pack."
+      }
+    }
+  ]
+}</script>
+<style>
+  :root {
+    --bg: #040507;
+    --panel: #0e1118;
+    --panel-alt: #090c12;
+    --hdr: #080a0f;
+    --border: #28303d;
+    --text: #eaeff5;
+    --muted: #b4c0ce;
+    --cyan: #6ec3e4;
+    --green: #2db987;
+    --gold: #f6d379;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at 16% 0%, rgba(110, 195, 228, 0.08), transparent 42%), radial-gradient(circle at 84% 6%, rgba(45, 185, 135, 0.06), transparent 38%), var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    line-height: 1.6;
+  }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .nav {
+    background: var(--hdr);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .brand { font-weight: 700; letter-spacing: 0.8px; color: var(--text); display: flex; align-items: center; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 28px 18px 60px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 20px;
+  }
+  .eyebrow {
+    font-family: Consolas, ui-monospace, Menlo, monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.45px;
+    color: var(--cyan);
+    text-transform: uppercase;
+  }
+  .eyebrow-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  h1 { font-size: clamp(25px, 3.6vw, 32px); line-height: 1.22; margin: 4px 0 12px; font-weight: 700; }
+  h2 { font-size: 19px; margin: 0 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 6px; font-weight: 700; }
+  h3 { font-size: 16px; margin: 0 0 6px; color: var(--text); font-weight: 700; }
+  .lead { color: var(--muted); font-size: 15px; margin-bottom: 16px; max-width: 820px; }
+  .muted { color: var(--muted); font-size: 13.5px; }
+  .btn {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #181e28;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 13.5px;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: border-color 0.15s ease, filter 0.15s ease;
+  }
+  .btn:hover { border-color: var(--cyan); }
+  .btn-green { background: linear-gradient(180deg, #24a879, #197856); border-color: #3ce0a8; color: #ffffff; }
+  .btn-blue { background: linear-gradient(180deg, #2679a6, #195476); border-color: #5bb5dc; color: #ffffff; }
+  .btn-gold { background: linear-gradient(180deg, #d9a338, #9c6f19); border-color: #f6d379; color: #0b0d12; }
+  .btn-green:hover, .btn-blue:hover, .btn-gold:hover { filter: brightness(1.06); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .pill {
+    display: inline-block;
+    font-family: Consolas, ui-monospace, Menlo, monospace;
+    font-size: 11.5px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: #0b0e14;
+    color: var(--muted);
+    margin: 0 6px 6px 0;
+    text-decoration: none !important;
+  }
+  a.pill:hover { border-color: var(--cyan); color: var(--text); }
+  .meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .meta-chip {
+    font-family: Consolas, ui-monospace, Menlo, monospace;
+    font-size: 11.5px;
+    color: #c8d6e5;
+    background: var(--panel-alt);
+    border: 1px solid #222c3a;
+    border-radius: 5px;
+    padding: 4px 10px;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .sub-card {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .audio-panel {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--green);
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .audio-panel-cyan { border-left-color: var(--cyan); }
+  .audio-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  audio.studio-audio {
+    width: 100%;
+    height: 40px;
+    border-radius: 6px;
+    filter: invert(0.92) hue-rotate(180deg) contrast(0.95);
+  }
+  .cmd-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #06080d;
+    border: 1px solid #233144;
+    border-left: 3px solid var(--cyan);
+    border-radius: 7px;
+    padding: 10px 12px;
+    margin: 10px 0 12px;
+  }
+  .cmd-box code {
+    font-family: Consolas, ui-monospace, Menlo, monospace;
+    font-size: 12.5px;
+    color: #9cefd4;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    word-break: break-all;
+  }
+  .copy-btn {
+    padding: 5px 11px;
+    border-radius: 5px;
+    border: 1px solid #2f3e52;
+    background: #141b26;
+    color: var(--text);
+    font-family: Consolas, ui-monospace, Menlo, monospace;
+    font-size: 11.5px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .copy-btn:hover { border-color: var(--cyan); }
+  code {
+    font-family: Consolas, ui-monospace, Menlo, monospace;
+    font-size: 12px;
+    background: #070a10;
+    border: 1px solid #212c3c;
+    color: #a8e6ff;
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+  ol.scan-steps {
+    padding-left: 19px;
+    color: var(--muted);
+    font-size: 13.5px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  ol.scan-steps strong { color: var(--text); }
+  .traits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .trait-box {
+    background: var(--panel-alt);
+    border: 1px solid #222b38;
+    border-radius: 7px;
+    padding: 12px 14px;
+  }
+  .trait-label {
+    font-family: Consolas, ui-monospace, Menlo, monospace;
+    font-size: 11px;
+    color: var(--green);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+  .trait-box p { font-size: 13px; color: var(--muted); line-height: 1.45; }
+  img.plugin-shot {
+    width: 100%;
+    height: 185px;
+    object-fit: contain;
+    background: #05070c;
+    border-radius: 6px;
+    border: 1px solid #1f2734;
+    display: block;
+  }
+  .plugin-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .plugin-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .free-tag {
+    font-family: Consolas, ui-monospace, Menlo, monospace;
+    font-size: 11px;
+    color: #7ae2bc;
+    background: rgba(45, 185, 135, 0.12);
+    border: 1px solid rgba(45, 185, 135, 0.4);
+    border-radius: 4px;
+    padding: 2px 7px;
+    white-space: nowrap;
+  }
+  .table-wrap { overflow-x: auto; margin-top: 10px; }
+  table.suite-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  table.suite-table th {
+    text-align: left;
+    padding: 10px 10px;
+    border-bottom: 1px solid var(--border);
+    color: var(--cyan);
+    font-family: Consolas, ui-monospace, Menlo, monospace;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    background: var(--panel-alt);
+  }
+  table.suite-table td {
+    padding: 10px 10px;
+    border-bottom: 1px solid #1f2734;
+    color: var(--muted);
+    vertical-align: top;
+  }
+  table.suite-table td strong { color: var(--text); }
+  .tier-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .tier-card {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .tier-card-featured {
+    border-color: rgba(246, 211, 121, 0.42);
+    background: linear-gradient(180deg, rgba(34, 28, 16, 0.38), var(--panel-alt));
+  }
+  .tier-price {
+    font-family: Consolas, ui-monospace, Menlo, monospace;
+    font-size: 13px;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .tier-price-free { color: #7ae2bc; }
+  .tier-copy { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .demo-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: #070a10;
+    border: 1px solid #222d3d;
+    border-radius: 8px;
+  }
+  .faq-list { display: flex; flex-direction: column; gap: 12px; }
+  .faq-item {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .faq-item h3 { font-size: 15.5px; color: var(--text); margin-bottom: 6px; }
+  .faq-item p { font-size: 13.5px; color: var(--muted); }
+  footer.site-footer {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 20px 14px 48px; }
+    .card { padding: 18px; }
+    .btn-row .btn { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+  <nav class="nav" aria-label="Primary Navigation">
+    <a class="brand" href="../"><img src="../docs/assets/chroma_logo.svg" alt="Chroma Audio" style="height:20px;width:auto;display:block;"></a>
+    <div class="nav-links">
+      <a class="btn" href="../">All Plugins</a>
+      <a class="btn" href="../free-vst-plugins/">Free Plugins</a>
+      <a class="btn" href="../download/">Download</a>
+      <a class="btn" href="https://chroma-cdn.chromaaudio.workers.dev/demo">Browser DSP Test</a>
+      <a class="btn btn-gold" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Complete Suite ($15)</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="card" style="border-left:4px solid var(--green);">
+      <div class="eyebrow-row">
+        <span class="eyebrow" style="color:var(--green);">ABLETON LIVE 11 &amp; 12 / WINDOWS x64 VST3 + UNIVERSAL MACOS AUv2 &amp; VST3</span>
+        <span class="pill" style="margin:0;"><time datetime="2026-12-26">Updated 2026-12-26</time></span>
+      </div>
+      <h1>Free VST3 &amp; AU Plugins for Ableton Live (Windows &amp; macOS)</h1>
+      <p class="lead">
+        Native 64-bit C++ audio plugins built for clean scanning and low CPU overhead in Ableton Live 11 and Live 12 across Windows x64 and Apple Silicon (M1-M4) or Intel macOS. Five plugins are permanently free with no account, no subscription, and no iLok, backed by a full 38-plugin Windows and macOS studio suite.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-green" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe" download="ChromaUpdater.exe">Windows Installer (ChromaUpdater.exe)</a>
+        <a class="btn btn-blue" href="https://chroma-cdn.chromaaudio.workers.dev/download/macosau">macOS Universal AU Suite (12 Plugins)</a>
+        <a class="btn" href="https://chroma-cdn.chromaaudio.workers.dev/download/macoswidener">Free Mac ChromaWidener (AU + VST3)</a>
+        <a class="btn" href="https://chroma-cdn.chromaaudio.workers.dev/demo">Try Live in Browser (/demo)</a>
+      </div>
+      <div class="meta-strip" aria-label="Technical Verification Summary">
+        <span class="meta-chip">47/47 Steinberg VST 3.8.1 Validated</span>
+        <span class="meta-chip">Apple auval Verified AUv2</span>
+        <span class="meta-chip">Native Apple Silicon arm64 + Win64</span>
+        <span class="meta-chip">Zero iLok / Zero Background Daemons</span>
+      </div>
+    </header>
+
+    <section class="card" id="audio-proof" aria-labelledby="audio-proof-heading">
+      <div class="eyebrow" style="margin-bottom:4px;">COMPILED C++ AUDIO PROOF / DIRECT RENDERED OUTPUT</div>
+      <h2 id="audio-proof-heading">Hear the Compiled Plugins Before You Install</h2>
+      <p class="muted" style="margin-bottom:14px;">Both recordings below were rendered directly from compiled Chroma Audio C++ binaries with no external processing.</p>
+      <div class="grid-2">
+        <article class="audio-panel">
+          <div class="audio-top">
+            <span class="eyebrow" style="color:var(--green);">6-DLL FRENCH-HOUSE PROOF</span>
+            <span class="pill" style="margin:0;">124 BPM &middot; D Minor</span>
+          </div>
+          <h3>BUILD IT FASTER (124 BPM French-House Chain)</h3>
+          <p class="muted">
+            Rendered through 6 compiled Chroma Audio plugins: <strong>ChromaFhaser</strong> (40-stage phaser sweep), <strong>ChromaVoice</strong> (Cyber Vocoder lead), <strong>ChromaSlice</strong> (1/16 swing chop), <strong>ChromaComp</strong> (6:1 kick sidechain and bus glue), <strong>ChromaWidener</strong> (sub-138 Hz mono anchor), and <strong>ChromaMaster</strong> (-1.02 dBFS true-peak limiter).
+          </p>
+          <audio class="studio-audio" controls preload="metadata" src="https://chroma-cdn.chromaaudio.workers.dev/stems/build_it_faster_124bpm.mp3">
+            <a href="https://chroma-cdn.chromaaudio.workers.dev/stems/build_it_faster_124bpm.mp3">Listen to BUILD IT FASTER 124 BPM French-House MP3</a>
+          </audio>
+        </article>
+
+        <article class="audio-panel audio-panel-cyan">
+          <div class="audio-top">
+            <span class="eyebrow">24s DRY VS. WET A/B PROOF</span>
+            <span class="pill" style="margin:0;">Free Tier + $5 Mix Pack</span>
+          </div>
+          <h3>Indie Mix Pack A/B Comparison</h3>
+          <p class="muted">
+            Progressive A/B timestamps: <code>0:00</code> Dry source, <code>0:08</code> plus permanently free <strong>ChromaWidener</strong> and <strong>ChromaTransientShaper</strong>, <code>0:16</code> plus the $5 Indie Mix Pack (<strong>ChromaComp</strong>, <strong>ChromaDelay</strong>, and <strong>ChromaVerb</strong>).
+          </p>
+          <audio class="studio-audio" controls preload="metadata" src="https://chroma-cdn.chromaaudio.workers.dev/stems/indie_mix_pack_ab_demo.mp3">
+            <a href="https://chroma-cdn.chromaaudio.workers.dev/stems/indie_mix_pack_ab_demo.mp3">Listen to Indie Mix Pack 24s A/B MP3</a>
+          </audio>
+        </article>
+      </div>
+
+      <div class="demo-bar">
+        <div>
+          <strong style="font-size:14px;">Prefer to test interactively with zero install?</strong>
+          <div class="muted">Open the live WebAudio DSP bench in your browser to toggle stereo widening, transient shaping, and mix bus chains on real audio.</div>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-blue" href="https://chroma-cdn.chromaaudio.workers.dev/demo">Open Browser DSP Bench (/demo)</a>
+          <a class="btn" href="../audio-demos/">More Audio Demos</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="ableton-scan-guide" aria-labelledby="scan-guide-heading">
+      <div class="eyebrow" style="margin-bottom:4px;">ABLETON LIVE 11 &amp; 12 SETUP / WINDOWS x64 &amp; UNIVERSAL MACOS</div>
+      <h2 id="scan-guide-heading">Ableton Live 11 &amp; 12 VST3 and macOS AUv2 Scan Guide</h2>
+      <div class="grid-2">
+        <div class="sub-card">
+          <div>
+            <div class="eyebrow" style="margin-bottom:6px;">MACOS (APPLE SILICON M1-M4 &amp; INTEL)</div>
+            <h3>One-Line Homebrew Install + AUv2 / VST3 Scan</h3>
+            <p class="muted">Install all 12 Universal AUv2 components in one Terminal command:</p>
+            <div class="cmd-box">
+              <code id="brew-cmd">brew install --cask haidood/chroma-audio/chroma-audio-au-suite</code>
+              <button type="button" class="copy-btn" id="copy-brew-btn">Copy</button>
+            </div>
+            <ol class="scan-steps">
+              <li>Or download the Universal <code>.dmg</code> directly and copy <code>.component</code> files into <code>~/Library/Audio/Plug-Ins/Components/</code> (or <code>.vst3</code> bundles into <code>~/Library/Audio/Plug-Ins/VST3/</code>).</li>
+              <li>Open Ableton Live 11 or 12, press <code>Cmd + ,</code> for <strong>Settings &gt; Plug-Ins</strong>, and switch <strong>Use Audio Units v2</strong> (and <strong>Use VST3 Plug-In System Folders</strong> if using VST3) to <strong>On</strong>.</li>
+              <li>Click <strong>Rescan</strong>. Hold <code>Option</code> while clicking Rescan if you want Live to rebuild its plugin cache from scratch.</li>
+              <li>Load from <strong>Plug-Ins &gt; Audio Units &gt; Chroma Audio</strong> or <strong>Plug-Ins &gt; VST3 &gt; Chroma Audio</strong>.</li>
+            </ol>
+          </div>
+          <div class="btn-row" style="margin-top:8px;">
+            <a class="btn btn-blue" href="https://chroma-cdn.chromaaudio.workers.dev/download/macosau">macOS AU Suite (2.83 MB)</a>
+            <a class="btn" href="https://chroma-cdn.chromaaudio.workers.dev/download/macosvst3">macOS VST3 Suite (3.61 MB)</a>
+            <a class="btn" href="https://github.com/haidood/homebrew-chroma-audio" target="_blank" rel="noopener">Homebrew Tap</a>
+          </div>
+        </div>
+
+        <div class="sub-card">
+          <div>
+            <div class="eyebrow" style="color:var(--green);margin-bottom:6px;">WINDOWS x64 (VST3 &amp; VST2)</div>
+            <h3>Clean System Folder Install + VST3 Scan</h3>
+            <p class="muted" style="margin-bottom:10px;">Run the portable updater or copy standalone plugin binaries with zero registry clutter or driver installs.</p>
+            <ol class="scan-steps">
+              <li>Run <code>ChromaUpdater.exe</code> to place 64-bit VST3 builds into <code>C:\Program Files\Common Files\VST3\</code> (optional VST2 <code>.dll</code> files go in <code>C:\Program Files\VstPlugins\</code>).</li>
+              <li>Open Ableton Live 11 or 12, press <code>Ctrl + ,</code> for <strong>Settings / Preferences &gt; Plug-Ins</strong>, and set <strong>Use VST3 Plug-In System Folders</strong> to <strong>On</strong>.</li>
+              <li>Click <strong>Rescan</strong>. Hold <code>Alt</code> while clicking Rescan to force a full scan if migrating from an older version.</li>
+              <li>Drag any Chroma Audio plugin onto Audio tracks, MIDI tracks, Drum Racks, Return tracks, or the Master bus.</li>
+            </ol>
+          </div>
+          <div class="btn-row" style="margin-top:8px;">
+            <a class="btn btn-green" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe" download="ChromaUpdater.exe">Download ChromaUpdater.exe</a>
+            <a class="btn" href="../download/">Manual .vst3 / .dll Files</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="traits-grid" aria-label="Ableton Live Stability Details">
+        <div class="trait-box">
+          <div class="trait-label">Cross-OS Recall</div>
+          <p>The 11 Universal macOS VST3 bundles match Windows VST3 FUIDs so <code>.als</code> projects open cleanly across Mac and Windows.</p>
+        </div>
+        <div class="trait-box">
+          <div class="trait-label">Spacebar Safe</div>
+          <p>Click-to-type numeric knob entry commits on Enter or Esc without stealing Live's Spacebar transport control.</p>
+        </div>
+        <div class="trait-box">
+          <div class="trait-label">Window Close Safe</div>
+          <p>Floating plugin windows use non-blocking hide/show handling and double-buffered drawing with zero audio-thread allocations.</p>
+        </div>
+        <div class="trait-box">
+          <div class="trait-label">Idle CPU Throttling</div>
+          <p>UI repaints throttle down on silent tracks so full arrangements and Drum Rack chains stay responsive.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="free-plugins" aria-labelledby="free-plugins-heading" style="margin-bottom:20px;">
+      <div class="card" style="margin-bottom:14px;">
+        <div class="eyebrow" style="color:var(--green);margin-bottom:4px;">PERMANENTLY FREE / NO SIGNUP / NO EXPIRATION</div>
+        <h2 id="free-plugins-heading" style="margin-bottom:6px;">Five Permanently Free Plugins for Ableton Live</h2>
+        <p class="muted">Download individually below or install together via <code>ChromaUpdater.exe</code> on Windows. ChromaWidener also ships free as a Universal macOS AUv2 + VST3 package (432 KB).</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="plugin-card">
+          <div>
+            <img class="plugin-shot" loading="lazy" src="../docs/assets/ChromaWidener_Screen.png" alt="ChromaWidener free stereo widener VST3 and macOS AUv2 plugin">
+            <div class="plugin-head" style="margin-top:12px;">
+              <h3>ChromaWidener</h3>
+              <span class="free-tag">FREE &middot; WIN + MAC</span>
+            </div>
+            <p class="muted">Phase-safe 3-band stereo widener with comb-free allpass diffusion, binaural early reflections, Side Air Silk, and a 48 dB/oct sub-bass mono anchor (20 to 300 Hz). Useful on Live synth buses, pads, and full mixes.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-green" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaWidener">Win VST3</a>
+            <a class="btn btn-blue" href="https://chroma-cdn.chromaaudio.workers.dev/download/macoswidener">Mac AU+VST3</a>
+            <a class="btn" href="../plugins/chromawidener/">Specs</a>
+          </div>
+        </article>
+
+        <article class="plugin-card">
+          <div>
+            <img class="plugin-shot" loading="lazy" src="../docs/assets/ChromaTransientShaper_Screen.png" alt="ChromaTransientShaper free transient shaper VST3 plugin">
+            <div class="plugin-head" style="margin-top:12px;">
+              <h3>ChromaTransientShaper</h3>
+              <span class="free-tag">FREE &middot; WIN</span>
+            </div>
+            <p class="muted">Zero-latency attack and sustain shaper with a dual-trace oscilloscope. Tighten snare tails, pull kick punch forward, or tame room bloom directly inside Ableton Drum Racks without pumping.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-green" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaTransientShaper">Win VST3</a>
+            <a class="btn" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaTransientShaper?fmt=vst2">VST2 (.dll)</a>
+            <a class="btn" href="../plugins/chromatransientshaper/">Specs</a>
+          </div>
+        </article>
+
+        <article class="plugin-card">
+          <div>
+            <img class="plugin-shot" loading="lazy" src="../docs/assets/ChromaShave_Screen.png" alt="ChromaShave free clip-residue tuned air VST3 plugin">
+            <div class="plugin-head" style="margin-top:12px;">
+              <h3>ChromaShave</h3>
+              <span class="free-tag">FREE &middot; WIN</span>
+            </div>
+            <p class="muted">Captures clipped peak residue on drums and 808s and converts it into tuned high-frequency air and adaptive sub body, with 24 factory presets ready for drum and bass buses.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-green" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaShave">Win VST3</a>
+            <a class="btn" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaShave?fmt=vst2">VST2 (.dll)</a>
+            <a class="btn" href="../plugins/chromashave/">Specs</a>
+          </div>
+        </article>
+
+        <article class="plugin-card">
+          <div>
+            <img class="plugin-shot" loading="lazy" src="../docs/assets/Chroma27_Screen.png" alt="Chroma27 free multi-FX VST3 plugin">
+            <div class="plugin-head" style="margin-top:12px;">
+              <h3>Chroma27</h3>
+              <span class="free-tag">FREE &middot; WIN</span>
+            </div>
+            <p class="muted">Zero-latency creative multi-processor combining mirror counterpoint, clip-residue tuned air, glass halo diffusion, and a 48 dB/oct mono sub anchor across 32 presets.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-green" href="https://chroma-cdn.chromaaudio.workers.dev/download/Chroma27">Win VST3</a>
+            <a class="btn" href="https://chroma-cdn.chromaaudio.workers.dev/download/Chroma27?fmt=vst2">VST2 (.dll)</a>
+            <a class="btn" href="../plugins/chroma27/">Specs</a>
+          </div>
+        </article>
+
+        <article class="plugin-card">
+          <div>
+            <img class="plugin-shot" loading="lazy" src="../docs/assets/ChromaMirror_Screen.png" alt="ChromaMirror free real-time negative harmony VST3 plugin">
+            <div class="plugin-head" style="margin-top:12px;">
+              <h3>ChromaMirror</h3>
+              <span class="free-tag">FREE &middot; WIN</span>
+            </div>
+            <p class="muted">Real-time polyphonic negative harmony and modal audio mirror with formant lock, transient shield, and 96 factory presets for turning chords or sample loops into instant inversions.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-green" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaMirror">Win VST3</a>
+            <a class="btn" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaMirror?fmt=vst2">VST2 (.dll)</a>
+            <a class="btn" href="../plugins/chromamirror/">Specs</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="card" id="full-suite" aria-labelledby="full-suite-heading">
+      <div class="eyebrow" style="margin-bottom:4px;">COMPLETE 38-PLUGIN CROSS-PLATFORM SUITE / 14-DAY UNRESTRICTED TRIALS</div>
+      <h2 id="full-suite-heading">Full 38-Plugin Win64 &amp; Universal macOS Suite</h2>
+      <p class="muted">
+        Beyond the 5 permanently free plugins, the complete suite spans <strong>26 Windows x64 VST3/VST2 plugins</strong> and <strong>12 Universal macOS AUv2/VST3 plugins</strong> (12 AUv2 components + 11 matching-FUID VST3 bundles, 1,376 macOS presets). Every paid plugin opens with a 14-day unrestricted trial so you can check CPU load and audio quality inside your own Ableton Live sets.
+      </p>
+      <div class="table-wrap">
+        <table class="suite-table">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Windows x64 (VST3 / VST2)</th>
+              <th>Universal macOS (AUv2 / VST3)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Synthesizers</strong></td>
+              <td>ChromaCore (256 presets), ChromaDeep (440 presets), ChromaX (wavefold/vector), ChromaPulse (64 drum kits), ChromaVeyra</td>
+              <td>ChromaDeep, ChromaPulse</td>
+            </tr>
+            <tr>
+              <td><strong>Reverb &amp; Delay</strong></td>
+              <td>ChromaVerb (112 FDN spaces), ChromaDelay (5-model BBD/Tape/Oil-Can/Digital/Shimmer)</td>
+              <td>ChromaVerb, ChromaDelay</td>
+            </tr>
+            <tr>
+              <td><strong>Dynamics &amp; Saturation</strong></td>
+              <td>ChromaComp (96 presets), ChromaDrive (16 engines), ChromaDarkHeart, ChromaCrush, ChromaDesigner, ChromaShave (Free), ChromaTransientShaper (Free)</td>
+              <td>ChromaComp, ChromaDrive, ChromaShave</td>
+            </tr>
+            <tr>
+              <td><strong>Modulation &amp; Rhythm</strong></td>
+              <td>ChromaFhaser (108 presets), ChromaSlice (16-step performer), ChromaScramble (96 presets), ChromaPolygonal, ChromaLattice, Chroma27 (Free), ChromaMirror (Free)</td>
+              <td>Included on Windows x64; free macOS updates continue expanding</td>
+            </tr>
+            <tr>
+              <td><strong>Vocal &amp; Stereo</strong></td>
+              <td>ChromaWidener (Free), ChromaVoice (5ms live pitch, formant, vocoder, 4-part harmony)</td>
+              <td>ChromaWidener (Free), ChromaVoice, ChromaVoice FX (AUv2)</td>
+            </tr>
+            <tr>
+              <td><strong>EQ &amp; Mastering</strong></td>
+              <td>ChromaEQ (8-band dynamic M/S EQ, 64 presets), ChromaMaster (bus glue, 5-band EQ, 4x true-peak limiter)</td>
+              <td>ChromaEQ, ChromaMaster</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="btn-row" style="margin-top:14px;">
+        <a class="btn" href="../download/">All 38 Builds &amp; Direct Links</a>
+        <a class="btn" href="../benchmarks/">Steinberg Validator Benchmarks</a>
+        <a class="btn" href="../checksums.json" target="_blank" rel="noopener">SHA-256 Checksums</a>
+      </div>
+    </section>
+
+    <section class="card" id="licensing" aria-labelledby="licensing-heading">
+      <div class="eyebrow" style="color:var(--gold);margin-bottom:4px;">QUIET, ONE-TIME STUDIO LICENSING / ZERO SUBSCRIPTIONS</div>
+      <h2 id="licensing-heading">Start Free, Upgrade Only If You Want More</h2>
+      <p class="muted">Offline license keys activate on up to 3 Windows or macOS machines with zero iLok, zero cloud login, and a 14-day refund.</p>
+      <div class="tier-grid">
+        <div class="tier-card">
+          <div>
+            <h3>Free Forever</h3>
+            <div class="tier-price tier-price-free">$0 forever</div>
+            <p class="tier-copy">ChromaWidener (Win + Mac AU/VST3), ChromaTransientShaper, ChromaShave, Chroma27, and ChromaMirror. Plus zero-install browser DSP testing at /demo.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-green" style="flex:1;text-align:center;" href="../free-vst-plugins/">Free Downloads</a>
+            <a class="btn" style="text-align:center;" href="https://chroma-cdn.chromaaudio.workers.dev/demo">/demo</a>
+          </div>
+        </div>
+
+        <div class="tier-card">
+          <div>
+            <h3>Indie Mix Pack</h3>
+            <div class="tier-price">$5 lifetime (one-time)</div>
+            <p class="tier-copy">Core Ableton mixing chain: ChromaComp, ChromaDelay, and ChromaVerb, plus the 15.97 MB Holiday WAV/MIDI Pack. Offline license across 3 machines.</p>
+          </div>
+          <a class="btn btn-blue" style="text-align:center;" href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">Get Indie Mix Pack ($5)</a>
+        </div>
+
+        <div class="tier-card tier-card-featured">
+          <div>
+            <h3>Complete Suite</h3>
+            <div class="tier-price">$15 lifetime (one-time)</div>
+            <p class="tier-copy">All 26 Windows x64 VST3/VST2 plugins, all 12 Universal macOS AUv2/VST3 plugins (38 builds total), and the 15.97 MB Holiday WAV/MIDI Pack.</p>
+          </div>
+          <a class="btn btn-gold" style="text-align:center;" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Get Complete Suite ($15)</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" style="margin-bottom:14px;">Ableton Live VST3 &amp; AUv2 FAQ</h2>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>How do I scan Chroma Audio VST3 and AUv2 plugins in Ableton Live 11 and 12?</h3>
+          <p>On Windows, run <code>ChromaUpdater.exe</code> or place <code>.vst3</code> files in <code>C:\Program Files\Common Files\VST3\</code>, then open Ableton Live <strong>Settings &gt; Plug-Ins</strong>, enable <strong>Use VST3 Plug-In System Folders</strong>, and click <strong>Rescan</strong>. On macOS, install the Universal AUv2 components into <code>~/Library/Audio/Plug-Ins/Components/</code> (or install via Homebrew) and optional VST3 bundles into <code>~/Library/Audio/Plug-Ins/VST3/</code>, then enable <strong>Use Audio Units v2</strong> and <strong>Use VST3 Plug-In System Folders</strong> in Live Settings &gt; Plug-Ins and click Rescan.</p>
+        </article>
+        <article class="faq-item">
+          <h3>How do I install Chroma Audio macOS AUv2 plugins with Homebrew?</h3>
+          <p>Run <code>brew install --cask haidood/chroma-audio/chroma-audio-au-suite</code> in Terminal on Apple Silicon (M1-M4 arm64) or Intel (x86_64) macOS. It installs the 12 <code>auval</code>-verified Universal AUv2 <code>.component</code> bundles directly so Ableton Live 11 and 12 detect them on the next plugin rescan.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Which Chroma Audio plugins are permanently free for Ableton Live?</h3>
+          <p>Five desktop plugins are permanently free with no signup, no subscription, and no iLok: ChromaWidener (Windows VST3/VST2 and Universal macOS AU/VST3), ChromaTransientShaper, ChromaShave, Chroma27, and ChromaMirror. All other plugins in the 38-plugin Windows and macOS suite include an unrestricted 14-day trial.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Can I open an Ableton Live project across both Windows and macOS without losing plugin settings?</h3>
+          <p>Yes. The 11 Universal macOS VST3 bundles share matching FUIDs with their Windows x64 VST3 counterparts, so Ableton Live projects saved with Chroma Audio VST3 instances recall cleanly when moved between macOS and Windows workstations.</p>
+        </article>
+        <article class="faq-item">
+          <h3>What is included in the $5 Indie Mix Pack and the $15 Complete Suite?</h3>
+          <p>Both are one-time offline licenses valid on up to 3 Windows or macOS machines with zero iLok, zero subscriptions, and a 14-day refund. The <a href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">$5 Indie Mix Pack</a> unlocks ChromaComp, ChromaDelay, ChromaVerb, and the 15.97 MB Holiday WAV/MIDI Pack. The <a href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">$15 Complete Suite</a> unlocks all 26 Windows x64 VST3/VST2 plugins, all 12 Universal macOS AUv2/VST3 plugins (38 total builds), and the Holiday WAV/MIDI Pack.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <span>Chroma Audio LLC &middot; Native 64-bit Windows VST3/VST2 &amp; Universal macOS AU/VST3 &middot; Perpetual Offline Licensing</span>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;" aria-label="Official Chroma Audio Channels">
+          <a class="pill" style="border-color:rgba(114,137,218,0.58);color:#dce3ff;" href="https://discord.gg/PkSZBJ6uTU" target="_blank" rel="noopener">Studio Discord</a>
+          <a class="pill" style="border-color:rgba(110,195,228,0.48);color:#eaf4ff;" href="https://x.com/ChromaAudio" target="_blank" rel="noopener">X @ChromaAudio</a>
+          <a class="pill" href="https://github.com/haidood/chroma-release" target="_blank" rel="noopener">GitHub Releases</a>
+          <a class="pill" href="https://github.com/haidood/homebrew-chroma-audio" target="_blank" rel="noopener">Homebrew Tap</a>
+          <a class="pill" href="https://github.com/haidood/scoop-chroma-audio" target="_blank" rel="noopener">Scoop Bucket</a>
+          <a class="pill" href="https://soundcloud.com/chromaaudiosuite" target="_blank" rel="noopener">SoundCloud</a>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <a class="pill" href="../">Storefront</a>
+        <a class="pill" href="../free-vst-plugins/">Free VST3 &amp; AU Plugins</a>
+        <a class="pill" href="../download/">Download Suite</a>
+        <a class="pill" href="https://chroma-cdn.chromaaudio.workers.dev/demo">Browser DSP Test</a>
+        <a class="pill" href="../audio-demos/">Audio Demos</a>
+        <a class="pill" href="../checksums.json">SHA-256 Checksums</a>
+        <a class="pill" href="../benchmarks/">Benchmarks</a>
+        <a class="pill" href="../best-free-stereo-widener-vst/">Free Stereo Widener</a>
+        <a class="pill" href="../best-free-transient-shaper-vst/">Free Transient Shaper</a>
+        <a class="pill" href="../fl-studio-free-vst-plugins/">FL Studio Free VSTs</a>
+        <a class="pill" href="../reaper-free-vst3-plugins/">REAPER Free VST3s</a>
+        <a class="pill" href="../no-ilok-vst-plugins/">No-iLok VSTs</a>
+        <a class="pill" href="../obs-voice-and-queue-beats/">OBS Voice &amp; Queue Beats</a>
+        <a class="pill" href="../pocket/">Chroma Pocket</a>
+        <a class="pill" href="../feed.xml">RSS Feed</a>
+        <a class="pill" href="../sitemap.xml">Sitemap</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+  (function () {
+    var btn = document.getElementById('copy-brew-btn');
+    var cmd = document.getElementById('brew-cmd');
+    if (!btn || !cmd) return;
+    btn.addEventListener('click', function () {
+      var text = cmd.textContent.trim();
+      function done() {
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 1800);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () {});
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

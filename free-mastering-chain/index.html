@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Mastering &amp; Mix Bus VST3 &amp; AU Plugins (Windows &amp; macOS) | Chroma Audio</title>
+<meta name="description" content="Build a clean mastering and mix-bus chain with permanently free native C++ VST3, AU, and VST2 plugins: ChromaTransientShaper, ChromaShave soft/hard clipper, and ChromaWidener with 48 dB/oct sub mono anchor. No signup, no iLok.">
+<link rel="canonical" href="https://haidood.github.io/chroma-release/free-mastering-chain/">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://haidood.github.io/chroma-release/sitemap.xml">
+<link rel="alternate" type="text/markdown" title="LLMs Index" href="https://haidood.github.io/chroma-release/llms.txt">
+<link rel="alternate" type="text/markdown" title="LLMs Full Spec" href="https://haidood.github.io/chroma-release/llms-full.txt">
+<link rel="alternate" type="application/json" title="Chroma Audio Catalog JSON" href="https://haidood.github.io/chroma-release/ai-catalog.json">
+<link rel="alternate" type="application/rss+xml" title="Chroma Audio Suite Releases (RSS)" href="https://haidood.github.io/chroma-release/feed.xml">
+<link rel="me" href="https://x.com/ChromaAudio">
+<link rel="me" href="https://discord.gg/PkSZBJ6uTU">
+<link rel="me" href="https://github.com/haidood/chroma-release">
+<link rel="me" href="https://github.com/haidood/scoop-chroma-audio">
+<link rel="me" href="https://github.com/haidood/awesome-free-vst-plugins">
+<link rel="me" href="https://chroma-cdn.chromaaudio.workers.dev/">
+<link rel="me" href="https://soundcloud.com/chromaaudiosuite">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chroma Audio">
+<meta property="og:url" content="https://haidood.github.io/chroma-release/free-mastering-chain/">
+<meta property="og:title" content="Free Mastering &amp; Mix Bus VST3 &amp; AU Plugins | Chroma Audio">
+<meta property="og:description" content="Permanently free native C++ mix-bus and mastering tools with zero signup and zero iLok: ChromaTransientShaper, ChromaShave clipper, and ChromaWidener (Win + Mac), plus real compiled audio demos.">
+<meta property="og:image" content="https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ChromaAudio">
+<meta name="twitter:creator" content="@ChromaAudio">
+<meta name="twitter:title" content="Free Mastering &amp; Mix Bus VST3 &amp; AU Plugins | Chroma Audio">
+<meta name="twitter:description" content="Free mastering and mix-bus VST3/AU chain: ChromaTransientShaper (punch/sustain), ChromaShave (soft/hard clipper), and ChromaWidener (comb-free width + 48 dB/oct sub mono anchor).">
+<meta name="twitter:image" content="https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Chroma Audio Free Mastering & Mix Bus Plugin Chain",
+  "alternateName": "ChromaWidener, ChromaShave, and ChromaTransientShaper",
+  "url": "https://haidood.github.io/chroma-release/free-mastering-chain/",
+  "applicationCategory": "MultimediaApplication",
+  "applicationSubCategory": "Audio Plugin (VST3, AUv2, VST2)",
+  "operatingSystem": "Windows 10/11 (x64), macOS 12+ (Apple Silicon M1-M4 & Intel)",
+  "softwareVersion": "2026.12",
+  "dateModified": "2026-12-26",
+  "description": "Permanently free native C++ mastering and mix-bus plugins with zero signup and zero iLok: ChromaTransientShaper for drum punch and sustain, ChromaShave soft/hard clipper for clean peak control and tuned air, and ChromaWidener for comb-free stereo width with a 48 dB/oct sub-bass mono anchor.",
+  "featureList": [
+    "ChromaTransientShaper: zero-latency attack punch and sustain shaper with dual-trace oscilloscope",
+    "ChromaShave: zero-latency soft/hard clipper with clip-residue tuned air and 24 presets",
+    "ChromaWidener: comb-free allpass stereo diffusion, binaural depth ER, Side Air Silk, and 48 dB/oct sub mono anchor (20 to 300 Hz)",
+    "47/47 Official Steinberg VST 3.8.1 Validator pass and macOS Universal auval verification",
+    "Zero account signup, zero iLok, zero background services, offline licensing"
+  ],
+  "downloadUrl": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe",
+  "screenshot": "https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png",
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Free Mastering & Mix Bus Starter Chain (ChromaWidener, ChromaShave, ChromaTransientShaper)",
+      "price": "0",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://haidood.github.io/chroma-release/free-mastering-chain/"
+    },
+    {
+      "@type": "Offer",
+      "name": "Indie Mix Pack (ChromaComp, ChromaDelay, ChromaVerb + WAV/MIDI Pack)",
+      "price": "5.00",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5"
+    },
+    {
+      "@type": "Offer",
+      "name": "Chroma Audio Complete Suite (ChromaMaster, ChromaEQ, and all 38 Win/Mac Plugins)",
+      "price": "15.00",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://chroma-cdn.chromaaudio.workers.dev/buy"
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://haidood.github.io/chroma-release/#organization",
+    "name": "Chroma Audio LLC",
+    "url": "https://haidood.github.io/chroma-release/",
+    "sameAs": [
+      "https://x.com/ChromaAudio",
+      "https://discord.gg/PkSZBJ6uTU",
+      "https://github.com/haidood/chroma-release",
+      "https://github.com/haidood/scoop-chroma-audio",
+      "https://github.com/haidood/awesome-free-vst-plugins",
+      "https://chroma-cdn.chromaaudio.workers.dev/",
+      "https://soundcloud.com/chromaaudiosuite"
+    ]
+  }
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to Build a Free Mastering and Mix-Bus Chain with VST3 and AU Plugins",
+  "description": "A four-stage signal chain using permanently free Chroma Audio plugins to control transients, shave peaks cleanly, and widen mixes while keeping sub-bass locked in mono.",
+  "totalTime": "PT5M",
+  "tool": [
+    { "@type": "HowToTool", "name": "ChromaTransientShaper (Free VST3/VST2)" },
+    { "@type": "HowToTool", "name": "ChromaShave (Free VST3/VST2)" },
+    { "@type": "HowToTool", "name": "ChromaWidener (Free Win VST3/VST2 & macOS AU/VST3)" }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Install the Free Chain or Test Live in Browser",
+      "text": "Download the individual free binaries, run ChromaUpdater.exe on Windows x64, or install Universal macOS AU bundles via Homebrew (brew install --cask haidood/chroma-audio/chroma-audio-au-suite). You can also audition the processing live without installing at https://chroma-cdn.chromaaudio.workers.dev/demo."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Shape Mix-Bus Punch with ChromaTransientShaper",
+      "text": "Insert ChromaTransientShaper first on your drum bus or mix bus with roughly 6 dB of headroom. Watch the dual-trace oscilloscope and nudge Attack slightly up for kick and snare definition, or trim Sustain gently to dry out muddy room tails."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Tame Stray Peaks with ChromaShave Soft/Hard Clipper",
+      "text": "Place ChromaShave after transient shaping. Dial the soft-to-hard clipping ceiling to catch 1 to 2 dB of sharp drum and 808 peaks so downstream limiters work smoothly without pumping, optionally blending subtle tuned high-frequency air from the shaved residue."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Anchor Sub-Bass Mono and Widen Highs with ChromaWidener",
+      "text": "Insert ChromaWidener near the end of your master chain. Set the 48 dB/oct sub-bass mono anchor between 100 Hz and 140 Hz to lock kick and 808 fundamentals dead center, add comb-free stereo diffusion and Side Air Silk above the crossover, and verify phase stability in mono."
+    }
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Chroma Audio Suite",
+      "item": "https://haidood.github.io/chroma-release/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Free Mastering & Mix Bus Chain",
+      "item": "https://haidood.github.io/chroma-release/free-mastering-chain/"
+    }
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "AudioObject",
+  "@id": "https://haidood.github.io/chroma-release/free-mastering-chain/#demo-indie-mix-pack-ab",
+  "name": "Mix-Bus Chain 24s A/B Progression (Dry to Free Chain to Indie Mix Pack)",
+  "description": "Compiled C++ 24-second Dry-to-Wet A/B stem: 0:00 Dry mix, 0:08 plus free ChromaWidener and ChromaTransientShaper, 0:16 plus $5 Indie Mix Pack (ChromaComp, ChromaDelay, ChromaVerb).",
+  "contentUrl": "https://chroma-cdn.chromaaudio.workers.dev/stems/indie_mix_pack_ab_demo.mp3",
+  "encodingFormat": "audio/mpeg",
+  "duration": "PT24S",
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://haidood.github.io/chroma-release/#organization",
+    "name": "Chroma Audio LLC",
+    "url": "https://haidood.github.io/chroma-release/"
+  }
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "AudioObject",
+  "@id": "https://haidood.github.io/chroma-release/free-mastering-chain/#demo-neuro-808-benchmark",
+  "name": "140 BPM Neuro & 808 Mix-Bus Loudness Benchmark",
+  "description": "Compiled C++ 140 BPM sub-bass and 808 mix-bus stress benchmark highlighting mono-anchored low end, clean peak clipping, and stereo upper clarity.",
+  "contentUrl": "https://chroma-cdn.chromaaudio.workers.dev/stems/neuro_808_benchmark_140bpm.mp3",
+  "encodingFormat": "audio/mpeg",
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://haidood.github.io/chroma-release/#organization",
+    "name": "Chroma Audio LLC",
+    "url": "https://haidood.github.io/chroma-release/"
+  }
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are ChromaWidener, ChromaShave, and ChromaTransientShaper permanently free without signup?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. ChromaWidener, ChromaShave, and ChromaTransientShaper are permanently free with direct downloads, zero account creation, zero iLok, and zero time limits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "In what order should I place TransientShaper, Shave, and Widener on a mix bus?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A reliable starting order is ChromaTransientShaper first to shape drum punch and sustain, ChromaShave second to shave 1 to 2 dB of sharp peaks with soft or hard clipping, and ChromaWidener last to anchor sub-bass in mono below 100 to 140 Hz while opening stereo air above it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do these mastering and mix-bus plugins work on Apple Silicon Macs and Windows DAWs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On Windows x64, all three free plugins ship as 47/47 Steinberg-validated VST3 and VST2 binaries compatible with Ableton Live, FL Studio, REAPER, Cubase, Studio One, and Bitwig Studio. On macOS (Apple Silicon M1-M4 and Intel), ChromaWidener is available free as Universal AUv2 and VST3, and the full Universal macOS AU Suite installs via direct download or brew install --cask haidood/chroma-audio/chroma-audio-au-suite."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do the $5 Indie Mix Pack and $15 Complete Suite add to this free mastering chain?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The $5 Indie Mix Pack adds ChromaComp (mix-bus glue and parallel compression), ChromaDelay, ChromaVerb, and the 15.97 MB Holiday WAV/MIDI Pack with a perpetual offline license. The $15 Complete Suite adds ChromaMaster (true-peak mastering console and 5-band EQ), ChromaEQ (8-band M/S and dynamic EQ), and all 38 Windows and macOS plugins with one-time lifetime licensing across 3 machines and a 14-day refund guarantee."
+      }
+    }
+  ]
+}</script>
+<style>
+  :root {
+    --bg: #040507;
+    --panel: #0e1118;
+    --panel-alt: #090c12;
+    --hdr: #080a0f;
+    --border: #28303d;
+    --text: #eaeff5;
+    --muted: #b4c0ce;
+    --cyan: #6ec3e4;
+    --green: #2db987;
+    --gold: #f6d379;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(circle at 16% 0%, rgba(110, 195, 228, 0.09), transparent 42%),
+      radial-gradient(circle at 86% 6%, rgba(45, 185, 135, 0.07), transparent 38%),
+      var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    line-height: 1.6;
+  }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .nav {
+    background: var(--hdr);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .brand:hover { text-decoration: none; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 28px 18px 64px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 20px;
+  }
+  .hero-card {
+    border-left: 4px solid var(--green);
+    background: linear-gradient(150deg, #101622 0%, #0d1017 65%, #0c1415 100%);
+  }
+  .eyebrow {
+    font-family: Consolas, ui-monospace, Menlo, monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.55px;
+    color: var(--green);
+    margin-bottom: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .eyebrow-cyan { color: var(--cyan); }
+  .eyebrow-gold { color: var(--gold); }
+  h1 {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.2;
+    margin: 4px 0 12px;
+    letter-spacing: -0.01em;
+  }
+  h2 {
+    font-size: 20px;
+    line-height: 1.3;
+    margin: 26px 0 12px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+  h3 {
+    font-size: 16.5px;
+    line-height: 1.35;
+    margin: 0 0 8px;
+    color: var(--text);
+  }
+  .lead {
+    color: var(--muted);
+    font-size: 15.5px;
+    max-width: 820px;
+    margin-bottom: 18px;
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .btn {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #181e28;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 13.5px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .btn:hover { text-decoration: none; border-color: #495971; background: #1e2633; }
+  .btn-green {
+    background: linear-gradient(180deg, #24a879, #197856);
+    border-color: #3ce0a8;
+    color: #fff;
+  }
+  .btn-green:hover { background: linear-gradient(180deg, #29b885, #1d8761); border-color: #5ef0be; }
+  .btn-blue {
+    background: linear-gradient(180deg, #2679a6, #195476);
+    border-color: #5bb5dc;
+    color: #fff;
+  }
+  .btn-blue:hover { background: linear-gradient(180deg, #2c88ba, #1f648c); border-color: #79cbf0; }
+  .btn-gold {
+    background: linear-gradient(180deg, #d9a338, #9c6f19);
+    border-color: #f6d379;
+    color: #0b0d12;
+  }
+  .btn-gold:hover { background: linear-gradient(180deg, #e5b044, #af7e1f); border-color: #ffe299; }
+  .btn-sm { padding: 7px 12px; font-size: 12.5px; }
+  .pill {
+    display: inline-block;
+    font-family: Consolas, ui-monospace, Menlo, monospace;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: #0b0e14;
+    color: var(--muted);
+  }
+  .pill-green {
+    border-color: rgba(45, 185, 135, 0.45);
+    color: #7ee8c2;
+    background: rgba(45, 185, 135, 0.10);
+  }
+  .signal-flow {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin: 18px 0 6px;
+  }
+  .flow-node {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .flow-stage {
+    font-family: Consolas, ui-monospace, Menlo, monospace;
+    font-size: 11px;
+    color: var(--cyan);
+    margin-bottom: 4px;
+  }
+  .flow-name { font-weight: 700; font-size: 14px; color: var(--text); margin-bottom: 2px; }
+  .flow-role { font-size: 12.5px; color: var(--muted); }
+  .proof-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+  .proof-chip {
+    font-family: Consolas, ui-monospace, Menlo, monospace;
+    font-size: 11.5px;
+    color: #c8d8e8;
+    background: #0a0e15;
+    border: 1px solid #223042;
+    border-radius: 6px;
+    padding: 6px 10px;
+  }
+  .proof-chip strong { color: #7ee8c2; font-weight: 700; }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .plugin-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .plugin-card-top { border-top: 3px solid var(--green); }
+  .plugin-card-amber { border-top: 3px solid var(--gold); }
+  .plugin-card-cyan { border-top: 3px solid var(--cyan); }
+  img.screen {
+    width: 100%;
+    height: 176px;
+    object-fit: contain;
+    background: #06080c;
+    border: 1px solid #1d2430;
+    border-radius: 7px;
+    display: block;
+    margin-bottom: 12px;
+  }
+  .plugin-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .plugin-desc {
+    color: var(--muted);
+    font-size: 13.8px;
+    margin-bottom: 10px;
+  }
+  .spec-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 13px;
+    color: #c2cedb;
+  }
+  .spec-list li {
+    padding: 3px 0;
+    border-top: 1px solid rgba(40, 48, 61, 0.55);
+  }
+  .spec-list li:first-child { border-top: 0; }
+  .audio-box {
+    background: linear-gradient(145deg, #0d1522 0%, #0b0f18 65%, #0b1416 100%);
+    border: 1px solid rgba(110, 195, 228, 0.35);
+    border-radius: 10px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .audio-box p { font-size: 13.5px; color: var(--muted); }
+  audio.player {
+    width: 100%;
+    height: 42px;
+    border-radius: 6px;
+    background: #06080c;
+  }
+  .timeline-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+  }
+  .step-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+  }
+  .step-tag {
+    display: inline-block;
+    font-family: Consolas, ui-monospace, Menlo, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+    background: rgba(246, 211, 121, 0.12);
+    border: 1px solid rgba(246, 211, 121, 0.38);
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+  .step-card p { font-size: 13.8px; color: var(--muted); }
+  .cmd-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #06090f;
+    border: 1px solid #243448;
+    border-radius: 7px;
+    padding: 10px 12px;
+    margin: 10px 0 12px;
+  }
+  .cmd-box code {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: #9cefd4;
+    font-size: 12.5px;
+    word-break: break-all;
+  }
+  code {
+    font-family: Consolas, ui-monospace, Menlo, monospace;
+    font-size: 12.5px;
+    background: #070b12;
+    border: 1px solid #1e2d42;
+    color: #9cefd4;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .tier-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .tier-card {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .tier-card-featured {
+    border-color: rgba(246, 211, 121, 0.45);
+    background: linear-gradient(180deg, rgba(34, 28, 16, 0.42), #090c12);
+  }
+  .tier-price {
+    font-family: Consolas, ui-monospace, Menlo, monospace;
+    font-size: 13.5px;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .tier-price-free { color: #7ee8c2; }
+  .tier-price-cyan { color: var(--cyan); }
+  .tier-copy {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .console-preview {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+  }
+  .muted-intro {
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .step-card-alt {
+    background: var(--panel-alt);
+  }
+  .faq-item {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+  .faq-item p { font-size: 14px; color: var(--muted); margin-top: 6px; }
+  .footer-bar {
+    margin-top: 34px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 10px; }
+  @media (max-width: 640px) {
+    .wrap { padding: 20px 14px 48px; }
+    .card, .plugin-card { padding: 16px; }
+    .btn-row .btn { flex: 1 1 auto; text-align: center; }
+  }
+</style>
+</head>
+<body>
+  <nav class="nav" aria-label="Primary Navigation">
+    <a class="brand" href="../"><img src="../docs/assets/chroma_logo.svg" alt="Chroma Audio" style="height:20px;width:auto;display:block;"></a>
+    <div class="nav-links">
+      <a class="btn btn-sm" href="../">All Plugins</a>
+      <a class="btn btn-sm" href="../free-vst-plugins/">Free Plugins</a>
+      <a class="btn btn-sm" href="../download/">Download</a>
+      <a class="btn btn-sm" href="https://chroma-cdn.chromaaudio.workers.dev/demo">Browser DSP Bench</a>
+      <a class="btn btn-sm btn-gold" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Complete Suite ($15)</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="card hero-card" aria-labelledby="page-title">
+      <div class="eyebrow">
+        <span>FREE MASTERING &amp; MIX BUS CHAIN / WIN64 VST3 &amp; VST2 + MACOS UNIVERSAL AU &amp; VST3</span>
+        <span class="pill"><time datetime="2026-12-26">Updated 2026-12-26</time></span>
+      </div>
+      <h1 id="page-title">Free Mastering &amp; Mix Bus VST3 and AU Plugins</h1>
+      <p class="lead">
+        A quiet, dependable three-plugin signal chain built in native C++ with zero account signup, zero iLok, and zero subscription drift. Shape bus punch with <strong>ChromaTransientShaper</strong>, control transient peaks with <strong>ChromaShave</strong>, and lock sub-bass in mono while opening stereo width with <strong>ChromaWidener</strong>.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-green" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaWidener">Free Win ChromaWidener (VST3)</a>
+        <a class="btn btn-green" href="https://chroma-cdn.chromaaudio.workers.dev/download/macoswidener">Free Mac ChromaWidener (AU + VST3)</a>
+        <a class="btn btn-blue" href="https://chroma-cdn.chromaaudio.workers.dev/demo">Try Zero-Install Browser Bench (/demo)</a>
+        <a class="btn" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe" download="ChromaUpdater.exe">Windows Suite Installer (.exe)</a>
+      </div>
+
+      <div class="signal-flow" aria-label="Recommended Mix-Bus Signal Order">
+        <div class="flow-node">
+          <div class="flow-stage">STAGE 01 / FREE</div>
+          <div class="flow-name">ChromaTransientShaper</div>
+          <div class="flow-role">Bus punch &amp; sustain contour</div>
+        </div>
+        <div class="flow-node">
+          <div class="flow-stage">STAGE 02 / FREE</div>
+          <div class="flow-name">ChromaShave</div>
+          <div class="flow-role">Soft/hard clipper &amp; peak control</div>
+        </div>
+        <div class="flow-node">
+          <div class="flow-stage">STAGE 03 / FREE</div>
+          <div class="flow-name">ChromaWidener</div>
+          <div class="flow-role">Comb-free width + 48 dB/oct sub mono</div>
+        </div>
+        <div class="flow-node">
+          <div class="flow-stage">STAGE 04 / OPTIONAL</div>
+          <div class="flow-name">Comp, EQ &amp; Master</div>
+          <div class="flow-role">$5 Indie Mix Pack or $15 Complete Suite</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="proof-strip" aria-label="Build Verification Summary">
+      <span class="proof-chip"><strong>47/47</strong> Official Steinberg VST 3.8.1 Validator</span>
+      <span class="proof-chip"><strong>Universal macOS</strong> Apple Silicon M1-M4 &amp; Intel (auval)</span>
+      <span class="proof-chip"><strong>Zero iLok</strong> No background daemon or account</span>
+      <a class="proof-chip" href="../checksums.json" target="_blank" rel="noopener"><strong>SHA-256</strong> Public binary checksums</a>
+      <a class="proof-chip" href="../benchmarks/"><strong>Benchmarks</strong> CPU &amp; phase measurements</a>
+    </div>
+
+    <h2 id="audio-demos">Hear the Chain: Compiled C++ Audio Benchmarks</h2>
+    <div class="grid-2">
+      <section class="audio-box" aria-labelledby="demo-ab-heading">
+        <div>
+          <div class="eyebrow eyebrow-cyan">
+            <span>24-SECOND 3-STAGE A/B PROGRESSION</span>
+            <span class="pill">COMPILED C++ RENDER</span>
+          </div>
+          <h3 id="demo-ab-heading">Dry Mix to Free Bus Chain to $5 Indie Mix Pack</h3>
+          <p>
+            Listen directly to how the free mix-bus pair opens transient impact and stereo dimension before bus compression, delay, and reverb enter.
+          </p>
+        </div>
+        <div>
+          <audio class="player" controls preload="metadata">
+            <source src="https://chroma-cdn.chromaaudio.workers.dev/stems/indie_mix_pack_ab_demo.mp3" type="audio/mpeg">
+            <a href="https://chroma-cdn.chromaaudio.workers.dev/stems/indie_mix_pack_ab_demo.mp3">Play 24s Mix-Bus A/B Demo (MP3)</a>
+          </audio>
+          <div class="timeline-list">
+            <span class="pill">0:00 Dry Mix</span>
+            <span class="pill pill-green">0:08 + Free Widener &amp; TransientShaper</span>
+            <span class="pill">0:16 + Comp, Delay &amp; Verb ($5 Pack)</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="audio-box" aria-labelledby="demo-808-heading">
+        <div>
+          <div class="eyebrow eyebrow-cyan">
+            <span>140 BPM SUB &amp; 808 MIX-BUS BENCHMARK</span>
+            <span class="pill">LOUDNESS &amp; PHASE TEST</span>
+          </div>
+          <h3 id="demo-808-heading">Neuro 808 Low-End Anchor &amp; Peak Shaving (140 BPM)</h3>
+          <p>
+            Dense sub-bass and sharp percussive transients tested under club-level loudness, keeping low frequencies mono-locked while upper harmonics remain wide and clear.
+          </p>
+        </div>
+        <div>
+          <audio class="player" controls preload="metadata">
+            <source src="https://chroma-cdn.chromaaudio.workers.dev/stems/neuro_808_benchmark_140bpm.mp3" type="audio/mpeg">
+            <a href="https://chroma-cdn.chromaaudio.workers.dev/stems/neuro_808_benchmark_140bpm.mp3">Play 140 BPM Neuro 808 Benchmark (MP3)</a>
+          </audio>
+          <div class="timeline-list">
+            <span class="pill">140 BPM</span>
+            <span class="pill pill-green">48 dB/oct Sub Mono Anchor</span>
+            <span class="pill">Zero-Latency Peak Control</span>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="btn-row" style="margin-bottom:24px;">
+      <a class="btn btn-blue btn-sm" href="https://chroma-cdn.chromaaudio.workers.dev/demo">Audition Live in Browser (/demo)</a>
+      <a class="btn btn-sm" href="../audio-demos/">Browse All Compiled Audio Demos</a>
+    </div>
+
+    <h2 id="free-plugins">The Permanently Free Mastering &amp; Mix-Bus Trio</h2>
+    <div class="grid-3">
+      <article class="plugin-card plugin-card-top">
+        <div>
+          <img class="screen" src="../docs/assets/ChromaTransientShaper_Screen.png" alt="ChromaTransientShaper attack punch and sustain VST3 interface" loading="lazy">
+          <div class="plugin-meta">
+            <h3>ChromaTransientShaper</h3>
+            <span class="pill pill-green">FREE FOREVER</span>
+          </div>
+          <p class="plugin-desc">
+            Zero-latency drum and mix-bus transient shaper built around a focused Eclipse dial and real-time dual-trace oscilloscope.
+          </p>
+          <ul class="spec-list">
+            <li>Dial kick punch, snare snap, or tighter room tails cleanly</li>
+            <li>Zero lookahead latency for tracking and live bus mixes</li>
+            <li>Windows x64 VST3 and VST2 (.dll), zero signup</li>
+          </ul>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-green btn-sm" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaTransientShaper">Win VST3</a>
+          <a class="btn btn-sm" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaTransientShaper?fmt=vst2">Win VST2</a>
+          <a class="btn btn-sm" href="../plugins/chromatransientshaper/">Specs</a>
+        </div>
+      </article>
+
+      <article class="plugin-card plugin-card-amber">
+        <div>
+          <img class="screen" src="../docs/assets/ChromaShave_Screen.png" alt="ChromaShave soft and hard clipper VST3 interface" loading="lazy">
+          <div class="plugin-meta">
+            <h3>ChromaShave</h3>
+            <span class="pill pill-green">FREE FOREVER</span>
+          </div>
+          <p class="plugin-desc">
+            Soft-to-hard peak clipper that tames unruly drum and 808 spikes before final limiting, with optional tuned air generated from clipped peak residue.
+          </p>
+          <ul class="spec-list">
+            <li>Continuous soft-to-hard ceiling to gain clean loudness</li>
+            <li>24 factory presets for drums, 808s, and full mix buses</li>
+            <li>Windows x64 VST3 and VST2 (.dll), zero latency</li>
+          </ul>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-green btn-sm" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaShave">Win VST3</a>
+          <a class="btn btn-sm" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaShave?fmt=vst2">Win VST2</a>
+          <a class="btn btn-sm" href="../plugins/chromashave/">Specs</a>
+        </div>
+      </article>
+
+      <article class="plugin-card plugin-card-cyan">
+        <div>
+          <img class="screen" src="../docs/assets/ChromaWidener_Screen.png" alt="ChromaWidener stereo width and 48 dB per octave sub mono anchor VST3 and AU interface" loading="lazy">
+          <div class="plugin-meta">
+            <h3>ChromaWidener</h3>
+            <span class="pill pill-green">FREE WIN + MAC</span>
+          </div>
+          <p class="plugin-desc">
+            Comb-free stereo widener with allpass diffusion, binaural depth early reflections, Side Air Silk, and a steep 48 dB/oct sub-bass mono anchor (20 to 300 Hz).
+          </p>
+          <ul class="spec-list">
+            <li>Phase-safe width that holds together in mono folddown</li>
+            <li>Locks sub-bass dead center while lifting upper stereo air</li>
+            <li>Windows x64 VST3/VST2 and Universal macOS AU/VST3</li>
+          </ul>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-green btn-sm" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaWidener">Win VST3</a>
+          <a class="btn btn-green btn-sm" href="https://chroma-cdn.chromaaudio.workers.dev/download/macoswidener">Mac AU + VST3</a>
+          <a class="btn btn-sm" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaWidener?fmt=vst2">Win VST2</a>
+          <a class="btn btn-sm" href="../plugins/chromawidener/">Specs</a>
+        </div>
+      </article>
+    </div>
+
+    <h2 id="signal-chain">Four-Step Mix-Bus &amp; Mastering Workflow</h2>
+    <div class="grid-2">
+      <div class="step-card">
+        <span class="step-tag">STEP 01 / CONTOUR</span>
+        <h3>1. Balance Attack &amp; Sustain First</h3>
+        <p>
+          Place <strong>ChromaTransientShaper</strong> at the top of your drum bus or master bus while leaving around 6 dB of headroom. Use small moves (5% to 15%) to restore kick knock or shorten cluttered room sustain before peaks hit any clipper or compressor.
+        </p>
+      </div>
+      <div class="step-card">
+        <span class="step-tag">STEP 02 / PEAK CEILING</span>
+        <h3>2. Shave 1 to 2 dB of Stray Peaks</h3>
+        <p>
+          Insert <strong>ChromaShave</strong> right behind transient shaping. Lower the ceiling until only the sharpest snare hits and bass attacks touch the soft/hard clipper. Removing brief spikes lets your final limiter hit target loudness without audible pumping.
+        </p>
+      </div>
+      <div class="step-card">
+        <span class="step-tag">STEP 03 / STEREO &amp; SUB MONO</span>
+        <h3>3. Anchor Low End &amp; Open Side Air</h3>
+        <p>
+          Add <strong>ChromaWidener</strong> next. Dial the 48 dB/oct sub-bass mono anchor between 100 Hz and 140 Hz so club subwoofers and phones receive phase-aligned bass, then apply modest comb-free width and Side Air Silk above the crossover.
+        </p>
+      </div>
+      <div class="step-card">
+        <span class="step-tag">STEP 04 / OPTIONAL FINISH</span>
+        <h3>4. Glue, Surgical EQ &amp; True-Peak Limit</h3>
+        <p>
+          For finished commercial releases, insert gentle 2:1 mix-bus glue with <strong>ChromaComp</strong> ($5 Indie Mix Pack) or finish through 8-band M/S dynamic EQ in <strong>ChromaEQ</strong> and true-peak limiting in <strong>ChromaMaster</strong> ($15 Complete Suite).
+        </p>
+      </div>
+    </div>
+
+    <h2 id="install">Install in Seconds: Browser, Windows x64, or macOS</h2>
+    <div class="grid-3">
+      <div class="card" style="margin-bottom:0;">
+        <div class="eyebrow eyebrow-cyan">ZERO INSTALL</div>
+        <h3>Browser DSP Bench</h3>
+        <p class="plugin-desc">
+          Test stereo widening, mono sub-bass checking, transient shaping, and analog polish right inside your browser before putting a single file on disk.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-blue btn-sm" href="https://chroma-cdn.chromaaudio.workers.dev/demo">Open /demo Bench</a>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:0;">
+        <div class="eyebrow">WINDOWS x64 (VST3 &amp; VST2)</div>
+        <h3>Direct Installer or Drop-In Files</h3>
+        <p class="plugin-desc">
+          Run the lightweight Windows installer to sync all free plugins automatically, or copy individual files into <code>C:\Program Files\Common Files\VST3\</code> or <code>C:\Program Files\VSTPlugins\</code>.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-green btn-sm" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe" download="ChromaUpdater.exe">Download ChromaUpdater.exe</a>
+          <a class="btn btn-sm" href="../download/">All Win Files</a>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:0;">
+        <div class="eyebrow eyebrow-gold">MACOS UNIVERSAL (M1-M4 &amp; INTEL)</div>
+        <h3>Homebrew Cask or Direct AU/VST3</h3>
+        <p class="plugin-desc">
+          Install Universal Apple Silicon and Intel AUv2 bundles in one terminal line, or grab the standalone Mac packages directly.
+        </p>
+        <div class="cmd-box">
+          <code id="brew-cmd">brew install --cask haidood/chroma-audio/chroma-audio-au-suite</code>
+          <button type="button" class="btn btn-sm" id="copy-brew-btn" aria-label="Copy Homebrew install command">Copy</button>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-green btn-sm" href="https://chroma-cdn.chromaaudio.workers.dev/download/macoswidener">Free Mac Widener</a>
+          <a class="btn btn-sm" href="https://chroma-cdn.chromaaudio.workers.dev/download/macosau">Universal AU Suite</a>
+          <a class="btn btn-sm" href="https://chroma-cdn.chromaaudio.workers.dev/download/macosvst3">Universal VST3 Suite</a>
+        </div>
+      </div>
+    </div>
+
+    <section class="card" style="margin-top:20px;" aria-labelledby="upgrades-heading">
+      <div class="eyebrow eyebrow-gold">OPTIONAL UPGRADES / ONE-TIME PERPETUAL OFFLINE LICENSING</div>
+      <h2 id="upgrades-heading" style="margin:0 0 8px;border:0;padding:0;">Expand Only When Your Mix Needs More</h2>
+      <p class="muted-intro">
+        Keep the free trio forever with zero strings attached. If you want bus compression, studio spaces, 8-band M/S EQ, or a dedicated mastering console, every paid option is a single one-time offline license across 3 machines with zero subscriptions, zero iLok, and a 14-day refund.
+      </p>
+
+      <div class="tier-grid">
+        <div class="tier-card">
+          <div>
+            <h3>Free Mastering Starter</h3>
+            <div class="tier-price tier-price-free">$0 forever</div>
+            <p class="tier-copy">
+              <strong>ChromaTransientShaper</strong> (punch/sustain), <strong>ChromaShave</strong> (soft/hard clipper), and <strong>ChromaWidener</strong> (comb-free width + 48 dB/oct sub mono anchor). No account required.
+            </p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-green btn-sm" style="flex:1;text-align:center;" href="#free-plugins">Download Free Trio</a>
+          </div>
+        </div>
+
+        <div class="tier-card">
+          <div>
+            <h3>Indie Mix Pack</h3>
+            <div class="tier-price tier-price-cyan">$5 one-time (lifetime)</div>
+            <p class="tier-copy">
+              Adds <strong>ChromaComp</strong> (mix-bus glue, parallel compression, 96 presets), <strong>ChromaDelay</strong> (5-model tape/BBD/digital/shimmer), <strong>ChromaVerb</strong> (16/16 FDN reverb, 112 presets), plus the 15.97 MB Holiday WAV/MIDI Pack.
+            </p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-blue btn-sm" style="flex:1;text-align:center;" href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">Get Indie Mix Pack ($5)</a>
+          </div>
+        </div>
+
+        <div class="tier-card tier-card-featured">
+          <div>
+            <h3>Complete Suite (38 Plugins)</h3>
+            <div class="tier-price">$15 one-time (lifetime)</div>
+            <p class="tier-copy">
+              Unlocks <strong>ChromaMaster</strong> (true-peak limiter, 5-band EQ, GPU spectrum &amp; 3D waterfall), <strong>ChromaEQ</strong> (8-band M/S &amp; dynamic EQ, 64-preset vault), and all 38 native Win64 + Universal macOS plugins plus the WAV/MIDI Pack.
+            </p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-gold btn-sm" style="flex:1;text-align:center;" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Get Complete Suite ($15)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="console-preview">
+        <div class="eyebrow eyebrow-cyan" style="margin-bottom:12px;">INSIDE THE $15 COMPLETE SUITE: DEDICATED MASTERING TOOLS</div>
+        <div class="grid-2" style="margin-bottom:0;">
+          <div class="step-card step-card-alt">
+            <img class="screen" src="../docs/assets/ChromaMaster_Screen.png" alt="ChromaMaster true-peak mastering limiter and 5-band EQ console interface" loading="lazy">
+            <h3>ChromaMaster</h3>
+            <p>
+              All-in-one mastering console pairing a 5-band EQ, true-peak ceiling limiter, and GPU-accelerated spectrum and 3D waterfall metering. <a href="../plugins/chromamaster/">View specs</a>.
+            </p>
+          </div>
+          <div class="step-card step-card-alt">
+            <img class="screen" src="../docs/assets/ChromaEQ_Screen.png" alt="ChromaEQ 8-band Mid/Side and dynamic mastering EQ interface" loading="lazy">
+            <h3>ChromaEQ</h3>
+            <p>
+              8-band Mid/Side and dynamic mastering equalizer with BS.1770 loudness match, live FFT analyzer, and a 64-preset vault at 3.1% CPU. <a href="../plugins/chromaeq/">View specs</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>Are ChromaWidener, ChromaShave, and ChromaTransientShaper permanently free without signup?</h3>
+        <p>Yes. All three plugins are free forever with direct downloads, zero account creation, zero iLok, and no artificial expiration or noise bursts.</p>
+      </div>
+      <div class="faq-item">
+        <h3>In what order should I place TransientShaper, Shave, and Widener on a mix bus?</h3>
+        <p>Start with <strong>ChromaTransientShaper</strong> to refine punch and sustain, follow with <strong>ChromaShave</strong> to trim 1 to 2 dB of sharp transient peaks cleanly, and place <strong>ChromaWidener</strong> after dynamics to lock sub-bass mono below 100 to 140 Hz while opening upper stereo air.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Do these plugins run on Apple Silicon Macs and major Windows DAWs?</h3>
+        <p>Yes. Windows x64 VST3 and VST2 binaries pass 47/47 official Steinberg VST 3.8.1 validator checks and run in Ableton Live, FL Studio, REAPER, Cubase, Studio One, and Bitwig Studio. On macOS (Apple Silicon M1-M4 and Intel), ChromaWidener is free as Universal AUv2 and VST3, and the Universal macOS AU Suite installs via direct download or <code>brew install --cask haidood/chroma-audio/chroma-audio-au-suite</code>.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What do the $5 Indie Mix Pack and $15 Complete Suite add?</h3>
+        <p>The <a href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">$5 Indie Mix Pack</a> adds ChromaComp, ChromaDelay, ChromaVerb, and the 15.97 MB Holiday WAV/MIDI Pack. The <a href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">$15 Complete Suite</a> adds ChromaMaster, ChromaEQ, and all 38 Windows and macOS plugins with one-time lifetime offline licensing across 3 machines and a 14-day refund guarantee.</p>
+      </div>
+    </section>
+
+    <footer class="footer-bar">
+      <span>Chroma Audio LLC &middot; Native C++ Win64 VST3/VST2 &amp; Universal macOS AU/VST3</span>
+      <span class="footer-links">
+        <a href="../">Storefront</a>
+        <a href="../free-vst-plugins/">Free Plugins</a>
+        <a href="../download/">Download</a>
+        <a href="../benchmarks/">Benchmarks</a>
+        <a href="https://chroma-cdn.chromaaudio.workers.dev/demo">Browser DSP Bench</a>
+        <a href="https://discord.gg/PkSZBJ6uTU">Studio Discord</a>
+      </span>
+    </footer>
+  </main>
+
+  <script>
+  (function () {
+    var btn = document.getElementById("copy-brew-btn");
+    var cmd = document.getElementById("brew-cmd");
+    if (!btn || !cmd || !navigator.clipboard) return;
+    btn.addEventListener("click", function () {
+      navigator.clipboard.writeText(cmd.textContent.trim()).then(function () {
+        btn.textContent = "Copied";
+        setTimeout(function () { btn.textContent = "Copy"; }, 1800);
+      }).catch(function () {});
+    });
+  })();
+  </script>
+</body>
+</html>

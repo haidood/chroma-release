@@ -1,0 +1,2292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Online LUFS, True Peak, Crest Factor &amp; Sub-Bass Phase Doctor | Chroma Audio</title>
+<meta name="description" content="Free 100% browser-based audio mix analyzer. Drop any WAV, MP3, OGG, or FLAC locally to measure ITU-R BS.1770 LUFS, 4x True Peak, Crest Factor, sub-bass mono phase correlation, stereo width, and 4-band balance with zero file uploads.">
+<link rel="canonical" href="https://haidood.github.io/chroma-release/tools/mix-doctor/">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://haidood.github.io/chroma-release/sitemap.xml">
+<link rel="alternate" type="text/markdown" title="LLMs Index" href="https://haidood.github.io/chroma-release/llms.txt">
+<link rel="alternate" type="text/markdown" title="LLMs Full Spec" href="https://haidood.github.io/chroma-release/llms-full.txt">
+<link rel="alternate" type="application/json" title="Chroma Audio Catalog JSON" href="https://haidood.github.io/chroma-release/ai-catalog.json">
+<link rel="alternate" type="application/rss+xml" title="Chroma Audio Suite Releases (RSS)" href="https://haidood.github.io/chroma-release/feed.xml">
+<link rel="me" href="https://x.com/ChromaAudio">
+<link rel="me" href="https://discord.gg/PkSZBJ6uTU">
+<link rel="me" href="https://github.com/haidood/chroma-release">
+<link rel="me" href="https://github.com/haidood/scoop-chroma-audio">
+<link rel="me" href="https://github.com/haidood/homebrew-chroma-audio">
+<link rel="me" href="https://github.com/haidood/awesome-free-vst-plugins">
+<link rel="me" href="https://chroma-cdn.chromaaudio.workers.dev/">
+<link rel="me" href="https://soundcloud.com/chromaaudiosuite">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chroma Audio">
+<meta property="og:url" content="https://haidood.github.io/chroma-release/tools/mix-doctor/">
+<meta property="og:title" content="Free Online LUFS, True Peak, Crest Factor &amp; Sub-Bass Phase Doctor | Chroma Audio">
+<meta property="og:description" content="Analyze WAV, MP3, OGG, or FLAC tracks locally in your browser. Measure BS.1770 LUFS, 4x True Peak, Crest Factor, sub-bass mono correlation, stereo width, and 4-band spectral balance with zero uploads.">
+<meta property="og:image" content="https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ChromaAudio">
+<meta name="twitter:creator" content="@ChromaAudio">
+<meta name="twitter:title" content="Free Online LUFS, True Peak, Crest Factor &amp; Sub-Bass Phase Doctor | Chroma Audio">
+<meta name="twitter:description" content="100% client-side browser loudness and phase checker: ITU-R BS.1770 LUFS, 4x True Peak, Crest Factor, sub-bass mono phase, stereo width, and live mono audition.">
+<meta name="twitter:image" content="https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Chroma Audio Mix Doctor: Free Online LUFS, True Peak, Crest Factor & Sub-Bass Phase Analyzer",
+  "url": "https://haidood.github.io/chroma-release/tools/mix-doctor/",
+  "applicationCategory": "MultimediaApplication",
+  "applicationSubCategory": "Audio Analysis and Loudness Metering",
+  "operatingSystem": "Any modern web browser (Windows, macOS, Linux, ChromeOS)",
+  "browserRequirements": "Requires WebAudio API and HTML5 Canvas",
+  "isAccessibleForFree": true,
+  "dateModified": "2026-12-26",
+  "description": "Free 100% client-side browser audio diagnostic tool for producers and mastering engineers. Measures ITU-R BS.1770 K-weighted integrated LUFS, RMS dBFS, sample peak, 4x interpolated true peak, clip count, crest factor, sub-bass mono phase correlation below 120 Hz, stereo width ratio above 250 Hz, and 4-band spectral balance locally with zero file uploads.",
+  "featureList": [
+    "100% local client-side WebAudio DSP with zero server uploads",
+    "ITU-R BS.1770 K-weighted integrated LUFS and active RMS dBFS metering",
+    "Sample peak dBFS, 4x Lanczos windowed-sinc true peak estimation, and clip count detection",
+    "Crest factor transient punch measurement in dB",
+    "Sub-bass mono phase correlation below 120 Hz (-1.00 to +1.00) via 2nd-order Butterworth lowpass filter",
+    "Upper stereo width Side/Mid ratio above 250 Hz and live Mono Check playback audition",
+    "4-band spectral balance chart (<120 Hz, 120 to 600 Hz, 600 to 4k Hz, >4k Hz) with interactive waveform scrubber"
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "https://haidood.github.io/chroma-release/tools/mix-doctor/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://haidood.github.io/chroma-release/#organization",
+    "name": "Chroma Audio LLC",
+    "url": "https://haidood.github.io/chroma-release/",
+    "sameAs": [
+      "https://x.com/ChromaAudio",
+      "https://discord.gg/PkSZBJ6uTU",
+      "https://github.com/haidood/chroma-release",
+      "https://github.com/haidood/scoop-chroma-audio",
+      "https://github.com/haidood/homebrew-chroma-audio",
+      "https://github.com/haidood/awesome-free-vst-plugins",
+      "https://chroma-cdn.chromaaudio.workers.dev/",
+      "https://soundcloud.com/chromaaudiosuite"
+    ]
+  }
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Chroma Audio Suite",
+      "item": "https://haidood.github.io/chroma-release/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Free Browser Mix Doctor",
+      "item": "https://haidood.github.io/chroma-release/tools/mix-doctor/"
+    }
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does this LUFS and phase analyzer upload my audio files to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Mix Doctor runs 100% locally in your browser using the native WebAudio API and typed-array JavaScript DSP. Your WAV, MP3, OGG, or FLAC audio never leaves your device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are Integrated LUFS and 4x True Peak calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Integrated LUFS uses the ITU-R BS.1770 2-stage K-weighting biquad filter (high-shelf pre-filter plus 38 Hz high-pass filter) with 400 ms overlapping gating blocks, a -70 LUFS absolute gate, and a -10 LU relative gate. True Peak uses 4x Lanczos windowed-sinc interpolation around peak neighborhoods to catch inter-sample overs missed by sample peak meters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What sub-bass phase correlation below 120 Hz is safe for club and mono playback?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Aim for +0.92 to +1.00 below 120 Hz. Readings below +0.92 indicate stereo phase spread in the sub band that can thin out or cancel when summed to mono on club subwoofers, phones, or Bluetooth speakers. You can fix this in your DAW with the free ChromaWidener plugin using its 48 dB/oct sub-bass mono anchor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a healthy Crest Factor for modern mixes and masters?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most punchy masters sit between 7.5 dB and 14 dB Crest Factor (Peak minus active RMS). Below 7.5 dB often indicates flattened drum transients from heavy limiting; above 16 dB usually means spiky uncompressed peaks that hold back loudness. Free tools like ChromaTransientShaper and ChromaShave or ChromaComp in the $5 Indie Mix Pack help balance transient punch and density."
+      }
+    }
+  ]
+}</script>
+<style>
+  :root {
+    --bg: #040507;
+    --panel: #0e1118;
+    --panel-alt: #0a0d14;
+    --hdr: #080a0f;
+    --border: #28303d;
+    --border-hi: #3a475c;
+    --text: #eaeff5;
+    --muted: #b4c0ce;
+    --dim: #7f8ea3;
+    --cyan: #6ec3e4;
+    --green: #2db987;
+    --green-hi: #3ce0a8;
+    --gold: #f6d379;
+    --red: #f06a78;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+  }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .nav {
+    background: var(--hdr);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .brand { font-weight: 700; letter-spacing: 0.8px; color: var(--text); }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 28px 18px 60px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 20px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 15px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #181e28;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 13.5px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.15s ease, filter 0.15s ease, background 0.15s ease;
+  }
+  .btn:hover { border-color: var(--cyan); text-decoration: none; filter: brightness(1.06); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; filter: none; }
+  .btn-sm { padding: 7px 12px; font-size: 12.5px; }
+  .btn-green { background: linear-gradient(180deg, #24a879, #197856); border-color: #3ce0a8; color: #fff; }
+  .btn-blue { background: linear-gradient(180deg, #2679a6, #195476); border-color: #5bb5dc; color: #fff; }
+  .btn-gold { background: linear-gradient(180deg, #d9a338, #9c6f19); border-color: #f6d379; color: #0b0d12; }
+  .btn-active { background: linear-gradient(180deg, #2b4a68, #192d42); border-color: var(--cyan); color: #fff; }
+  .btn-mono-on { background: linear-gradient(180deg, #9c6f19, #6b490c); border-color: var(--gold); color: #fff7df; }
+  .pill {
+    display: inline-block;
+    font-family: Consolas, Menlo, monospace;
+    font-size: 11.5px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: #0b0e14;
+    color: var(--muted);
+    margin: 0 6px 6px 0;
+  }
+  h1 { font-size: 27px; line-height: 1.25; margin: 6px 0 10px; letter-spacing: -0.2px; }
+  h2 { font-size: 18.5px; margin: 22px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  h3 { font-size: 15.5px; margin-bottom: 6px; color: var(--text); }
+  .eyebrow {
+    font-family: Consolas, Menlo, monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.55px;
+    text-transform: uppercase;
+    color: var(--cyan);
+  }
+  .eyebrow-green { color: var(--green-hi); }
+  .eyebrow-gold { color: var(--gold); }
+  .privacy-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 13px;
+    margin: 10px 0 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(60, 224, 168, 0.42);
+    background: rgba(16, 36, 31, 0.72);
+    color: #b7f5de;
+    font-family: Consolas, Menlo, monospace;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .privacy-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green-hi);
+    box-shadow: 0 0 8px rgba(60, 224, 168, 0.85);
+    flex-shrink: 0;
+  }
+
+  .dropzone {
+    border: 1.5px dashed #3b4b63;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #0b0f18 0%, #07090f 100%);
+    padding: 28px 20px;
+    text-align: center;
+    transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    cursor: pointer;
+    outline: none;
+  }
+  .dropzone:hover,
+  .dropzone:focus-visible {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 2px rgba(110, 195, 228, 0.16);
+  }
+  .dropzone.is-dragover {
+    border-color: var(--green-hi);
+    background: linear-gradient(180deg, #0d1d1c 0%, #070f12 100%);
+    box-shadow: 0 0 0 3px rgba(60, 224, 168, 0.2);
+  }
+  .dropzone-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 8px 0 5px;
+  }
+  .dropzone-sub {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .dropzone-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .status-line {
+    margin-top: 14px;
+    padding: 10px 13px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: #070a10;
+    font-family: Consolas, Menlo, monospace;
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .status-line.is-error {
+    border-color: rgba(240, 106, 120, 0.55);
+    color: #ffc2c8;
+    background: rgba(58, 16, 22, 0.55);
+  }
+  .status-line.is-ready {
+    border-color: rgba(60, 224, 168, 0.42);
+    color: #cbf7e6;
+  }
+
+  .player-deck {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: var(--panel-alt);
+    display: none;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .player-deck.is-visible { display: flex; }
+  .player-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .player-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .player-time {
+    font-family: Consolas, Menlo, monospace;
+    font-size: 12.5px;
+    color: var(--cyan);
+    padding: 5px 10px;
+    border-radius: 5px;
+    background: #06080d;
+    border: 1px solid var(--border);
+  }
+  .wave-wrap {
+    position: relative;
+    width: 100%;
+    border-radius: 7px;
+    border: 1px solid #222b39;
+    background: #05070c;
+    overflow: hidden;
+  }
+  canvas.wave-canvas {
+    display: block;
+    width: 100%;
+    height: 84px;
+    cursor: pointer;
+  }
+  .wave-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: Consolas, Menlo, monospace;
+    font-size: 11px;
+    color: var(--dim);
+  }
+
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .metric-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 17px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .metric-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .metric-label {
+    font-family: Consolas, Menlo, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.45px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .badge {
+    font-family: Consolas, Menlo, monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #0b0f17;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .badge-pass {
+    border-color: rgba(60, 224, 168, 0.5);
+    background: rgba(25, 120, 86, 0.25);
+    color: #7df0c4;
+  }
+  .badge-warn {
+    border-color: rgba(246, 211, 121, 0.55);
+    background: rgba(156, 111, 25, 0.24);
+    color: #fae094;
+  }
+  .badge-flag {
+    border-color: rgba(240, 106, 120, 0.58);
+    background: rgba(158, 36, 52, 0.28);
+    color: #ffadb6;
+  }
+  .badge-info {
+    border-color: rgba(110, 195, 228, 0.48);
+    background: rgba(38, 121, 166, 0.22);
+    color: #a6e0f7;
+  }
+  .metric-value {
+    font-family: Consolas, Menlo, monospace;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.15;
+  }
+  .metric-sub {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .meter-track {
+    position: relative;
+    height: 7px;
+    border-radius: 999px;
+    background: #06080d;
+    border: 1px solid #202836;
+    overflow: hidden;
+    margin-top: 2px;
+  }
+  .meter-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--cyan);
+    border-radius: 999px;
+    transition: width 0.25s ease, background 0.2s ease;
+  }
+  .phase-track {
+    position: relative;
+    height: 7px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(240, 106, 120, 0.45) 0%, rgba(246, 211, 121, 0.35) 50%, rgba(60, 224, 168, 0.5) 100%);
+    border: 1px solid #202836;
+    margin-top: 2px;
+  }
+  .phase-pin {
+    position: absolute;
+    top: -3px;
+    width: 5px;
+    height: 11px;
+    border-radius: 2px;
+    background: #ffffff;
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
+    left: 50%;
+    transform: translateX(-50%);
+    transition: left 0.25s ease;
+  }
+
+  .spectrum-wrap {
+    border-radius: 8px;
+    border: 1px solid #222b39;
+    background: #05070c;
+    overflow: hidden;
+    margin: 12px 0 14px;
+  }
+  canvas.spectrum-canvas {
+    display: block;
+    width: 100%;
+    height: 220px;
+  }
+  .band-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .band-box {
+    background: #080b12;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 10px 12px;
+  }
+  .band-name {
+    font-family: Consolas, Menlo, monospace;
+    font-size: 11px;
+    color: var(--cyan);
+    font-weight: 700;
+  }
+  .band-val {
+    font-family: Consolas, Menlo, monospace;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 2px 0;
+  }
+  .band-share {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .rx-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .rx-card {
+    background: #0a0e16;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--cyan);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .rx-card.rx-flag { border-left-color: var(--red); }
+  .rx-card.rx-warn { border-left-color: var(--gold); }
+  .rx-card.rx-pass { border-left-color: var(--green-hi); }
+  .rx-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .rx-title { font-size: 16px; font-weight: 700; color: var(--text); }
+  .rx-copy { font-size: 13.5px; color: var(--muted); margin-bottom: 12px; }
+  .rx-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .brew-inline {
+    display: inline-block;
+    font-family: Consolas, Menlo, monospace;
+    font-size: 11.5px;
+    padding: 4px 8px;
+    border-radius: 5px;
+    background: #05070c;
+    border: 1px solid var(--border);
+    color: #a8e6ff;
+  }
+
+  .tier-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .tier-card {
+    background: #090c13;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .tier-card-featured {
+    border-color: rgba(246, 211, 121, 0.55);
+    background: linear-gradient(180deg, #13120c 0%, #090c13 55%);
+  }
+  .tier-price {
+    font-family: Consolas, Menlo, monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gold);
+    margin: 2px 0 6px;
+  }
+  .tier-price-free { color: var(--green-hi); }
+  .tier-price-cyan { color: var(--cyan); }
+  .tier-copy { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  .faq-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+  .faq-card p { font-size: 13.5px; color: var(--muted); }
+  .faq-card code {
+    font-family: Consolas, Menlo, monospace;
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #070a10;
+    border: 1px solid var(--border);
+    color: #a8e6ff;
+  }
+
+  @media (max-width: 820px) {
+    .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .band-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tier-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 540px) {
+    .metrics-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 22px; }
+    .card { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="../../" style="display:flex;align-items:center;"><img src="../../docs/assets/chroma_logo.svg" alt="Chroma Audio" style="height:20px;width:auto;display:block;"></a>
+    <div class="nav-links">
+      <a class="btn" href="../../">All Plugins</a>
+      <a class="btn" href="../../free-vst-plugins/">Free Plugins</a>
+      <a class="btn" href="../../download/">Download</a>
+      <a class="btn" href="https://chroma-cdn.chromaaudio.workers.dev/demo">Browser DSP Test</a>
+      <a class="btn btn-gold" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Complete Suite ($15)</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="card" style="border-left:4px solid var(--cyan);">
+      <div class="eyebrow">FREE BROWSER AUDIO UTILITY / ITU-R BS.1770 LUFS + 4x TRUE PEAK + SUB PHASE</div>
+      <h1>Free Online LUFS, True Peak, Crest Factor &amp; Sub-Bass Mono Phase Doctor</h1>
+      <p style="color:var(--muted);font-size:14.5px;max-width:820px;">
+        Drop any WAV, MP3, OGG, or FLAC mix from your studio drive to get studio-grade loudness, inter-sample true peak, drum punch crest factor, sub-bass mono correlation, stereo width, and 4-band spectral balance in about a second.
+      </p>
+      <div class="privacy-bar" role="status">
+        <span class="privacy-dot" aria-hidden="true"></span>
+        <span>100% local in your browser: your audio never leaves your device</span>
+      </div>
+      <div>
+        <span class="pill">Streaming Target: -14 LUFS / -1.0 dBTP</span>
+        <span class="pill">Club Master: -8 to -10 LUFS</span>
+        <span class="pill">Sub Mono Safe (&lt;120 Hz): &gt;= +0.92</span>
+        <span class="pill">Healthy Punch: 7.5 to 16.0 dB Crest</span>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Audio File Loader and Playback Deck">
+      <input type="file" id="audio-file-input" accept="audio/*,.wav,.mp3,.ogg,.flac,.m4a,.aiff,.aac" style="display:none;">
+      <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Drop a local audio file here or click to choose a file">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#6ec3e4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12"></path>
+          <path d="M7 8l5-5 5 5"></path>
+          <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path>
+        </svg>
+        <div class="dropzone-title">Drop Your WAV, MP3, OGG, or FLAC Track Here</div>
+        <div class="dropzone-sub">Decoded strictly in local WebAudio memory. No signup, no file size transfer, no server upload.</div>
+        <div class="dropzone-actions">
+          <button type="button" id="browse-btn" class="btn btn-blue">Choose Local Audio File</button>
+          <button type="button" id="sample-btn" class="btn btn-green">Load Sample Track (140 BPM Neuro 808)</button>
+        </div>
+      </div>
+
+      <div id="analysis-status" class="status-line" role="status" aria-live="polite">
+        <span id="status-text">Ready. Drop a mix above or load the 140 BPM Neuro 808 reference track to inspect real measurements.</span>
+        <span id="file-meta" style="color:var(--dim);">Idle</span>
+      </div>
+
+      <div id="player-deck" class="player-deck" aria-label="Interactive Playback Scrubber and Mono Check">
+        <div class="player-top">
+          <div class="player-controls">
+            <button type="button" id="play-btn" class="btn btn-green btn-sm">Play Track</button>
+            <button type="button" id="stop-btn" class="btn btn-sm">Stop</button>
+            <button type="button" id="mono-btn" class="btn btn-sm" aria-pressed="false">Mono Check: OFF</button>
+            <button type="button" id="copy-report-btn" class="btn btn-sm">Copy Report</button>
+          </div>
+          <div class="player-time" id="player-time">0:00 / 0:00</div>
+        </div>
+        <div class="wave-wrap">
+          <canvas id="waveform-canvas" class="wave-canvas" width="900" height="84" aria-label="Interactive track waveform scrubber with clip indicators"></canvas>
+        </div>
+        <div class="wave-legend">
+          <span>Click or drag waveform to scrub playback. Toggle Mono Check to hear sub-bass phase cancellation directly.</span>
+          <span id="clip-legend">Red ticks mark samples &gt;= 0.999 FS</span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Core Loudness, Peak, Dynamics, and Phase Readouts">
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-head">
+            <span class="metric-label">Integrated LUFS</span>
+            <span id="badge-lufs" class="badge">READY</span>
+          </div>
+          <div id="val-lufs" class="metric-value">Ready</div>
+          <div id="sub-lufs" class="metric-sub">ITU-R BS.1770 K-weighted gated loudness and active RMS dBFS.</div>
+          <div class="meter-track"><div id="bar-lufs" class="meter-fill"></div></div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-head">
+            <span class="metric-label">4x True Peak</span>
+            <span id="badge-tp" class="badge">READY</span>
+          </div>
+          <div id="val-tp" class="metric-value">Ready</div>
+          <div id="sub-tp" class="metric-sub">Sample peak dBFS, 4x windowed-sinc true peak, and clip count (&gt;= 0.999).</div>
+          <div class="meter-track"><div id="bar-tp" class="meter-fill"></div></div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-head">
+            <span class="metric-label">Crest Factor</span>
+            <span id="badge-crest" class="badge">READY</span>
+          </div>
+          <div id="val-crest" class="metric-value">Ready</div>
+          <div id="sub-crest" class="metric-sub">Peak minus active RMS in dB. Measures drum transient punch vs density.</div>
+          <div class="meter-track"><div id="bar-crest" class="meter-fill"></div></div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-head">
+            <span class="metric-label">&lt;120 Hz Sub Phase</span>
+            <span id="badge-sub" class="badge">READY</span>
+          </div>
+          <div id="val-sub" class="metric-value">Ready</div>
+          <div id="sub-sub" class="metric-sub">2nd-order 120 Hz lowpass L/R dot product (-1.00 to +1.00).</div>
+          <div class="phase-track"><div id="pin-sub" class="phase-pin"></div></div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-head">
+            <span class="metric-label">&gt;250 Hz Stereo Width</span>
+            <span id="badge-width" class="badge">READY</span>
+          </div>
+          <div id="val-width" class="metric-value">Ready</div>
+          <div id="sub-width" class="metric-sub">Side/Mid RMS ratio above 250 Hz. Healthy stereo spread sits near 25% to 70%.</div>
+          <div class="meter-track"><div id="bar-width" class="meter-fill"></div></div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-head">
+            <span class="metric-label">Loudness Target Delta</span>
+            <span id="badge-target" class="badge">READY</span>
+          </div>
+          <div id="val-target" class="metric-value">Ready</div>
+          <div id="sub-target" class="metric-sub">Normalization offset vs -14.0 LUFS streaming and -9.0 LUFS club master.</div>
+          <div class="meter-track"><div id="bar-target" class="meter-fill"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="spectral-heading">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+        <div>
+          <div class="eyebrow">4-BAND SPECTRAL BALANCE + LIVE FFT OVERLAY</div>
+          <h2 id="spectral-heading" style="margin:4px 0 0;border:0;padding:0;">Tonal Balance Across Sub, Low-Mid, Presence, and Air</h2>
+        </div>
+        <span id="fft-mode-pill" class="pill" style="margin:0;">Static 4-Band Analysis</span>
+      </div>
+      <div class="spectrum-wrap">
+        <canvas id="spectrum-canvas" class="spectrum-canvas" width="900" height="220" aria-label="4-Band Spectral Balance and Live Spectrum Chart"></canvas>
+      </div>
+      <div class="band-summary-grid">
+        <div class="band-box">
+          <div class="band-name">SUB (&lt;120 Hz)</div>
+          <div id="band-sub-db" class="band-val">Ready</div>
+          <div id="band-sub-pct" class="band-share">Share: 0%</div>
+        </div>
+        <div class="band-box">
+          <div class="band-name">LOW-MID (120 to 600 Hz)</div>
+          <div id="band-lowmid-db" class="band-val">Ready</div>
+          <div id="band-lowmid-pct" class="band-share">Share: 0%</div>
+        </div>
+        <div class="band-box">
+          <div class="band-name">PRESENCE (600 to 4k Hz)</div>
+          <div id="band-pres-db" class="band-val">Ready</div>
+          <div id="band-pres-pct" class="band-share">Share: 0%</div>
+        </div>
+        <div class="band-box">
+          <div class="band-name">AIR (&gt;4k Hz)</div>
+          <div id="band-air-db" class="band-val">Ready</div>
+          <div id="band-air-pct" class="band-share">Share: 0%</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="prescription-section" aria-labelledby="rx-heading">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+        <div>
+          <div class="eyebrow eyebrow-green">DYNAMIC TRACK PRESCRIPTION ENGINE</div>
+          <h2 id="rx-heading" style="margin:4px 0 0;border:0;padding:0;">Diagnostic Prescriptions for Your Mix</h2>
+        </div>
+        <span id="rx-summary-badge" class="badge">WAITING FOR TRACK</span>
+      </div>
+      <div id="rx-list" class="rx-list">
+        <div class="rx-card">
+          <div class="rx-top">
+            <div class="rx-title">Drop a Track to Generate Targeted Mix Fixes</div>
+            <span class="badge badge-info">STANDBY</span>
+          </div>
+          <p class="rx-copy">
+            Once your audio is analyzed locally, this panel flags sub-bass phase cancellation below 120 Hz, flattened or spiky transient crest factor, inter-sample true peak overs, and loudness shortfalls, mapping each issue to exact DAW fixes and zero-signup tools.
+          </p>
+          <div class="rx-actions">
+            <a class="btn btn-green btn-sm" href="https://chroma-cdn.chromaaudio.workers.dev/download/chromawidener/vst3">Free ChromaWidener (Win VST3)</a>
+            <a class="btn btn-sm" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaTransientShaper">Free ChromaTransientShaper</a>
+            <a class="btn btn-sm" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaShave">Free ChromaShave</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="suite-heading">
+      <div class="eyebrow eyebrow-gold">NATIVE C++ FIXES FOR YOUR DAW / ZERO SIGNUP, ZERO ILOK</div>
+      <h2 id="suite-heading" style="margin:4px 0 6px;border:0;padding:0;">Fix Mix Diagnostics Directly in Your DAW</h2>
+      <p style="color:var(--muted);font-size:13.5px;">
+        Start with the permanently free native VST3, AUv2, and VST2 tools, or expand with perpetual one-time offline licenses across up to 3 Windows or macOS machines.
+      </p>
+      <div class="tier-grid">
+        <div class="tier-card">
+          <div>
+            <h3>Free Mix Rescue Trio</h3>
+            <div class="tier-price tier-price-free">$0 forever (No Signup)</div>
+            <p class="tier-copy">
+              <strong>ChromaWidener</strong> (48 dB/oct sub mono anchor + comb-free width, Win VST3 &amp; Universal macOS AU/VST3), <strong>ChromaTransientShaper</strong> (drum attack &amp; sustain), and <strong>ChromaShave</strong> (clean peak clipper + tuned air).
+            </p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:7px;">
+            <a class="btn btn-green btn-sm" href="https://chroma-cdn.chromaaudio.workers.dev/download/chromawidener/vst3">Widener Win VST3</a>
+            <a class="btn btn-sm" href="https://chroma-cdn.chromaaudio.workers.dev/download/macoswidener">Widener Mac AU</a>
+            <a class="btn btn-sm" href="https://github.com/haidood/homebrew-chroma-audio" target="_blank" rel="noopener">macOS Homebrew</a>
+          </div>
+        </div>
+
+        <div class="tier-card">
+          <div>
+            <h3>Indie Mix Pack</h3>
+            <div class="tier-price tier-price-cyan">$5 one-time (Lifetime)</div>
+            <p class="tier-copy">
+              Adds <strong>ChromaComp</strong> (96 presets, 64-bit precision bus glue &amp; parallel punch), <strong>ChromaDelay</strong> (5 physical delay models), and <strong>ChromaVerb</strong> (16/16 FDN reverb), plus the 15.97 MB Holiday WAV/MIDI Pack.
+            </p>
+          </div>
+          <a class="btn btn-blue btn-sm" style="width:100%;" href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">Get Indie Mix Pack ($5)</a>
+        </div>
+
+        <div class="tier-card tier-card-featured">
+          <div>
+            <h3>Complete Suite (38 Plugins)</h3>
+            <div class="tier-price">$15 one-time (Lifetime)</div>
+            <p class="tier-copy">
+              Unlocks <strong>ChromaMaster</strong> (true-peak mastering limiter, 5-band EQ, GPU spectrum &amp; 3D waterfall), <strong>ChromaEQ</strong> (8-band M/S &amp; dynamic EQ), and all 26 Win64 + 12 Universal macOS plugins.
+            </p>
+          </div>
+          <a class="btn btn-gold btn-sm" style="width:100%;" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Get Complete Suite ($15)</a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently Asked Questions</h2>
+      <div class="faq-card">
+        <h3>Does this LUFS and phase analyzer upload my audio files to a server?</h3>
+        <p>No. Mix Doctor runs 100% locally in your browser using the native WebAudio API and typed-array JavaScript DSP. Your WAV, MP3, OGG, or FLAC audio never leaves your device.</p>
+      </div>
+      <div class="faq-card">
+        <h3>How are Integrated LUFS and 4x True Peak calculated?</h3>
+        <p>Integrated LUFS uses the ITU-R BS.1770 2-stage K-weighting biquad filter (high-shelf pre-filter plus 38 Hz high-pass filter) with 400 ms overlapping gating blocks, a -70 LUFS absolute gate, and a -10 LU relative gate. True Peak uses 4x Lanczos windowed-sinc interpolation around peak neighborhoods to catch inter-sample overs missed by sample peak meters.</p>
+      </div>
+      <div class="faq-card">
+        <h3>What sub-bass phase correlation below 120 Hz is safe for club and mono playback?</h3>
+        <p>Aim for +0.92 to +1.00 below 120 Hz. Readings below +0.92 indicate stereo phase spread in the sub band that can thin out or cancel when summed to mono on club subwoofers, phones, or Bluetooth speakers. You can anchor sub frequencies cleanly in your DAW using free <a href="https://chroma-cdn.chromaaudio.workers.dev/download/chromawidener/vst3">ChromaWidener (Win VST3)</a>, <a href="https://chroma-cdn.chromaaudio.workers.dev/download/macoswidener">ChromaWidener (macOS AU/VST3)</a>, or our <a href="https://github.com/haidood/homebrew-chroma-audio" target="_blank" rel="noopener">macOS Homebrew Tap</a> (<code>brew tap haidood/chroma-audio</code>).</p>
+      </div>
+      <div class="faq-card">
+        <h3>What is a healthy Crest Factor for modern mixes and masters?</h3>
+        <p>Most punchy masters sit between 7.5 dB and 14 dB Crest Factor (Peak minus active RMS). Below 7.5 dB often indicates flattened drum transients from heavy limiting; above 16 dB usually means spiky uncompressed peaks that hold back loudness. Free tools like <a href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaTransientShaper">ChromaTransientShaper</a> and <a href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaShave">ChromaShave</a> or <strong>ChromaComp</strong> in the <a href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">$5 Indie Mix Pack</a> help balance transient punch and density.</p>
+      </div>
+    </section>
+
+    <footer style="margin-top:26px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:12px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <span>Chroma Audio LLC &middot; Native 64-bit Windows VST3/VST2 &amp; Universal macOS AU/VST3 &middot; Perpetual Offline Licensing</span>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;" aria-label="Official Chroma Audio Channels">
+          <a class="pill" style="border-color:rgba(114,137,218,0.58);color:#dce3ff;" href="https://discord.gg/PkSZBJ6uTU" target="_blank" rel="noopener">Studio Discord</a>
+          <a class="pill" style="border-color:rgba(110,195,228,0.48);color:#eaf4ff;" href="https://x.com/ChromaAudio" target="_blank" rel="noopener">X @ChromaAudio</a>
+          <a class="pill" href="https://github.com/haidood/chroma-release" target="_blank" rel="noopener">GitHub Releases</a>
+          <a class="pill" href="https://github.com/haidood/homebrew-chroma-audio" target="_blank" rel="noopener">macOS Homebrew</a>
+          <a class="pill" href="https://github.com/haidood/scoop-chroma-audio" target="_blank" rel="noopener">Scoop Bucket</a>
+          <a class="pill" href="https://soundcloud.com/chromaaudiosuite" target="_blank" rel="noopener">SoundCloud</a>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <a class="pill" href="../../">Storefront</a>
+        <a class="pill" href="../../free-vst-plugins/">Free VST3 &amp; AU Plugins</a>
+        <a class="pill" href="../../download/">Download Suite</a>
+        <a class="pill" href="https://chroma-cdn.chromaaudio.workers.dev/demo">Browser DSP Test</a>
+        <a class="pill" href="../../checksums.json">SHA-256 Checksums</a>
+        <a class="pill" href="../../benchmarks/">Benchmarks</a>
+        <a class="pill" href="../../best-free-stereo-widener-vst/">Free Stereo Widener</a>
+        <a class="pill" href="../../best-free-transient-shaper-vst/">Free Transient Shaper</a>
+        <a class="pill" href="../../no-ilok-vst-plugins/">No-iLok VSTs</a>
+        <a class="pill" href="../../why/">Why Chroma</a>
+        <a class="pill" href="../../feed.xml">RSS Feed</a>
+        <a class="pill" href="../../sitemap.xml">Sitemap</a>
+      </div>
+    </footer>
+  </main>
+
+<script>
+(function () {
+  "use strict";
+
+  var SAMPLE_TRACK_URL = "https://chroma-cdn.chromaaudio.workers.dev/stems/neuro_808_benchmark_140bpm.mp3";
+  var SAMPLE_TRACK_NAME = "neuro_808_benchmark_140bpm.mp3";
+
+  var URLS = {
+    widenerWin: "https://chroma-cdn.chromaaudio.workers.dev/download/chromawidener/vst3",
+    widenerMac: "https://chroma-cdn.chromaaudio.workers.dev/download/macoswidener",
+    homebrew: "https://github.com/haidood/homebrew-chroma-audio",
+    transient: "https://chroma-cdn.chromaaudio.workers.dev/download/ChromaTransientShaper",
+    shave: "https://chroma-cdn.chromaaudio.workers.dev/download/ChromaShave",
+    mixPack: "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5",
+    suite: "https://chroma-cdn.chromaaudio.workers.dev/buy",
+    demo: "https://chroma-cdn.chromaaudio.workers.dev/demo"
+  };
+
+  var dropzone = document.getElementById("dropzone");
+  var fileInput = document.getElementById("audio-file-input");
+  var browseBtn = document.getElementById("browse-btn");
+  var sampleBtn = document.getElementById("sample-btn");
+  var statusBox = document.getElementById("analysis-status");
+  var statusText = document.getElementById("status-text");
+  var fileMeta = document.getElementById("file-meta");
+
+  var playerDeck = document.getElementById("player-deck");
+  var playBtn = document.getElementById("play-btn");
+  var stopBtn = document.getElementById("stop-btn");
+  var monoBtn = document.getElementById("mono-btn");
+  var copyReportBtn = document.getElementById("copy-report-btn");
+  var playerTime = document.getElementById("player-time");
+  var waveCanvas = document.getElementById("waveform-canvas");
+  var spectrumCanvas = document.getElementById("spectrum-canvas");
+  var fftModePill = document.getElementById("fft-mode-pill");
+  var clipLegend = document.getElementById("clip-legend");
+
+  var rxList = document.getElementById("rx-list");
+  var rxSummaryBadge = document.getElementById("rx-summary-badge");
+
+  var state = {
+    audioCtx: null,
+    audioBuffer: null,
+    sourceNode: null,
+    analyserNode: null,
+    monoEnabled: false,
+    isPlaying: false,
+    playStartCtxTime: 0,
+    playOffsetSec: 0,
+    rafId: 0,
+    draggingWave: false,
+    lastReport: null,
+    fftBins: null
+  };
+
+  function getAudioContext() {
+    if (!state.audioCtx) {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) {
+        throw new Error("WebAudio API is not available in this browser.");
+      }
+      state.audioCtx = new Ctx();
+    }
+    return state.audioCtx;
+  }
+
+  function setStatus(message, meta, mode) {
+    statusText.textContent = message;
+    if (typeof meta === "string") {
+      fileMeta.textContent = meta;
+    }
+    statusBox.classList.remove("is-error", "is-ready");
+    if (mode === "error") statusBox.classList.add("is-error");
+    if (mode === "ready") statusBox.classList.add("is-ready");
+  }
+
+  function formatTime(sec) {
+    var s = Math.max(0, Math.floor(sec || 0));
+    var m = Math.floor(s / 60);
+    var rem = s % 60;
+    return m + ":" + (rem < 10 ? "0" + rem : String(rem));
+  }
+
+  function linToDb(v) {
+    if (!(v > 1e-12)) return -120.0;
+    return 20.0 * Math.log10(v);
+  }
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : (v > hi ? hi : v);
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function buildKWeightFilters(fs) {
+    var f0 = 1681.974450955533;
+    var G = 3.999843853973347;
+    var Q = 0.7071752369554196;
+    var K = Math.tan(Math.PI * f0 / fs);
+    var Vh = Math.pow(10.0, G / 20.0);
+    var Vb = Math.pow(Vh, 0.4996667741545416);
+    var a0 = 1.0 + K / Q + K * K;
+    var stage1 = {
+      b0: (Vh + Vb * K / Q + K * K) / a0,
+      b1: 2.0 * (K * K - Vh) / a0,
+      b2: (Vh - Vb * K / Q + K * K) / a0,
+      a1: 2.0 * (K * K - 1.0) / a0,
+      a2: (1.0 - K / Q + K * K) / a0
+    };
+
+    var f1 = 38.13547087602444;
+    var Q1 = 0.5003270373238773;
+    var K1 = Math.tan(Math.PI * f1 / fs);
+    var a01 = 1.0 + K1 / Q1 + K1 * K1;
+    var stage2 = {
+      b0: 1.0,
+      b1: -2.0,
+      b2: 1.0,
+      a1: 2.0 * (K1 * K1 - 1.0) / a01,
+      a2: (1.0 - K1 / Q1 + K1 * K1) / a01
+    };
+    return [stage1, stage2];
+  }
+
+  function makeButterworthLP(fc, fs) {
+    var safeFc = Math.min(fc, fs * 0.45);
+    var w0 = 2.0 * Math.PI * safeFc / fs;
+    var cosW = Math.cos(w0);
+    var sinW = Math.sin(w0);
+    var alpha = sinW / (2.0 * Math.SQRT1_2);
+    var a0 = 1.0 + alpha;
+    return {
+      b0: ((1.0 - cosW) * 0.5) / a0,
+      b1: (1.0 - cosW) / a0,
+      b2: ((1.0 - cosW) * 0.5) / a0,
+      a1: (-2.0 * cosW) / a0,
+      a2: (1.0 - alpha) / a0
+    };
+  }
+
+  function makeButterworthHP(fc, fs) {
+    var safeFc = Math.min(fc, fs * 0.45);
+    var w0 = 2.0 * Math.PI * safeFc / fs;
+    var cosW = Math.cos(w0);
+    var sinW = Math.sin(w0);
+    var alpha = sinW / (2.0 * Math.SQRT1_2);
+    var a0 = 1.0 + alpha;
+    return {
+      b0: ((1.0 + cosW) * 0.5) / a0,
+      b1: -(1.0 + cosW) / a0,
+      b2: ((1.0 + cosW) * 0.5) / a0,
+      a1: (-2.0 * cosW) / a0,
+      a2: (1.0 - alpha) / a0
+    };
+  }
+
+  var SINC_PHASES = (function () {
+    var phases = [];
+    var a = 4;
+    for (var p = 1; p <= 3; p += 1) {
+      var frac = p * 0.25;
+      var taps = [];
+      var sum = 0;
+      for (var k = -3; k <= 4; k += 1) {
+        var x = k - frac;
+        var val = 0;
+        if (Math.abs(x) < 1e-9) {
+          val = 1.0;
+        } else if (Math.abs(x) < a) {
+          var px = Math.PI * x;
+          val = (Math.sin(px) / px) * (Math.sin(px / a) / (px / a));
+        }
+        taps.push(val);
+        sum += val;
+      }
+      for (var j = 0; j < taps.length; j += 1) {
+        taps[j] /= sum;
+      }
+      phases.push(taps);
+    }
+    return phases;
+  })();
+
+  function estimateTruePeak(channelData, samplePeak) {
+    var tp = samplePeak;
+    var n = channelData.length;
+    if (n < 9 || samplePeak <= 1e-9) return tp;
+    var threshold = Math.max(1e-7, samplePeak * 0.68);
+    var p0 = SINC_PHASES[0];
+    var p1 = SINC_PHASES[1];
+    var p2 = SINC_PHASES[2];
+    var p00 = p0[0], p01 = p0[1], p02 = p0[2], p03 = p0[3], p04 = p0[4], p05 = p0[5], p06 = p0[6], p07 = p0[7];
+    var p10 = p1[0], p11 = p1[1], p12 = p1[2], p13 = p1[3], p14 = p1[4], p15 = p1[5], p16 = p1[6], p17 = p1[7];
+    var p20 = p2[0], p21 = p2[1], p22 = p2[2], p23 = p2[3], p24 = p2[4], p25 = p2[5], p26 = p2[6], p27 = p2[7];
+
+    for (var i = 3; i < n - 4; i += 1) {
+      var s3 = channelData[i];
+      var s4 = channelData[i + 1];
+      if ((s3 < 0 ? -s3 : s3) < threshold && (s4 < 0 ? -s4 : s4) < threshold) continue;
+
+      var s0 = channelData[i - 3];
+      var s1 = channelData[i - 2];
+      var s2 = channelData[i - 1];
+      var s5 = channelData[i + 2];
+      var s6 = channelData[i + 3];
+      var s7 = channelData[i + 4];
+
+      var v0 = p00 * s0 + p01 * s1 + p02 * s2 + p03 * s3 + p04 * s4 + p05 * s5 + p06 * s6 + p07 * s7;
+      if (v0 < 0) v0 = -v0;
+      if (v0 > tp) tp = v0;
+      var v1 = p10 * s0 + p11 * s1 + p12 * s2 + p13 * s3 + p14 * s4 + p15 * s5 + p16 * s6 + p17 * s7;
+      if (v1 < 0) v1 = -v1;
+      if (v1 > tp) tp = v1;
+      var v2 = p20 * s0 + p21 * s1 + p22 * s2 + p23 * s3 + p24 * s4 + p25 * s5 + p26 * s6 + p27 * s7;
+      if (v2 < 0) v2 = -v2;
+      if (v2 > tp) tp = v2;
+    }
+    return tp;
+  }
+
+  function measureChannelKWeight(data, ks1, ks2, hopLen, hopEnergy) {
+    var b0a = ks1.b0, b1a = ks1.b1, b2a = ks1.b2, a1a = ks1.a1, a2a = ks1.a2;
+    var b0b = ks2.b0, b1b = ks2.b1, b2b = ks2.b2, a1b = ks2.a1, a2b = ks2.a2;
+    var z1a = 0, z2a = 0, z1b = 0, z2b = 0;
+    var n = data.length;
+    var numHops = hopEnergy.length;
+    var hopIdx = 0;
+    var hopPos = 0;
+    var acc = 0;
+    for (var i = 0; i < n; i += 1) {
+      var x = data[i];
+      var w = b0a * x + z1a;
+      z1a = b1a * x - a1a * w + z2a;
+      z2a = b2a * x - a2a * w;
+      var y = b0b * w + z1b;
+      z1b = b1b * w - a1b * y + z2b;
+      z2b = b2b * w - a2b * y;
+      acc += y * y;
+      hopPos += 1;
+      if (hopPos >= hopLen) {
+        hopEnergy[hopIdx] = acc;
+        acc = 0;
+        hopPos = 0;
+        if (hopIdx + 1 < numHops) hopIdx += 1;
+      }
+    }
+    if (hopPos > 0) hopEnergy[hopIdx] += acc;
+  }
+
+  function measureChannelBands(data, hp120, lp600, hp600, lp4000, hp4000) {
+    var h1b0 = hp120.b0, h1b1 = hp120.b1, h1b2 = hp120.b2, h1a1 = hp120.a1, h1a2 = hp120.a2;
+    var l2b0 = lp600.b0, l2b1 = lp600.b1, l2b2 = lp600.b2, l2a1 = lp600.a1, l2a2 = lp600.a2;
+    var h2b0 = hp600.b0, h2b1 = hp600.b1, h2b2 = hp600.b2, h2a1 = hp600.a1, h2a2 = hp600.a2;
+    var l3b0 = lp4000.b0, l3b1 = lp4000.b1, l3b2 = lp4000.b2, l3a1 = lp4000.a1, l3a2 = lp4000.a2;
+    var h3b0 = hp4000.b0, h3b1 = hp4000.b1, h3b2 = hp4000.b2, h3a1 = hp4000.a1, h3a2 = hp4000.a2;
+
+    var z1 = 0, z2 = 0, z3 = 0, z4 = 0;
+    var eLowMid = 0;
+    var n = data.length;
+    for (var i = 0; i < n; i += 1) {
+      var x = data[i];
+      var a = h1b0 * x + z1;
+      z1 = h1b1 * x - h1a1 * a + z2;
+      z2 = h1b2 * x - h1a2 * a;
+      var y = l2b0 * a + z3;
+      z3 = l2b1 * a - l2a1 * y + z4;
+      z4 = l2b2 * a - l2a2 * y;
+      eLowMid += y * y;
+    }
+
+    z1 = 0; z2 = 0; z3 = 0; z4 = 0;
+    var ePres = 0;
+    for (var j = 0; j < n; j += 1) {
+      var x2 = data[j];
+      var a2 = h2b0 * x2 + z1;
+      z1 = h2b1 * x2 - h2a1 * a2 + z2;
+      z2 = h2b2 * x2 - h2a2 * a2;
+      var y2 = l3b0 * a2 + z3;
+      z3 = l3b1 * a2 - l3a1 * y2 + z4;
+      z4 = l3b2 * a2 - l3a2 * y2;
+      ePres += y2 * y2;
+    }
+
+    z1 = 0; z2 = 0;
+    var eAir = 0;
+    for (var k = 0; k < n; k += 1) {
+      var x3 = data[k];
+      var y3 = h3b0 * x3 + z1;
+      z1 = h3b1 * x3 - h3a1 * y3 + z2;
+      z2 = h3b2 * x3 - h3a2 * y3;
+      eAir += y3 * y3;
+    }
+
+    return { lowMid: eLowMid, pres: ePres, air: eAir };
+  }
+
+  function analyzeAudioBuffer(buffer, trackName) {
+    var t0 = performance.now();
+    var fs = buffer.sampleRate;
+    var numChannels = buffer.numberOfChannels;
+    var isMono = numChannels === 1;
+    var L = buffer.getChannelData(0);
+    var R = isMono ? L : buffer.getChannelData(1);
+    var N = L.length;
+
+    var kFilters = buildKWeightFilters(fs);
+    var lp120 = makeButterworthLP(120, fs);
+    var hp120 = makeButterworthHP(120, fs);
+    var lp600 = makeButterworthLP(600, fs);
+    var hp600 = makeButterworthHP(600, fs);
+    var lp4000 = makeButterworthLP(4000, fs);
+    var hp4000 = makeButterworthHP(4000, fs);
+    var hp250 = makeButterworthHP(250, fs);
+
+    var hopLen = Math.max(1, Math.round(fs * 0.1));
+    var numHops = Math.max(1, Math.ceil(N / hopLen));
+    var hopEnergyL = new Float64Array(numHops);
+    var hopEnergyR = new Float64Array(numHops);
+    var hopRawSq = new Float64Array(numHops);
+    var hopCounts = new Int32Array(numHops);
+
+    var waveBins = 260;
+    var wavePeaks = new Float32Array(waveBins);
+    var waveClips = new Uint8Array(waveBins);
+    var binScale = waveBins / Math.max(1, N);
+
+    var samplePeakL = 0;
+    var samplePeakR = 0;
+    var clipCount = 0;
+    var fullRawSqSum = 0;
+    var fullDot = 0;
+    var fullEL = 0;
+    var fullER = 0;
+    var hopIdx = 0;
+    var hopPos = 0;
+    var hopRawAcc = 0;
+
+    for (var i = 0; i < N; i += 1) {
+      var xL = L[i];
+      var xR = R[i];
+      var axL = xL < 0 ? -xL : xL;
+      var axR = xR < 0 ? -xR : xR;
+      if (axL > samplePeakL) samplePeakL = axL;
+      if (axR > samplePeakR) samplePeakR = axR;
+      if (axL >= 0.999) clipCount += 1;
+      if (!isMono && axR >= 0.999) clipCount += 1;
+
+      var wb = (i * binScale) | 0;
+      if (wb >= waveBins) wb = waveBins - 1;
+      var pk = axL > axR ? axL : axR;
+      if (pk > wavePeaks[wb]) wavePeaks[wb] = pk;
+      if (pk >= 0.999) waveClips[wb] = 1;
+
+      var sqPair = 0.5 * (xL * xL + xR * xR);
+      fullRawSqSum += sqPair;
+      hopRawAcc += sqPair;
+
+      fullDot += xL * xR;
+      fullEL += xL * xL;
+      fullER += xR * xR;
+
+      hopPos += 1;
+      if (hopPos >= hopLen) {
+        hopRawSq[hopIdx] = hopRawAcc;
+        hopCounts[hopIdx] = hopPos;
+        hopRawAcc = 0;
+        hopPos = 0;
+        if (hopIdx + 1 < numHops) hopIdx += 1;
+      }
+    }
+    if (hopPos > 0) {
+      hopRawSq[hopIdx] += hopRawAcc;
+      hopCounts[hopIdx] += hopPos;
+    }
+
+    measureChannelKWeight(L, kFilters[0], kFilters[1], hopLen, hopEnergyL);
+    if (!isMono) {
+      measureChannelKWeight(R, kFilters[0], kFilters[1], hopLen, hopEnergyR);
+    }
+
+    var dotSub = 0;
+    var subEL = 0;
+    var subER = 0;
+    var lp120_b0 = lp120.b0, lp120_b1 = lp120.b1, lp120_b2 = lp120.b2, lp120_a1 = lp120.a1, lp120_a2 = lp120.a2;
+    var subL_z1 = 0, subL_z2 = 0, subR_z1 = 0, subR_z2 = 0;
+    for (var sIdx = 0; sIdx < N; sIdx += 1) {
+      var lx = L[sIdx];
+      var sL = lp120_b0 * lx + subL_z1;
+      subL_z1 = lp120_b1 * lx - lp120_a1 * sL + subL_z2;
+      subL_z2 = lp120_b2 * lx - lp120_a2 * sL;
+      var sR = sL;
+      if (!isMono) {
+        var rx = R[sIdx];
+        sR = lp120_b0 * rx + subR_z1;
+        subR_z1 = lp120_b1 * rx - lp120_a1 * sR + subR_z2;
+        subR_z2 = lp120_b2 * rx - lp120_a2 * sR;
+      }
+      dotSub += sL * sR;
+      subEL += sL * sL;
+      subER += sR * sR;
+    }
+
+    var widthMidE = 0;
+    var widthSideE = 0;
+    if (!isMono) {
+      var hp250_b0 = hp250.b0, hp250_b1 = hp250.b1, hp250_b2 = hp250.b2, hp250_a1 = hp250.a1, hp250_a2 = hp250.a2;
+      var hpL1 = 0, hpL2 = 0, hpR1 = 0, hpR2 = 0;
+      for (var wIdx = 0; wIdx < N; wIdx += 1) {
+        var wlx = L[wIdx];
+        var wrx = R[wIdx];
+        var hL = hp250_b0 * wlx + hpL1;
+        hpL1 = hp250_b1 * wlx - hp250_a1 * hL + hpL2;
+        hpL2 = hp250_b2 * wlx - hp250_a2 * hL;
+        var hR = hp250_b0 * wrx + hpR1;
+        hpR1 = hp250_b1 * wrx - hp250_a1 * hR + hpR2;
+        hpR2 = hp250_b2 * wrx - hp250_a2 * hR;
+        var mid = 0.5 * (hL + hR);
+        var side = 0.5 * (hL - hR);
+        widthMidE += mid * mid;
+        widthSideE += side * side;
+      }
+    }
+
+    var bandsL = measureChannelBands(L, hp120, lp600, hp600, lp4000, hp4000);
+    var bandsR = isMono ? bandsL : measureChannelBands(R, hp120, lp600, hp600, lp4000, hp4000);
+    var bandSubE = 0.5 * (subEL + subER);
+    var bandLowMidE = 0.5 * (bandsL.lowMid + bandsR.lowMid);
+    var bandPresE = 0.5 * (bandsL.pres + bandsR.pres);
+    var bandAirE = 0.5 * (bandsL.air + bandsR.air);
+
+    var samplePeak = samplePeakL > samplePeakR ? samplePeakL : samplePeakR;
+    var tpL = estimateTruePeak(L, samplePeakL);
+    var tpR = isMono ? tpL : estimateTruePeak(R, samplePeakR);
+    var truePeak = tpL > tpR ? tpL : tpR;
+
+    var samplePeakDb = linToDb(samplePeak);
+    var truePeakDb = linToDb(truePeak);
+
+    var blockPowers = [];
+    if (numHops >= 4) {
+      for (var b = 0; b <= numHops - 4; b += 1) {
+        var cnt = hopCounts[b] + hopCounts[b + 1] + hopCounts[b + 2] + hopCounts[b + 3];
+        if (cnt <= 0) continue;
+        var sumL = hopEnergyL[b] + hopEnergyL[b + 1] + hopEnergyL[b + 2] + hopEnergyL[b + 3];
+        var sumR = isMono ? 0 : (hopEnergyR[b] + hopEnergyR[b + 1] + hopEnergyR[b + 2] + hopEnergyR[b + 3]);
+        var pwr = (sumL + sumR) / cnt;
+        blockPowers.push(pwr);
+      }
+    } else {
+      var totL = 0;
+      var totR = 0;
+      for (var h = 0; h < numHops; h += 1) {
+        totL += hopEnergyL[h];
+        totR += hopEnergyR[h];
+      }
+      blockPowers.push((totL + (isMono ? 0 : totR)) / Math.max(1, N));
+    }
+
+    var absGated = [];
+    var absSum = 0;
+    for (var j = 0; j < blockPowers.length; j += 1) {
+      var bp = blockPowers[j];
+      var lufsJ = bp > 1e-12 ? (-0.691 + 10.0 * Math.log10(bp)) : -120.0;
+      if (lufsJ > -70.0) {
+        absGated.push(bp);
+        absSum += bp;
+      }
+    }
+
+    var integratedLufs = -70.0;
+    if (absGated.length > 0) {
+      var meanAbs = absSum / absGated.length;
+      var relThresh = -0.691 + 10.0 * Math.log10(meanAbs) - 10.0;
+      var relSum = 0;
+      var relCount = 0;
+      for (var m = 0; m < absGated.length; m += 1) {
+        var val = absGated[m];
+        var lVal = -0.691 + 10.0 * Math.log10(val);
+        if (lVal > relThresh) {
+          relSum += val;
+          relCount += 1;
+        }
+      }
+      if (relCount > 0) {
+        integratedLufs = -0.691 + 10.0 * Math.log10(relSum / relCount);
+      } else {
+        integratedLufs = -0.691 + 10.0 * Math.log10(meanAbs);
+      }
+    }
+
+    var shortTermMaxLufs = integratedLufs;
+    var stWindow = Math.min(30, numHops);
+    if (stWindow > 0) {
+      var maxStPwr = 0;
+      for (var s = 0; s <= numHops - stWindow; s += 1) {
+        var stL = 0;
+        var stR = 0;
+        var stC = 0;
+        for (var k = 0; k < stWindow; k += 1) {
+          stL += hopEnergyL[s + k];
+          stR += hopEnergyR[s + k];
+          stC += hopCounts[s + k];
+        }
+        if (stC > 0) {
+          var stPwr = (stL + (isMono ? 0 : stR)) / stC;
+          if (stPwr > maxStPwr) maxStPwr = stPwr;
+        }
+      }
+      if (maxStPwr > 1e-12) {
+        shortTermMaxLufs = -0.691 + 10.0 * Math.log10(maxStPwr);
+      }
+    }
+
+    var fullRmsDb = linToDb(Math.sqrt(fullRawSqSum / Math.max(1, N)));
+    var activeSqSum = 0;
+    var activeSamples = 0;
+    var silenceGateSq = 1e-6;
+    for (var rh = 0; rh < numHops; rh += 1) {
+      if (hopCounts[rh] > 0) {
+        var hopMean = hopRawSq[rh] / hopCounts[rh];
+        if (hopMean > silenceGateSq) {
+          activeSqSum += hopRawSq[rh];
+          activeSamples += hopCounts[rh];
+        }
+      }
+    }
+    var activeRmsDb = activeSamples > 0 ? linToDb(Math.sqrt(activeSqSum / activeSamples)) : fullRmsDb;
+    var crestDb = Math.max(0, samplePeakDb - activeRmsDb);
+
+    var subDenom = Math.sqrt(subEL * subER);
+    var subCorr = subDenom > 1e-12 ? clamp(dotSub / subDenom, -1.0, 1.0) : 1.0;
+    var subRmsDb = linToDb(Math.sqrt(0.5 * (subEL + subER) / Math.max(1, N)));
+
+    var fullDenom = Math.sqrt(fullEL * fullER);
+    var fullCorr = fullDenom > 1e-12 ? clamp(fullDot / fullDenom, -1.0, 1.0) : 1.0;
+
+    var stereoWidthPct = 0.0;
+    if (!isMono && widthMidE > 1e-12) {
+      stereoWidthPct = clamp((Math.sqrt(widthSideE) / Math.sqrt(widthMidE)) * 100.0, 0.0, 200.0);
+    }
+
+    var totalBandE = bandSubE + bandLowMidE + bandPresE + bandAirE + 1e-12;
+    var bands = [
+      {
+        id: "sub",
+        label: "<120 Hz",
+        name: "Sub",
+        db: linToDb(Math.sqrt(bandSubE / Math.max(1, N))),
+        pct: (bandSubE / totalBandE) * 100.0,
+        targetPct: 28
+      },
+      {
+        id: "lowmid",
+        label: "120 to 600 Hz",
+        name: "Low-Mid",
+        db: linToDb(Math.sqrt(bandLowMidE / Math.max(1, N))),
+        pct: (bandLowMidE / totalBandE) * 100.0,
+        targetPct: 30
+      },
+      {
+        id: "pres",
+        label: "600 to 4k Hz",
+        name: "Presence",
+        db: linToDb(Math.sqrt(bandPresE / Math.max(1, N))),
+        pct: (bandPresE / totalBandE) * 100.0,
+        targetPct: 28
+      },
+      {
+        id: "air",
+        label: ">4k Hz",
+        name: "Air",
+        db: linToDb(Math.sqrt(bandAirE / Math.max(1, N))),
+        pct: (bandAirE / totalBandE) * 100.0,
+        targetPct: 14
+      }
+    ];
+
+    var elapsedMs = Math.max(1, Math.round(performance.now() - t0));
+
+    return {
+      trackName: trackName,
+      sampleRate: fs,
+      durationSec: buffer.duration,
+      numChannels: numChannels,
+      isMono: isMono,
+      elapsedMs: elapsedMs,
+      integratedLufs: integratedLufs,
+      shortTermMaxLufs: shortTermMaxLufs,
+      activeRmsDb: activeRmsDb,
+      fullRmsDb: fullRmsDb,
+      samplePeakDb: samplePeakDb,
+      truePeakDb: truePeakDb,
+      clipCount: clipCount,
+      crestDb: crestDb,
+      subCorr: subCorr,
+      subRmsDb: subRmsDb,
+      fullCorr: fullCorr,
+      stereoWidthPct: stereoWidthPct,
+      bands: bands,
+      wavePeaks: wavePeaks,
+      waveClips: waveClips
+    };
+  }
+
+  function setBadge(id, text, kind) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = text;
+    el.className = "badge" + (kind ? " badge-" + kind : "");
+  }
+
+  function renderMetrics(r) {
+    var lufsEl = document.getElementById("val-lufs");
+    var subLufs = document.getElementById("sub-lufs");
+    var barLufs = document.getElementById("bar-lufs");
+    lufsEl.textContent = r.integratedLufs.toFixed(1) + " LUFS";
+    subLufs.textContent = "Active RMS: " + r.activeRmsDb.toFixed(1) + " dBFS | Short-Term Max: " + r.shortTermMaxLufs.toFixed(1) + " LUFS";
+    barLufs.style.width = clamp(((r.integratedLufs + 36) / 36) * 100, 3, 100).toFixed(1) + "%";
+    if (r.integratedLufs < -14.5) {
+      setBadge("badge-lufs", "UNDER TARGET", "warn");
+      barLufs.style.background = "#f6d379";
+    } else if (r.integratedLufs > -6.0) {
+      setBadge("badge-lufs", "VERY LOUD", "warn");
+      barLufs.style.background = "#f6d379";
+    } else {
+      setBadge("badge-lufs", "IN RANGE", "pass");
+      barLufs.style.background = "#3ce0a8";
+    }
+
+    var tpEl = document.getElementById("val-tp");
+    var subTp = document.getElementById("sub-tp");
+    var barTp = document.getElementById("bar-tp");
+    tpEl.textContent = (r.truePeakDb >= 0 ? "+" : "") + r.truePeakDb.toFixed(2) + " dBTP";
+    subTp.textContent = "Sample Peak: " + r.samplePeakDb.toFixed(2) + " dBFS | Clips (>=0.999): " + r.clipCount.toLocaleString();
+    barTp.style.width = clamp(((r.truePeakDb + 18) / 21) * 100, 4, 100).toFixed(1) + "%";
+    if (r.truePeakDb >= 0.0 || r.clipCount > 0) {
+      setBadge("badge-tp", "CLIP RISK", "flag");
+      barTp.style.background = "#f06a78";
+    } else if (r.truePeakDb > -1.0) {
+      setBadge("badge-tp", "HOT PEAK", "warn");
+      barTp.style.background = "#f6d379";
+    } else {
+      setBadge("badge-tp", "SAFE CEILING", "pass");
+      barTp.style.background = "#3ce0a8";
+    }
+
+    var crestEl = document.getElementById("val-crest");
+    var subCrest = document.getElementById("sub-crest");
+    var barCrest = document.getElementById("bar-crest");
+    crestEl.textContent = r.crestDb.toFixed(1) + " dB";
+    barCrest.style.width = clamp((r.crestDb / 22) * 100, 4, 100).toFixed(1) + "%";
+    if (r.crestDb < 7.5) {
+      setBadge("badge-crest", "SQUASHED", "flag");
+      subCrest.textContent = "Transients compressed tight (<7.5 dB). Drum attack may feel flat.";
+      barCrest.style.background = "#f06a78";
+    } else if (r.crestDb > 16.0) {
+      setBadge("badge-crest", "SPIKY PEAKS", "warn");
+      subCrest.textContent = "Wide peak-to-RMS gap (>16 dB). Transient spikes hold back loudness.";
+      barCrest.style.background = "#f6d379";
+    } else {
+      setBadge("badge-crest", "PUNCHY", "pass");
+      subCrest.textContent = "Balanced transient headroom (7.5 to 16.0 dB target window).";
+      barCrest.style.background = "#3ce0a8";
+    }
+
+    var subEl = document.getElementById("val-sub");
+    var subDesc = document.getElementById("sub-sub");
+    var pinSub = document.getElementById("pin-sub");
+    subEl.textContent = (r.subCorr >= 0 ? "+" : "") + r.subCorr.toFixed(2);
+    pinSub.style.left = clamp(((r.subCorr + 1.0) * 0.5) * 100, 2, 98).toFixed(1) + "%";
+    if (r.isMono) {
+      setBadge("badge-sub", "MONO FILE", "info");
+      subDesc.textContent = "Mono input source (+1.00 correlation). Full-band: +1.00.";
+    } else if (r.subRmsDb < -55.0) {
+      setBadge("badge-sub", "LOW SUB", "info");
+      subDesc.textContent = "Minimal energy below 120 Hz (" + r.subRmsDb.toFixed(1) + " dBFS). Full-band: " + (r.fullCorr >= 0 ? "+" : "") + r.fullCorr.toFixed(2) + ".";
+    } else if (r.subCorr < 0.70) {
+      setBadge("badge-sub", "PHASE CANCEL", "flag");
+      subDesc.textContent = "Severe stereo phase spread below 120 Hz. Full-band: " + (r.fullCorr >= 0 ? "+" : "") + r.fullCorr.toFixed(2) + ".";
+    } else if (r.subCorr < 0.92) {
+      setBadge("badge-sub", "PHASE WARN", "warn");
+      subDesc.textContent = "Sub stereo drift (< +0.92 target). Full-band: " + (r.fullCorr >= 0 ? "+" : "") + r.fullCorr.toFixed(2) + ".";
+    } else {
+      setBadge("badge-sub", "MONO SAFE", "pass");
+      subDesc.textContent = "Tight mono-compatible sub (<120 Hz). Full-band: " + (r.fullCorr >= 0 ? "+" : "") + r.fullCorr.toFixed(2) + ".";
+    }
+
+    var widthEl = document.getElementById("val-width");
+    var widthSub = document.getElementById("sub-width");
+    var barWidth = document.getElementById("bar-width");
+    widthEl.textContent = r.stereoWidthPct.toFixed(1) + "%";
+    barWidth.style.width = clamp(r.stereoWidthPct, 2, 100).toFixed(1) + "%";
+    if (r.isMono) {
+      setBadge("badge-width", "MONO FILE", "info");
+      widthSub.textContent = "Single-channel audio has 0% Side energy above 250 Hz.";
+      barWidth.style.background = "#6ec3e4";
+    } else if (r.stereoWidthPct < 18.0) {
+      setBadge("badge-width", "NARROW", "warn");
+      widthSub.textContent = "Narrow upper stereo spread (<18% Side/Mid above 250 Hz).";
+      barWidth.style.background = "#f6d379";
+    } else if (r.stereoWidthPct > 85.0) {
+      setBadge("badge-width", "VERY WIDE", "warn");
+      widthSub.textContent = "High Side energy (>85%). Check vocal and lead mono translation.";
+      barWidth.style.background = "#f6d379";
+    } else {
+      setBadge("badge-width", "BALANCED", "pass");
+      widthSub.textContent = "Healthy Side/Mid stereo balance above 250 Hz (25% to 70% ideal).";
+      barWidth.style.background = "#3ce0a8";
+    }
+
+    var streamDelta = -14.0 - r.integratedLufs;
+    var clubDelta = -9.0 - r.integratedLufs;
+    var targetEl = document.getElementById("val-target");
+    var targetSub = document.getElementById("sub-target");
+    var barTarget = document.getElementById("bar-target");
+    targetEl.textContent = (streamDelta >= 0 ? "+" : "") + streamDelta.toFixed(1) + " dB";
+    barTarget.style.width = clamp(50 - streamDelta * 3.5, 6, 96).toFixed(1) + "%";
+    if (streamDelta < -0.5) {
+      setBadge("badge-target", "TURNED DOWN", "info");
+      targetSub.textContent = "Streaming (-14 LUFS) attenuates by " + Math.abs(streamDelta).toFixed(1) + " dB | Club (-9 LUFS) delta: " + (clubDelta >= 0 ? "+" : "") + clubDelta.toFixed(1) + " dB.";
+      barTarget.style.background = "#6ec3e4";
+    } else if (streamDelta > 1.5) {
+      setBadge("badge-target", "QUIET MIX", "warn");
+      targetSub.textContent = streamDelta.toFixed(1) + " dB below -14 LUFS streaming | " + clubDelta.toFixed(1) + " dB below -9 LUFS club target.";
+      barTarget.style.background = "#f6d379";
+    } else {
+      setBadge("badge-target", "ON TARGET", "pass");
+      targetSub.textContent = "Aligned near -14.0 LUFS streaming | Club (-9 LUFS) delta: " + (clubDelta >= 0 ? "+" : "") + clubDelta.toFixed(1) + " dB.";
+      barTarget.style.background = "#3ce0a8";
+    }
+
+    document.getElementById("band-sub-db").textContent = r.bands[0].db.toFixed(1) + " dBFS";
+    document.getElementById("band-sub-pct").textContent = "Energy share: " + r.bands[0].pct.toFixed(1) + "%";
+    document.getElementById("band-lowmid-db").textContent = r.bands[1].db.toFixed(1) + " dBFS";
+    document.getElementById("band-lowmid-pct").textContent = "Energy share: " + r.bands[1].pct.toFixed(1) + "%";
+    document.getElementById("band-pres-db").textContent = r.bands[2].db.toFixed(1) + " dBFS";
+    document.getElementById("band-pres-pct").textContent = "Energy share: " + r.bands[2].pct.toFixed(1) + "%";
+    document.getElementById("band-air-db").textContent = r.bands[3].db.toFixed(1) + " dBFS";
+    document.getElementById("band-air-pct").textContent = "Energy share: " + r.bands[3].pct.toFixed(1) + "%";
+
+    clipLegend.textContent = r.clipCount > 0
+      ? r.clipCount.toLocaleString() + " clipped sample(s) >= 0.999 FS marked in red"
+      : "0 clipped samples (>= 0.999 FS) detected";
+  }
+
+  function renderPrescriptions(r) {
+    var items = [];
+    var hasSubEnergy = r.subRmsDb > -55.0;
+
+    if (!r.isMono && hasSubEnergy && r.subCorr < 0.92) {
+      var severeSub = r.subCorr < 0.70;
+      items.push({
+        kind: severeSub ? "flag" : "warn",
+        badge: severeSub ? "CRITICAL PHASE RISK" : "SUB PHASE WARNING",
+        title: "Sub-Bass Phase Cancellation Below 120 Hz (" + (r.subCorr >= 0 ? "+" : "") + r.subCorr.toFixed(2) + " Correlation)",
+        copy: "Your low end below 120 Hz carries stereo phase drift below the +0.92 mono-safe floor. When played on club subwoofers or mono speakers, left and right sub cycles partially cancel and thin out bass weight. Place free ChromaWidener on your bass or mix bus and engage its 48 dB/oct sub-bass mono anchor (100 to 140 Hz) while preserving upper stereo width.",
+        actions: [
+          { label: "Free ChromaWidener (Win VST3)", href: URLS.widenerWin, cls: "btn-green" },
+          { label: "Free Mac Widener (AU + VST3)", href: URLS.widenerMac, cls: "btn-green" },
+          { label: "macOS Homebrew Tap", href: URLS.homebrew, cls: "", ext: true }
+        ],
+        brewHint: "brew tap haidood/chroma-audio && brew install chroma-audio-au-suite"
+      });
+    }
+
+    if (r.crestDb < 7.5) {
+      items.push({
+        kind: "flag",
+        badge: "LOW CREST FACTOR",
+        title: "Compressed Transient Punch (" + r.crestDb.toFixed(1) + " dB Crest Factor)",
+        copy: "Peak-to-RMS margin sits below 7.5 dB, meaning kick and snare attacks are flattened by heavy limiting or bus compression. Restore attack snap cleanly ahead of your limiter using free ChromaTransientShaper, shave micro-peaks transparently with free ChromaShave, or reshape bus glue with ChromaComp in the $5 Indie Mix Pack.",
+        actions: [
+          { label: "Free ChromaTransientShaper (VST3)", href: URLS.transient, cls: "btn-green" },
+          { label: "Free ChromaShave (VST3)", href: URLS.shave, cls: "btn-green" },
+          { label: "Indie Mix Pack ($5: ChromaComp)", href: URLS.mixPack, cls: "btn-blue", ext: true }
+        ]
+      });
+    } else if (r.crestDb > 16.0) {
+      items.push({
+        kind: "warn",
+        badge: "WIDE CREST FACTOR",
+        title: "Spiky Transient Peaks Holding Back Loudness (" + r.crestDb.toFixed(1) + " dB Crest Factor)",
+        copy: "Crest Factor exceeds 16.0 dB, indicating isolated snare or percussive spikes that hit the ceiling before your average mix body reaches competitive loudness. Trim 1 to 2 dB off sharp peaks using free ChromaShave (converting clip residue into tuned air), smooth hits with free ChromaTransientShaper, or tighten mix-bus cohesion with ChromaComp ($5 Indie Mix Pack).",
+        actions: [
+          { label: "Free ChromaShave Clipper (VST3)", href: URLS.shave, cls: "btn-green" },
+          { label: "Free ChromaTransientShaper (VST3)", href: URLS.transient, cls: "btn-green" },
+          { label: "Indie Mix Pack ($5: ChromaComp)", href: URLS.mixPack, cls: "btn-blue", ext: true }
+        ]
+      });
+    }
+
+    if (r.truePeakDb > -1.0 || r.integratedLufs < -14.5) {
+      var tpIssue = r.truePeakDb > -1.0;
+      var lufsIssue = r.integratedLufs < -14.5;
+      var titleParts = [];
+      if (tpIssue) titleParts.push("True Peak " + (r.truePeakDb >= 0 ? "+" : "") + r.truePeakDb.toFixed(2) + " dBTP (> -1.0 ceiling)");
+      if (lufsIssue) titleParts.push("Integrated " + r.integratedLufs.toFixed(1) + " LUFS (< -14.5 target)");
+
+      var copyParts = [];
+      if (tpIssue) {
+        copyParts.push("Inter-sample peaks above -1.0 dBTP (" + r.clipCount.toLocaleString() + " clipped samples) risk audible distortion after lossy MP3 or AAC encoding.");
+      }
+      if (lufsIssue) {
+        copyParts.push("Integrated loudness sits " + (-14.0 - r.integratedLufs).toFixed(1) + " dB below -14.0 LUFS streaming level, leaving noticeable perceived volume on the table.");
+      }
+      copyParts.push("Use ChromaMaster in the $15 Complete Suite for true-peak ceiling limiting and 5-band mastering EQ, or build density first with ChromaComp in the $5 Indie Mix Pack.");
+
+      items.push({
+        kind: (r.truePeakDb >= 0.0 || r.clipCount > 0) ? "flag" : "warn",
+        badge: tpIssue && lufsIssue ? "LOUDNESS + PEAK" : (tpIssue ? "TRUE PEAK OVER" : "UNDER-LOUD"),
+        title: titleParts.join(" and "),
+        copy: copyParts.join(" "),
+        actions: [
+          { label: "Complete Suite ($15: ChromaMaster + 38 Plugins)", href: URLS.suite, cls: "btn-gold", ext: true },
+          { label: "Indie Mix Pack ($5 Lifetime)", href: URLS.mixPack, cls: "btn-blue", ext: true },
+          { label: "Free ChromaShave (VST3)", href: URLS.shave, cls: "btn-green" }
+        ]
+      });
+    }
+
+    if (!r.isMono && r.stereoWidthPct < 18.0) {
+      items.push({
+        kind: "warn",
+        badge: "NARROW STEREO",
+        title: "Narrow Upper Stereo Field (" + r.stereoWidthPct.toFixed(1) + "% Side/Mid Above 250 Hz)",
+        copy: "Your upper mids and highs stay tightly centered. You can open stereo air and depth without introducing comb-filtering or losing sub-bass punch by inserting free ChromaWidener with its allpass diffuser and Side Air Silk.",
+        actions: [
+          { label: "Free ChromaWidener (Win VST3)", href: URLS.widenerWin, cls: "btn-green" },
+          { label: "Free Mac Widener (AU + VST3)", href: URLS.widenerMac, cls: "btn-green" }
+        ]
+      });
+    }
+
+    if (items.length === 0) {
+      rxSummaryBadge.textContent = "ALL CORE CHECKS CLEAN";
+      rxSummaryBadge.className = "badge badge-pass";
+      rxList.innerHTML =
+        '<div class="rx-card rx-pass">' +
+          '<div class="rx-top">' +
+            '<div class="rx-title">Clean Balance Across Loudness, Ceiling, Punch, and Sub Phase</div>' +
+            '<span class="badge badge-pass">PASS</span>' +
+          '</div>' +
+          '<p class="rx-copy">' +
+            'Your track measured ' + r.integratedLufs.toFixed(1) + ' LUFS, ' + (r.truePeakDb >= 0 ? "+" : "") + r.truePeakDb.toFixed(2) + ' dBTP, ' + r.crestDb.toFixed(1) + ' dB Crest Factor, and ' + (r.subCorr >= 0 ? "+" : "") + r.subCorr.toFixed(2) + ' sub-bass phase correlation. If you want extra stereo polish, transparent clipping, or a full native mastering bench in your DAW, explore the free tools or lifetime packs below.' +
+          '</p>' +
+          '<div class="rx-actions">' +
+            '<a class="btn btn-green btn-sm" href="' + URLS.widenerWin + '">Free ChromaWidener</a>' +
+            '<a class="btn btn-blue btn-sm" href="' + URLS.mixPack + '" target="_blank" rel="noopener">Indie Mix Pack ($5)</a>' +
+            '<a class="btn btn-gold btn-sm" href="' + URLS.suite + '" target="_blank" rel="noopener">Complete Suite ($15)</a>' +
+          '</div>' +
+        '</div>';
+      return;
+    }
+
+    var flagCount = 0;
+    for (var f = 0; f < items.length; f += 1) {
+      if (items[f].kind === "flag") flagCount += 1;
+    }
+    rxSummaryBadge.textContent = items.length + (items.length === 1 ? " PRESCRIPTION FOUND" : " PRESCRIPTIONS FOUND");
+    rxSummaryBadge.className = "badge " + (flagCount > 0 ? "badge-flag" : "badge-warn");
+
+    var html = "";
+    for (var i = 0; i < items.length; i += 1) {
+      var item = items[i];
+      var actionsHtml = "";
+      for (var a = 0; a < item.actions.length; a += 1) {
+        var act = item.actions[a];
+        var targetAttrs = act.ext ? ' target="_blank" rel="noopener"' : "";
+        actionsHtml += '<a class="btn btn-sm ' + act.cls + '" href="' + act.href + '"' + targetAttrs + '>' + escapeHtml(act.label) + '</a>';
+      }
+      if (item.brewHint) {
+        actionsHtml += '<code class="brew-inline">' + escapeHtml(item.brewHint) + '</code>';
+      }
+      html +=
+        '<div class="rx-card rx-' + item.kind + '">' +
+          '<div class="rx-top">' +
+            '<div class="rx-title">' + escapeHtml(item.title) + '</div>' +
+            '<span class="badge badge-' + item.kind + '">' + escapeHtml(item.badge) + '</span>' +
+          '</div>' +
+          '<p class="rx-copy">' + escapeHtml(item.copy) + '</p>' +
+          '<div class="rx-actions">' + actionsHtml + '</div>' +
+        '</div>';
+    }
+    rxList.innerHTML = html;
+  }
+
+  function prepCanvas(canvas, cssHeight) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var rect = canvas.getBoundingClientRect();
+    var w = Math.max(300, Math.round(rect.width || canvas.width));
+    var h = Math.round(cssHeight);
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    }
+    var ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: w, h: h };
+  }
+
+  function getPlaybackPositionSec() {
+    if (!state.audioBuffer) return 0;
+    if (!state.isPlaying || !state.audioCtx) return clamp(state.playOffsetSec, 0, state.audioBuffer.duration);
+    var elapsed = state.audioCtx.currentTime - state.playStartCtxTime;
+    return clamp(state.playOffsetSec + elapsed, 0, state.audioBuffer.duration);
+  }
+
+  function drawWaveform() {
+    var info = prepCanvas(waveCanvas, 84);
+    var ctx = info.ctx;
+    var w = info.w;
+    var h = info.h;
+    ctx.fillStyle = "#05070c";
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.strokeStyle = "rgba(110, 195, 228, 0.14)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, h * 0.5);
+    ctx.lineTo(w, h * 0.5);
+    ctx.stroke();
+
+    var r = state.lastReport;
+    if (!r) return;
+
+    var peaks = r.wavePeaks;
+    var clips = r.waveClips;
+    var n = peaks.length;
+    var playFrac = r.durationSec > 0 ? clamp(getPlaybackPositionSec() / r.durationSec, 0, 1) : 0;
+    var playX = playFrac * w;
+    var barW = w / n;
+
+    for (var i = 0; i < n; i += 1) {
+      var x = i * barW;
+      var amp = clamp(peaks[i], 0.02, 1.0);
+      var barH = amp * (h * 0.84);
+      var y = (h - barH) * 0.5;
+      var isPlayed = x <= playX;
+
+      if (clips[i]) {
+        ctx.fillStyle = isPlayed ? "#ff6b78" : "rgba(240, 106, 120, 0.72)";
+      } else {
+        ctx.fillStyle = isPlayed ? "#3ce0a8" : "rgba(110, 195, 228, 0.45)";
+      }
+      ctx.fillRect(x, y, Math.max(1.2, barW - 0.8), barH);
+    }
+
+    ctx.strokeStyle = "#f6d379";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(playX, 0);
+    ctx.lineTo(playX, h);
+    ctx.stroke();
+  }
+
+  function drawSpectrum() {
+    var info = prepCanvas(spectrumCanvas, 220);
+    var ctx = info.ctx;
+    var w = info.w;
+    var h = info.h;
+
+    ctx.fillStyle = "#05070c";
+    ctx.fillRect(0, 0, w, h);
+
+    var padL = 46;
+    var padR = 18;
+    var padT = 18;
+    var padB = 34;
+    var plotW = w - padL - padR;
+    var plotH = h - padT - padB;
+
+    ctx.font = "11px Consolas, Menlo, monospace";
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    var dbTicks = [0, -12, -24, -36, -48];
+    for (var t = 0; t < dbTicks.length; t += 1) {
+      var dbVal = dbTicks[t];
+      var ty = padT + ((-dbVal) / 54) * plotH;
+      ctx.strokeStyle = "rgba(58, 71, 92, 0.45)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padL, ty);
+      ctx.lineTo(padL + plotW, ty);
+      ctx.stroke();
+
+      ctx.fillStyle = "#7f8ea3";
+      ctx.fillText(dbVal + " dB", padL - 7, ty);
+    }
+
+    if (state.isPlaying && state.analyserNode && state.fftBins) {
+      state.analyserNode.getByteFrequencyData(state.fftBins);
+      var bins = state.fftBins;
+      var binCount = bins.length;
+      ctx.beginPath();
+      var started = false;
+      var minLog = Math.log10(20);
+      var maxLog = Math.log10(20000);
+      var nyquist = (state.audioCtx ? state.audioCtx.sampleRate : 48000) * 0.5;
+      for (var k = 1; k < binCount; k += 1) {
+        var freq = (k / binCount) * nyquist;
+        if (freq < 20 || freq > 20000) continue;
+        var fx = padL + ((Math.log10(freq) - minLog) / (maxLog - minLog)) * plotW;
+        var mag = bins[k] / 255.0;
+        var fy = padT + (1.0 - mag) * plotH;
+        if (!started) {
+          ctx.moveTo(fx, padT + plotH);
+          ctx.lineTo(fx, fy);
+          started = true;
+        } else {
+          ctx.lineTo(fx, fy);
+        }
+      }
+      if (started) {
+        ctx.lineTo(padL + plotW, padT + plotH);
+        ctx.closePath();
+        var grad = ctx.createLinearGradient(0, padT, 0, padT + plotH);
+        grad.addColorStop(0, "rgba(110, 195, 228, 0.28)");
+        grad.addColorStop(1, "rgba(110, 195, 228, 0.02)");
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.strokeStyle = "rgba(110, 195, 228, 0.62)";
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      }
+    }
+
+    var r = state.lastReport;
+    var bandLabels = ["Sub (<120 Hz)", "Low-Mid (120-600)", "Presence (600-4k)", "Air (>4k Hz)"];
+    var colors = ["#6ec3e4", "#3ce0a8", "#5bb5dc", "#f6d379"];
+    var slotW = plotW / 4;
+    var barW = Math.min(118, slotW * 0.56);
+
+    for (var b = 0; b < 4; b += 1) {
+      var cx = padL + slotW * (b + 0.5);
+      var x0 = cx - barW * 0.5;
+
+      var db = r ? clamp(r.bands[b].db, -54, 0) : -54;
+      var pct = r ? r.bands[b].pct : 0;
+      var norm = clamp((db + 54) / 54, 0.02, 1.0);
+      var bh = norm * plotH;
+      var y0 = padT + plotH - bh;
+
+      ctx.fillStyle = r ? colors[b] : "rgba(40, 48, 61, 0.6)";
+      ctx.globalAlpha = r ? 0.82 : 0.45;
+      ctx.fillRect(x0, y0, barW, bh);
+      ctx.globalAlpha = 1.0;
+
+      ctx.strokeStyle = r ? colors[b] : "#28303d";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(x0 + 0.5, y0 + 0.5, barW - 1, Math.max(1, bh - 1));
+
+      if (r) {
+        ctx.fillStyle = "#eaeff5";
+        ctx.font = "bold 11.5px Consolas, Menlo, monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "bottom";
+        ctx.fillText(r.bands[b].db.toFixed(1) + " dB (" + pct.toFixed(0) + "%)", cx, Math.max(padT + 12, y0 - 5));
+      }
+
+      ctx.fillStyle = "#b4c0ce";
+      ctx.font = "11px Consolas, Menlo, monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      ctx.fillText(bandLabels[b], cx, padT + plotH + 10);
+    }
+  }
+
+  function stopPlayback(resetOffset) {
+    if (state.sourceNode) {
+      try {
+        state.sourceNode.onended = null;
+        state.sourceNode.stop();
+        state.sourceNode.disconnect();
+      } catch (e) {}
+      state.sourceNode = null;
+    }
+    if (state.isPlaying && state.audioCtx) {
+      state.playOffsetSec = getPlaybackPositionSec();
+    }
+    if (resetOffset) {
+      state.playOffsetSec = 0;
+    }
+    state.isPlaying = false;
+    playBtn.textContent = "Play Track";
+    fftModePill.textContent = "Static 4-Band Analysis";
+    if (state.rafId) {
+      cancelAnimationFrame(state.rafId);
+      state.rafId = 0;
+    }
+    updateTimeLabel();
+    drawWaveform();
+    drawSpectrum();
+  }
+
+  function updateTimeLabel() {
+    var dur = state.audioBuffer ? state.audioBuffer.duration : 0;
+    var cur = getPlaybackPositionSec();
+    playerTime.textContent = formatTime(cur) + " / " + formatTime(dur);
+  }
+
+  function startPlaybackAt(offsetSec) {
+    if (!state.audioBuffer) return;
+    var ctx = getAudioContext();
+    if (ctx.state === "suspended") {
+      ctx.resume();
+    }
+    stopPlayback(false);
+
+    var safeOffset = clamp(offsetSec, 0, Math.max(0, state.audioBuffer.duration - 0.02));
+    var src = ctx.createBufferSource();
+    src.buffer = state.audioBuffer;
+
+    var analyser = ctx.createAnalyser();
+    analyser.fftSize = 2048;
+    analyser.smoothingTimeConstant = 0.8;
+    state.analyserNode = analyser;
+    state.fftBins = new Uint8Array(analyser.frequencyBinCount);
+
+    if (state.monoEnabled && state.audioBuffer.numberOfChannels >= 2) {
+      var splitter = ctx.createChannelSplitter(2);
+      var sumGain = ctx.createGain();
+      sumGain.gain.value = 0.5;
+      var merger = ctx.createChannelMerger(2);
+      src.connect(splitter);
+      splitter.connect(sumGain, 0);
+      splitter.connect(sumGain, 1);
+      sumGain.connect(merger, 0, 0);
+      sumGain.connect(merger, 0, 1);
+      merger.connect(analyser);
+    } else {
+      src.connect(analyser);
+    }
+    analyser.connect(ctx.destination);
+
+    src.onended = function () {
+      if (state.sourceNode === src) {
+        stopPlayback(true);
+      }
+    };
+
+    state.sourceNode = src;
+    state.playOffsetSec = safeOffset;
+    state.playStartCtxTime = ctx.currentTime;
+    state.isPlaying = true;
+    playBtn.textContent = "Pause";
+    fftModePill.textContent = state.monoEnabled ? "Live FFT (Mono Check Active)" : "Live FFT + 4-Band Analysis";
+    src.start(0, safeOffset);
+
+    function tick() {
+      if (!state.isPlaying) return;
+      updateTimeLabel();
+      drawWaveform();
+      drawSpectrum();
+      state.rafId = requestAnimationFrame(tick);
+    }
+    state.rafId = requestAnimationFrame(tick);
+  }
+
+  function processDecodedBuffer(audioBuffer, fileName) {
+    stopPlayback(true);
+    state.audioBuffer = audioBuffer;
+    setStatus("Analyzing " + fileName + " locally in WebAudio DSP...", "Computing...", "");
+
+    requestAnimationFrame(function () {
+      try {
+        var report = analyzeAudioBuffer(audioBuffer, fileName);
+        state.lastReport = report;
+        renderMetrics(report);
+        renderPrescriptions(report);
+        playerDeck.classList.add("is-visible");
+        updateTimeLabel();
+        drawWaveform();
+        drawSpectrum();
+        var chLabel = report.isMono ? "Mono" : (report.numChannels + "ch Stereo");
+        var metaStr = (report.sampleRate / 1000).toFixed(1) + " kHz | " + chLabel + " | " + formatTime(report.durationSec) + " | " + report.elapsedMs + " ms";
+        setStatus("Analyzed " + fileName + " locally (zero bytes uploaded).", metaStr, "ready");
+      } catch (err) {
+        setStatus("Analysis failed: " + (err && err.message ? err.message : String(err)), "Error", "error");
+      }
+    });
+  }
+
+  function loadArrayBuffer(arrayBuffer, fileName) {
+    setStatus("Decoding " + fileName + " locally...", "Decoding...", "");
+    var ctx;
+    try {
+      ctx = getAudioContext();
+    } catch (err) {
+      setStatus(err.message, "Unsupported", "error");
+      return;
+    }
+
+    ctx.decodeAudioData(
+      arrayBuffer.slice(0),
+      function (decoded) {
+        processDecodedBuffer(decoded, fileName);
+      },
+      function () {
+        setStatus("Could not decode " + fileName + ". Try a standard WAV, MP3, OGG, FLAC, or M4A audio file.", "Decode error", "error");
+      }
+    );
+  }
+
+  function handleLocalFile(file) {
+    if (!file) return;
+    setStatus("Reading " + file.name + " from local disk...", (file.size / (1024 * 1024)).toFixed(2) + " MB", "");
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      if (ev.target && ev.target.result) {
+        loadArrayBuffer(ev.target.result, file.name);
+      }
+    };
+    reader.onerror = function () {
+      setStatus("Could not read local file " + file.name + ".", "Read error", "error");
+    };
+    reader.readAsArrayBuffer(file);
+  }
+
+  function loadSampleTrack() {
+    sampleBtn.disabled = true;
+    sampleBtn.textContent = "Loading 140 BPM Sample...";
+    setStatus("Fetching 140 BPM Neuro 808 benchmark track into browser memory...", "Fetching...", "");
+    fetch(SAMPLE_TRACK_URL, { mode: "cors" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.arrayBuffer();
+      })
+      .then(function (buf) {
+        sampleBtn.disabled = false;
+        sampleBtn.textContent = "Load Sample Track (140 BPM Neuro 808)";
+        loadArrayBuffer(buf, SAMPLE_TRACK_NAME);
+      })
+      .catch(function (err) {
+        sampleBtn.disabled = false;
+        sampleBtn.textContent = "Load Sample Track (140 BPM Neuro 808)";
+        setStatus("Could not fetch sample track (" + (err && err.message ? err.message : "network error") + "). Drop any local WAV or MP3 instead.", "Offline", "error");
+      });
+  }
+
+  function seekWaveEvent(ev) {
+    if (!state.audioBuffer) return;
+    var rect = waveCanvas.getBoundingClientRect();
+    var clientX = ev.touches && ev.touches.length ? ev.touches[0].clientX : ev.clientX;
+    var frac = clamp((clientX - rect.left) / Math.max(1, rect.width), 0, 1);
+    var targetSec = frac * state.audioBuffer.duration;
+    if (state.isPlaying) {
+      startPlaybackAt(targetSec);
+    } else {
+      state.playOffsetSec = targetSec;
+      updateTimeLabel();
+      drawWaveform();
+    }
+  }
+
+  browseBtn.addEventListener("click", function (ev) {
+    ev.stopPropagation();
+    fileInput.click();
+  });
+
+  sampleBtn.addEventListener("click", function (ev) {
+    ev.stopPropagation();
+    loadSampleTrack();
+  });
+
+  dropzone.addEventListener("click", function () {
+    fileInput.click();
+  });
+
+  dropzone.addEventListener("keydown", function (ev) {
+    if (ev.key === "Enter" || ev.key === " ") {
+      ev.preventDefault();
+      fileInput.click();
+    }
+  });
+
+  fileInput.addEventListener("change", function () {
+    if (fileInput.files && fileInput.files[0]) {
+      handleLocalFile(fileInput.files[0]);
+      fileInput.value = "";
+    }
+  });
+
+  dropzone.addEventListener("dragover", function (ev) {
+    ev.preventDefault();
+    dropzone.classList.add("is-dragover");
+  });
+
+  dropzone.addEventListener("dragleave", function () {
+    dropzone.classList.remove("is-dragover");
+  });
+
+  dropzone.addEventListener("drop", function (ev) {
+    ev.preventDefault();
+    dropzone.classList.remove("is-dragover");
+    if (ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0]) {
+      handleLocalFile(ev.dataTransfer.files[0]);
+    }
+  });
+
+  playBtn.addEventListener("click", function () {
+    if (!state.audioBuffer) return;
+    if (state.isPlaying) {
+      stopPlayback(false);
+    } else {
+      startPlaybackAt(state.playOffsetSec);
+    }
+  });
+
+  stopBtn.addEventListener("click", function () {
+    stopPlayback(true);
+  });
+
+  monoBtn.addEventListener("click", function () {
+    state.monoEnabled = !state.monoEnabled;
+    monoBtn.setAttribute("aria-pressed", state.monoEnabled ? "true" : "false");
+    monoBtn.textContent = state.monoEnabled ? "Mono Check: ON" : "Mono Check: OFF";
+    monoBtn.classList.toggle("btn-mono-on", state.monoEnabled);
+    if (state.isPlaying) {
+      startPlaybackAt(getPlaybackPositionSec());
+    }
+  });
+
+  copyReportBtn.addEventListener("click", function () {
+    var r = state.lastReport;
+    if (!r || !navigator.clipboard) return;
+    var lines = [
+      "Chroma Audio Mix Doctor Report",
+      "Track: " + r.trackName + " (" + (r.sampleRate / 1000).toFixed(1) + " kHz, " + (r.isMono ? "Mono" : "Stereo") + ", " + formatTime(r.durationSec) + ")",
+      "Integrated LUFS (BS.1770): " + r.integratedLufs.toFixed(1) + " LUFS (Active RMS: " + r.activeRmsDb.toFixed(1) + " dBFS)",
+      "4x True Peak: " + (r.truePeakDb >= 0 ? "+" : "") + r.truePeakDb.toFixed(2) + " dBTP (Sample Peak: " + r.samplePeakDb.toFixed(2) + " dBFS, Clips >= 0.999: " + r.clipCount + ")",
+      "Crest Factor: " + r.crestDb.toFixed(1) + " dB",
+      "Sub Phase (<120 Hz): " + (r.subCorr >= 0 ? "+" : "") + r.subCorr.toFixed(2) + " (Full-Band: " + (r.fullCorr >= 0 ? "+" : "") + r.fullCorr.toFixed(2) + ")",
+      "Stereo Width (>250 Hz Side/Mid): " + r.stereoWidthPct.toFixed(1) + "%",
+      "4-Band Balance: Sub " + r.bands[0].db.toFixed(1) + " dB (" + r.bands[0].pct.toFixed(0) + "%), Low-Mid " + r.bands[1].db.toFixed(1) + " dB (" + r.bands[1].pct.toFixed(0) + "%), Presence " + r.bands[2].db.toFixed(1) + " dB (" + r.bands[2].pct.toFixed(0) + "%), Air " + r.bands[3].db.toFixed(1) + " dB (" + r.bands[3].pct.toFixed(0) + "%)"
+    ];
+    navigator.clipboard.writeText(lines.join("\n")).then(function () {
+      copyReportBtn.textContent = "Copied";
+      setTimeout(function () { copyReportBtn.textContent = "Copy Report"; }, 1800);
+    }).catch(function () {});
+  });
+
+  waveCanvas.addEventListener("mousedown", function (ev) {
+    state.draggingWave = true;
+    seekWaveEvent(ev);
+  });
+  window.addEventListener("mousemove", function (ev) {
+    if (state.draggingWave) seekWaveEvent(ev);
+  });
+  window.addEventListener("mouseup", function () {
+    state.draggingWave = false;
+  });
+  waveCanvas.addEventListener("touchstart", function (ev) {
+    state.draggingWave = true;
+    seekWaveEvent(ev);
+  }, { passive: true });
+  waveCanvas.addEventListener("touchmove", function (ev) {
+    if (state.draggingWave) seekWaveEvent(ev);
+  }, { passive: true });
+  window.addEventListener("touchend", function () {
+    state.draggingWave = false;
+  });
+
+  window.addEventListener("resize", function () {
+    drawWaveform();
+    drawSpectrum();
+  });
+
+  drawSpectrum();
+})();
+</script>
+</body>
+</html>

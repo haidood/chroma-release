@@ -1,0 +1,2503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7-Genre Compiled-DLL A/B Listening Matrix &amp; Proof Player | Chroma Audio</title>
+<meta name="description" content="Audition 7 unedited compiled 64-bit C++ VST audio showcases in one interactive studio console with real-time WebAudio 48-bar FFT spectrum, L/R stereo correlation metering, instant Dry-to-Wet stage jumps, and exact plugin signal chains.">
+<link rel="canonical" href="https://haidood.github.io/chroma-release/tools/ab-matrix/">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://haidood.github.io/chroma-release/sitemap.xml">
+<link rel="alternate" type="text/markdown" title="LLMs Index" href="https://haidood.github.io/chroma-release/llms.txt">
+<link rel="alternate" type="text/markdown" title="LLMs Full Spec" href="https://haidood.github.io/chroma-release/llms-full.txt">
+<link rel="alternate" type="application/json" title="Chroma Audio AI Catalog JSON" href="https://haidood.github.io/chroma-release/ai-catalog.json">
+<link rel="alternate" type="application/rss+xml" title="Chroma Audio Suite Releases (RSS)" href="https://haidood.github.io/chroma-release/feed.xml">
+<link rel="me" href="https://x.com/ChromaAudio">
+<link rel="me" href="https://discord.gg/PkSZBJ6uTU">
+<link rel="me" href="https://github.com/haidood/chroma-release">
+<link rel="me" href="https://chroma-cdn.chromaaudio.workers.dev/">
+<link rel="me" href="https://soundcloud.com/chromaaudiosuite">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chroma Audio">
+<meta property="og:url" content="https://haidood.github.io/chroma-release/tools/ab-matrix/">
+<meta property="og:title" content="7-Genre Compiled-DLL A/B Listening Matrix &amp; Proof Player | Chroma Audio">
+<meta property="og:description" content="Instant-switching A/B console for 7 real compiled Win64 C++ VST showcases with live 48-bar WebAudio FFT spectrum, L/R correlation meter, and exact plugin chains.">
+<meta property="og:image" content="https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ChromaAudio">
+<meta name="twitter:creator" content="@ChromaAudio">
+<meta name="twitter:title" content="7-Genre Compiled-DLL A/B Listening Matrix | Chroma Audio">
+<meta name="twitter:description" content="Hear 7 compiled Win64 C++ VST showcases with live 48-bar FFT spectrum, L/R phase correlation meter, and instant Dry-to-Wet stage jumps.">
+<meta name="twitter:image" content="https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Chroma Audio 7-Genre Compiled-DLL A/B Listening Matrix",
+  "alternateName": "Chroma Audio Interactive Proof Player",
+  "url": "https://haidood.github.io/chroma-release/tools/ab-matrix/",
+  "applicationCategory": "MultimediaApplication",
+  "applicationSubCategory": "Audio Analyzer and VST Proof Player",
+  "operatingSystem": "Web Browser (Windows, macOS, Linux, iOS, Android)",
+  "browserRequirements": "HTML5 Audio with optional WebAudio API AnalyserNode",
+  "isAccessibleForFree": true,
+  "dateModified": "2026-12-26",
+  "description": "Interactive studio listening console featuring 7 unedited audio showcases rendered directly through compiled 64-bit Windows C++ Chroma Audio VST DLLs, complete with real-time 48-bar logarithmic FFT spectrum, L/R stereo phase correlation meter, Dry-to-Wet stage indicator, signal-chain breakdown, and embeddable iframe mode.",
+  "featureList": [
+    "Instant switching across 7 genre-specific compiled-DLL audio showcases",
+    "Real-time 48-bar logarithmic WebAudio FFT spectrum analyzer with peak hold",
+    "Live L/R stereo phase correlation meter (-1.0 to +1.0) and L/R output meters",
+    "Synchronized Dry-to-Wet stage indicator with one-click cue jumps",
+    "Dynamic signal-chain cards mapping free, $5 Indie Mix Pack, and $15 Complete Suite plugins",
+    "Compact ?embed=1 iframe mode for music production blogs and forums"
+  ],
+  "screenshot": "https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png",
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Free Forever Plugins (ChromaWidener, ChromaTransientShaper, ChromaShave, Chroma27, ChromaMirror)",
+      "price": "0",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://haidood.github.io/chroma-release/free-vst-plugins/"
+    },
+    {
+      "@type": "Offer",
+      "name": "Indie Mix Pack (ChromaComp, ChromaDelay, ChromaVerb + WAV/MIDI Pack)",
+      "price": "5.00",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5"
+    },
+    {
+      "@type": "Offer",
+      "name": "Chroma Audio Complete Suite (26 Win64 + 12 Universal macOS Plugins)",
+      "price": "15.00",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://chroma-cdn.chromaaudio.workers.dev/buy"
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://haidood.github.io/chroma-release/#organization",
+    "name": "Chroma Audio LLC",
+    "url": "https://haidood.github.io/chroma-release/",
+    "sameAs": [
+      "https://x.com/ChromaAudio",
+      "https://discord.gg/PkSZBJ6uTU",
+      "https://github.com/haidood/chroma-release",
+      "https://chroma-cdn.chromaaudio.workers.dev/",
+      "https://soundcloud.com/chromaaudiosuite"
+    ]
+  }
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "7 Compiled-DLL Chroma Audio Genre Showcases",
+  "description": "Seven unedited MP3 stems processed directly through compiled 64-bit native Windows C++ Chroma Audio VST DLLs.",
+  "numberOfItems": 7,
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+        "@type": "AudioObject",
+        "@id": "https://haidood.github.io/chroma-release/tools/ab-matrix/#track-indie-mix-pack",
+        "name": "Indie Mix Pack A/B (24s)",
+        "description": "120 BPM F# minor 3-stage Dry-to-Wet showcase: 0:00 Dry stems, 0:08 plus free ChromaTransientShaper and ChromaWidener, 0:16 plus $5 Indie Mix Pack (ChromaComp, ChromaDelay, ChromaVerb).",
+        "contentUrl": "https://chroma-cdn.chromaaudio.workers.dev/stems/indie_mix_pack_ab_demo.mp3",
+        "encodingFormat": "audio/mpeg",
+        "duration": "PT24S"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "item": {
+        "@type": "AudioObject",
+        "@id": "https://haidood.github.io/chroma-release/tools/ab-matrix/#track-build-it-faster",
+        "name": "Build It Faster (124 BPM French-House)",
+        "description": "124 BPM D minor 6-DLL French-House club master rendered through ChromaFhaser, ChromaVoice, ChromaSlice, ChromaComp, ChromaWidener, and ChromaMaster.",
+        "contentUrl": "https://chroma-cdn.chromaaudio.workers.dev/stems/build_it_faster_124bpm.mp3",
+        "encodingFormat": "audio/mpeg",
+        "duration": "PT32S"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "@type": "AudioObject",
+        "@id": "https://haidood.github.io/chroma-release/tools/ab-matrix/#track-neuro-808",
+        "name": "Neuro 808 Benchmark (140 BPM F Minor)",
+        "description": "140 BPM F minor Dry-to-Wet heavy 808 and neuro bass benchmark processed through ChromaTransientShaper, ChromaDrive, ChromaDarkHeart, ChromaWidener, and ChromaMaster.",
+        "contentUrl": "https://chroma-cdn.chromaaudio.workers.dev/stems/neuro_808_benchmark_140bpm.mp3",
+        "encodingFormat": "audio/mpeg",
+        "duration": "PT24S"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "item": {
+        "@type": "AudioObject",
+        "@id": "https://haidood.github.io/chroma-release/tools/ab-matrix/#track-lofi-tape",
+        "name": "Lo-Fi Tape Chill (90 BPM)",
+        "description": "90 BPM D minor dusty boom-bap and electric piano Dry-to-Wet showcase through ChromaComp, ChromaFhaser, ChromaDelay, ChromaVerb, and ChromaMaster.",
+        "contentUrl": "https://chroma-cdn.chromaaudio.workers.dev/stems/lofi_tape_90bpm.mp3",
+        "encodingFormat": "audio/mpeg",
+        "duration": "PT24S"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "item": {
+        "@type": "AudioObject",
+        "@id": "https://haidood.github.io/chroma-release/tools/ab-matrix/#track-techno-acid",
+        "name": "Techno Acid Rave (136 BPM)",
+        "description": "136 BPM A minor driving techno and acid Dry-to-Wet showcase processed through ChromaDrive, ChromaFhaser, ChromaScramble, ChromaComp, and ChromaMaster.",
+        "contentUrl": "https://chroma-cdn.chromaaudio.workers.dev/stems/techno_acid_136bpm.mp3",
+        "encodingFormat": "audio/mpeg",
+        "duration": "PT24S"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "item": {
+        "@type": "AudioObject",
+        "@id": "https://haidood.github.io/chroma-release/tools/ab-matrix/#track-vocal-chain",
+        "name": "Modern Vocal Chain A/B",
+        "description": "110 BPM A minor modern pop vocal Dry-to-Wet chain processed through ChromaVoice, ChromaEQ, ChromaComp, ChromaDelay, ChromaVerb, and ChromaMaster.",
+        "contentUrl": "https://chroma-cdn.chromaaudio.workers.dev/stems/vocal_chain_ab_demo.mp3",
+        "encodingFormat": "audio/mpeg",
+        "duration": "PT24S"
+      }
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "item": {
+        "@type": "AudioObject",
+        "@id": "https://haidood.github.io/chroma-release/tools/ab-matrix/#track-cinematic-shimmer",
+        "name": "Cinematic Shimmer Pad",
+        "description": "84 BPM D minor ambient and cinematic shimmer Dry-to-Wet showcase processed through ChromaDelay, ChromaVerb, ChromaEQ, ChromaWidener, and ChromaMaster.",
+        "contentUrl": "https://chroma-cdn.chromaaudio.workers.dev/stems/cinematic_shimmer_demo.mp3",
+        "encodingFormat": "audio/mpeg",
+        "duration": "PT24S"
+      }
+    }
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Chroma Audio Suite",
+      "item": "https://haidood.github.io/chroma-release/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Audio Demos",
+      "item": "https://haidood.github.io/chroma-release/audio-demos/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "7-Genre A/B Listening Matrix",
+      "item": "https://haidood.github.io/chroma-release/tools/ab-matrix/"
+    }
+  ]
+}</script>
+<script>
+(function () {
+  try {
+    var qs = new URLSearchParams(window.location.search);
+    if (qs.get("embed") === "1" || qs.get("embed") === "true") {
+      document.documentElement.classList.add("embed-mode");
+    }
+  } catch (e) {}
+})();
+</script>
+<style>
+  :root {
+    --bg: #040507;
+    --panel: #0e1118;
+    --panel-deep: #070a10;
+    --panel-alt: #0b0f17;
+    --hdr: #080a0f;
+    --border: #28303d;
+    --border-bright: #374559;
+    --text: #eaeff5;
+    --muted: #b4c0ce;
+    --dim: #7f8fa3;
+    --cyan: #6ec3e4;
+    --cyan-hi: #38e8ff;
+    --green: #2db987;
+    --green-hi: #3ce0a8;
+    --gold: #f6d379;
+    --amber: #e2a43b;
+    --rose: #e35d70;
+    --mono: Consolas, ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button { font-family: inherit; }
+
+  .nav {
+    background: var(--hdr);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); }
+  .brand img { height: 20px; width: auto; display: block; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 24px 18px 56px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 15px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #161c26;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 1.25;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.14s ease, background 0.14s ease, transform 0.1s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { text-decoration: none; border-color: #4c5d75; background: #1d2533; }
+  .btn:active { transform: translateY(1px); }
+  .btn-sm { padding: 6px 11px; font-size: 12px; }
+  .btn-green {
+    background: linear-gradient(180deg, #24a879, #197856);
+    border-color: #3ce0a8;
+    color: #fff;
+  }
+  .btn-green:hover { background: linear-gradient(180deg, #29b885, #1e8761); border-color: #66f2c2; }
+  .btn-blue {
+    background: linear-gradient(180deg, #2679a6, #195476);
+    border-color: #5bb5dc;
+    color: #fff;
+  }
+  .btn-blue:hover { background: linear-gradient(180deg, #2d89bc, #1f648d); border-color: #7cd0f5; }
+  .btn-gold {
+    background: linear-gradient(180deg, #d9a338, #9c6f19);
+    border-color: #f6d379;
+    color: #0b0d12;
+    font-weight: 700;
+  }
+  .btn-gold:hover { background: linear-gradient(180deg, #e5b044, #ae7c1e); border-color: #ffe49c; }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: #0a0d14;
+    color: var(--muted);
+  }
+  .pill-free { border-color: rgba(60, 224, 168, 0.45); color: #7ef0c7; background: rgba(45, 185, 135, 0.12); }
+  .pill-mix5 { border-color: rgba(110, 195, 228, 0.5); color: #9ce1fa; background: rgba(38, 121, 166, 0.16); }
+  .pill-suite15 { border-color: rgba(246, 211, 121, 0.52); color: #f6d379; background: rgba(217, 163, 56, 0.14); }
+
+  .eyebrow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.45px;
+    color: var(--cyan);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  h1 { font-size: 27px; line-height: 1.22; margin: 0 0 8px; letter-spacing: -0.2px; }
+  h2 { font-size: 18px; line-height: 1.3; margin: 0 0 10px; color: var(--text); }
+  .lead { color: var(--muted); font-size: 14.5px; max-width: 820px; }
+
+  .hero-card {
+    background: linear-gradient(135deg, #0d1521 0%, #0d1118 58%, #10141d 100%);
+    border-left: 4px solid var(--cyan);
+    padding: 18px 22px;
+  }
+
+  .console-shell {
+    background: linear-gradient(180deg, #101521 0%, #0a0d14 100%);
+    border: 1px solid #303c4e;
+    border-top: 2px solid var(--cyan);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 18px;
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.58);
+  }
+
+  .console-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .console-title-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .console-badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(110, 195, 228, 0.45);
+    background: rgba(110, 195, 228, 0.11);
+    color: var(--cyan);
+  }
+  .console-track-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: #f4f8fd;
+  }
+  .console-meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .genre-pad {
+    position: relative;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 5px;
+    padding: 10px 11px;
+    border-radius: 8px;
+    border: 1px solid #263040;
+    background: linear-gradient(180deg, #111622, #0b0e16);
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+    min-height: 76px;
+  }
+  .genre-pad:hover {
+    border-color: #4f6482;
+    background: linear-gradient(180deg, #161d2d, #0e131e);
+  }
+  .genre-pad.is-active {
+    border-color: var(--cyan-hi);
+    background: linear-gradient(180deg, #122233, #0b131f);
+    box-shadow: 0 0 0 1px rgba(56, 232, 255, 0.35), 0 6px 18px rgba(10, 30, 48, 0.65);
+  }
+  .genre-pad-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+  }
+  .pad-idx {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--dim);
+  }
+  .genre-pad.is-active .pad-idx { color: var(--cyan-hi); }
+  .pad-led {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #273242;
+    flex-shrink: 0;
+  }
+  .genre-pad.is-active .pad-led {
+    background: var(--cyan-hi);
+    box-shadow: 0 0 8px rgba(56, 232, 255, 0.85);
+  }
+  .genre-pad.is-active.is-playing .pad-led {
+    background: var(--green-hi);
+    box-shadow: 0 0 9px rgba(60, 224, 168, 0.95);
+  }
+  .pad-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--text);
+  }
+  .pad-sub {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--dim);
+    line-height: 1.2;
+  }
+  .genre-pad.is-active .pad-sub { color: #b2d4e8; }
+
+  .analyzer-deck {
+    background: #05070c;
+    border: 1px solid #222d3d;
+    border-radius: 9px;
+    padding: 12px 13px 13px;
+    margin-bottom: 12px;
+  }
+  .stage-hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .stage-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.35px;
+    border: 1px solid #334154;
+    background: #0d121c;
+    color: #c9d5e4;
+    transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  }
+  .stage-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #6c7d94;
+    flex-shrink: 0;
+  }
+  .stage-pill.stage-dry {
+    border-color: rgba(226, 164, 59, 0.65);
+    background: rgba(226, 164, 59, 0.12);
+    color: #f6d379;
+  }
+  .stage-pill.stage-dry .stage-dot {
+    background: #e2a43b;
+    box-shadow: 0 0 8px rgba(226, 164, 59, 0.85);
+  }
+  .stage-pill.stage-free {
+    border-color: rgba(60, 224, 168, 0.68);
+    background: rgba(45, 185, 135, 0.14);
+    color: #82f5cb;
+  }
+  .stage-pill.stage-free .stage-dot {
+    background: #3ce0a8;
+    box-shadow: 0 0 9px rgba(60, 224, 168, 0.9);
+  }
+  .stage-pill.stage-wet {
+    border-color: rgba(56, 232, 255, 0.72);
+    background: rgba(56, 232, 255, 0.13);
+    color: #96f2ff;
+  }
+  .stage-pill.stage-wet .stage-dot {
+    background: #38e8ff;
+    box-shadow: 0 0 9px rgba(56, 232, 255, 0.95);
+  }
+
+  .hud-right {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .hud-time {
+    color: #eef5fc;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .engine-status {
+    padding: 2px 7px;
+    border-radius: 4px;
+    border: 1px solid #263345;
+    background: #0a0f18;
+    font-size: 10.5px;
+    color: #93b7cc;
+  }
+  .engine-status.is-live {
+    border-color: rgba(60, 224, 168, 0.5);
+    color: #79efc5;
+  }
+  .engine-status.is-fallback {
+    border-color: rgba(246, 211, 121, 0.5);
+    color: #f6d379;
+  }
+
+  .fft-wrap {
+    position: relative;
+    width: 100%;
+    height: 176px;
+    border-radius: 7px;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 100%, rgba(25, 58, 79, 0.24), rgba(5, 8, 13, 0.96) 72%);
+    border: 1px solid #1b2534;
+    margin-bottom: 11px;
+  }
+  #fft-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .fft-idle-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    padding: 12px;
+    text-align: center;
+    transition: opacity 0.2s ease;
+  }
+  .fft-idle-overlay.is-hidden { opacity: 0; }
+  .fft-idle-chip {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: #b7cde0;
+    background: rgba(7, 11, 18, 0.84);
+    border: 1px solid rgba(110, 195, 228, 0.35);
+    padding: 6px 12px;
+    border-radius: 6px;
+  }
+
+  .meters-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 0.72fr;
+    gap: 10px;
+    align-items: stretch;
+  }
+  .meter-box {
+    background: #090d15;
+    border: 1px solid #1e2838;
+    border-radius: 7px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 5px;
+  }
+  .meter-hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--dim);
+  }
+  .meter-val {
+    color: #dce9f5;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .corr-track {
+    position: relative;
+    height: 12px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, rgba(227, 93, 112, 0.28) 0%, rgba(226, 164, 59, 0.2) 48%, #101724 50%, rgba(56, 232, 255, 0.18) 72%, rgba(60, 224, 168, 0.3) 100%);
+    border: 1px solid #263345;
+    overflow: hidden;
+  }
+  .corr-center-tick {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: rgba(234, 239, 245, 0.45);
+  }
+  .corr-fill {
+    position: absolute;
+    top: 1px;
+    bottom: 1px;
+    left: 50%;
+    width: 0%;
+    background: var(--green-hi);
+    opacity: 0.7;
+    border-radius: 2px;
+    transition: background 0.12s ease;
+  }
+  .corr-needle {
+    position: absolute;
+    top: -1px;
+    bottom: -1px;
+    left: 50%;
+    width: 3px;
+    margin-left: -1.5px;
+    background: #ffffff;
+    box-shadow: 0 0 8px rgba(56, 232, 255, 0.95);
+    border-radius: 2px;
+  }
+  .corr-scale {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 9.5px;
+    color: var(--dim);
+  }
+
+  .lr-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .lr-row {
+    display: grid;
+    grid-template-columns: 14px 1fr;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--dim);
+  }
+  .lr-bar-bg {
+    height: 7px;
+    border-radius: 3px;
+    background: #101622;
+    border: 1px solid #1f2a3a;
+    overflow: hidden;
+  }
+  .lr-bar-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #2db987 0%, #38e8ff 68%, #f6d379 92%, #e35d70 100%);
+  }
+
+  .qc-mini-val {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: #82f5cb;
+    font-variant-numeric: tabular-nums;
+  }
+  .qc-mini-sub {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--dim);
+    line-height: 1.3;
+  }
+
+  .scrubber-wrap {
+    margin-bottom: 11px;
+  }
+  .timeline-bar {
+    position: relative;
+    height: 30px;
+    border-radius: 7px;
+    background: #070a11;
+    border: 1px solid #283447;
+    overflow: hidden;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+  }
+  .timeline-seg {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 6px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    border-right: 1px solid rgba(234, 239, 245, 0.16);
+    pointer-events: none;
+  }
+  .timeline-seg:last-of-type { border-right: none; }
+  .seg-dry {
+    background: rgba(226, 164, 59, 0.14);
+    color: #ebd08c;
+  }
+  .seg-free {
+    background: rgba(45, 185, 135, 0.16);
+    color: #82f5cb;
+  }
+  .seg-wet {
+    background: rgba(56, 232, 255, 0.14);
+    color: #9aefff;
+  }
+  .timeline-progress {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0%;
+    background: rgba(110, 195, 228, 0.19);
+    pointer-events: none;
+  }
+  .timeline-playhead {
+    position: absolute;
+    left: 0%;
+    top: 0;
+    bottom: 0;
+    width: 2.5px;
+    background: #ffffff;
+    box-shadow: 0 0 10px rgba(56, 232, 255, 0.95);
+    pointer-events: none;
+  }
+
+  .transport-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .transport-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-play {
+    min-width: 118px;
+    padding: 9px 16px;
+    font-weight: 700;
+  }
+  .stage-jumps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .jump-btn {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #2b384c;
+    background: #0c111a;
+    color: #c8d6e6;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+  }
+  .jump-btn:hover { border-color: var(--cyan); color: #ffffff; }
+  .jump-btn.is-current-dry {
+    border-color: #e2a43b;
+    background: rgba(226, 164, 59, 0.18);
+    color: #fae09a;
+  }
+  .jump-btn.is-current-free {
+    border-color: #3ce0a8;
+    background: rgba(45, 185, 135, 0.2);
+    color: #8ff8d2;
+  }
+  .jump-btn.is-current-wet {
+    border-color: #38e8ff;
+    background: rgba(56, 232, 255, 0.18);
+    color: #a4f5ff;
+  }
+
+  .transport-right {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .vol-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 9px;
+    border-radius: 6px;
+    border: 1px solid #253042;
+    background: #0a0e16;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .vol-slider {
+    width: 74px;
+    accent-color: #38e8ff;
+    cursor: pointer;
+  }
+  .btn-toggle.is-on {
+    border-color: var(--cyan);
+    background: rgba(110, 195, 228, 0.18);
+    color: #dcf7ff;
+  }
+
+  .native-audio-fallback {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 7px;
+    border: 1px solid rgba(246, 211, 121, 0.45);
+    background: #0a0e16;
+  }
+  .native-audio-fallback.is-visible { display: block; }
+  .native-audio-fallback audio {
+    width: 100%;
+    height: 36px;
+    margin-top: 6px;
+    filter: invert(0.92) hue-rotate(180deg) contrast(0.95);
+    border-radius: 5px;
+  }
+  .fallback-note {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--gold);
+  }
+
+  .track-notes-bar {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 7px;
+    border: 1px solid #212c3c;
+    background: #090d14;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .track-notes-text strong { color: var(--text); }
+
+  .chain-section {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+  }
+  .chain-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .chain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .chain-card {
+    background: linear-gradient(180deg, #0d121c, #090c13);
+    border: 1px solid #253142;
+    border-radius: 8px;
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 9px;
+  }
+  .chain-card.tier-free { border-left: 3px solid var(--green-hi); }
+  .chain-card.tier-mix5 { border-left: 3px solid var(--cyan); }
+  .chain-card.tier-suite15 { border-left: 3px solid var(--gold); }
+  .chain-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .slot-tag {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--dim);
+  }
+  .chain-plugin-name {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #f3f7fc;
+    margin: 2px 0 3px;
+  }
+  .chain-role {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .chain-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+  }
+
+  .conversion-bar {
+    background: linear-gradient(135deg, #17140d 0%, #0d121b 52%, #0b1817 100%);
+    border: 1px solid rgba(246, 211, 121, 0.48);
+    border-left: 4px solid var(--gold);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+  }
+  .conv-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .conv-copy { flex: 1 1 320px; }
+  .conv-copy p { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+  .conv-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    align-items: center;
+  }
+  .trust-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(234, 239, 245, 0.1);
+  }
+  .trust-cell {
+    background: rgba(7, 10, 16, 0.72);
+    border: 1px solid #243143;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+  .trust-cell strong {
+    display: block;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #82f5cb;
+    margin-bottom: 2px;
+  }
+
+  .embed-guide-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--green);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+  }
+  .embed-code-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: stretch;
+    margin-top: 10px;
+  }
+  .embed-code-input {
+    flex: 1 1 320px;
+    padding: 9px 12px;
+    border-radius: 6px;
+    border: 1px solid #2b3a4f;
+    background: #06090f;
+    color: #a8e9ff;
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+  .embed-opts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .embed-opts label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+
+  .embed-footer {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #222d3e;
+  }
+  .embed-footer-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .eyebrow-gold { color: var(--gold); margin-bottom: 3px; }
+  .eyebrow-green { color: var(--green-hi); margin-bottom: 3px; }
+  .embed-guide-sub { font-size: 13px; color: var(--muted); }
+  .embed-chain-strip {
+    display: none;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+    margin-top: 10px;
+  }
+
+  .full-footer {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .embed-mode .nav,
+  .embed-mode .hero-card,
+  .embed-mode .chain-section,
+  .embed-mode .conversion-bar,
+  .embed-mode .embed-guide-card,
+  .embed-mode .full-footer {
+    display: none !important;
+  }
+  .embed-mode .wrap {
+    max-width: 100%;
+    padding: 8px;
+  }
+  .embed-mode .console-shell {
+    margin-bottom: 0;
+    padding: 12px;
+    box-shadow: none;
+  }
+  .embed-mode .fft-wrap {
+    height: 124px;
+  }
+  .embed-mode .matrix-grid {
+    grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .embed-mode .genre-pad {
+    min-height: 58px;
+    padding: 7px 9px;
+  }
+  .embed-mode .embed-chain-strip { display: flex; }
+  .embed-mode .embed-footer { display: flex; }
+
+  @media (max-width: 780px) {
+    .meters-grid { grid-template-columns: 1fr; }
+    .trust-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 14px 12px 42px; }
+    h1 { font-size: 22px; }
+    .fft-wrap { height: 148px; }
+    .trust-strip { grid-template-columns: 1fr; }
+    .conv-actions .btn { flex: 1 1 auto; }
+  }
+</style>
+</head>
+<body>
+  <nav class="nav" aria-label="Primary Navigation">
+    <a class="brand" href="../../"><img src="../../docs/assets/chroma_logo.svg" alt="Chroma Audio"></a>
+    <div class="nav-links">
+      <a class="btn btn-sm" href="../../">Portal</a>
+      <a class="btn btn-sm" href="../../audio-demos/">Audio Demos</a>
+      <a class="btn btn-sm" href="../../free-vst-plugins/">Free Plugins</a>
+      <a class="btn btn-sm" href="../../download/">Download</a>
+      <a class="btn btn-sm btn-blue" href="https://chroma-cdn.chromaaudio.workers.dev/demo" target="_blank" rel="noopener">Browser Bench</a>
+      <a class="btn btn-sm btn-gold" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Complete Suite ($15)</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="card hero-card" aria-labelledby="page-title">
+      <div class="eyebrow">
+        <span>COMPILED WIN64 C++ DLL PROOF CONSOLE / 7 GENRE A/B SHOWCASES</span>
+        <span class="pill"><time datetime="2026-12-26">Updated 2026-12-26</time></span>
+      </div>
+      <h1 id="page-title">7-Genre Compiled-DLL A/B Listening Matrix</h1>
+      <p class="lead">
+        Judge with your ears in five seconds. Every track below is an unedited offline render processed directly through compiled 64-bit C++ Chroma Audio VST binaries. Switch genres instantaneously, watch the live 48-bar FFT spectrum and L/R phase correlation meter, and jump straight between Dry stems and the active Chroma signal chain.
+      </p>
+    </section>
+
+    <section class="console-shell" aria-label="Interactive A/B Proof Player">
+      <div class="console-topbar">
+        <div class="console-title-group">
+          <span class="console-badge">LIVE A/B MATRIX</span>
+          <span class="console-track-name" id="active-track-title">Indie Mix Pack A/B (24s)</span>
+        </div>
+        <div class="console-meta-pills" id="active-meta-pills">
+          <span class="pill">120 BPM</span>
+          <span class="pill">F# minor</span>
+          <span class="pill">5 Compiled DLLs</span>
+        </div>
+      </div>
+
+      <div class="matrix-grid" id="genre-matrix" role="tablist" aria-label="Select Genre Showcase"></div>
+
+      <div class="analyzer-deck">
+        <div class="stage-hud">
+          <div class="stage-pill stage-dry" id="stage-pill" aria-live="polite">
+            <span class="stage-dot" aria-hidden="true"></span>
+            <span id="stage-label">[DRY] Raw Unprocessed Stems (0:00 to 0:08)</span>
+          </div>
+          <div class="hud-right">
+            <span class="hud-time" id="time-readout">0:00.0 / 0:24.0</span>
+            <span class="engine-status" id="engine-status">WEBAUDIO READY</span>
+          </div>
+        </div>
+
+        <div class="fft-wrap">
+          <canvas id="fft-canvas" aria-label="Real-time 48-bar WebAudio FFT frequency spectrum"></canvas>
+          <div class="fft-idle-overlay" id="fft-idle-overlay">
+            <span class="fft-idle-chip">Press Play or click any genre tile to stream compiled-DLL audio</span>
+          </div>
+        </div>
+
+        <div class="meters-grid">
+          <div class="meter-box">
+            <div class="meter-hdr">
+              <span>L/R STEREO CORRELATION</span>
+              <span class="meter-val" id="corr-readout">+1.00 MONO</span>
+            </div>
+            <div class="corr-track" role="meter" aria-label="Stereo Phase Correlation" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="1" id="corr-meter">
+              <div class="corr-center-tick"></div>
+              <div class="corr-fill" id="corr-fill"></div>
+              <div class="corr-needle" id="corr-needle"></div>
+            </div>
+            <div class="corr-scale">
+              <span>-1.0 OUT</span>
+              <span>0.0 WIDE</span>
+              <span>+1.0 LOCK</span>
+            </div>
+          </div>
+
+          <div class="meter-box">
+            <div class="meter-hdr">
+              <span>OUTPUT L / R LEVEL</span>
+              <span class="meter-val" id="lr-db-readout">-inf dB</span>
+            </div>
+            <div class="lr-rows">
+              <div class="lr-row">
+                <span>L</span>
+                <div class="lr-bar-bg"><div class="lr-bar-fill" id="meter-l"></div></div>
+              </div>
+              <div class="lr-row">
+                <span>R</span>
+                <div class="lr-bar-bg"><div class="lr-bar-fill" id="meter-r"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="meter-box">
+            <div class="meter-hdr">
+              <span>VERIFIED QC</span>
+              <span class="meter-val" id="qc-width-readout">7.8% -&gt; 59.5%</span>
+            </div>
+            <div class="qc-mini-val" id="qc-peak-readout">-1.02 dBFS TP</div>
+            <div class="qc-mini-sub" id="qc-sub-readout">&lt;120 Hz Sub Lock: +1.000</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scrubber-wrap">
+        <div class="timeline-bar" id="timeline-bar" role="slider" tabindex="0" aria-label="Track playback position" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0">
+          <div class="timeline-progress" id="timeline-progress"></div>
+          <div class="timeline-playhead" id="timeline-playhead"></div>
+        </div>
+      </div>
+
+      <div class="transport-row">
+        <div class="transport-left">
+          <button type="button" class="btn btn-green btn-play" id="btn-play" aria-label="Play or pause active track">
+            <svg id="icon-play" width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2.2v11.6L13.5 8 3 2.2z"/></svg>
+            <svg id="icon-pause" width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="display:none;"><rect x="3" y="2.2" width="3.8" height="11.6" rx="0.8"/><rect x="9.2" y="2.2" width="3.8" height="11.6" rx="0.8"/></svg>
+            <span id="btn-play-label">Play Showcase</span>
+          </button>
+          <div class="stage-jumps" id="stage-jumps" aria-label="Quick stage jump buttons"></div>
+        </div>
+
+        <div class="transport-right">
+          <button type="button" class="btn btn-sm btn-toggle" id="btn-loop" aria-pressed="false" title="Loop current track">Loop: Off</button>
+          <div class="vol-group">
+            <button type="button" class="btn btn-sm" id="btn-mute" style="padding:3px 7px;border:none;background:transparent;" aria-label="Toggle mute">Vol</button>
+            <input type="range" id="vol-slider" class="vol-slider" min="0" max="100" value="92" aria-label="Output volume">
+            <span id="vol-pct">92%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="native-audio-fallback" id="native-fallback-box">
+        <div class="fallback-note" id="fallback-note">Standard HTML5 audio playback active (WebAudio analyzer bypassed). Stage cue indicator and instant jumps remain synced.</div>
+        <div id="fallback-audio-slot"></div>
+      </div>
+
+      <div class="track-notes-bar">
+        <div class="track-notes-text" id="track-notes-text"></div>
+        <a class="btn btn-sm" id="btn-download-stem" href="https://chroma-cdn.chromaaudio.workers.dev/stems/indie_mix_pack_ab_demo.mp3" download data-no-dl-modal>Download MP3 Stem</a>
+      </div>
+
+      <div class="embed-chain-strip" id="embed-chain-strip" aria-label="Active track plugin chain"></div>
+
+      <div class="embed-footer">
+        <span class="embed-footer-label">Chroma Audio Compiled Win64 C++ Proof Player</span>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <a class="btn btn-sm btn-blue" href="https://chroma-cdn.chromaaudio.workers.dev/demo" target="_blank" rel="noopener">Try /demo</a>
+          <a class="btn btn-sm" href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">$5 Mix Pack</a>
+          <a class="btn btn-sm btn-gold" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">$15 Complete Suite</a>
+          <a class="btn btn-sm" href="https://haidood.github.io/chroma-release/tools/ab-matrix/" target="_blank" rel="noopener">Full Matrix</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="chain-section" aria-labelledby="chain-heading">
+      <div class="chain-header">
+        <div>
+          <div class="eyebrow" style="margin-bottom:2px;">ACTIVE COMPILED-DLL SIGNAL CHAIN</div>
+          <h2 id="chain-heading" style="margin:0;">Plugins Processing: Indie Mix Pack A/B (24s)</h2>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;" id="chain-tier-summary"></div>
+      </div>
+      <div class="chain-grid" id="chain-grid"></div>
+    </section>
+
+    <section class="conversion-bar" aria-labelledby="conv-heading">
+      <div class="conv-top">
+        <div class="conv-copy">
+          <div class="eyebrow eyebrow-gold">ZERO-FRICTION STUDIO LICENSING / WIN64 VST3 &amp; VST2 + UNIVERSAL MACOS AU &amp; VST3</div>
+          <h2 id="conv-heading" style="margin:0;">Load These Exact Compiled Binaries Into Your DAW</h2>
+          <p>Start with 5 permanently free plugins or test live inside your browser at /demo. Upgrade once to the $5 Indie Mix Pack (Comp, Delay, Verb + Holiday WAV/MIDI Pack) or own the full 38-plugin Win/Mac suite for $15 forever.</p>
+        </div>
+        <div class="conv-actions">
+          <a class="btn btn-green" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe" download="ChromaUpdater.exe">Direct Win Installer ($0 Free)</a>
+          <a class="btn btn-blue" href="https://chroma-cdn.chromaaudio.workers.dev/demo" target="_blank" rel="noopener">Browser DSP Bench (/demo)</a>
+          <a class="btn" style="border-color:rgba(110,195,228,0.65);color:#cfefff;" href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">Indie Mix Pack ($5)</a>
+          <a class="btn btn-gold" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Complete Suite ($15 Lifetime)</a>
+        </div>
+      </div>
+      <div class="trust-strip" role="list" aria-label="Licensing and refund guarantees">
+        <div class="trust-cell" role="listitem">
+          <strong>INSTANT OFFLINE KEY</strong>
+          License key delivered immediately after Stripe Checkout with zero cloud login.
+        </div>
+        <div class="trust-cell" role="listitem">
+          <strong>3-MACHINE LICENSE</strong>
+          Activate up to 3 Windows or macOS studio machines under one perpetual key.
+        </div>
+        <div class="trust-cell" role="listitem">
+          <strong>ZERO ILOK / ZERO SUBS</strong>
+          47/47 Steinberg VST 3.8.1 validator pass. No dongles, no recurring fees.
+        </div>
+        <div class="trust-cell" role="listitem">
+          <strong>14-DAY REFUND</strong>
+          Straightforward 14-day refund guarantee if the plugins do not fit your workflow.
+        </div>
+      </div>
+    </section>
+
+    <section class="embed-guide-card" aria-labelledby="embed-heading">
+      <div class="eyebrow eyebrow-green">EMBEDDABLE PROOF PLAYER / BLOGS, REVIEWS &amp; PRODUCTION FORUMS</div>
+      <h2 id="embed-heading" style="margin:0 0 6px;">Embed This 7-Genre A/B Player in One Line</h2>
+      <p class="embed-guide-sub">Paste the iframe snippet below into any production blog, review post, or studio documentation page. Compact <code>?embed=1</code> mode strips page navigation and renders only the listening matrix, live FFT/correlation meters, and plugin chain tags.</p>
+      <div class="embed-code-row">
+        <input type="text" readonly class="embed-code-input" id="embed-code-input" aria-label="1-line iframe embed code">
+        <button type="button" class="btn btn-green" id="btn-copy-embed">Copy Snippet</button>
+      </div>
+      <div class="embed-opts">
+        <label><input type="checkbox" id="embed-lock-track"> Start on currently selected genre</label>
+        <span>Keyboard shortcuts: <code>Space</code> Play/Pause, <code>1</code> to <code>7</code> Switch Genre, <code>A</code> Dry, <code>B</code> Wet</span>
+      </div>
+    </section>
+
+    <footer class="full-footer">
+      <span>Chroma Audio LLC &middot; Native 64-bit Win64 VST3/VST2 &amp; Universal macOS AU/VST3 &middot; Perpetual Offline Licensing</span>
+      <div class="footer-links">
+        <a href="../../">Portal</a>
+        <a href="../../audio-demos/">All Audio &amp; Video Demos</a>
+        <a href="../../free-vst-plugins/">Free Plugins ($0)</a>
+        <a href="../../download/">Direct Downloads</a>
+        <a href="https://chroma-cdn.chromaaudio.workers.dev/demo" target="_blank" rel="noopener">/demo Bench</a>
+        <a href="https://discord.gg/PkSZBJ6uTU" target="_blank" rel="noopener">Studio Discord</a>
+      </div>
+    </footer>
+  </main>
+
+  <audio id="primary-audio" crossorigin="anonymous" preload="metadata" style="display:none;"></audio>
+
+<script>
+(function () {
+  "use strict";
+
+  var PLUGINS = {
+    ChromaTransientShaper: {
+      name: "ChromaTransientShaper",
+      tier: "free",
+      tierLabel: "FREE FOREVER ($0)",
+      specUrl: "../../plugins/chromatransientshaper/",
+      vst3Url: "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaTransientShaper.vst3",
+      ctaLabel: "Free VST3",
+      ctaUrl: "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaTransientShaper.vst3"
+    },
+    ChromaWidener: {
+      name: "ChromaWidener",
+      tier: "free",
+      tierLabel: "FREE FOREVER ($0)",
+      specUrl: "../../plugins/chromawidener/",
+      vst3Url: "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaWidener.vst3",
+      ctaLabel: "Free VST3",
+      ctaUrl: "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaWidener.vst3"
+    },
+    ChromaComp: {
+      name: "ChromaComp",
+      tier: "mix5",
+      tierLabel: "$5 INDIE MIX PACK / $15 SUITE",
+      specUrl: "../../plugins/chromacomp/",
+      vst3Url: "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaComp.vst3",
+      ctaLabel: "$5 Mix Pack",
+      ctaUrl: "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5"
+    },
+    ChromaDelay: {
+      name: "ChromaDelay",
+      tier: "mix5",
+      tierLabel: "$5 INDIE MIX PACK / $15 SUITE",
+      specUrl: "../../plugins/chromadelay/",
+      vst3Url: "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDelay.vst3",
+      ctaLabel: "$5 Mix Pack",
+      ctaUrl: "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5"
+    },
+    ChromaVerb: {
+      name: "ChromaVerb",
+      tier: "mix5",
+      tierLabel: "$5 INDIE MIX PACK / $15 SUITE",
+      specUrl: "../../plugins/chromaverb/",
+      vst3Url: "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaVerb.vst3",
+      ctaLabel: "$5 Mix Pack",
+      ctaUrl: "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5"
+    },
+    ChromaFhaser: {
+      name: "ChromaFhaser",
+      tier: "suite15",
+      tierLabel: "$15 COMPLETE SUITE",
+      specUrl: "../../plugins/chromafhaser/",
+      vst3Url: "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaFhaser.vst3",
+      ctaLabel: "$15 Suite",
+      ctaUrl: "https://chroma-cdn.chromaaudio.workers.dev/buy"
+    },
+    ChromaVoice: {
+      name: "ChromaVoice",
+      tier: "suite15",
+      tierLabel: "$15 COMPLETE SUITE",
+      specUrl: "../../plugins/chromavoice/",
+      vst3Url: "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaVoice.vst3",
+      ctaLabel: "$15 Suite",
+      ctaUrl: "https://chroma-cdn.chromaaudio.workers.dev/buy"
+    },
+    ChromaSlice: {
+      name: "ChromaSlice",
+      tier: "suite15",
+      tierLabel: "$15 COMPLETE SUITE",
+      specUrl: "../../plugins/chromaslice/",
+      vst3Url: "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaSlice.vst3",
+      ctaLabel: "$15 Suite",
+      ctaUrl: "https://chroma-cdn.chromaaudio.workers.dev/buy"
+    },
+    ChromaDrive: {
+      name: "ChromaDrive",
+      tier: "suite15",
+      tierLabel: "$15 COMPLETE SUITE",
+      specUrl: "../../plugins/chromadrive/",
+      vst3Url: "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDrive.vst3",
+      ctaLabel: "$15 Suite",
+      ctaUrl: "https://chroma-cdn.chromaaudio.workers.dev/buy"
+    },
+    ChromaDarkHeart: {
+      name: "ChromaDarkHeart",
+      tier: "suite15",
+      tierLabel: "$15 COMPLETE SUITE",
+      specUrl: "../../plugins/chromadarkheart/",
+      vst3Url: "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDarkHeart.vst3",
+      ctaLabel: "$15 Suite",
+      ctaUrl: "https://chroma-cdn.chromaaudio.workers.dev/buy"
+    },
+    ChromaScramble: {
+      name: "ChromaScramble",
+      tier: "suite15",
+      tierLabel: "$15 COMPLETE SUITE",
+      specUrl: "../../plugins/chromascramble/",
+      vst3Url: "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaScramble.vst3",
+      ctaLabel: "$15 Suite",
+      ctaUrl: "https://chroma-cdn.chromaaudio.workers.dev/buy"
+    },
+    ChromaEQ: {
+      name: "ChromaEQ",
+      tier: "suite15",
+      tierLabel: "$15 COMPLETE SUITE",
+      specUrl: "../../plugins/chromaeq/",
+      vst3Url: "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaEQ.vst3",
+      ctaLabel: "$15 Suite",
+      ctaUrl: "https://chroma-cdn.chromaaudio.workers.dev/buy"
+    },
+    ChromaMaster: {
+      name: "ChromaMaster",
+      tier: "suite15",
+      tierLabel: "$15 COMPLETE SUITE",
+      specUrl: "../../plugins/chromamaster/",
+      vst3Url: "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaMaster.vst3",
+      ctaLabel: "$15 Suite",
+      ctaUrl: "https://chroma-cdn.chromaaudio.workers.dev/buy"
+    }
+  };
+
+  var TRACKS = [
+    {
+      slug: "indie-mix-pack",
+      shortTitle: "Indie Mix Pack A/B",
+      title: "Indie Mix Pack A/B (24s)",
+      url: "https://chroma-cdn.chromaaudio.workers.dev/stems/indie_mix_pack_ab_demo.mp3",
+      bpm: "120 BPM",
+      key: "F# minor",
+      duration: 24.0,
+      dllCount: 5,
+      qcPeak: "-1.02 dBFS Peak",
+      qcWidth: "7.8% -> 59.5%",
+      qcSub: "<120 Hz Sub Lock: +1.000",
+      notes: "3-stage A/B progression rendered through compiled Win64 DLLs: 0:00 Dry stems (-13.8 dBFS RMS), 0:08 + Free TransientShaper & Widener, 0:16 + $5 Indie Mix Pack (Comp, Delay, Verb).",
+      stages: [
+        { start: 0.0, end: 8.0, kind: "dry", shortTag: "DRY", jumpLabel: "[DRY] 0:00", hud: "[DRY] Raw Unprocessed Stems (0:00 to 0:08)" },
+        { start: 8.0, end: 16.0, kind: "free", shortTag: "+ FREE", jumpLabel: "[+FREE] 0:08", hud: "[+ FREE PLUGINS] TransientShaper + Widener (0:08 to 0:16)" },
+        { start: 16.0, end: 24.0, kind: "wet", shortTag: "WET $5 PACK", jumpLabel: "[WET $5] 0:16", hud: "[WET CHROMA CHAIN] + $5 Indie Mix Pack: Comp, Delay, Verb (0:16 to 0:24)" }
+      ],
+      chain: [
+        { id: "ChromaTransientShaper", role: "Restores kick and snare attack snap while tightening loose drum sustain before bus glue." },
+        { id: "ChromaWidener", role: "Opens >250 Hz melodic stereo width from 7.8% to 59.5% while holding <120 Hz bass locked at +1.000 mono." },
+        { id: "ChromaComp", role: "84% parallel bus compression unifying drums, sub, and chord pocket across Stage 3." },
+        { id: "ChromaDelay", role: "Tempo-synced 120 BPM rhythmic stereo delay throws filling turnaround pockets cleanly." },
+        { id: "ChromaVerb", role: "16/16 prime Hadamard hall bloom with 250 Hz pre-low-cut keeping sub frequencies clean." }
+      ]
+    },
+    {
+      slug: "build-it-faster",
+      shortTitle: "Build It Faster (124)",
+      title: "Build It Faster (124 BPM French-House)",
+      url: "https://chroma-cdn.chromaaudio.workers.dev/stems/build_it_faster_124bpm.mp3",
+      bpm: "124 BPM",
+      key: "D minor",
+      duration: 32.0,
+      dllCount: 6,
+      qcPeak: "-1.02 dBFS TP",
+      qcWidth: "60.1% >250 Hz",
+      qcSub: "<120 Hz Sub Lock: +1.000",
+      notes: "6-DLL French-House club render: 0:00 filtered kick/bass intro, 0:08 40-stage phaser drop + robotic vocoder lead, 0:16 full pumping club chorus at -1.02 dBFS true peak.",
+      stages: [
+        { start: 0.0, end: 8.0, kind: "dry", shortTag: "INTRO", jumpLabel: "[INTRO] 0:00", hud: "[STAGE 1: INTRO] Filtered Intro & Kick/Bass Lock (0:00 to 0:08)" },
+        { start: 8.0, end: 16.0, kind: "wet", shortTag: "PHASER DROP", jumpLabel: "[PHASER] 0:08", hud: "[WET CHROMA CHAIN] 40-Stage Phaser Sweep + Robotic Lead (0:08 to 0:16)" },
+        { start: 16.0, end: 32.0, kind: "wet", shortTag: "6-DLL CHORUS", jumpLabel: "[CHORUS] 0:16", hud: "[WET CHROMA CHAIN] Full 6-DLL Pumping Club Chorus (0:16 to 0:32)" }
+      ],
+      chain: [
+        { id: "ChromaFhaser", role: "Cascaded 40-stage French phaser sweep carving liquid disco motion across harmonic stabs." },
+        { id: "ChromaVoice", role: "Robotic formant-locked vocal lead texture tracking D minor cleanly with zero crackle." },
+        { id: "ChromaSlice", role: "Tempo-synced 16th-note swing chop and filter articulation locking groove pocket." },
+        { id: "ChromaComp", role: "Kick-triggered 6:1 sidechain pump paired with 4:1 analog mix-bus glue." },
+        { id: "ChromaWidener", role: "Comb-free stereo width above 250 Hz (60.1%) with brickwall <120 Hz mono sub lock." },
+        { id: "ChromaMaster", role: "4x oversampled true-peak club master locked at -1.02 dBFS ceiling with zero clips." }
+      ]
+    },
+    {
+      slug: "neuro-808",
+      shortTitle: "Neuro 808 (140 BPM)",
+      title: "Neuro 808 Benchmark (140 BPM F Minor)",
+      url: "https://chroma-cdn.chromaaudio.workers.dev/stems/neuro_808_benchmark_140bpm.mp3",
+      bpm: "140 BPM",
+      key: "F minor",
+      duration: 24.0,
+      dllCount: 5,
+      qcPeak: "-1.09 dBFS TP",
+      qcWidth: "7.7% -> 50.4%",
+      qcSub: "<120 Hz Sub Lock: +1.000",
+      notes: "Heavy 808 and neuro bass Dry-to-Wet benchmark: 0:00 raw polite 808 beat (-14.0 dBFS RMS), 0:07.7 full 5-DLL bass chain drop, 0:14.6 finale slam.",
+      stages: [
+        { start: 0.0, end: 7.714, kind: "dry", shortTag: "DRY", jumpLabel: "[DRY] 0:00", hud: "[DRY] Unprocessed 808 Beat (0:00 to 0:07.7)" },
+        { start: 7.714, end: 14.571, kind: "wet", shortTag: "WET DROP A", jumpLabel: "[WET A] 0:08", hud: "[WET CHROMA CHAIN] 5-DLL Neuro 808 Drop A (0:07.7 to 0:14.6)" },
+        { start: 14.571, end: 24.0, kind: "wet", shortTag: "WET FINALE", jumpLabel: "[FINALE] 0:15", hud: "[WET CHROMA CHAIN] Drop B Sub-Slam Finale (0:14.6 to 0:24)" }
+      ],
+      chain: [
+        { id: "ChromaTransientShaper", role: "Sharpens kick and snare transient crack while tightening drum decay for headroom." },
+        { id: "ChromaDrive", role: "4-band phase-coherent multiband saturation keeping <120 Hz sub clean while making 808 mids cut through small speakers." },
+        { id: "ChromaDarkHeart", role: "Dual-Band Sub-Slam bio-analog weight adding dense low-end pressure without mud." },
+        { id: "ChromaWidener", role: "48 dB/oct <120 Hz mono sub anchor (+1.000 corr) with wide 50.4% neuro stereo highs." },
+        { id: "ChromaMaster", role: "Modern club 4x true-peak limiting holding -1.09 dBFS true peak with zero clipping." }
+      ]
+    },
+    {
+      slug: "lofi-tape",
+      shortTitle: "Lo-Fi Tape (90 BPM)",
+      title: "Lo-Fi Tape Chill (90 BPM)",
+      url: "https://chroma-cdn.chromaaudio.workers.dev/stems/lofi_tape_90bpm.mp3",
+      bpm: "90 BPM",
+      key: "D minor",
+      duration: 24.0,
+      dllCount: 5,
+      qcPeak: "-1.21 dBFS TP",
+      qcWidth: "4.7% -> 71.2%",
+      qcSub: "<120 Hz Sub Lock: +1.000",
+      notes: "Dusty boom-bap and tine electric piano Dry-to-Wet showcase: 0:00 dry raw stems (4.7% width), 0:08 tape delay, BBD chorus, plate & bus glue engaged, 0:16 neo-soul tine lead finale.",
+      stages: [
+        { start: 0.0, end: 8.0, kind: "dry", shortTag: "DRY", jumpLabel: "[DRY] 0:00", hud: "[DRY] Unprocessed Boom-Bap & Keys (0:00 to 0:08)" },
+        { start: 8.0, end: 16.0, kind: "wet", shortTag: "WET TAPE", jumpLabel: "[WET A] 0:08", hud: "[WET CHROMA CHAIN] Tape Slap, BBD Chorus & Plate (0:08 to 0:16)" },
+        { start: 16.0, end: 24.0, kind: "wet", shortTag: "WET FINALE", jumpLabel: "[FINALE] 0:16", hud: "[WET CHROMA CHAIN] Tine Lead & Warm Plate Ringout (0:16 to 0:24)" }
+      ],
+      chain: [
+        { id: "ChromaComp", role: "Boom-bap drum bus vinyl glue and parallel punch tightening swing pocket." },
+        { id: "ChromaFhaser", role: "2-voice analog BBD chorus spreading tine electric piano chords across the stereo field." },
+        { id: "ChromaDelay", role: "15 IPS magnetic tape slap with subtle pitch flutter and warm feedback rolloff." },
+        { id: "ChromaVerb", role: "Damped 30 ms pre-delayed studio plate giving drums and keys natural room depth." },
+        { id: "ChromaMaster", role: "Analog console polish, 120 Hz mono sub stability, and -1.21 dBFS 4x true-peak ceiling." }
+      ]
+    },
+    {
+      slug: "techno-acid",
+      shortTitle: "Techno Acid (136)",
+      title: "Techno Acid Rave (136 BPM)",
+      url: "https://chroma-cdn.chromaaudio.workers.dev/stems/techno_acid_136bpm.mp3",
+      bpm: "136 BPM",
+      key: "A minor",
+      duration: 24.0,
+      dllCount: 5,
+      qcPeak: "-1.57 dBFS TP",
+      qcWidth: "2.7% -> 40.5%",
+      qcSub: "<120 Hz Sub Lock: +1.000",
+      notes: "Warehouse techno and acid Dry-to-Wet benchmark: 0:00 raw narrow stems (2.7% width), 0:07.1 full 5-DLL warehouse chain engaged, 0:14.1 peak acid scream and rhythmic glitch climax.",
+      stages: [
+        { start: 0.0, end: 7.059, kind: "dry", shortTag: "DRY", jumpLabel: "[DRY] 0:00", hud: "[DRY] Raw Techno & Acid Stems (0:00 to 0:07.1)" },
+        { start: 7.059, end: 14.118, kind: "wet", shortTag: "WET DROP A", jumpLabel: "[WET A] 0:07", hud: "[WET CHROMA CHAIN] 5-DLL Warehouse Acid Chain (0:07.1 to 0:14.1)" },
+        { start: 14.118, end: 24.0, kind: "wet", shortTag: "PEAK RAVE", jumpLabel: "[PEAK] 0:14", hud: "[WET CHROMA CHAIN] Peak Acid Scream & Glitch Stutters (0:14.1 to 0:24)" }
+      ],
+      chain: [
+        { id: "ChromaDrive", role: "4-band phase-coherent acid crunch preserving tight <125 Hz sub while driving mid/high resonance." },
+        { id: "ChromaFhaser", role: "Dual-core tempo-synced stereo phaser movement with SubSafe keeping low frequencies mono." },
+        { id: "ChromaScramble", role: "136 BPM tempo-synced rhythmic glitch stutters and stereo bounce accents on drops." },
+        { id: "ChromaComp", role: "Parallel VCA and tube bus compression welding kick, rumble bass, and acid lead." },
+        { id: "ChromaMaster", role: "Warehouse club master delivering -9.75 dBFS wet RMS at -1.57 dBFS true peak." }
+      ]
+    },
+    {
+      slug: "vocal-chain",
+      shortTitle: "Vocal Chain A/B",
+      title: "Modern Vocal Chain A/B",
+      url: "https://chroma-cdn.chromaaudio.workers.dev/stems/vocal_chain_ab_demo.mp3",
+      bpm: "110 BPM",
+      key: "A minor",
+      duration: 24.0,
+      dllCount: 6,
+      qcPeak: "-1.05 dBFS TP",
+      qcWidth: "3.8% -> 51.7%",
+      qcSub: "<120 Hz Sub Lock: +1.000",
+      notes: "6-DLL melodic pop vocal Dry-to-Wet chain: 0:00 raw untreated narrow vocal with pitch drift (-15.0 dBFS RMS), 0:08.7 full 6-DLL vocal polish engaged, 0:17.5 chorus throw lift.",
+      stages: [
+        { start: 0.0, end: 8.727, kind: "dry", shortTag: "DRY VOCAL", jumpLabel: "[DRY] 0:00", hud: "[DRY] Raw Thin Vocal & Untreated Bed (0:00 to 0:08.7)" },
+        { start: 8.727, end: 17.455, kind: "wet", shortTag: "WET CHAIN", jumpLabel: "[WET] 0:09", hud: "[WET CHROMA CHAIN] 6-DLL Pitch, M/S EQ, Comp, Delay & Plate (0:08.7 to 0:17.5)" },
+        { start: 17.455, end: 24.0, kind: "wet", shortTag: "CHORUS LIFT", jumpLabel: "[CHORUS] 0:17", hud: "[WET CHROMA CHAIN] Full Pop Chorus Throws & Master (0:17.5 to 0:24)" }
+      ],
+      chain: [
+        { id: "ChromaVoice", role: "A-minor live pitch lock, clean vocal formant polish, and subtle stereo gloss." },
+        { id: "ChromaEQ", role: "230 Hz mud carve, 3.2 kHz vocal presence lift, and silky 11.8 kHz air shelf." },
+        { id: "ChromaComp", role: "4:1 tube-colored modern pop vocal leveling locking syllables upfront." },
+        { id: "ChromaDelay", role: "110 BPM dotted-1/8th stereo ping-pong throw tucked cleanly behind phrasing." },
+        { id: "ChromaVerb", role: "32 ms pre-delayed stereo vocal plate opening ambient depth without masking clarity." },
+        { id: "ChromaMaster", role: "4x true-peak pop master at -1.05 dBFS ceiling with strict <120 Hz mono bass." }
+      ]
+    },
+    {
+      slug: "cinematic-shimmer",
+      shortTitle: "Cinematic Shimmer",
+      title: "Cinematic Shimmer Pad",
+      url: "https://chroma-cdn.chromaaudio.workers.dev/stems/cinematic_shimmer_demo.mp3",
+      bpm: "84 BPM",
+      key: "D minor",
+      duration: 24.0,
+      dllCount: 5,
+      qcPeak: "-1.34 dBFS TP",
+      qcWidth: "2.1% -> 82.1%",
+      qcSub: "<120 Hz Sub Lock: +1.000",
+      notes: "Ambient and scoring Dry-to-Wet showcase: 0:00 narrow unprocessed synth arpeggio (2.1% width), 0:08.6 16x16 Hadamard shimmer bloom (82.1% width), 0:14.3 crystalline bell climax and tail.",
+      stages: [
+        { start: 0.0, end: 8.571, kind: "dry", shortTag: "DRY ARP", jumpLabel: "[DRY] 0:00", hud: "[DRY] Narrow Unprocessed Synth Arpeggio (0:00 to 0:08.6)" },
+        { start: 8.571, end: 14.286, kind: "wet", shortTag: "SHIMMER BLOOM", jumpLabel: "[BLOOM] 0:09", hud: "[WET CHROMA CHAIN] 16x16 Hadamard Shimmer Bloom (0:08.6 to 0:14.3)" },
+        { start: 14.286, end: 24.0, kind: "wet", shortTag: "CLIMAX & TAIL", jumpLabel: "[CLIMAX] 0:14", hud: "[WET CHROMA CHAIN] Crystalline Overtones & Scoring Tail (0:14.3 to 0:24)" }
+      ],
+      chain: [
+        { id: "ChromaDelay", role: "84 BPM dotted-1/8th ping-pong rhythmic echoes expanding the dry arpeggio." },
+        { id: "ChromaVerb", role: "16x16 prime Hadamard Shimmer and scoring hall generating widescreen harmonic tail." },
+        { id: "ChromaEQ", role: "8-band M/S and Dynamic EQ with 125 Hz side HPF and 3.4 kHz shimmer silk control." },
+        { id: "ChromaWidener", role: "Comb-free allpass stereo diffusion (82.1% >250 Hz width) with +1.000 <120 Hz mono sub." },
+        { id: "ChromaMaster", role: "Lush cinematic true-peak polish preserving dynamic crest at -1.34 dBFS ceiling." }
+      ]
+    }
+  ];
+
+  var NUM_BARS = 48;
+  var activeIdx = 0;
+  var audioEl = document.getElementById("primary-audio");
+  var audioCtx = null;
+  var sourceNode = null;
+  var analyserMain = null;
+  var analyserL = null;
+  var analyserR = null;
+  var freqData = null;
+  var timeDataL = null;
+  var timeDataR = null;
+  var webAudioBound = false;
+  var fallbackMode = false;
+  var rafId = 0;
+  var pendingSeek = null;
+  var isLooping = false;
+  var isMuted = false;
+  var lastVolume = 0.92;
+  var silentPlayFrames = 0;
+
+  var barLevels = new Float32Array(NUM_BARS);
+  var peakLevels = new Float32Array(NUM_BARS);
+  var smoothCorr = 1.0;
+  var smoothL = 0.0;
+  var smoothR = 0.0;
+
+  var els = {
+    matrix: document.getElementById("genre-matrix"),
+    activeTitle: document.getElementById("active-track-title"),
+    metaPills: document.getElementById("active-meta-pills"),
+    stagePill: document.getElementById("stage-pill"),
+    stageLabel: document.getElementById("stage-label"),
+    timeReadout: document.getElementById("time-readout"),
+    engineStatus: document.getElementById("engine-status"),
+    fftCanvas: document.getElementById("fft-canvas"),
+    fftIdle: document.getElementById("fft-idle-overlay"),
+    corrReadout: document.getElementById("corr-readout"),
+    corrMeter: document.getElementById("corr-meter"),
+    corrFill: document.getElementById("corr-fill"),
+    corrNeedle: document.getElementById("corr-needle"),
+    lrDbReadout: document.getElementById("lr-db-readout"),
+    meterL: document.getElementById("meter-l"),
+    meterR: document.getElementById("meter-r"),
+    qcWidth: document.getElementById("qc-width-readout"),
+    qcPeak: document.getElementById("qc-peak-readout"),
+    qcSub: document.getElementById("qc-sub-readout"),
+    timelineBar: document.getElementById("timeline-bar"),
+    timelineProgress: document.getElementById("timeline-progress"),
+    timelinePlayhead: document.getElementById("timeline-playhead"),
+    btnPlay: document.getElementById("btn-play"),
+    btnPlayLabel: document.getElementById("btn-play-label"),
+    iconPlay: document.getElementById("icon-play"),
+    iconPause: document.getElementById("icon-pause"),
+    stageJumps: document.getElementById("stage-jumps"),
+    btnLoop: document.getElementById("btn-loop"),
+    btnMute: document.getElementById("btn-mute"),
+    volSlider: document.getElementById("vol-slider"),
+    volPct: document.getElementById("vol-pct"),
+    fallbackBox: document.getElementById("native-fallback-box"),
+    fallbackNote: document.getElementById("fallback-note"),
+    fallbackSlot: document.getElementById("fallback-audio-slot"),
+    trackNotes: document.getElementById("track-notes-text"),
+    btnDownloadStem: document.getElementById("btn-download-stem"),
+    embedChainStrip: document.getElementById("embed-chain-strip"),
+    chainHeading: document.getElementById("chain-heading"),
+    chainTierSummary: document.getElementById("chain-tier-summary"),
+    chainGrid: document.getElementById("chain-grid"),
+    embedCodeInput: document.getElementById("embed-code-input"),
+    btnCopyEmbed: document.getElementById("btn-copy-embed"),
+    embedLockTrack: document.getElementById("embed-lock-track")
+  };
+
+  function formatTime(sec) {
+    if (!isFinite(sec) || sec < 0) sec = 0;
+    var mins = Math.floor(sec / 60);
+    var rem = sec - mins * 60;
+    var whole = Math.floor(rem);
+    var tenths = Math.floor((rem - whole) * 10);
+    return mins + ":" + (whole < 10 ? "0" : "") + whole + "." + tenths;
+  }
+
+  function getTrack() {
+    return TRACKS[activeIdx] || TRACKS[0];
+  }
+
+  function getStageAt(track, t) {
+    var stages = track.stages;
+    for (var i = 0; i < stages.length; i += 1) {
+      if (t >= stages[i].start && t < stages[i].end) {
+        return { index: i, stage: stages[i] };
+      }
+    }
+    return { index: stages.length - 1, stage: stages[stages.length - 1] };
+  }
+
+  function setEngineStatus(text, cls) {
+    els.engineStatus.textContent = text;
+    els.engineStatus.className = "engine-status" + (cls ? (" " + cls) : "");
+  }
+
+  function ensureWebAudio() {
+    if (fallbackMode) return false;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) {
+      activateFallback("WebAudio API unavailable in this browser. Using direct HTML5 playback.");
+      return false;
+    }
+    try {
+      if (!audioCtx) {
+        audioCtx = new AC();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(function () {});
+      }
+      if (!webAudioBound) {
+        sourceNode = audioCtx.createMediaElementSource(audioEl);
+        analyserMain = audioCtx.createAnalyser();
+        analyserMain.fftSize = 2048;
+        analyserMain.smoothingTimeConstant = 0.78;
+        analyserMain.minDecibels = -88;
+        analyserMain.maxDecibels = -6;
+
+        var splitter = audioCtx.createChannelSplitter(2);
+        analyserL = audioCtx.createAnalyser();
+        analyserR = audioCtx.createAnalyser();
+        analyserL.fftSize = 1024;
+        analyserR.fftSize = 1024;
+        analyserL.smoothingTimeConstant = 0.72;
+        analyserR.smoothingTimeConstant = 0.72;
+
+        var silentGain = audioCtx.createGain();
+        silentGain.gain.value = 0.0;
+
+        sourceNode.connect(analyserMain);
+        analyserMain.connect(audioCtx.destination);
+        sourceNode.connect(splitter);
+        splitter.connect(analyserL, 0);
+        splitter.connect(analyserR, 1);
+        analyserL.connect(silentGain);
+        analyserR.connect(silentGain);
+        silentGain.connect(audioCtx.destination);
+
+        freqData = new Uint8Array(analyserMain.frequencyBinCount);
+        timeDataL = new Float32Array(analyserL.fftSize);
+        timeDataR = new Float32Array(analyserR.fftSize);
+        webAudioBound = true;
+      }
+      setEngineStatus("WEBAUDIO FFT ACTIVE", "is-live");
+      return true;
+    } catch (err) {
+      activateFallback("WebAudio graph blocked by browser policy. Using direct HTML5 playback.");
+      return false;
+    }
+  }
+
+  function bindAudioEvents(el) {
+    el.addEventListener("loadedmetadata", function () {
+      if (pendingSeek !== null) {
+        var target = pendingSeek;
+        pendingSeek = null;
+        try { el.currentTime = target; } catch (e) {}
+      }
+      updatePlaybackUI();
+    });
+
+    el.addEventListener("timeupdate", function () {
+      updatePlaybackUI();
+    });
+
+    el.addEventListener("play", function () {
+      silentPlayFrames = 0;
+      els.fftIdle.classList.add("is-hidden");
+      updatePlayButtons(true);
+      startLoop();
+    });
+
+    el.addEventListener("pause", function () {
+      updatePlayButtons(false);
+    });
+
+    el.addEventListener("ended", function () {
+      if (!isLooping) {
+        updatePlayButtons(false);
+      }
+      updatePlaybackUI();
+    });
+
+    el.addEventListener("error", function () {
+      if (!fallbackMode) {
+        activateFallback("CORS-enabled WebAudio stream blocked. Switched cleanly to standard HTML5 audio.");
+        var track = getTrack();
+        audioEl.src = track.url;
+        audioEl.load();
+        audioEl.play().catch(function () {});
+      }
+    });
+  }
+
+  function activateFallback(reason) {
+    if (fallbackMode) return;
+    fallbackMode = true;
+    setEngineStatus("STANDARD AUDIO MODE", "is-fallback");
+    els.fallbackNote.textContent = reason;
+    els.fallbackBox.classList.add("is-visible");
+
+    var resumeTime = 0;
+    try { resumeTime = audioEl.currentTime || 0; } catch (e) {}
+    try { audioEl.pause(); } catch (e) {}
+
+    var fresh = document.createElement("audio");
+    fresh.controls = true;
+    fresh.preload = "metadata";
+    fresh.loop = isLooping;
+    fresh.volume = isMuted ? 0 : lastVolume;
+    els.fallbackSlot.innerHTML = "";
+    els.fallbackSlot.appendChild(fresh);
+    audioEl = fresh;
+    bindAudioEvents(audioEl);
+    pendingSeek = resumeTime > 0 ? resumeTime : null;
+  }
+
+  function updatePlayButtons(playing) {
+    els.iconPlay.style.display = playing ? "none" : "inline";
+    els.iconPause.style.display = playing ? "inline" : "none";
+    els.btnPlayLabel.textContent = playing ? "Pause" : "Play Showcase";
+    var pads = els.matrix.querySelectorAll(".genre-pad");
+    for (var i = 0; i < pads.length; i += 1) {
+      if (i === activeIdx && playing) {
+        pads[i].classList.add("is-playing");
+      } else {
+        pads[i].classList.remove("is-playing");
+      }
+    }
+  }
+
+  function updatePlaybackUI() {
+    var track = getTrack();
+    var dur = (isFinite(audioEl.duration) && audioEl.duration > 0) ? audioEl.duration : track.duration;
+    var cur = isFinite(audioEl.currentTime) ? audioEl.currentTime : 0;
+    var pct = dur > 0 ? Math.max(0, Math.min(100, (cur / dur) * 100)) : 0;
+
+    els.timelineProgress.style.width = pct.toFixed(2) + "%";
+    els.timelinePlayhead.style.left = pct.toFixed(2) + "%";
+    els.timelineBar.setAttribute("aria-valuemax", String(Math.round(dur)));
+    els.timelineBar.setAttribute("aria-valuenow", cur.toFixed(1));
+    els.timeReadout.textContent = formatTime(cur) + " / " + formatTime(dur);
+
+    var st = getStageAt(track, cur);
+    els.stageLabel.textContent = st.stage.hud;
+    els.stagePill.className = "stage-pill stage-" + st.stage.kind;
+
+    var jumpBtns = els.stageJumps.querySelectorAll(".jump-btn");
+    for (var i = 0; i < jumpBtns.length; i += 1) {
+      jumpBtns[i].classList.remove("is-current-dry", "is-current-free", "is-current-wet");
+      if (i === st.index) {
+        jumpBtns[i].classList.add("is-current-" + st.stage.kind);
+      }
+    }
+  }
+
+  function buildMatrix() {
+    els.matrix.innerHTML = "";
+    for (var i = 0; i < TRACKS.length; i += 1) {
+      (function (idx) {
+        var tr = TRACKS[idx];
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "genre-pad" + (idx === activeIdx ? " is-active" : "");
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", idx === activeIdx ? "true" : "false");
+        btn.innerHTML =
+          '<div class="genre-pad-top">' +
+            '<span class="pad-idx">0' + (idx + 1) + '</span>' +
+            '<span class="pad-led" aria-hidden="true"></span>' +
+          '</div>' +
+          '<div class="pad-title">' + tr.shortTitle + '</div>' +
+          '<div class="pad-sub">' + tr.bpm + ' &middot; ' + tr.dllCount + ' DLLs</div>';
+        btn.addEventListener("click", function () {
+          if (idx === activeIdx) {
+            togglePlay();
+          } else {
+            selectTrack(idx, true);
+          }
+        });
+        els.matrix.appendChild(btn);
+      })(i);
+    }
+  }
+
+  function renderTimelineAndJumps(track) {
+    var existingSegs = els.timelineBar.querySelectorAll(".timeline-seg");
+    for (var k = 0; k < existingSegs.length; k += 1) {
+      existingSegs[k].remove();
+    }
+    els.stageJumps.innerHTML = "";
+
+    for (var i = 0; i < track.stages.length; i += 1) {
+      (function (stIdx, st) {
+        var widthPct = ((st.end - st.start) / track.duration) * 100;
+        var seg = document.createElement("div");
+        seg.className = "timeline-seg seg-" + st.kind;
+        seg.style.width = widthPct.toFixed(3) + "%";
+        seg.textContent = st.shortTag;
+        els.timelineBar.insertBefore(seg, els.timelineProgress);
+
+        var jBtn = document.createElement("button");
+        jBtn.type = "button";
+        jBtn.className = "jump-btn";
+        jBtn.textContent = st.jumpLabel;
+        jBtn.addEventListener("click", function () {
+          seekAndPlay(st.start);
+        });
+        els.stageJumps.appendChild(jBtn);
+      })(i, track.stages[i]);
+    }
+  }
+
+  function renderChain(track) {
+    els.chainHeading.textContent = "Plugins Processing: " + track.title;
+    els.chainGrid.innerHTML = "";
+    els.embedChainStrip.innerHTML = "";
+
+    var counts = { free: 0, mix5: 0, suite15: 0 };
+    for (var i = 0; i < track.chain.length; i += 1) {
+      var item = track.chain[i];
+      var meta = PLUGINS[item.id];
+      if (!meta) continue;
+      counts[meta.tier] += 1;
+
+      var pillClass = meta.tier === "free" ? "pill-free" : (meta.tier === "mix5" ? "pill-mix5" : "pill-suite15");
+      var ctaClass = meta.tier === "free" ? "btn-green" : (meta.tier === "mix5" ? "btn-blue" : "btn-gold");
+      var slotNum = (i + 1) < 10 ? ("0" + (i + 1)) : String(i + 1);
+
+      var card = document.createElement("article");
+      card.className = "chain-card tier-" + meta.tier;
+      card.innerHTML =
+        '<div>' +
+          '<div class="chain-card-top">' +
+            '<span class="slot-tag">SLOT ' + slotNum + '</span>' +
+            '<span class="pill ' + pillClass + '">' + meta.tierLabel + '</span>' +
+          '</div>' +
+          '<div class="chain-plugin-name">' + meta.name + '</div>' +
+          '<p class="chain-role">' + item.role + '</p>' +
+        '</div>' +
+        '<div class="chain-actions">' +
+          '<a class="btn btn-sm ' + ctaClass + '" href="' + meta.ctaUrl + '"' + (meta.tier === "free" ? ' download' : ' target="_blank" rel="noopener"') + '>' + meta.ctaLabel + '</a>' +
+          '<a class="btn btn-sm" href="' + meta.vst3Url + '" download>VST3</a>' +
+          '<a class="btn btn-sm" href="' + meta.specUrl + '">Specs</a>' +
+        '</div>';
+      els.chainGrid.appendChild(card);
+
+      var embedPill = document.createElement("span");
+      embedPill.className = "pill " + pillClass;
+      embedPill.textContent = slotNum + " " + meta.name;
+      els.embedChainStrip.appendChild(embedPill);
+    }
+
+    var summaryParts = [];
+    if (counts.free > 0) summaryParts.push('<span class="pill pill-free">' + counts.free + ' Free ($0)</span>');
+    if (counts.mix5 > 0) summaryParts.push('<span class="pill pill-mix5">' + counts.mix5 + ' in $5 Mix Pack</span>');
+    if (counts.suite15 > 0) summaryParts.push('<span class="pill pill-suite15">' + counts.suite15 + ' in $15 Suite</span>');
+    els.chainTierSummary.innerHTML = summaryParts.join("");
+  }
+
+  function updateEmbedSnippet() {
+    var base = "https://haidood.github.io/chroma-release/tools/ab-matrix/?embed=1";
+    if (els.embedLockTrack && els.embedLockTrack.checked) {
+      base += "&track=" + encodeURIComponent(getTrack().slug);
+    }
+    var snippet = '<iframe src="' + base + '" title="Chroma Audio 7-Genre Compiled-DLL A/B Proof Player" width="100%" height="580" style="border:1px solid #28303d;border-radius:10px;background:#040507;" allow="autoplay" loading="lazy"></iframe>';
+    if (els.embedCodeInput) {
+      els.embedCodeInput.value = snippet;
+    }
+  }
+
+  function selectTrack(idx, autoPlay) {
+    if (idx < 0 || idx >= TRACKS.length) idx = 0;
+    activeIdx = idx;
+    var track = getTrack();
+
+    var pads = els.matrix.querySelectorAll(".genre-pad");
+    for (var i = 0; i < pads.length; i += 1) {
+      var active = i === activeIdx;
+      pads[i].classList.toggle("is-active", active);
+      pads[i].classList.remove("is-playing");
+      pads[i].setAttribute("aria-selected", active ? "true" : "false");
+    }
+
+    els.activeTitle.textContent = track.title;
+    els.metaPills.innerHTML =
+      '<span class="pill">' + track.bpm + '</span>' +
+      '<span class="pill">' + track.key + '</span>' +
+      '<span class="pill">' + track.dllCount + ' Compiled DLLs</span>';
+
+    els.qcWidth.textContent = track.qcWidth;
+    els.qcPeak.textContent = track.qcPeak;
+    els.qcSub.textContent = track.qcSub;
+    els.trackNotes.innerHTML = "<strong>Verified Render Notes:</strong> " + track.notes;
+    els.btnDownloadStem.href = track.url;
+    els.btnDownloadStem.setAttribute("download", track.slug + ".mp3");
+
+    renderTimelineAndJumps(track);
+    renderChain(track);
+    updateEmbedSnippet();
+
+    pendingSeek = null;
+    if (audioEl.src !== track.url) {
+      if (!fallbackMode) {
+        audioEl.crossOrigin = "anonymous";
+      }
+      audioEl.src = track.url;
+      audioEl.load();
+    } else {
+      try { audioEl.currentTime = 0; } catch (e) {}
+    }
+
+    updatePlaybackUI();
+    updatePlayButtons(false);
+
+    if (autoPlay) {
+      startPlayback();
+    } else {
+      drawCanvasFrame();
+    }
+  }
+
+  function startPlayback() {
+    ensureWebAudio();
+    var p = audioEl.play();
+    if (p && typeof p.catch === "function") {
+      p.catch(function () {
+        updatePlayButtons(false);
+      });
+    }
+  }
+
+  function togglePlay() {
+    if (audioEl.paused) {
+      startPlayback();
+    } else {
+      audioEl.pause();
+    }
+  }
+
+  function seekAndPlay(targetSec) {
+    var track = getTrack();
+    var clamped = Math.max(0, Math.min(track.duration - 0.05, targetSec));
+    if (audioEl.readyState >= 1) {
+      try { audioEl.currentTime = clamped; } catch (e) { pendingSeek = clamped; }
+    } else {
+      pendingSeek = clamped;
+    }
+    updatePlaybackUI();
+    startPlayback();
+  }
+
+  function sizeCanvas() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var rect = els.fftCanvas.getBoundingClientRect();
+    var w = Math.max(240, Math.floor(rect.width));
+    var h = Math.max(96, Math.floor(rect.height));
+    if (els.fftCanvas.width !== Math.floor(w * dpr) || els.fftCanvas.height !== Math.floor(h * dpr)) {
+      els.fftCanvas.width = Math.floor(w * dpr);
+      els.fftCanvas.height = Math.floor(h * dpr);
+    }
+    return { w: w, h: h, dpr: dpr };
+  }
+
+  function drawCanvasFrame() {
+    var dims = sizeCanvas();
+    var ctx = els.fftCanvas.getContext("2d");
+    if (!ctx) return;
+
+    ctx.save();
+    ctx.scale(dims.dpr, dims.dpr);
+    var w = dims.w;
+    var h = dims.h;
+    var padX = 10;
+    var padTop = 10;
+    var padBottom = 20;
+    var plotW = w - padX * 2;
+    var plotH = h - padTop - padBottom;
+
+    ctx.clearRect(0, 0, w, h);
+
+    ctx.strokeStyle = "rgba(110, 195, 228, 0.11)";
+    ctx.lineWidth = 1;
+    var dbRows = [0.25, 0.5, 0.75];
+    for (var r = 0; r < dbRows.length; r += 1) {
+      var gy = Math.round(padTop + plotH * dbRows[r]) + 0.5;
+      ctx.beginPath();
+      ctx.moveTo(padX, gy);
+      ctx.lineTo(w - padX, gy);
+      ctx.stroke();
+    }
+
+    var track = getTrack();
+    var cur = isFinite(audioEl.currentTime) ? audioEl.currentTime : 0;
+    var st = getStageAt(track, cur).stage;
+    var isDry = st.kind === "dry";
+
+    var gap = 3;
+    var barW = Math.max(2, (plotW - gap * (NUM_BARS - 1)) / NUM_BARS);
+
+    var grad = ctx.createLinearGradient(0, padTop + plotH, 0, padTop);
+    if (isDry) {
+      grad.addColorStop(0.0, "#465870");
+      grad.addColorStop(0.55, "#c9963b");
+      grad.addColorStop(1.0, "#f6d379");
+    } else if (st.kind === "free") {
+      grad.addColorStop(0.0, "#156d53");
+      grad.addColorStop(0.55, "#2db987");
+      grad.addColorStop(1.0, "#8ff8d2");
+    } else {
+      grad.addColorStop(0.0, "#1a577d");
+      grad.addColorStop(0.5, "#38e8ff");
+      grad.addColorStop(0.84, "#3ce0a8");
+      grad.addColorStop(1.0, "#f6d379");
+    }
+
+    for (var b = 0; b < NUM_BARS; b += 1) {
+      var x = padX + b * (barW + gap);
+      var mag = barLevels[b];
+      var bh = Math.max(2, mag * plotH);
+      var y = padTop + plotH - bh;
+
+      ctx.fillStyle = "rgba(26, 36, 52, 0.42)";
+      ctx.fillRect(x, padTop, barW, plotH);
+
+      ctx.fillStyle = grad;
+      ctx.fillRect(x, y, barW, bh);
+
+      var pk = peakLevels[b];
+      if (pk > 0.03) {
+        var py = padTop + plotH - pk * plotH;
+        ctx.fillStyle = isDry ? "#f6d379" : "#e9fbff";
+        ctx.fillRect(x, Math.max(padTop, py - 2), barW, 2);
+      }
+    }
+
+    ctx.fillStyle = "#7a8da3";
+    ctx.font = "10px Consolas, ui-monospace, monospace";
+    ctx.textBaseline = "bottom";
+    var labels = [
+      { pos: 0.02, text: "40Hz" },
+      { pos: 0.2, text: "120Hz" },
+      { pos: 0.42, text: "500Hz" },
+      { pos: 0.62, text: "2kHz" },
+      { pos: 0.82, text: "6kHz" },
+      { pos: 0.96, text: "16kHz" }
+    ];
+    for (var l = 0; l < labels.length; l += 1) {
+      var lx = padX + labels[l].pos * plotW;
+      ctx.textAlign = l === 0 ? "left" : (l === labels.length - 1 ? "right" : "center");
+      ctx.fillText(labels[l].text, lx, h - 4);
+    }
+
+    ctx.restore();
+  }
+
+  function updateMeters(corr, rmsL, rmsR) {
+    smoothCorr = smoothCorr * 0.82 + corr * 0.18;
+    smoothL = Math.max(rmsL, smoothL * 0.86);
+    smoothR = Math.max(rmsR, smoothR * 0.86);
+
+    var clampedCorr = Math.max(-1, Math.min(1, smoothCorr));
+    var needlePct = ((clampedCorr + 1) * 50);
+    els.corrNeedle.style.left = needlePct.toFixed(1) + "%";
+    if (clampedCorr >= 0) {
+      els.corrFill.style.left = "50%";
+      els.corrFill.style.width = (clampedCorr * 50).toFixed(1) + "%";
+      els.corrFill.style.background = clampedCorr > 0.85 ? "#3ce0a8" : "#38e8ff";
+    } else {
+      var wPct = Math.abs(clampedCorr) * 50;
+      els.corrFill.style.left = (50 - wPct).toFixed(1) + "%";
+      els.corrFill.style.width = wPct.toFixed(1) + "%";
+      els.corrFill.style.background = "#e35d70";
+    }
+
+    var signStr = clampedCorr >= 0 ? "+" : "";
+    var qual = clampedCorr > 0.92 ? "MONO" : (clampedCorr > 0.35 ? "SAFE" : (clampedCorr >= 0 ? "WIDE" : "PHASE!"));
+    els.corrReadout.textContent = signStr + clampedCorr.toFixed(2) + " " + qual;
+    els.corrMeter.setAttribute("aria-valuenow", clampedCorr.toFixed(2));
+
+    var dbL = smoothL > 0.0001 ? 20 * Math.log10(smoothL) : -72;
+    var dbR = smoothR > 0.0001 ? 20 * Math.log10(smoothR) : -72;
+    var pctL = Math.max(0, Math.min(100, ((dbL + 54) / 54) * 100));
+    var pctR = Math.max(0, Math.min(100, ((dbR + 54) / 54) * 100));
+    els.meterL.style.width = pctL.toFixed(1) + "%";
+    els.meterR.style.width = pctR.toFixed(1) + "%";
+    var topDb = Math.max(dbL, dbR);
+    els.lrDbReadout.textContent = topDb <= -68 ? "-inf dB" : (topDb.toFixed(1) + " dBFS");
+  }
+
+  function stepFrame() {
+    var playing = !audioEl.paused && !audioEl.ended;
+    var energy = 0;
+
+    if (playing && webAudioBound && analyserMain && !fallbackMode) {
+      analyserMain.getByteFrequencyData(freqData);
+      analyserL.getFloatTimeDomainData(timeDataL);
+      analyserR.getFloatTimeDomainData(timeDataR);
+
+      var sr = audioCtx ? audioCtx.sampleRate : 48000;
+      var binCount = freqData.length;
+      var nyquist = sr * 0.5;
+      var minFreq = 32;
+      var maxFreq = Math.min(18000, nyquist * 0.92);
+      var logRatio = Math.log(maxFreq / minFreq);
+
+      var maxByte = 0;
+      for (var b = 0; b < NUM_BARS; b += 1) {
+        var f0 = minFreq * Math.exp((b / NUM_BARS) * logRatio);
+        var f1 = minFreq * Math.exp(((b + 1) / NUM_BARS) * logRatio);
+        var i0 = Math.max(1, Math.floor((f0 / nyquist) * binCount));
+        var i1 = Math.min(binCount - 1, Math.max(i0, Math.ceil((f1 / nyquist) * binCount)));
+        var peakBin = 0;
+        for (var j = i0; j <= i1; j += 1) {
+          if (freqData[j] > peakBin) peakBin = freqData[j];
+        }
+        if (peakBin > maxByte) maxByte = peakBin;
+        var norm = peakBin / 255;
+        barLevels[b] = barLevels[b] * 0.32 + norm * 0.68;
+        if (barLevels[b] > peakLevels[b]) {
+          peakLevels[b] = barLevels[b];
+        } else {
+          peakLevels[b] = Math.max(0, peakLevels[b] - 0.011);
+        }
+        energy += barLevels[b];
+      }
+
+      if (maxByte === 0 && audioEl.currentTime > 0.5 && !audioEl.muted && audioEl.volume > 0) {
+        silentPlayFrames += 1;
+        if (silentPlayFrames === 50) {
+          setEngineStatus("ANALYZER IDLE (AUDIO LIVE)", "is-fallback");
+        }
+      } else if (maxByte > 0) {
+        silentPlayFrames = 0;
+        setEngineStatus("WEBAUDIO FFT ACTIVE", "is-live");
+      }
+
+      var sumLR = 0;
+      var sumLL = 0;
+      var sumRR = 0;
+      var n = timeDataL.length;
+      for (var s = 0; s < n; s += 1) {
+        var lv = timeDataL[s];
+        var rv = timeDataR[s];
+        sumLR += lv * rv;
+        sumLL += lv * lv;
+        sumRR += rv * rv;
+      }
+      var rmsL = Math.sqrt(sumLL / n);
+      var rmsR = Math.sqrt(sumRR / n);
+      var denom = Math.sqrt(sumLL * sumRR);
+      var corr = denom > 1e-7 ? (sumLR / denom) : 1.0;
+      updateMeters(corr, rmsL, rmsR);
+    } else {
+      for (var d = 0; d < NUM_BARS; d += 1) {
+        barLevels[d] *= 0.86;
+        if (barLevels[d] < 0.004) barLevels[d] = 0;
+        peakLevels[d] = Math.max(0, peakLevels[d] - 0.018);
+        energy += barLevels[d] + peakLevels[d];
+      }
+      updateMeters(1.0, 0, 0);
+    }
+
+    drawCanvasFrame();
+
+    if (playing || energy > 0.05 || smoothL > 0.002 || smoothR > 0.002) {
+      rafId = window.requestAnimationFrame(stepFrame);
+    } else {
+      rafId = 0;
+    }
+  }
+
+  function startLoop() {
+    if (!rafId) {
+      rafId = window.requestAnimationFrame(stepFrame);
+    }
+  }
+
+  function wireControls() {
+    bindAudioEvents(audioEl);
+    audioEl.volume = lastVolume;
+
+    els.btnPlay.addEventListener("click", togglePlay);
+
+    els.btnLoop.addEventListener("click", function () {
+      isLooping = !isLooping;
+      audioEl.loop = isLooping;
+      els.btnLoop.textContent = isLooping ? "Loop: On" : "Loop: Off";
+      els.btnLoop.setAttribute("aria-pressed", isLooping ? "true" : "false");
+      els.btnLoop.classList.toggle("is-on", isLooping);
+    });
+
+    els.volSlider.addEventListener("input", function () {
+      var v = Number(els.volSlider.value) / 100;
+      lastVolume = v;
+      isMuted = v <= 0;
+      audioEl.volume = v;
+      audioEl.muted = isMuted;
+      els.volPct.textContent = Math.round(v * 100) + "%";
+      els.btnMute.textContent = isMuted ? "Mute" : "Vol";
+    });
+
+    els.btnMute.addEventListener("click", function () {
+      isMuted = !isMuted;
+      audioEl.muted = isMuted;
+      els.btnMute.textContent = isMuted ? "Mute" : "Vol";
+      els.volPct.textContent = isMuted ? "0%" : (Math.round(lastVolume * 100) + "%");
+    });
+
+    els.timelineBar.addEventListener("click", function (ev) {
+      var rect = els.timelineBar.getBoundingClientRect();
+      var frac = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
+      var track = getTrack();
+      var dur = (isFinite(audioEl.duration) && audioEl.duration > 0) ? audioEl.duration : track.duration;
+      seekAndPlay(frac * dur);
+    });
+
+    els.timelineBar.addEventListener("keydown", function (ev) {
+      var track = getTrack();
+      var dur = (isFinite(audioEl.duration) && audioEl.duration > 0) ? audioEl.duration : track.duration;
+      var cur = isFinite(audioEl.currentTime) ? audioEl.currentTime : 0;
+      if (ev.key === "ArrowRight") {
+        ev.preventDefault();
+        seekAndPlay(Math.min(dur - 0.1, cur + 2));
+      } else if (ev.key === "ArrowLeft") {
+        ev.preventDefault();
+        seekAndPlay(Math.max(0, cur - 2));
+      }
+    });
+
+    if (els.embedLockTrack) {
+      els.embedLockTrack.addEventListener("change", updateEmbedSnippet);
+    }
+
+    if (els.btnCopyEmbed && els.embedCodeInput) {
+      els.btnCopyEmbed.addEventListener("click", function () {
+        var val = els.embedCodeInput.value;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(function () {
+            els.btnCopyEmbed.textContent = "Copied";
+            setTimeout(function () { els.btnCopyEmbed.textContent = "Copy Snippet"; }, 1800);
+          }).catch(function () {
+            els.embedCodeInput.select();
+          });
+        } else {
+          els.embedCodeInput.select();
+        }
+      });
+    }
+
+    document.addEventListener("keydown", function (ev) {
+      var tag = ev.target && ev.target.tagName ? ev.target.tagName.toLowerCase() : "";
+      if (tag === "input" || tag === "textarea" || tag === "select") return;
+      if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+
+      if (ev.code === "Space") {
+        ev.preventDefault();
+        togglePlay();
+      } else if (ev.key >= "1" && ev.key <= "7") {
+        selectTrack(Number(ev.key) - 1, true);
+      } else if (ev.key === "a" || ev.key === "A") {
+        seekAndPlay(getTrack().stages[0].start);
+      } else if (ev.key === "b" || ev.key === "B") {
+        var stages = getTrack().stages;
+        var wetIdx = stages.length > 1 ? 1 : 0;
+        for (var i = 0; i < stages.length; i += 1) {
+          if (stages[i].kind === "wet") { wetIdx = i; break; }
+        }
+        seekAndPlay(stages[wetIdx].start);
+      }
+    });
+
+    window.addEventListener("resize", function () {
+      drawCanvasFrame();
+    });
+  }
+
+  function resolveInitialTrack() {
+    try {
+      var qs = new URLSearchParams(window.location.search);
+      var t = (qs.get("track") || "").trim().toLowerCase();
+      if (!t) return 0;
+      if (/^[1-7]$/.test(t)) return Number(t) - 1;
+      for (var i = 0; i < TRACKS.length; i += 1) {
+        if (TRACKS[i].slug === t) return i;
+      }
+    } catch (e) {}
+    return 0;
+  }
+
+  buildMatrix();
+  wireControls();
+  selectTrack(resolveInitialTrack(), false);
+})();
+</script>
+</body>
+</html>

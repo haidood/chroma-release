@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free VST3 Plugins for FL Studio (Win &amp; Mac) | Chroma Audio</title>
+<meta name="description" content="Five permanently free VST3 and AU plugins for FL Studio on Windows and macOS, with Plugin Manager scan steps, 808 chains, and audio demos.">
+<link rel="canonical" href="https://haidood.github.io/chroma-release/fl-studio-free-plugins/">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://haidood.github.io/chroma-release/sitemap.xml">
+<link rel="alternate" type="text/markdown" title="LLMs Index" href="https://haidood.github.io/chroma-release/llms.txt">
+<link rel="alternate" type="text/markdown" title="LLMs Full Spec" href="https://haidood.github.io/chroma-release/llms-full.txt">
+<link rel="alternate" type="text/markdown" title="AI Agent Discovery Guide" href="https://haidood.github.io/chroma-release/AGENTS.md">
+<link rel="alternate" type="application/json" title="Chroma Audio Catalog JSON" href="https://haidood.github.io/chroma-release/ai-catalog.json">
+<link rel="alternate" type="application/rss+xml" title="Chroma Audio Suite Releases (RSS)" href="https://haidood.github.io/chroma-release/feed.xml">
+<link rel="me" href="https://x.com/ChromaAudio">
+<link rel="me" href="https://discord.gg/PkSZBJ6uTU">
+<link rel="me" href="https://github.com/haidood/chroma-release">
+<link rel="me" href="https://github.com/haidood/scoop-chroma-audio">
+<link rel="me" href="https://github.com/haidood/homebrew-chroma-audio">
+<link rel="me" href="https://github.com/haidood/awesome-free-vst-plugins">
+<link rel="me" href="https://chroma-cdn.chromaaudio.workers.dev/">
+<link rel="me" href="https://soundcloud.com/chromaaudiosuite">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chroma Audio">
+<meta property="og:url" content="https://haidood.github.io/chroma-release/fl-studio-free-plugins/">
+<meta property="og:title" content="Free VST3 Plugins for FL Studio (Windows &amp; macOS) | Chroma Audio">
+<meta property="og:description" content="Five permanently free native C++ plugins for FL Studio with zero account or iLok, exact Plugin Manager scan paths, 808 and drum chains, and compiled audio demos.">
+<meta property="og:image" content="https://haidood.github.io/chroma-release/docs/assets/ChromaWidener_Screen.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ChromaAudio">
+<meta name="twitter:creator" content="@ChromaAudio">
+<meta name="twitter:title" content="Free VST3 Plugins for FL Studio (Windows &amp; macOS) | Chroma Audio">
+<meta name="twitter:description" content="Download five permanently free VST3 and AU plugins for FL Studio on Windows and macOS, plus 808 signal chains and compiled audio demos.">
+<meta name="twitter:image" content="https://haidood.github.io/chroma-release/docs/assets/ChromaWidener_Screen.png">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Chroma Audio Free VST3 Plugins for FL Studio",
+  "applicationCategory": "MultimediaApplication",
+  "applicationSubCategory": "Audio Plugin (VST3, VST2, AUv2)",
+  "operatingSystem": "Windows 10, Windows 11 (64-bit), macOS (Apple Silicon M1-M4 and Intel)",
+  "softwareVersion": "2026.12.26",
+  "dateModified": "2026-12-26",
+  "url": "https://haidood.github.io/chroma-release/fl-studio-free-plugins/",
+  "downloadUrl": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaAudioSuite_Setup_x64.exe",
+  "screenshot": "https://haidood.github.io/chroma-release/docs/assets/ChromaWidener_Screen.png",
+  "description": "Five permanently free native 64-bit C++ audio plugins for FL Studio on Windows and macOS (ChromaWidener, ChromaTransientShaper, ChromaShave, ChromaMirror, and Chroma27) with zero account wall, zero iLok, and Steinberg VST 3.8.1 validation, plus optional one-time Indie Mix Pack ($5) and Complete Suite ($15) offline licenses.",
+  "featureList": [
+    "Five permanently free plugins: ChromaWidener, ChromaTransientShaper, ChromaShave, ChromaMirror, and Chroma27",
+    "47/47 Steinberg VST 3.8.1 validator pass on Windows x64 and Universal macOS builds",
+    "Clean FL Studio Plugin Manager scanning in C:\\Program Files\\Common Files\\VST3 and C:\\Program Files\\VstPlugins",
+    "Click-to-Type numeric knob entry that preserves FL Studio Spacebar transport playback",
+    "Zero idle GUI redraws and zero iLok or background launcher services"
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "5 Permanently Free FL Studio Plugins",
+      "price": "0",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaAudioSuite_Setup_x64.exe"
+    },
+    {
+      "@type": "Offer",
+      "name": "Indie Mix Pack (ChromaComp, ChromaDelay, ChromaVerb + WAV/MIDI Pack)",
+      "price": "5.00",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5"
+    },
+    {
+      "@type": "Offer",
+      "name": "Complete Suite (All 26 Win64 VST3/VST2 + 12 Universal macOS AU/VST3 Plugins)",
+      "price": "15.00",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://chroma-cdn.chromaaudio.workers.dev/buy"
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://haidood.github.io/chroma-release/#organization",
+    "name": "Chroma Audio LLC",
+    "url": "https://haidood.github.io/chroma-release/",
+    "sameAs": [
+      "https://x.com/ChromaAudio",
+      "https://discord.gg/PkSZBJ6uTU",
+      "https://github.com/haidood/chroma-release",
+      "https://github.com/haidood/scoop-chroma-audio",
+      "https://github.com/haidood/homebrew-chroma-audio",
+      "https://github.com/haidood/awesome-free-vst-plugins",
+      "https://github.com/haidood/ChomaAudioSuite",
+      "https://chroma-cdn.chromaaudio.workers.dev/",
+      "https://chroma-cdn.chromaaudio.workers.dev/buy",
+      "https://soundcloud.com/chromaaudiosuite"
+    ]
+  }
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Chroma Audio Suite",
+      "item": "https://haidood.github.io/chroma-release/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Free VST3 Plugins for FL Studio",
+      "item": "https://haidood.github.io/chroma-release/fl-studio-free-plugins/"
+    }
+  ]
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "AudioObject",
+  "@id": "https://haidood.github.io/chroma-release/fl-studio-free-plugins/#audio-neuro-808",
+  "name": "Neuro 808 Benchmark (140 BPM F Minor) 24s Compiled DSP Demo",
+  "description": "24-second compiled 64-bit native C++ audio comparison at 140 BPM in F minor: 0:00 to 0:08 dry raw stems (-14.0 dBFS RMS, 7.7% width above 250 Hz), followed by 0:08 to 0:24 full 5-plugin chain (ChromaTransientShaper, ChromaDrive, ChromaDarkHeart, ChromaWidener, and ChromaMaster) at -10.1 dBFS RMS and -1.09 dBFS 4x true peak with 1.00 mono sub correlation below 120 Hz.",
+  "contentUrl": "https://chroma-cdn.chromaaudio.workers.dev/stems/neuro_808_benchmark_140bpm.mp3",
+  "encodingFormat": "audio/mpeg",
+  "duration": "PT24S",
+  "uploadDate": "2026-12-26",
+  "transcript": "0:00 to 0:08 Dry 140 BPM F minor 808 and drum stems. 0:08 to 0:24 Full native C++ chain: ChromaTransientShaper on drum attack, ChromaDrive 3-band saturation, ChromaDarkHeart sub body, ChromaWidener 48 dB/oct mono sub lock below 120 Hz with upper stereo width, and ChromaMaster 4x true-peak limiting.",
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://haidood.github.io/chroma-release/#organization",
+    "name": "Chroma Audio LLC",
+    "url": "https://haidood.github.io/chroma-release/"
+  }
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "AudioObject",
+  "@id": "https://haidood.github.io/chroma-release/fl-studio-free-plugins/#audio-indie-mix-pack",
+  "name": "Indie Mix Pack ($5) 24s Dry-vs-Wet A/B Showcase",
+  "description": "24-second compiled native C++ dry-to-wet progression: 0:00 Dry stems, 0:08 Free ChromaWidener and ChromaTransientShaper engaged, 0:16 Indie Mix Pack (ChromaComp, ChromaDelay, and ChromaVerb) added.",
+  "contentUrl": "https://chroma-cdn.chromaaudio.workers.dev/stems/indie_mix_pack_ab_demo.mp3",
+  "encodingFormat": "audio/mpeg",
+  "duration": "PT24S",
+  "uploadDate": "2026-12-26",
+  "transcript": "0:00 Dry mix stems. 0:08 Free ChromaWidener and ChromaTransientShaper added. 0:16 Indie Mix Pack added with ChromaComp bus glue, ChromaDelay rhythmic echoes, and ChromaVerb algorithmic space.",
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://haidood.github.io/chroma-release/#organization",
+    "name": "Chroma Audio LLC",
+    "url": "https://haidood.github.io/chroma-release/"
+  }
+}</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which folders does FL Studio Plugin Manager scan for Chroma Audio VST3 and VST2 plugins?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On Windows 64-bit, FL Studio scans C:\\Program Files\\Common Files\\VST3 for .vst3 plugins and C:\\Program Files\\VstPlugins for .dll VST2 plugins. Open Options -> Manage plugins, confirm both folders are listed under Plugin search paths, enable Verify plugins and Combine VST and VST3 versions of a plugin, and click Find installed plugins. On macOS, FL Studio scans /Library/Audio/Plug-Ins/VST3, ~/Library/Audio/Plug-Ins/VST3, and ~/Library/Audio/Plug-Ins/Components for Universal Apple Silicon and Intel bundles."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Chroma Audio plugins are permanently free for FL Studio without an account or iLok?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Five desktop plugins are permanently free ($0 forever) with zero account signup, zero iLok, and zero time limits: ChromaWidener (Windows VST3/VST2 and Universal macOS AU/VST3), ChromaTransientShaper, ChromaShave, ChromaMirror, and Chroma27. All remaining Chroma Audio synths and mixing processors include a built-in 14-day local trial inside the installer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I audition Chroma Audio processing on my own FL Studio bounce before installing anything?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Open the Browser DSP Bench at https://chroma-cdn.chromaaudio.workers.dev/demo and drop any local WAV or MP3 stem exported from FL Studio. Audio stays 100% local in your browser WebAudio engine with zero file upload so you can compare dry and processed sound immediately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does typing exact knob values block FL Studio Spacebar playback?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Chroma Audio plugins support Click-to-Type numeric entry on every knob: click a dial, type numbers with optional minus or decimal symbols, and press Enter to commit or Esc to cancel. Non-numeric keys such as Spacebar pass directly back to FL Studio so transport playback is never interrupted."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does licensing work if I later choose the $5 Indie Mix Pack or $15 Complete Suite?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both tiers are one-time purchases with zero subscriptions and zero iLok. You receive an instant offline license key valid across up to 3 Windows or macOS machines, backed by a 14-day refund. The $5 Indie Mix Pack includes ChromaComp, ChromaDelay, ChromaVerb, and the 15.97 MB Holiday WAV/MIDI Pack; the $15 Complete Suite includes all 26 Windows x64 VST3/VST2 plugins, 12 Universal macOS AUv2/VST3 plugins, and the Holiday WAV/MIDI Pack."
+      }
+    }
+  ]
+}</script>
+<style>
+  :root {
+    --bg: #05070b;
+    --panel: #0e1219;
+    --panel-deep: #090c12;
+    --hdr: #080b10;
+    --border: #252e3b;
+    --text: #eaeff5;
+    --muted: #aab7c6;
+    --cyan: #6ec3e4;
+    --green: #2db987;
+    --gold: #e6c26c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.62;
+  }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .nav {
+    background: var(--hdr);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    color: var(--text);
+  }
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 28px 18px 64px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 20px;
+  }
+  .eyebrow-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .eyebrow {
+    font-family: Consolas, ui-monospace, monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.45px;
+    color: var(--cyan);
+    text-transform: uppercase;
+  }
+  .eyebrow-green { color: #54d9a8; }
+  .eyebrow-gold { color: var(--gold); }
+  h1 {
+    font-size: clamp(25px, 3.6vw, 32px);
+    line-height: 1.22;
+    margin: 4px 0 12px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  h2 {
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 26px 0 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 7px;
+    font-weight: 700;
+  }
+  .card h2 {
+    margin-top: 4px;
+  }
+  h3 {
+    font-size: 16px;
+    line-height: 1.35;
+    margin-bottom: 7px;
+    color: var(--text);
+    font-weight: 700;
+  }
+  p.lead {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 78ch;
+    margin-bottom: 18px;
+  }
+  p.muted {
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .btn {
+    display: inline-block;
+    padding: 10px 15px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #161c26;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 13.5px;
+    text-decoration: none !important;
+    transition: border-color 0.15s ease, filter 0.15s ease;
+  }
+  .btn:hover { border-color: var(--cyan); }
+  .btn-green {
+    background: linear-gradient(180deg, #249e73, #187252);
+    border-color: #38c996;
+    color: #ffffff;
+  }
+  .btn-blue {
+    background: linear-gradient(180deg, #24719c, #184e6d);
+    border-color: #56aed4;
+    color: #ffffff;
+  }
+  .btn-gold {
+    background: linear-gradient(180deg, #d7a33d, #a1741d);
+    border-color: #ebd082;
+    color: #0b0d12;
+  }
+  .btn-green:hover, .btn-blue:hover, .btn-gold:hover { filter: brightness(1.06); }
+  .btn-sm {
+    padding: 7px 12px;
+    font-size: 12.5px;
+  }
+  .pill {
+    display: inline-block;
+    font-family: Consolas, ui-monospace, monospace;
+    font-size: 11.5px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: var(--panel-deep);
+    color: var(--muted);
+    text-decoration: none !important;
+  }
+  a.pill:hover {
+    border-color: var(--cyan);
+    color: var(--text);
+  }
+  .meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .plugin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  .plugin-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .plugin-img {
+    width: 100%;
+    height: 176px;
+    object-fit: contain;
+    background: #06080c;
+    border: 1px solid #1d2531;
+    border-radius: 7px;
+    display: block;
+    margin-bottom: 10px;
+  }
+  .plugin-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .step-card {
+    background: var(--panel-deep);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+  }
+  .step-label {
+    font-family: Consolas, ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--cyan);
+    letter-spacing: 0.45px;
+    margin-bottom: 6px;
+  }
+  .path-box {
+    background: #06090f;
+    border: 1px solid #1f2b3a;
+    border-left: 3px solid var(--cyan);
+    border-radius: 7px;
+    padding: 12px 14px;
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px 18px;
+  }
+  .path-item {
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  code {
+    font-family: Consolas, ui-monospace, monospace;
+    font-size: 12px;
+    background: #0b1019;
+    border: 1px solid #223044;
+    color: #a9e3fb;
+    padding: 2px 6px;
+    border-radius: 4px;
+    word-break: break-word;
+  }
+  .audio-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--green);
+    border-radius: 10px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .audio-card-cyan {
+    border-left-color: var(--cyan);
+  }
+  audio.studio-audio {
+    width: 100%;
+    height: 40px;
+    border-radius: 6px;
+    filter: invert(0.92) hue-rotate(180deg) contrast(0.95);
+    margin: 4px 0;
+  }
+  .chain-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 8px;
+  }
+  .chain-list li {
+    background: var(--panel-deep);
+    border: 1px solid #1f2836;
+    border-radius: 7px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .chain-list strong {
+    color: var(--text);
+  }
+  .slot-badge {
+    display: inline-block;
+    font-family: Consolas, ui-monospace, monospace;
+    font-size: 11px;
+    color: var(--cyan);
+    margin-right: 6px;
+  }
+  .tier-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-top: 14px;
+  }
+  .tier-card {
+    background: var(--panel-deep);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .tier-card-suite {
+    border-color: rgba(230, 194, 108, 0.45);
+    background: linear-gradient(180deg, rgba(32, 27, 16, 0.36), #090c12);
+  }
+  .tier-price {
+    font-family: Consolas, ui-monospace, monospace;
+    font-size: 13px;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .trust-line {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-family: Consolas, ui-monospace, monospace;
+    font-size: 12px;
+    color: #c2cedc;
+  }
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .faq-item {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 17px 20px;
+  }
+  .faq-item h3 {
+    font-size: 15.5px;
+    margin-bottom: 6px;
+  }
+  .faq-item p {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .footer {
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .footer-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .footer-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .card-hero {
+    border-left: 4px solid var(--green);
+  }
+  .plugin-card-dashed {
+    background: var(--panel-deep);
+    border-style: dashed;
+  }
+  .audio-links {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  @media (max-width: 640px) {
+    .nav { padding: 12px 14px; }
+    .wrap { padding: 20px 14px 48px; }
+    .card { padding: 18px 16px; }
+    .actions .btn { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+  <nav class="nav" aria-label="Primary Navigation">
+    <a class="brand" href="../"><img src="../docs/assets/chroma_logo.svg" alt="Chroma Audio" style="height:20px;width:auto;display:block;"></a>
+    <div class="nav-links">
+      <a class="btn btn-sm" href="../">All Plugins</a>
+      <a class="btn btn-sm" href="../free-vst-plugins/">Free Plugins</a>
+      <a class="btn btn-sm" href="../download/">Download</a>
+      <a class="btn btn-sm" href="https://chroma-cdn.chromaaudio.workers.dev/demo">Browser DSP Test</a>
+      <a class="btn btn-sm" href="https://discord.gg/PkSZBJ6uTU" target="_blank" rel="noopener">Studio Discord</a>
+      <a class="btn btn-sm btn-gold" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Complete Suite ($15)</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="card card-hero">
+      <div class="eyebrow-row">
+        <span class="eyebrow eyebrow-green">FL STUDIO VST3 &amp; AU GUIDE / WINDOWS x64 &amp; UNIVERSAL MACOS</span>
+        <span class="pill"><time datetime="2026-12-26">Updated 2026-12-26</time></span>
+      </div>
+      <h1>Free VST3 Plugins for FL Studio (Windows &amp; macOS)</h1>
+      <p class="lead">
+        Five permanently free native C++ plugins that scan cleanly in FL Studio Plugin Manager with zero account wall, zero iLok, and low CPU overhead on Windows 64-bit and Universal macOS (Apple Silicon M1 to M4 and Intel). Install all 25 Windows plugins in one pass, grab individual freebies below, or audition your own FL Studio bounce locally in the browser first.
+      </p>
+      <div class="actions">
+        <a class="btn btn-green" href="https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaAudioSuite_Setup_x64.exe" download="ChromaAudioSuite_Setup_x64.exe">Win64 25-Plugin Installer (.exe, 23 MB)</a>
+        <a class="btn btn-blue" href="https://chroma-cdn.chromaaudio.workers.dev/demo">Try on Your Stems in Browser (/demo)</a>
+        <a class="btn" href="https://chroma-cdn.chromaaudio.workers.dev/download/macoswidener">Free Mac Widener (AU + VST3)</a>
+        <a class="btn" href="https://chroma-cdn.chromaaudio.workers.dev/download/macosvst3">macOS VST3 Suite (11 Plugins)</a>
+      </div>
+      <div class="meta-strip">
+        <a class="pill" href="../benchmarks/">47/47 Steinberg VST 3.8.1 Validated</a>
+        <a class="pill" href="../checksums.json" target="_blank" rel="noopener">Public SHA-256 Checksums</a>
+        <span class="pill">5 Plugins Free Forever ($0)</span>
+        <span class="pill">Zero iLok &middot; Zero Account Wall</span>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="scan-heading">
+      <div class="eyebrow">FL STUDIO PLUGIN MANAGER SETUP / WINDOWS &amp; MACOS</div>
+      <h2 id="scan-heading">Exact FL Studio Scan Steps (Windows 64-Bit and macOS)</h2>
+      <p class="muted" style="margin-bottom:14px;">
+        FL Studio scans standard system plugin directories cleanly once files are placed in the expected paths. All Chroma Audio VST3 plugins pass 47/47 checks in Steinberg's official VST 3.8.1 validator and share matching plugin IDs across Windows and macOS for cross-platform session recall.
+      </p>
+      <div class="grid-3" style="margin-bottom:0;">
+        <div class="step-card">
+          <div class="step-label">STEP 01 / INSTALL FILES</div>
+          <h3>Run Installer or Copy Bundles</h3>
+          <p class="muted">On Windows, run <a href="https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaAudioSuite_Setup_x64.exe" download="ChromaAudioSuite_Setup_x64.exe">ChromaAudioSuite_Setup_x64.exe</a> (all 25 Win64 plugins, including the 5 freebies and 14-day local trials on paid tools) or <a href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe" download="ChromaUpdater.exe">ChromaUpdater.exe</a>. On macOS, drag Universal <code>.vst3</code> or <code>.component</code> bundles into your Audio Plug-Ins folder.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-label">STEP 02 / PLUGIN MANAGER</div>
+          <h3>Verify &amp; Scan in FL Studio</h3>
+          <p class="muted">Open <strong>Options &rarr; Manage plugins</strong>. Check that the paths below are enabled in <strong>Plugin search paths</strong>, turn on <strong>Verify plugins</strong> and <strong>Combine VST and VST3 versions of a plugin</strong>, then click <strong>Find installed plugins</strong>.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-label">STEP 03 / MIXER &amp; WORKFLOW</div>
+          <h3>Favorite &amp; Load on Inserts</h3>
+          <p class="muted">Filter by <code>Chroma</code>, click the star next to the 5 free processors, and drop them onto Mixer inserts or Patcher. Click any knob to type exact numbers and press Enter; Spacebar always stays routed to FL Studio playback.</p>
+        </div>
+      </div>
+
+      <div class="path-box" aria-label="Default FL Studio Plugin Search Paths">
+        <div class="path-item">
+          <span><strong>Windows VST3 (Recommended):</strong></span>
+          <code>C:\Program Files\Common Files\VST3</code>
+        </div>
+        <div class="path-item">
+          <span><strong>Windows VST2 (.dll):</strong></span>
+          <code>C:\Program Files\VstPlugins</code>
+        </div>
+        <div class="path-item">
+          <span><strong>macOS Universal VST3 (M1 to M4 &amp; Intel):</strong></span>
+          <code>/Library/Audio/Plug-Ins/VST3</code>
+        </div>
+        <div class="path-item">
+          <span><strong>macOS User VST3 / AUv2 Folders:</strong></span>
+          <code>~/Library/Audio/Plug-Ins/VST3</code>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:12px;font-size:12.5px;">
+        Note on verification: Chroma Audio builds are unsigned indie native C++ binaries. Verify any installer or plugin binary against our public <a href="../checksums.json" target="_blank" rel="noopener">checksums.json</a> before running, or install on macOS via <a href="https://github.com/haidood/homebrew-chroma-audio" target="_blank" rel="noopener">Homebrew tap (haidood/chroma-audio)</a> and on Windows via <a href="https://github.com/haidood/scoop-chroma-audio" target="_blank" rel="noopener">Scoop bucket</a>.
+      </p>
+    </section>
+
+    <section aria-labelledby="free-plugins-heading">
+      <h2 id="free-plugins-heading">5 Permanently Free Plugins for FL Studio ($0 Forever)</h2>
+      <p class="muted" style="margin-bottom:16px;">
+        No time limits, no login prompts, no audio dropouts. Download individual VST3 or VST2 files below, or install everything at once using the Win64 25-plugin installer.
+      </p>
+      <div class="plugin-grid">
+        <article class="plugin-card">
+          <div>
+            <img class="plugin-img" src="../docs/assets/ChromaWidener_Screen.png" alt="ChromaWidener free stereo widener VST3 and macOS AU interface" loading="lazy">
+            <div class="plugin-tags">
+              <span class="pill">FREE FOREVER</span>
+              <span class="pill">WIN VST3/VST2</span>
+              <span class="pill">MAC AU/VST3</span>
+            </div>
+            <h3>ChromaWidener</h3>
+            <p class="muted">Phase-safe 3-band stereo widener with comb-free allpass diffusion, binaural depth early reflections, Side Air Silk, and a steep 48 dB/oct mono sub anchor (20 to 300 Hz). Opens synths and pads cleanly while keeping FL Studio 808s and kicks dead center.</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-sm btn-green" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaWidener">Win VST3</a>
+            <a class="btn btn-sm btn-blue" href="https://chroma-cdn.chromaaudio.workers.dev/download/macoswidener">Mac AU + VST3</a>
+            <a class="btn btn-sm" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaWidener?fmt=vst2">VST2</a>
+            <a class="btn btn-sm" href="../plugins/chromawidener/">Specs</a>
+          </div>
+        </article>
+
+        <article class="plugin-card">
+          <div>
+            <img class="plugin-img" src="../docs/assets/ChromaTransientShaper_Screen.png" alt="ChromaTransientShaper free transient shaper VST3 interface" loading="lazy">
+            <div class="plugin-tags">
+              <span class="pill">FREE FOREVER</span>
+              <span class="pill">WIN VST3/VST2</span>
+              <span class="pill">ZERO LATENCY</span>
+            </div>
+            <h3>ChromaTransientShaper</h3>
+            <p class="muted">Zero-latency differential envelope transient shaper with an attack and sustain dial plus a dual-trace real-time oscilloscope. Add kick punch, tighten snare tails, or bring forward acoustic plucks without compressor pumping.</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-sm btn-green" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaTransientShaper">Win VST3</a>
+            <a class="btn btn-sm" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaTransientShaper?fmt=vst2">VST2</a>
+            <a class="btn btn-sm" href="../plugins/chromatransientshaper/">Specs</a>
+          </div>
+        </article>
+
+        <article class="plugin-card">
+          <div>
+            <img class="plugin-img" src="../docs/assets/ChromaShave_Screen.png" alt="ChromaShave free clip-residue tuned air and sub shaper VST3 interface" loading="lazy">
+            <div class="plugin-tags">
+              <span class="pill">FREE FOREVER</span>
+              <span class="pill">WIN VST3/VST2</span>
+              <span class="pill">24 PRESETS</span>
+            </div>
+            <h3>ChromaShave</h3>
+            <p class="muted">Clip-residue tuned air and adaptive sub-bass shaper with BS.1770 loudness matching. Shaves unruly 808 and snare peaks cleanly and converts the shaved residue into subtle high-frequency air and controlled low-end weight.</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-sm btn-green" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaShave">Win VST3</a>
+            <a class="btn btn-sm" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaShave?fmt=vst2">VST2</a>
+            <a class="btn btn-sm" href="../plugins/chromashave/">Specs</a>
+          </div>
+        </article>
+
+        <article class="plugin-card">
+          <div>
+            <img class="plugin-img" src="../docs/assets/ChromaMirror_Screen.png" alt="ChromaMirror free real-time negative harmony VST3 interface" loading="lazy">
+            <div class="plugin-tags">
+              <span class="pill">FREE FOREVER</span>
+              <span class="pill">WIN VST3/VST2</span>
+              <span class="pill">96 PRESETS</span>
+            </div>
+            <h3>ChromaMirror</h3>
+            <p class="muted">Real-time polyphonic negative harmony and modal audio mirror with transient shield and formant lock. Drop it on bright Piano Roll chords, guitar samples, or vocal chops to create dark counter-melodies on the fly.</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-sm btn-green" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaMirror">Win VST3</a>
+            <a class="btn btn-sm" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaMirror?fmt=vst2">VST2</a>
+            <a class="btn btn-sm" href="../plugins/chromamirror/">Specs</a>
+          </div>
+        </article>
+
+        <article class="plugin-card">
+          <div>
+            <img class="plugin-img" src="../docs/assets/Chroma27_Screen.png" alt="Chroma27 free multi-processor VST3 interface" loading="lazy">
+            <div class="plugin-tags">
+              <span class="pill">FREE FOREVER</span>
+              <span class="pill">WIN VST3/VST2</span>
+              <span class="pill">32 PRESETS</span>
+            </div>
+            <h3>Chroma27</h3>
+            <p class="muted">Single-orb multi-processor combining mirror counterpoint, clip-residue tuned air, glass halo diffusion, and a 48 dB/oct mono sub anchor at zero latency. Turns dry FL Studio loops into wide, mix-ready beds in one Mixer slot.</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-sm btn-green" href="https://chroma-cdn.chromaaudio.workers.dev/download/Chroma27">Win VST3</a>
+            <a class="btn btn-sm" href="https://chroma-cdn.chromaaudio.workers.dev/download/Chroma27?fmt=vst2">VST2</a>
+            <a class="btn btn-sm" href="../plugins/chroma27/">Specs</a>
+          </div>
+        </article>
+
+        <article class="plugin-card plugin-card-dashed">
+          <div>
+            <div class="plugin-tags">
+              <span class="pill">ZERO INSTALL</span>
+              <span class="pill">LOCAL WEBAUDIO</span>
+            </div>
+            <h3>Audition Your Own Bounce First</h3>
+            <p class="muted">Not ready to install anything yet? Export an 8-bar WAV or MP3 from FL Studio and drop it into our local Browser DSP Bench. Audio stays completely on your machine with zero upload while you toggle dry and wet processing in real time.</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-sm btn-blue" href="https://chroma-cdn.chromaaudio.workers.dev/demo">Open Browser DSP Bench (/demo)</a>
+            <a class="btn btn-sm" href="../pocket/">Free Chroma Pocket</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="audio-proof-heading">
+      <h2 id="audio-proof-heading">Compiled 24-Second Native C++ Audio Comparisons</h2>
+      <p class="muted" style="margin-bottom:14px;">
+        Direct offline renders straight from compiled 64-bit Chroma Audio plugins with zero external processing. Use studio headphones or monitors to hear the dry-to-wet transition clearly.
+      </p>
+      <div class="grid-2">
+        <article class="audio-card" id="neuro-808-demo">
+          <div>
+            <div class="eyebrow-row">
+              <span class="eyebrow eyebrow-green">24s COMPILED 808 BENCHMARK</span>
+              <span class="pill">140 BPM &middot; F Minor</span>
+            </div>
+            <h3>Neuro 808 Benchmark (Dry vs. 5-Plugin Chain)</h3>
+            <p class="muted" style="font-size:13.5px;margin-bottom:8px;">
+              <strong>0:00 to 0:08:</strong> Dry stems (-14.0 dBFS RMS, 7.7% width above 250 Hz).<br>
+              <strong>0:08 to 0:24:</strong> Full native C++ chain (ChromaTransientShaper, ChromaDrive, ChromaDarkHeart, ChromaWidener, ChromaMaster): -10.1 dBFS RMS, -1.09 dBFS 4x true peak, 1.00 mono sub correlation below 120 Hz, and 50.4% upper stereo width.
+            </p>
+          </div>
+          <audio class="studio-audio" controls preload="metadata">
+            <source src="https://chroma-cdn.chromaaudio.workers.dev/stems/neuro_808_benchmark_140bpm.mp3" type="audio/mpeg">
+            <a href="https://chroma-cdn.chromaaudio.workers.dev/stems/neuro_808_benchmark_140bpm.mp3">Listen to Neuro 808 Benchmark (140 BPM, 24s MP3)</a>
+          </audio>
+          <div class="audio-links">
+            <a href="https://chroma-cdn.chromaaudio.workers.dev/stems/neuro_808_benchmark_140bpm.mp3">Direct MP3 link</a> &middot; <a href="../audio-demos/">More compiled demos</a>
+          </div>
+        </article>
+
+        <article class="audio-card audio-card-cyan" id="indie-mix-pack-demo">
+          <div>
+            <div class="eyebrow-row">
+              <span class="eyebrow">24s STAGED MIX A/B</span>
+              <span class="pill">Dry &rarr; Free &rarr; $5 Pack</span>
+            </div>
+            <h3>Indie Mix Pack A/B Showcase</h3>
+            <p class="muted" style="font-size:13.5px;margin-bottom:8px;">
+              <strong>0:00:</strong> Raw dry mix stems.<br>
+              <strong>0:08:</strong> Free plugins engaged (ChromaWidener + ChromaTransientShaper).<br>
+              <strong>0:16:</strong> $5 Indie Mix Pack added (ChromaComp bus glue + ChromaDelay echoes + ChromaVerb algorithmic space).
+            </p>
+          </div>
+          <audio class="studio-audio" controls preload="metadata">
+            <source src="https://chroma-cdn.chromaaudio.workers.dev/stems/indie_mix_pack_ab_demo.mp3" type="audio/mpeg">
+            <a href="https://chroma-cdn.chromaaudio.workers.dev/stems/indie_mix_pack_ab_demo.mp3">Listen to Indie Mix Pack A/B Demo (24s MP3)</a>
+          </audio>
+          <div class="audio-links">
+            <a href="https://chroma-cdn.chromaaudio.workers.dev/stems/indie_mix_pack_ab_demo.mp3">Direct MP3 link</a> &middot; <a href="https://chroma-cdn.chromaaudio.workers.dev/demo">Test on your own stems (/demo)</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="chains-heading">
+      <h2 id="chains-heading">Practical 808 and Drum Mixer Chains for FL Studio</h2>
+      <p class="muted" style="margin-bottom:14px;">
+        Three straightforward FL Studio Mixer insert orders built around the 5 free plugins and optional Suite or Indie Mix Pack processors. Starting values mirror the compiled 140 BPM benchmark above.
+      </p>
+      <div class="grid-3">
+        <div class="card" style="margin-bottom:0;">
+          <div class="eyebrow eyebrow-green" style="margin-bottom:4px;">808 BASS INSERT</div>
+          <h3>Club Sub + Small-Speaker Cut</h3>
+          <ul class="chain-list">
+            <li><span class="slot-badge">SLOT 1</span><strong><a href="../plugins/chromashave/">ChromaShave</a> (Free):</strong> Shave excess sub attack peaks and feed clipped residue into tuned upper harmonics while keeping low body intact.</li>
+            <li><span class="slot-badge">SLOT 2</span><strong><a href="../plugins/chromadrive/">ChromaDrive</a> (Suite / Trial):</strong> Set crossovers near <code>120 Hz</code> and <code>895 Hz</code>, enable <code>SubMono</code> and <code>2x HQ</code>, keep sub tape gentle (~16%), and push mid triode (~56%) so the 808 reads on phone speakers.</li>
+            <li><span class="slot-badge">SLOT 3</span><strong><a href="../plugins/chromadarkheart/">ChromaDarkHeart</a> (Suite / Trial):</strong> Blend <code>SubKeep ~92%</code> with moderate Tube mix (~34%) and BS.1770 <code>Match ON</code> for weight without level jumps.</li>
+            <li><span class="slot-badge">SLOT 4</span><strong><a href="../plugins/chromawidener/">ChromaWidener</a> (Free):</strong> Engage the 48 dB/oct mono anchor at <code>120 Hz</code> (<code>L_Width 0%</code>) and widen only the mid and upper harmonic bands.</li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
+          <div class="eyebrow" style="margin-bottom:4px;">DRUM BUS INSERT</div>
+          <h3>Punchy Trap &amp; Boom-Bap Bus</h3>
+          <ul class="chain-list">
+            <li><span class="slot-badge">SLOT 1</span><strong><a href="../plugins/chromatransientshaper/">ChromaTransientShaper</a> (Free):</strong> Lift Attack (<code>+40%</code> to <code>+56%</code>, Fast mode) and trim Sustain (<code>-10%</code> to <code>-14%</code>) so kicks clear the 808 cleanly.</li>
+            <li><span class="slot-badge">SLOT 2</span><strong><a href="../plugins/chromashave/">ChromaShave</a> (Free):</strong> Catch stray snare and clap spikes transparently while adding crisp top-band air.</li>
+            <li><span class="slot-badge">SLOT 3</span><strong><a href="../plugins/chromacomp/">ChromaComp</a> ($5 Pack / Suite):</strong> Gentle 2 to 3 dB parallel bus glue using the internal sidechain filter so sub kicks do not pump the hats.</li>
+            <li><span class="slot-badge">SLOT 4</span><strong><a href="../plugins/chromawidener/">ChromaWidener</a> (Free):</strong> Keep kick and snare fundamentals anchored below <code>180 Hz</code> while opening hi-hats and overheads with binaural depth.</li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
+          <div class="eyebrow eyebrow-gold" style="margin-bottom:4px;">MELODY &amp; SAMPLE INSERT</div>
+          <h3>100% Free Dark Sample Flip</h3>
+          <ul class="chain-list">
+            <li><span class="slot-badge">SLOT 1</span><strong><a href="../plugins/chromamirror/">ChromaMirror</a> (Free):</strong> Flip a major Piano Roll progression or guitar loop into negative harmony in real time with <code>Transient Shield</code> active.</li>
+            <li><span class="slot-badge">SLOT 2</span><strong><a href="../plugins/chroma27/">Chroma27</a> (Free):</strong> Dial subtle glass halo diffusion and anchor low mids cleanly so the sample never fights the 808 channel.</li>
+            <li><span class="slot-badge">SEND</span><strong><a href="../plugins/chromadelay/">ChromaDelay</a> + <a href="../plugins/chromaverb/">ChromaVerb</a> ($5 Pack):</strong> Route to a dedicated FL Studio Mixer Send for tempo-locked tape throws and diffused room tails.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="licensing-heading" style="margin-top:24px;">
+      <div class="eyebrow eyebrow-gold">OPTIONAL UPGRADES / PERPETUAL OFFLINE LICENSING</div>
+      <h2 id="licensing-heading">Start Free, Upgrade Only If You Want More</h2>
+      <p class="muted">
+        Keep ChromaWidener, ChromaTransientShaper, ChromaShave, ChromaMirror, and Chroma27 free forever. Every paid plugin inside the Win64 25-plugin installer and macOS suites also runs a 14-day unrestricted local trial so you can finish real FL Studio sessions before deciding.
+      </p>
+      <div class="tier-grid">
+        <div class="tier-card">
+          <div>
+            <h3>Indie Mix Pack</h3>
+            <div class="tier-price">$5 one-time</div>
+            <p class="muted" style="font-size:13.5px;">Core mixing chain for FL Studio Mixer buses and sends: <strong>ChromaComp</strong>, <strong>ChromaDelay</strong>, and <strong>ChromaVerb</strong>, plus the 15.97 MB Holiday WAV/MIDI Pack.</p>
+          </div>
+          <a class="btn btn-blue" style="text-align:center;" href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">Get Indie Mix Pack ($5)</a>
+        </div>
+
+        <div class="tier-card tier-card-suite">
+          <div>
+            <h3>Complete Suite</h3>
+            <div class="tier-price">$15 one-time</div>
+            <p class="muted" style="font-size:13.5px;">All <strong>26 Windows x64 VST3/VST2</strong> plugins (including ChromaCore, ChromaDeep, ChromaPulse, ChromaDrive, ChromaDarkHeart, ChromaEQ, ChromaMaster, and ChromaVoice), <strong>12 Universal macOS AUv2/VST3</strong> plugins, and the 15.97 MB Holiday WAV/MIDI Pack.</p>
+          </div>
+          <a class="btn btn-gold" style="text-align:center;" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Get Complete Suite ($15)</a>
+        </div>
+      </div>
+      <div class="trust-line">
+        Instant offline key &middot; Up to 3 Windows or macOS machines &middot; 14-day refund &middot; Zero subscriptions &middot; Zero iLok
+      </div>
+    </section>
+
+    <section aria-labelledby="faq-heading">
+      <h2 id="faq-heading">FL Studio VST3 &amp; macOS FAQ</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Which folders does FL Studio Plugin Manager scan for Chroma Audio VST3 and VST2 plugins?</h3>
+          <p>On Windows 64-bit, FL Studio scans <code>C:\Program Files\Common Files\VST3</code> for <code>.vst3</code> plugins and <code>C:\Program Files\VstPlugins</code> for <code>.dll</code> VST2 plugins. Open <strong>Options &rarr; Manage plugins</strong>, confirm both folders are listed under Plugin search paths, enable <strong>Verify plugins</strong> and <strong>Combine VST and VST3 versions of a plugin</strong>, and click <strong>Find installed plugins</strong>. On macOS, FL Studio scans <code>/Library/Audio/Plug-Ins/VST3</code>, <code>~/Library/Audio/Plug-Ins/VST3</code>, and <code>~/Library/Audio/Plug-Ins/Components</code> for Universal Apple Silicon and Intel bundles.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Which Chroma Audio plugins are permanently free for FL Studio without an account or iLok?</h3>
+          <p>Five desktop plugins are permanently free ($0 forever) with zero account signup, zero iLok, and zero time limits: <strong>ChromaWidener</strong> (Windows VST3/VST2 and Universal macOS AU/VST3), <strong>ChromaTransientShaper</strong>, <strong>ChromaShave</strong>, <strong>ChromaMirror</strong>, and <strong>Chroma27</strong>. All remaining Chroma Audio synths and mixing processors include a built-in 14-day local trial inside the installer.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I audition Chroma Audio processing on my own FL Studio bounce before installing anything?</h3>
+          <p>Yes. Open the <a href="https://chroma-cdn.chromaaudio.workers.dev/demo">Browser DSP Bench (/demo)</a> and drop any local WAV or MP3 stem exported from FL Studio. Audio stays 100% local in your browser WebAudio engine with zero file upload so you can compare dry and processed sound immediately.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does typing exact knob values block FL Studio Spacebar playback?</h3>
+          <p>No. Chroma Audio plugins support Click-to-Type numeric entry on every knob: click a dial, type numbers with optional minus or decimal symbols, and press Enter to commit or Esc to cancel. Non-numeric keys such as Spacebar pass directly back to FL Studio so transport playback is never interrupted.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How does licensing work if I later choose the $5 Indie Mix Pack or $15 Complete Suite?</h3>
+          <p>Both tiers are one-time purchases with zero subscriptions and zero iLok. You receive an instant offline license key valid across up to 3 Windows or macOS machines, backed by a 14-day refund. The <a href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">$5 Indie Mix Pack</a> includes ChromaComp, ChromaDelay, ChromaVerb, and the 15.97 MB Holiday WAV/MIDI Pack; the <a href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">$15 Complete Suite</a> includes all 26 Windows x64 VST3/VST2 plugins, 12 Universal macOS AUv2/VST3 plugins, and the Holiday WAV/MIDI Pack.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-top">
+        <span>Chroma Audio LLC &middot; Native 64-bit Windows VST3/VST2 &amp; Universal macOS AU/VST3 &middot; Perpetual Offline Licensing</span>
+        <div class="footer-pills" aria-label="Official Chroma Audio Channels">
+          <a class="pill" style="border-color:rgba(114,137,218,0.58);color:#dce3ff;" href="https://discord.gg/PkSZBJ6uTU" target="_blank" rel="noopener">Studio Discord</a>
+          <a class="pill" style="border-color:rgba(110,195,228,0.48);color:#eaf4ff;" href="https://x.com/ChromaAudio" target="_blank" rel="noopener">X @ChromaAudio</a>
+          <a class="pill" href="https://github.com/haidood/chroma-release" target="_blank" rel="noopener">GitHub Releases</a>
+          <a class="pill" href="https://github.com/haidood/scoop-chroma-audio" target="_blank" rel="noopener">Scoop Bucket</a>
+          <a class="pill" href="https://github.com/haidood/homebrew-chroma-audio" target="_blank" rel="noopener">Homebrew Tap</a>
+          <a class="pill" href="https://soundcloud.com/chromaaudiosuite" target="_blank" rel="noopener">SoundCloud</a>
+        </div>
+      </div>
+      <div class="footer-pills">
+        <a class="pill" href="../download/">Download Suite</a>
+        <a class="pill" href="../free-vst-plugins/">Free VST3 &amp; AU Hub</a>
+        <a class="pill" href="https://chroma-cdn.chromaaudio.workers.dev/demo">Browser DSP Bench</a>
+        <a class="pill" href="../audio-demos/">Audio Demos</a>
+        <a class="pill" href="../checksums.json">SHA-256 Checksums</a>
+        <a class="pill" href="../benchmarks/">Benchmarks</a>
+        <a class="pill" href="../obs-voice-and-queue-beats/">OBS Voice &amp; Queue Beats</a>
+        <a class="pill" href="../pocket/">Chroma Pocket</a>
+        <a class="pill" href="../ableton-free-vst-plugins/">Ableton Free VSTs</a>
+        <a class="pill" href="../reaper-free-vst3-plugins/">REAPER Free VST3s</a>
+        <a class="pill" href="../no-ilok-vst-plugins/">No-iLok VSTs</a>
+        <a class="pill" href="../why/">Why Chroma</a>
+        <a class="pill" href="../feed.xml">RSS Feed</a>
+        <a class="pill" href="../sitemap.xml">Sitemap</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

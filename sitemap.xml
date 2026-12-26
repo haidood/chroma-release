@@ -652,4 +652,94 @@
       <image:title>5ms OBS Voice Changer VST2 and Queue Beats (ChromaVoice + Chroma Pocket) | Chroma Audio</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://haidood.github.io/chroma-release/free-mastering-chain/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaMaster_Screen.png</image:loc>
+      <image:title>Free Mastering &amp; Mix Bus VST3/AU Plugins | Chroma Audio</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://haidood.github.io/chroma-release/fl-studio-free-plugins/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaDrive_Screen.png</image:loc>
+      <image:title>Free VST3 Plugins for FL Studio (Win &amp; Mac) | Chroma Audio</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://haidood.github.io/chroma-release/ableton-live-free-plugins/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaCore_Screen.png</image:loc>
+      <image:title>Free VST3 &amp; AU Plugins for Ableton Live | Chroma Audio</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://haidood.github.io/chroma-release/macos-au-vst3-plugins/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png</image:loc>
+      <image:title>Universal macOS AUv2 &amp; VST3 Plugins | Chroma Audio</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://haidood.github.io/chroma-release/free-808-and-bass-plugins/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaDarkHeart_Screen.png</image:loc>
+      <image:title>Free 808 Distortion &amp; Sub-Bass Mono VST3 | Chroma Audio</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://haidood.github.io/chroma-release/compare-no-subscription/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png</image:loc>
+      <image:title>No-Subscription Lifetime Pricing &amp; Ownership | Chroma Audio</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://haidood.github.io/chroma-release/tools/mix-doctor/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaWidener_Screen.png</image:loc>
+      <image:title>Free Online LUFS, True Peak &amp; Sub-Mono Phase Doctor | Chroma Audio</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://haidood.github.io/chroma-release/tools/studio-calc/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaDelay_Screen.png</image:loc>
+      <image:title>Free Studio BPM Delay/Reverb &amp; 808 Note-to-Hz Calculator | Chroma Audio</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://haidood.github.io/chroma-release/tools/ab-matrix/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaVerb_Screen.png</image:loc>
+      <image:title>Interactive 7-Genre Compiled-DLL A/B Listening Matrix | Chroma Audio</image:title>
+    </image:image>
+  </url>
 </urlset>
