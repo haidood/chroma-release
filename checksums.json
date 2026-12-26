@@ -630,8 +630,9 @@
       "key": "precompiled/ChromaAudioSuite_Setup_x64.exe",
       "filename": "ChromaAudioSuite_Setup_x64.exe",
       "bytes": 23019518,
-      "sha256": "6afa30ecec43103ed4facc3c66cbde066057de6b75c32afb9a82bbe22adaa580",
-      "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaAudioSuite_Setup_x64.exe"
+      "sha256": "e1c64b93f3c08fb660005a538af58fbef04017fae685db6cf3743b19d5a33967",
+      "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaAudioSuite_Setup_x64.exe",
+      "size_bytes": 23053822
     }
   ]
 }

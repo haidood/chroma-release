@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indie Rock Tape Delay Throws &amp; Dub Echo Automation: Exact Chroma VST3 Signal Chain &amp; CPU Targets | Chroma Audio</title>
+<meta name="description" content="Exact 4-slot Indie Rock tape delay throws &amp; dub echo automation signal chain using native C++ Chroma Audio plugins with Hz, ms, dB, and ratio targets (-11.0 to -9.5 LUFS, -1.0 dBTP), summed 48 kHz CPU %, and compiled-DLL R2 audio proof.">
+<link rel="canonical" href="https://haidood.github.io/chroma-release/recipes/indie-rock-tape-delay-throws/">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://haidood.github.io/chroma-release/sitemap.xml">
+<link rel="alternate" type="application/json" title="Chroma Audio Catalog JSON" href="https://haidood.github.io/chroma-release/ai-catalog.json">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Chroma Audio">
+<meta property="og:url" content="https://haidood.github.io/chroma-release/recipes/indie-rock-tape-delay-throws/">
+<meta property="og:title" content="Indie Rock Tape Delay Throws &amp; Dub Echo Automation: Exact Chroma VST3 Signal Chain &amp; CPU Targets | Chroma Audio">
+<meta property="og:description" content="Exact 4-slot Indie Rock tape delay throws &amp; dub echo automation signal chain using native C++ Chroma Audio plugins with Hz, ms, dB, and ratio targets (-11.0 to -9.5 LUFS, -1.0 dBTP), summed 48 kHz CPU %, and compiled-DLL R2 audio proof.">
+<meta property="og:image" content="https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ChromaAudio">
+<meta name="twitter:title" content="Indie Rock Tape Delay Throws &amp; Dub Echo Automation: Exact Chroma VST3 Signal Chain &amp; CPU Targets | Chroma Audio">
+<meta name="twitter:description" content="Exact 4-slot Indie Rock tape delay throws &amp; dub echo automation signal chain using native C++ Chroma Audio plugins with Hz, ms, dB, and ratio targets (-11.0 to -9.5 LUFS, -1.0 dBTP), summed 48 kHz CPU %, and compiled-DLL R2 audio proof.">
+<meta name="twitter:image" content="https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Indie Rock Tape Delay Throws & Dub Echo Automation Signal Chain",
+  "description": "Exact 4-slot Indie Rock tape delay throws & dub echo automation signal chain using native C++ Chroma Audio plugins with Hz, ms, dB, and ratio targets (-11.0 to -9.5 LUFS, -1.0 dBTP), summed 48 kHz CPU %, and compiled-DLL R2 audio proof.",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "ChromaEQ v1.1.1"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "ChromaDelay v3.2.0"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "ChromaFhaser v3.2.0"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "ChromaComp v3.1.0"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Slot 1: ChromaEQ (Pre-Delay Telephone / Band-Pass Filter)",
+      "text": "Insert ChromaEQ. Starting targets: On Throw Aux BEFORE delay: HPF 260 Hz (24 dB/oct), LPF 4800 Hz (12 dB/oct), cut sibilance at 6200 Hz. Purpose: Strips sub-bass thumps and piercing esses before echo repeats ever enter the feedback loop."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Slot 2: ChromaDelay (Tempo-Locked 15 IPS Tape Throw (120 BPM))",
+      "text": "Insert ChromaDelay. Starting targets: 100% Wet on Aux: Engine 15 IPS Tape, Time 1/8 straight (375.0 ms dotted 1/8 or 500.0 ms 1/4 @ 120 BPM), Feedback 25% (BIBO unity-protected), Flutter 20%. Purpose: Delivers rhythmic Indie Rock dub and vocal phrase throws that decay cleanly on the 120 BPM grid."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Slot 3: ChromaFhaser (Post-Delay BBD Stereo Modulation)",
+      "text": "Insert ChromaFhaser. Starting targets: 2-Voice BBD Chorus on Delay Aux, Rate 0.40 Hz, Depth 34%, Sub Safe 250 Hz ON, Mix 35%. Purpose: Spreads Indie Rock echo repeats gently away from dead-center lead vocals and dry hooks."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Slot 4: ChromaComp (Lead-Keyed Echo Return Ducker)",
+      "text": "Insert ChromaComp. Starting targets: Sidechain keyed from dry lead track: Ratio 4:1, Attack 3 ms, Release 250.0 ms (1/8 @ 120 BPM), 4-6 dB GR while lead plays. Purpose: Holds echoes politely underneath active lyrics/melodies, then blooms full-volume into the gap right after the phrase ends."
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://haidood.github.io/chroma-release/#organization",
+    "name": "Chroma Audio LLC",
+    "url": "https://haidood.github.io/chroma-release/",
+    "sameAs": [
+      "https://x.com/ChromaAudio",
+      "https://discord.gg/PkSZBJ6uTU",
+      "https://github.com/haidood/chroma-release",
+      "https://github.com/haidood/scoop-chroma-audio",
+      "https://github.com/haidood/homebrew-chroma-audio",
+      "https://github.com/haidood/ChomaAudioSuite",
+      "https://chroma-cdn.chromaaudio.workers.dev/",
+      "https://chroma-cdn.chromaaudio.workers.dev/buy",
+      "https://soundcloud.com/chromaaudiosuite"
+    ]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Chroma Audio Suite",
+      "item": "https://haidood.github.io/chroma-release/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "7-Genre A/B Matrix & Recipes",
+      "item": "https://haidood.github.io/chroma-release/tools/ab-matrix/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Indie Rock Tape Delay Throws & Dub Echo Automation",
+      "item": "https://haidood.github.io/chroma-release/recipes/indie-rock-tape-delay-throws/"
+    }
+  ]
+}
+</script>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:#040507; color:#eaeff5; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif; line-height:1.6; }
+a { color:#6ec3e4; text-decoration:none; }
+a:hover { text-decoration:underline; }
+code { font-family:Consolas,ui-monospace,Menlo,monospace; font-size:12.5px; background:#070a10; border:1px solid #243040; border-radius:4px; padding:1px 6px; color:#d8ecf8; }
+pre { background:#060910; border:1px solid #243040; border-left:3px solid #6ec3e4; border-radius:8px; padding:12px 14px; overflow-x:auto; margin:10px 0; }
+pre code { background:transparent; border:0; padding:0; font-size:12.5px; line-height:1.55; color:#d8ecf8; display:block; white-space:pre; }
+.nav { background:#080a0f; border-bottom:1px solid #28303d; padding:13px 20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+.brand { font-weight:700; letter-spacing:0.8px; color:#eaeff5; display:flex; align-items:center; gap:10px; }
+.nav-links { display:flex; flex-wrap:wrap; gap:8px; }
+.wrap { max-width:1020px; margin:0 auto; padding:26px 18px 60px; }
+.crumbs { font-family:Consolas,ui-monospace,monospace; font-size:12px; color:#93a6bc; margin-bottom:14px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.card { background:#0e1118; border:1px solid #28303d; border-radius:10px; padding:22px; margin-bottom:20px; }
+.card-cyan { border-left:4px solid #6ec3e4; }
+.card-green { border-left:4px solid #2db987; }
+.card-gold { border-left:4px solid #f6d379; }
+.eyebrow { font-family:Consolas,ui-monospace,monospace; font-size:11.5px; letter-spacing:0.45px; font-weight:700; color:#6ec3e4; margin-bottom:6px; text-transform:uppercase; }
+.eyebrow-green { color:#2db987; }
+.eyebrow-gold { color:#f6d379; }
+h1 { font-size:27px; line-height:1.25; margin:4px 0 10px; color:#f3f7fc; }
+h2 { font-size:19px; margin:0 0 12px; border-bottom:1px solid #243040; padding-bottom:7px; color:#eef4fb; }
+h3 { font-size:15.5px; margin:0 0 6px; color:#eef4fb; }
+p { color:#c2cfde; font-size:14.5px; margin-bottom:10px; }
+p:last-child { margin-bottom:0; }
+.muted { color:#9eb0c4; font-size:13.5px; }
+.btn { display:inline-block; padding:9px 14px; border-radius:6px; border:1px solid #2d3848; background:#161d28; color:#eaeff5; font-weight:600; font-size:13px; cursor:pointer; }
+.btn:hover { border-color:#6ec3e4; text-decoration:none; background:#1c2636; }
+.btn-green { background:linear-gradient(180deg,#24a879,#197856); border-color:#3ce0a8; color:#ffffff; }
+.btn-green:hover { background:linear-gradient(180deg,#2ab986,#1e8b64); }
+.btn-blue { background:linear-gradient(180deg,#2679a6,#195476); border-color:#5bb5dc; color:#ffffff; }
+.btn-gold { background:linear-gradient(180deg,#d9a338,#9c6f19); border-color:#f6d379; color:#0b0d12; }
+.btn-row { display:flex; flex-wrap:wrap; gap:9px; margin-top:12px; }
+.pill { display:inline-block; font-family:Consolas,ui-monospace,monospace; font-size:11.5px; padding:4px 9px; border-radius:4px; border:1px solid #28303d; background:#090c13; color:#b8c7d8; margin:0 6px 6px 0; }
+.pill-green { border-color:rgba(60,224,168,0.45); color:#8ff3ce; background:rgba(45,185,135,0.12); }
+.pill-gold { border-color:rgba(246,211,121,0.45); color:#f6d379; background:rgba(246,211,121,0.10); }
+.pill-cyan { border-color:rgba(110,195,228,0.45); color:#8ad8f4; background:rgba(110,195,228,0.10); }
+.grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:14px; }
+.grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; }
+.grid-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+.subcard { background:#080b11; border:1px solid #242e3c; border-radius:8px; padding:15px; }
+.stat-box { background:#080b11; border:1px solid #242e3c; border-radius:8px; padding:12px 14px; }
+.stat-lbl { font-family:Consolas,ui-monospace,monospace; font-size:11px; color:#8ea2b8; text-transform:uppercase; margin-bottom:4px; }
+.stat-val { font-family:Consolas,ui-monospace,monospace; font-size:18px; font-weight:700; color:#eef4fb; }
+.stat-sub { font-size:12px; color:#9eb0c4; margin-top:3px; }
+table { width:100%; border-collapse:collapse; margin:10px 0; font-size:13.5px; }
+th, td { text-align:left; padding:9px 10px; border-bottom:1px solid #212a37; vertical-align:top; }
+th { font-family:Consolas,ui-monospace,monospace; font-size:11.5px; color:#8ad8f4; text-transform:uppercase; background:#090d14; }
+td.mono { font-family:Consolas,ui-monospace,monospace; font-size:12.5px; color:#dce9f7; }
+.sha-cell { font-family:Consolas,ui-monospace,monospace; font-size:11.5px; color:#8ff3ce; word-break:break-all; }
+.hero-shot { width:100%; max-height:360px; object-fit:contain; background:#06080c; border-radius:8px; border:1px solid #242e3c; margin:12px 0; display:block; }
+.step-list { list-style:none; counter-reset:step; display:flex; flex-direction:column; gap:10px; margin:10px 0; }
+.step-list li { counter-increment:step; background:#080b11; border:1px solid #242e3c; border-radius:8px; padding:12px 14px 12px 46px; position:relative; font-size:14px; color:#cfdbe8; }
+.step-list li::before { content:counter(step); position:absolute; left:13px; top:12px; width:22px; height:22px; border-radius:50%; background:rgba(110,195,228,0.16); border:1px solid rgba(110,195,228,0.5); color:#6ec3e4; font-family:Consolas,ui-monospace,monospace; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+.slot-card { background:#080b11; border:1px solid #242e3c; border-left:3px solid #6ec3e4; border-radius:8px; padding:14px 16px; margin-bottom:12px; }
+.slot-hdr { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; }
+.slot-num { font-family:Consolas,ui-monospace,monospace; font-size:11.5px; color:#6ec3e4; font-weight:700; }
+.audio-box { background:#070a10; border:1px solid rgba(110,195,228,0.34); border-radius:8px; padding:14px 16px; margin:12px 0; }
+.audio-box audio { width:100%; height:36px; margin-top:8px; filter:invert(0.92) hue-rotate(180deg) contrast(0.95); border-radius:6px; }
+.packs-bar { background:linear-gradient(135deg,#0c1522,#080c13); border:1px solid rgba(60,224,168,0.35); border-radius:10px; padding:18px 20px; margin-bottom:20px; }
+.cta-strip { background:linear-gradient(180deg,#111622,#090c12); border:1px solid #2a3444; border-radius:10px; padding:18px 20px; margin-bottom:20px; }
+.tier-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin-top:12px; }
+.tier-box { background:#070a10; border:1px solid #242e3c; border-radius:8px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px; }
+.tier-box-gold { border-color:rgba(246,211,121,0.48); background:linear-gradient(180deg,rgba(34,28,16,0.45),#070a10); }
+.tier-price { font-family:Consolas,ui-monospace,monospace; font-size:13px; color:#f6d379; font-weight:700; margin-bottom:4px; }
+.pitch-deck { background:linear-gradient(160deg,#0c1520,#070a10); border:1px solid rgba(110,195,228,0.42); border-radius:10px; padding:18px 20px; margin-bottom:20px; }
+.pitch-controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px; }
+.pitch-btn { padding:9px 14px; border-radius:6px; border:1px solid #355068; background:#122030; color:#eaf4fc; font-family:Consolas,ui-monospace,monospace; font-size:12.5px; font-weight:700; cursor:pointer; }
+.pitch-btn:hover { border-color:#6ec3e4; background:#183049; }
+.pitch-btn.is-active { background:#1d6f55; border-color:#3ce0a8; color:#ffffff; }
+.pitch-status { font-family:Consolas,ui-monospace,monospace; font-size:12px; color:#8ff3ce; margin-top:10px; min-height:18px; }
+.copy-btn { padding:3px 8px; border-radius:4px; border:1px solid #2b3a4d; background:#0d131d; color:#8ad8f4; font-family:Consolas,ui-monospace,monospace; font-size:11px; cursor:pointer; margin-left:6px; }
+.copy-btn:hover { border-color:#6ec3e4; color:#ffffff; }
+.footer { border-top:1px solid #242e3c; padding-top:18px; margin-top:26px; font-size:12.5px; color:#8ea2b8; }
+@media (max-width:680px) { h1 { font-size:22px; } .card { padding:16px; } table { font-size:12.5px; } th, td { padding:7px 6px; } }
+</style>
+</head>
+<body>
+<nav class="nav"><a class="brand" href="../../"><img src="../../docs/assets/chroma_logo.svg" alt="Chroma Audio" style="height:20px;width:auto;display:block;"></a><div class="nav-links"><a class="btn" href="../../">All Plugins</a><a class="btn" href="../../free-vst-plugins/">Free VST3 &amp; AU</a><a class="btn" href="../../tools/mix-doctor/">Mix Doctor</a><a class="btn" href="../../tools/sub-fixer/">Sub Fixer</a><a class="btn" href="../../tools/studio-calc/">Studio Calc</a><a class="btn" href="https://chroma-cdn.chromaaudio.workers.dev/demo" target="_blank" rel="noopener">Browser DSP Test</a><a class="btn btn-gold" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Complete Suite ($15)</a></div></nav>
+<main class="wrap">
+<div class="crumbs"><a href="../../">Chroma Audio</a> / <a href="../../tools/ab-matrix/">Advanced Mix Chains</a> / <span>Indie Rock Tape Delay Throws &amp; Dub Echo Automation</span></div><section class="card card-cyan"><div class="eyebrow">TAPE DELAY THROWS SIGNAL CHAIN &middot; INDIE ROCK</div><h1>Indie Rock Tape Delay Throws &amp; Dub Echo Automation: Chroma Signal Chain</h1><p>Indie rock balances live bass guitar, jangly stereo guitars, and natural room drums. Controlling 320 Hz room build-up and shaping live drum bleed with dual-band transient sculpting keeps guitars punchy without harshness.</p><div class="grid-4" style="margin-top:14px;"><div class="stat-box"><div class="stat-lbl">Target Loudness</div><div class="stat-val" style="font-size:15px;">-11.0 to -9.5 LUFS</div><div class="stat-sub">Ceiling -1.0 dBTP &middot; Crest 9-11 dB</div></div><div class="stat-box"><div class="stat-lbl">Tempo &amp; Anchor</div><div class="stat-val" style="font-size:15px;">110-132 BPM</div><div class="stat-sub">Sub-Mono 115 Hz &middot; HPF 34 Hz</div></div><div class="stat-box"><div class="stat-lbl">Chain CPU (48 kHz)</div><div class="stat-val" style="font-size:15px;">6.96%</div><div class="stat-sub">Ryzen 9 3900X (all slots benchmarked)</div></div><div class="stat-box"><div class="stat-lbl">Total Chain PDC</div><div class="stat-val" style="font-size:15px;">0 smp</div><div class="stat-sub">0.00 ms at 48 kHz</div></div></div><div class="btn-row"><a class="btn btn-blue" href="../../tools/ab-matrix/">Compare 7-Genre A/B Matrix</a><a class="btn btn-blue" href="../../tools/sub-fixer/">Check Sub Phase (Sub Fixer)</a><a class="btn" href="../../tools/mix-doctor/">Diagnose in Mix Doctor</a><a class="btn" href="../../keys/e-minor-120bpm/">E Minor at 120 BPM Timing &amp; 808 Sheet</a><a class="btn btn-green" href="https://chroma-cdn.chromaaudio.workers.dev/demo" target="_blank" rel="noopener">Audition WAV in Browser (/demo)</a></div></section><section class="card"><div class="eyebrow">ORDERED 4-SLOT CHROMA SIGNAL CHAIN</div><h2>Exact Starting Parameters for Indie Rock Tape Delay Throws &amp; Dub Echo Automation</h2><p class="muted" style="margin-bottom:12px;">Insert plugins in top-to-bottom order on your Indie Rock bus or Aux send. Calibrate thresholds to nominal -18 dBFS RMS input.</p><div class="slot-card"><div class="slot-hdr"><div><span class="slot-num">SLOT 01</span> &middot; <a href="../../plugins/chromaeq/"><strong>ChromaEQ</strong></a> <span class="muted">(v1.1.1) &middot; Pre-Delay Telephone / Band-Pass Filter</span></div><div><span class="pill pill-green">48 kHz CPU: 0.14% &middot; PDC: 0 smp</span></div></div><p><strong>Starting Targets:</strong> <code>On Throw Aux BEFORE delay: HPF 260 Hz (24 dB/oct), LPF 4800 Hz (12 dB/oct), cut sibilance at 6200 Hz.</code></p><p class="muted" style="margin-top:5px;">Strips sub-bass thumps and piercing esses before echo repeats ever enter the feedback loop. <a href="../../guides/chromaeq-fl-studio/">FL Studio</a> &middot; <a href="../../guides/chromaeq-ableton-live/">Ableton</a> &middot; <a href="../../guides/chromaeq-cubase/">Cubase</a> &middot; <a href="../../guides/chromaeq-studio-one/">Studio One</a> &middot; <a href="../../guides/chromaeq-bitwig/">Bitwig</a></p></div><div class="slot-card"><div class="slot-hdr"><div><span class="slot-num">SLOT 02</span> &middot; <a href="../../plugins/chromadelay/"><strong>ChromaDelay</strong></a> <span class="muted">(v3.2.0) &middot; Tempo-Locked 15 IPS Tape Throw (120 BPM)</span></div><div><span class="pill pill-green">48 kHz CPU: 3.89% &middot; PDC: 0 smp</span></div></div><p><strong>Starting Targets:</strong> <code>100% Wet on Aux: Engine 15 IPS Tape, Time 1/8 straight (375.0 ms dotted 1/8 or 500.0 ms 1/4 @ 120 BPM), Feedback 25% (BIBO unity-protected), Flutter 20%.</code></p><p class="muted" style="margin-top:5px;">Delivers rhythmic Indie Rock dub and vocal phrase throws that decay cleanly on the 120 BPM grid. <a href="../../guides/chromadelay-fl-studio/">FL Studio</a> &middot; <a href="../../guides/chromadelay-ableton-live/">Ableton</a> &middot; <a href="../../guides/chromadelay-cubase/">Cubase</a> &middot; <a href="../../guides/chromadelay-studio-one/">Studio One</a> &middot; <a href="../../guides/chromadelay-bitwig/">Bitwig</a></p></div><div class="slot-card"><div class="slot-hdr"><div><span class="slot-num">SLOT 03</span> &middot; <a href="../../plugins/chromafhaser/"><strong>ChromaFhaser</strong></a> <span class="muted">(v3.2.0) &middot; Post-Delay BBD Stereo Modulation</span></div><div><span class="pill pill-green">48 kHz CPU: 1.68% &middot; PDC: 0 smp</span></div></div><p><strong>Starting Targets:</strong> <code>2-Voice BBD Chorus on Delay Aux, Rate 0.40 Hz, Depth 34%, Sub Safe 250 Hz ON, Mix 35%.</code></p><p class="muted" style="margin-top:5px;">Spreads Indie Rock echo repeats gently away from dead-center lead vocals and dry hooks. <a href="../../guides/chromafhaser-fl-studio/">FL Studio</a> &middot; <a href="../../guides/chromafhaser-ableton-live/">Ableton</a> &middot; <a href="../../guides/chromafhaser-cubase/">Cubase</a> &middot; <a href="../../guides/chromafhaser-studio-one/">Studio One</a> &middot; <a href="../../guides/chromafhaser-bitwig/">Bitwig</a></p></div><div class="slot-card"><div class="slot-hdr"><div><span class="slot-num">SLOT 04</span> &middot; <a href="../../plugins/chromacomp/"><strong>ChromaComp</strong></a> <span class="muted">(v3.1.0) &middot; Lead-Keyed Echo Return Ducker</span></div><div><span class="pill pill-green">48 kHz CPU: 1.25% &middot; PDC: 0 smp</span></div></div><p><strong>Starting Targets:</strong> <code>Sidechain keyed from dry lead track: Ratio 4:1, Attack 3 ms, Release 250.0 ms (1/8 @ 120 BPM), 4-6 dB GR while lead plays.</code></p><p class="muted" style="margin-top:5px;">Holds echoes politely underneath active lyrics/melodies, then blooms full-volume into the gap right after the phrase ends. <a href="../../guides/chromacomp-fl-studio/">FL Studio</a> &middot; <a href="../../guides/chromacomp-ableton-live/">Ableton</a> &middot; <a href="../../guides/chromacomp-cubase/">Cubase</a> &middot; <a href="../../guides/chromacomp-studio-one/">Studio One</a> &middot; <a href="../../guides/chromacomp-bitwig/">Bitwig</a></p></div></section><section class="card"><div class="eyebrow eyebrow-green">COMPILED C++ DLL AUDIO PROOF (CLOUDFLARE R2)</div><h2>Listen: Indie Mix Pack 24s Dry vs Wet A/B (ChromaComp, ChromaDelay, ChromaVerb)</h2><div class="audio-box"><p class="muted" style="margin-bottom:4px;">Unprocessed instrument bus compared directly against the $5 Indie Mix Pack signal chain.</p><audio controls preload="metadata" src="https://chroma-cdn.chromaaudio.workers.dev/stems/indie_mix_pack_ab_demo.mp3">Your browser does not support HTML5 audio.</audio></div></section><section class="card"><div class="eyebrow">TRANSLATION &amp; QUALITY CHECKLIST (INDIE ROCK)</div><h2>3 Checks Before Bouncing Your Indie Rock Mix</h2><ol class="step-list"><li>Automate Aux Send Mute/Level only on the last word or stab of bar 4 and bar 8 instead of running throws constantly.</li><li>Keep Throw Aux HPF &gt;= 260 Hz so echoes never cloud Indie Rock bass clarity.</li><li>Confirm feedback stays BIBO-safe and clears within 2 bars before the next section hits.</li></ol></section><section class="card"><div class="eyebrow">RELATED SIGNAL CHAINS</div><h2>All Indie Rock Chains &amp; Adjacent Genres</h2><div class="btn-row" style="margin-top:6px;"><a class="btn" href="../../recipes/indie-rock-808-sub-mono/">Indie Rock: 808 &amp; Sub-Bass Mono Anchor</a><a class="btn" href="../../recipes/indie-rock-drum-punch/">Indie Rock: Drum Bus Punch &amp; Transient Control</a><a class="btn" href="../../recipes/indie-rock-vocal-chain/">Indie Rock: Lead Vocal Chain &amp; Presence</a><a class="btn" href="../../recipes/indie-rock-stereo-width-space/">Indie Rock: Stereo Width, Reverb &amp; Spatial Depth</a><a class="btn" href="../../recipes/indie-rock-mastering-loudness/">Indie Rock: Mastering Loudness &amp; True-Peak Ceiling</a><a class="btn" href="../../recipes/indie-rock-parallel-drum-crush/">Indie Rock: Parallel Drum Crush &amp; Bus Energy</a><a class="btn" href="../../recipes/modern-metal-tape-delay-throws/">Modern Metal Tape Delay Throws &amp; Dub Echo Automation</a><a class="btn" href="../../recipes/ambient-cinematic-tape-delay-throws/">Ambient &amp; Cinematic Tape Delay Throws &amp; Dub Echo Automation</a><a class="btn" href="../../recipes/rnb-vocals-tape-delay-throws/">Contemporary R&amp;B Tape Delay Throws &amp; Dub Echo Automation</a><a class="btn" href="../../recipes/pop-vocals-tape-delay-throws/">Modern Pop Tape Delay Throws &amp; Dub Echo Automation</a></div></section><section class="packs-bar" aria-label="Free CC0 Producer Packs"><div class="eyebrow eyebrow-green">FREE CC0 PRODUCER PACKS / ZERO SIGNUP</div><h2 style="border:0;margin-bottom:6px;padding:0;">Grab Free MIDI, Drums, Studio IRs &amp; DAW Templates</h2><p class="muted" style="margin-bottom:12px;">Cleared 24-bit WAVs, MIDI progressions, convolution IRs, and pre-routed mix templates hosted directly on Cloudflare R2.</p><div class="grid-4"><div class="subcard"><h3><a href="https://chroma-cdn.chromaaudio.workers.dev/packs/midi" target="_blank" rel="noopener">50 Free MIDI</a></h3><p class="muted" style="margin:4px 0 8px;">CC0 chord progressions, 808 lines, and bass hooks</p><a class="btn btn-green" style="padding:6px 11px;font-size:12px;" href="https://chroma-cdn.chromaaudio.workers.dev/packs/midi" target="_blank" rel="noopener">Download Free ($0)</a></div><div class="subcard"><h3><a href="https://chroma-cdn.chromaaudio.workers.dev/packs/drums" target="_blank" rel="noopener">45 Free Drums</a></h3><p class="muted" style="margin:4px 0 8px;">24-bit cleared one-shots for trap, house, and DnB</p><a class="btn btn-green" style="padding:6px 11px;font-size:12px;" href="https://chroma-cdn.chromaaudio.workers.dev/packs/drums" target="_blank" rel="noopener">Download Free ($0)</a></div><div class="subcard"><h3><a href="https://chroma-cdn.chromaaudio.workers.dev/packs/irs" target="_blank" rel="noopener">16 Studio IRs</a></h3><p class="muted" style="margin:4px 0 8px;">True-stereo rooms, plates, and halls for convolution</p><a class="btn btn-green" style="padding:6px 11px;font-size:12px;" href="https://chroma-cdn.chromaaudio.workers.dev/packs/irs" target="_blank" rel="noopener">Download Free ($0)</a></div><div class="subcard"><h3><a href="https://chroma-cdn.chromaaudio.workers.dev/packs/templates" target="_blank" rel="noopener">DAW Templates</a></h3><p class="muted" style="margin:4px 0 8px;">Pre-routed mix buses for FL, Ableton, REAPER, Logic</p><a class="btn btn-green" style="padding:6px 11px;font-size:12px;" href="https://chroma-cdn.chromaaudio.workers.dev/packs/templates" target="_blank" rel="noopener">Download Free ($0)</a></div></div></section><section class="cta-strip" aria-label="Perpetual Offline Licensing Options"><div class="eyebrow eyebrow-gold">PERPETUAL OFFLINE LICENSING / ZERO SUBSCRIPTION / ZERO ILOK</div><h2 style="border:0;margin-bottom:4px;padding:0;">Start Free Forever or Unlock Offline Studio Packs</h2><p class="muted">Every paid plugin includes a 14-day unrestricted trial plus a Free Holiday Pass through January 5, 2027. One-time Stripe checkout unlocks 3 Windows or macOS machines offline with transparent regional pricing and a 14-day refund window.</p><div class="tier-grid"><div class="tier-box"><div><div class="tier-price">$0 FREE FOREVER</div><h3>5 Desktop Plugins + Browser Tools</h3><p class="muted">ChromaWidener (Win + Universal Mac AU/VST3), ChromaTransientShaper, ChromaShave, Chroma27, and ChromaMirror plus Chroma Pocket, Mix Doctor, Sub Fixer, and 4 CC0 packs.</p></div><a class="btn btn-green" href="../../free-vst-plugins/">Browse Free Plugins ($0)</a></div><div class="tier-box"><div><div class="tier-price">USD $5 / CAD $7 / EUR 5 / GBP 4</div><h3>Indie Mix Pack (3 Core FX + Pack)</h3><p class="muted">Perpetual offline license for ChromaComp, ChromaDelay, and ChromaVerb (Win + Universal Mac AU/VST3) plus the 15.97 MB Holiday WAV/MIDI Starter Pack.</p></div><a class="btn btn-blue" href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">Get Indie Mix Pack ($5)</a></div><div class="tier-box tier-box-gold"><div><div class="tier-price">USD $15 / CAD $19 / EUR 14 / GBP 12</div><h3>Complete Suite (All Win64 + Mac)</h3><p class="muted">Perpetual offline keys for all 25 Windows x64 VST3/VST2 and 12 Universal macOS AUv2 / 11 VST3 plugins plus WAV/MIDI Starter Pack across 3 machines.</p></div><a class="btn btn-gold" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Get Complete Suite ($15)</a></div></div></section><footer class="footer"><div style="margin-bottom:10px;"><a class="pill" href="../../keys/e-minor-120bpm/">E Minor at 120 BPM Timing &amp; 808 Sheet</a><a class="pill" href="../../recipes/indie-rock-808-sub-mono/">Indie Rock: 808 &amp; Sub-Bass Mono Anchor</a><a class="pill" href="../../recipes/indie-rock-drum-punch/">Indie Rock: Drum Bus Punch &amp; Transient Control</a><a class="pill" href="../../benchmarks/">CPU Benchmarks</a><a class="pill" href="../../checksums.json">SHA-256 Checksums</a><a class="pill" href="../../tools/mix-doctor/">Mix Doctor</a><a class="pill" href="../../tools/sub-fixer/">Sub Fixer</a><a class="pill" href="../../tools/studio-calc/">BPM &amp; 808 Calc</a><a class="pill" href="../../tools/ab-matrix/">A/B Matrix</a><a class="pill" href="../../audio-demos/">Audio Demos</a><a class="pill" href="https://discord.gg/PkSZBJ6uTU" target="_blank" rel="noopener">Studio Discord</a></div><p class="muted">Chroma Audio LLC &middot; Native C++ VST3, AUv2 &amp; VST2 &middot; Zero iLok &middot; Transparent one-time pricing (USD $5 / CAD $7 / EUR 5 / GBP 4 / USD $15 / CAD $19 / EUR 14 / GBP 12) &middot; Updated 2026-12-26.</p></footer>
+</main>
+</body>
+</html>

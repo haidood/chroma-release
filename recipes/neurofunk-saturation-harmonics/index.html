@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neurofunk DnB Multiband Saturation &amp; Analog Harmonics: Exact Chroma VST3 Signal Chain &amp; CPU Targets | Chroma Audio</title>
+<meta name="description" content="Exact 4-slot Neurofunk DnB multiband saturation &amp; analog harmonics signal chain using native C++ Chroma Audio plugins with Hz, ms, dB, and ratio targets (-6.5 to -5.5 LUFS, -0.3 dBTP), summed 48 kHz CPU %, and compiled-DLL R2 audio proof.">
+<link rel="canonical" href="https://haidood.github.io/chroma-release/recipes/neurofunk-saturation-harmonics/">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://haidood.github.io/chroma-release/sitemap.xml">
+<link rel="alternate" type="application/json" title="Chroma Audio Catalog JSON" href="https://haidood.github.io/chroma-release/ai-catalog.json">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Chroma Audio">
+<meta property="og:url" content="https://haidood.github.io/chroma-release/recipes/neurofunk-saturation-harmonics/">
+<meta property="og:title" content="Neurofunk DnB Multiband Saturation &amp; Analog Harmonics: Exact Chroma VST3 Signal Chain &amp; CPU Targets | Chroma Audio">
+<meta property="og:description" content="Exact 4-slot Neurofunk DnB multiband saturation &amp; analog harmonics signal chain using native C++ Chroma Audio plugins with Hz, ms, dB, and ratio targets (-6.5 to -5.5 LUFS, -0.3 dBTP), summed 48 kHz CPU %, and compiled-DLL R2 audio proof.">
+<meta property="og:image" content="https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ChromaAudio">
+<meta name="twitter:title" content="Neurofunk DnB Multiband Saturation &amp; Analog Harmonics: Exact Chroma VST3 Signal Chain &amp; CPU Targets | Chroma Audio">
+<meta name="twitter:description" content="Exact 4-slot Neurofunk DnB multiband saturation &amp; analog harmonics signal chain using native C++ Chroma Audio plugins with Hz, ms, dB, and ratio targets (-6.5 to -5.5 LUFS, -0.3 dBTP), summed 48 kHz CPU %, and compiled-DLL R2 audio proof.">
+<meta name="twitter:image" content="https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Neurofunk DnB Multiband Saturation & Analog Harmonics Signal Chain",
+  "description": "Exact 4-slot Neurofunk DnB multiband saturation & analog harmonics signal chain using native C++ Chroma Audio plugins with Hz, ms, dB, and ratio targets (-6.5 to -5.5 LUFS, -0.3 dBTP), summed 48 kHz CPU %, and compiled-DLL R2 audio proof.",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "ChromaEQ v1.1.1"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "ChromaDrive v1.2.1"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "ChromaDarkHeart v1.2.2"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "ChromaMaster v1.3.0"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Slot 1: ChromaEQ (Pre-Saturation Resonance Cleanup)",
+      "text": "Insert ChromaEQ. Starting targets: HPF 30 Hz (24 dB/oct), narrow mud dip 310 Hz (-2.2 dB Q 1.8), tame sharp 3300 Hz (-1.2 dB). Purpose: Cleaning mud and harsh peaks BEFORE drive ensures saturation generates warm musical harmonics instead of ugly intermodulation."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Slot 2: ChromaDrive (Phase-Coherent 4-Band 4-Band Comb/Acid Reactor Reactor)",
+      "text": "Insert ChromaDrive. Starting targets: LR4 Crossovers 130 Hz / 680 Hz / 3.4 kHz. Band 1 Clean, Band 2-3 4-Band Comb/Acid Reactor +9.0 dB, Band 4 Tape +2.0 dB, Mix 55%, BS.1770 Match ON. Purpose: 2x ADAA oversampling delivers rich Neurofunk DnB analog weight and small-speaker translation with zero digital aliasing."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Slot 3: ChromaDarkHeart (Bio-Analog Sub & Upper Harmonics)",
+      "text": "Insert ChromaDarkHeart. Starting targets: Sub Crossover 125 Hz, Organic mode ON, Growl +32%, BS.1770 Match ON, Mix 32%. Purpose: Injects aggressive harmonic density tailored to loud Neurofunk DnB drops while keeping 20-65 Hz fundamentals pure."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Slot 4: ChromaMaster (Harmonic Containment & True-Peak Finish)",
+      "text": "Insert ChromaMaster. Starting targets: Min-Phase tone polish + Bark Tamer + 4x True-Peak Limiter ceiling -0.3 dBTP, target -6.5 to -5.5 LUFS. Purpose: Locks saturated Neurofunk DnB density safely under -0.3 dBTP with zero inter-sample distortion on streaming codecs."
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://haidood.github.io/chroma-release/#organization",
+    "name": "Chroma Audio LLC",
+    "url": "https://haidood.github.io/chroma-release/",
+    "sameAs": [
+      "https://x.com/ChromaAudio",
+      "https://discord.gg/PkSZBJ6uTU",
+      "https://github.com/haidood/chroma-release",
+      "https://github.com/haidood/scoop-chroma-audio",
+      "https://github.com/haidood/homebrew-chroma-audio",
+      "https://github.com/haidood/ChomaAudioSuite",
+      "https://chroma-cdn.chromaaudio.workers.dev/",
+      "https://chroma-cdn.chromaaudio.workers.dev/buy",
+      "https://soundcloud.com/chromaaudiosuite"
+    ]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Chroma Audio Suite",
+      "item": "https://haidood.github.io/chroma-release/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "7-Genre A/B Matrix & Recipes",
+      "item": "https://haidood.github.io/chroma-release/tools/ab-matrix/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Neurofunk DnB Multiband Saturation & Analog Harmonics",
+      "item": "https://haidood.github.io/chroma-release/recipes/neurofunk-saturation-harmonics/"
+    }
+  ]
+}
+</script>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:#040507; color:#eaeff5; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif; line-height:1.6; }
+a { color:#6ec3e4; text-decoration:none; }
+a:hover { text-decoration:underline; }
+code { font-family:Consolas,ui-monospace,Menlo,monospace; font-size:12.5px; background:#070a10; border:1px solid #243040; border-radius:4px; padding:1px 6px; color:#d8ecf8; }
+pre { background:#060910; border:1px solid #243040; border-left:3px solid #6ec3e4; border-radius:8px; padding:12px 14px; overflow-x:auto; margin:10px 0; }
+pre code { background:transparent; border:0; padding:0; font-size:12.5px; line-height:1.55; color:#d8ecf8; display:block; white-space:pre; }
+.nav { background:#080a0f; border-bottom:1px solid #28303d; padding:13px 20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+.brand { font-weight:700; letter-spacing:0.8px; color:#eaeff5; display:flex; align-items:center; gap:10px; }
+.nav-links { display:flex; flex-wrap:wrap; gap:8px; }
+.wrap { max-width:1020px; margin:0 auto; padding:26px 18px 60px; }
+.crumbs { font-family:Consolas,ui-monospace,monospace; font-size:12px; color:#93a6bc; margin-bottom:14px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.card { background:#0e1118; border:1px solid #28303d; border-radius:10px; padding:22px; margin-bottom:20px; }
+.card-cyan { border-left:4px solid #6ec3e4; }
+.card-green { border-left:4px solid #2db987; }
+.card-gold { border-left:4px solid #f6d379; }
+.eyebrow { font-family:Consolas,ui-monospace,monospace; font-size:11.5px; letter-spacing:0.45px; font-weight:700; color:#6ec3e4; margin-bottom:6px; text-transform:uppercase; }
+.eyebrow-green { color:#2db987; }
+.eyebrow-gold { color:#f6d379; }
+h1 { font-size:27px; line-height:1.25; margin:4px 0 10px; color:#f3f7fc; }
+h2 { font-size:19px; margin:0 0 12px; border-bottom:1px solid #243040; padding-bottom:7px; color:#eef4fb; }
+h3 { font-size:15.5px; margin:0 0 6px; color:#eef4fb; }
+p { color:#c2cfde; font-size:14.5px; margin-bottom:10px; }
+p:last-child { margin-bottom:0; }
+.muted { color:#9eb0c4; font-size:13.5px; }
+.btn { display:inline-block; padding:9px 14px; border-radius:6px; border:1px solid #2d3848; background:#161d28; color:#eaeff5; font-weight:600; font-size:13px; cursor:pointer; }
+.btn:hover { border-color:#6ec3e4; text-decoration:none; background:#1c2636; }
+.btn-green { background:linear-gradient(180deg,#24a879,#197856); border-color:#3ce0a8; color:#ffffff; }
+.btn-green:hover { background:linear-gradient(180deg,#2ab986,#1e8b64); }
+.btn-blue { background:linear-gradient(180deg,#2679a6,#195476); border-color:#5bb5dc; color:#ffffff; }
+.btn-gold { background:linear-gradient(180deg,#d9a338,#9c6f19); border-color:#f6d379; color:#0b0d12; }
+.btn-row { display:flex; flex-wrap:wrap; gap:9px; margin-top:12px; }
+.pill { display:inline-block; font-family:Consolas,ui-monospace,monospace; font-size:11.5px; padding:4px 9px; border-radius:4px; border:1px solid #28303d; background:#090c13; color:#b8c7d8; margin:0 6px 6px 0; }
+.pill-green { border-color:rgba(60,224,168,0.45); color:#8ff3ce; background:rgba(45,185,135,0.12); }
+.pill-gold { border-color:rgba(246,211,121,0.45); color:#f6d379; background:rgba(246,211,121,0.10); }
+.pill-cyan { border-color:rgba(110,195,228,0.45); color:#8ad8f4; background:rgba(110,195,228,0.10); }
+.grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:14px; }
+.grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; }
+.grid-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+.subcard { background:#080b11; border:1px solid #242e3c; border-radius:8px; padding:15px; }
+.stat-box { background:#080b11; border:1px solid #242e3c; border-radius:8px; padding:12px 14px; }
+.stat-lbl { font-family:Consolas,ui-monospace,monospace; font-size:11px; color:#8ea2b8; text-transform:uppercase; margin-bottom:4px; }
+.stat-val { font-family:Consolas,ui-monospace,monospace; font-size:18px; font-weight:700; color:#eef4fb; }
+.stat-sub { font-size:12px; color:#9eb0c4; margin-top:3px; }
+table { width:100%; border-collapse:collapse; margin:10px 0; font-size:13.5px; }
+th, td { text-align:left; padding:9px 10px; border-bottom:1px solid #212a37; vertical-align:top; }
+th { font-family:Consolas,ui-monospace,monospace; font-size:11.5px; color:#8ad8f4; text-transform:uppercase; background:#090d14; }
+td.mono { font-family:Consolas,ui-monospace,monospace; font-size:12.5px; color:#dce9f7; }
+.sha-cell { font-family:Consolas,ui-monospace,monospace; font-size:11.5px; color:#8ff3ce; word-break:break-all; }
+.hero-shot { width:100%; max-height:360px; object-fit:contain; background:#06080c; border-radius:8px; border:1px solid #242e3c; margin:12px 0; display:block; }
+.step-list { list-style:none; counter-reset:step; display:flex; flex-direction:column; gap:10px; margin:10px 0; }
+.step-list li { counter-increment:step; background:#080b11; border:1px solid #242e3c; border-radius:8px; padding:12px 14px 12px 46px; position:relative; font-size:14px; color:#cfdbe8; }
+.step-list li::before { content:counter(step); position:absolute; left:13px; top:12px; width:22px; height:22px; border-radius:50%; background:rgba(110,195,228,0.16); border:1px solid rgba(110,195,228,0.5); color:#6ec3e4; font-family:Consolas,ui-monospace,monospace; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+.slot-card { background:#080b11; border:1px solid #242e3c; border-left:3px solid #6ec3e4; border-radius:8px; padding:14px 16px; margin-bottom:12px; }
+.slot-hdr { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; }
+.slot-num { font-family:Consolas,ui-monospace,monospace; font-size:11.5px; color:#6ec3e4; font-weight:700; }
+.audio-box { background:#070a10; border:1px solid rgba(110,195,228,0.34); border-radius:8px; padding:14px 16px; margin:12px 0; }
+.audio-box audio { width:100%; height:36px; margin-top:8px; filter:invert(0.92) hue-rotate(180deg) contrast(0.95); border-radius:6px; }
+.packs-bar { background:linear-gradient(135deg,#0c1522,#080c13); border:1px solid rgba(60,224,168,0.35); border-radius:10px; padding:18px 20px; margin-bottom:20px; }
+.cta-strip { background:linear-gradient(180deg,#111622,#090c12); border:1px solid #2a3444; border-radius:10px; padding:18px 20px; margin-bottom:20px; }
+.tier-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin-top:12px; }
+.tier-box { background:#070a10; border:1px solid #242e3c; border-radius:8px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px; }
+.tier-box-gold { border-color:rgba(246,211,121,0.48); background:linear-gradient(180deg,rgba(34,28,16,0.45),#070a10); }
+.tier-price { font-family:Consolas,ui-monospace,monospace; font-size:13px; color:#f6d379; font-weight:700; margin-bottom:4px; }
+.pitch-deck { background:linear-gradient(160deg,#0c1520,#070a10); border:1px solid rgba(110,195,228,0.42); border-radius:10px; padding:18px 20px; margin-bottom:20px; }
+.pitch-controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px; }
+.pitch-btn { padding:9px 14px; border-radius:6px; border:1px solid #355068; background:#122030; color:#eaf4fc; font-family:Consolas,ui-monospace,monospace; font-size:12.5px; font-weight:700; cursor:pointer; }
+.pitch-btn:hover { border-color:#6ec3e4; background:#183049; }
+.pitch-btn.is-active { background:#1d6f55; border-color:#3ce0a8; color:#ffffff; }
+.pitch-status { font-family:Consolas,ui-monospace,monospace; font-size:12px; color:#8ff3ce; margin-top:10px; min-height:18px; }
+.copy-btn { padding:3px 8px; border-radius:4px; border:1px solid #2b3a4d; background:#0d131d; color:#8ad8f4; font-family:Consolas,ui-monospace,monospace; font-size:11px; cursor:pointer; margin-left:6px; }
+.copy-btn:hover { border-color:#6ec3e4; color:#ffffff; }
+.footer { border-top:1px solid #242e3c; padding-top:18px; margin-top:26px; font-size:12.5px; color:#8ea2b8; }
+@media (max-width:680px) { h1 { font-size:22px; } .card { padding:16px; } table { font-size:12.5px; } th, td { padding:7px 6px; } }
+</style>
+</head>
+<body>
+<nav class="nav"><a class="brand" href="../../"><img src="../../docs/assets/chroma_logo.svg" alt="Chroma Audio" style="height:20px;width:auto;display:block;"></a><div class="nav-links"><a class="btn" href="../../">All Plugins</a><a class="btn" href="../../free-vst-plugins/">Free VST3 &amp; AU</a><a class="btn" href="../../tools/mix-doctor/">Mix Doctor</a><a class="btn" href="../../tools/sub-fixer/">Sub Fixer</a><a class="btn" href="../../tools/studio-calc/">Studio Calc</a><a class="btn" href="https://chroma-cdn.chromaaudio.workers.dev/demo" target="_blank" rel="noopener">Browser DSP Test</a><a class="btn btn-gold" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Complete Suite ($15)</a></div></nav>
+<main class="wrap">
+<div class="crumbs"><a href="../../">Chroma Audio</a> / <a href="../../tools/ab-matrix/">Advanced Mix Chains</a> / <span>Neurofunk DnB Multiband Saturation &amp; Analog Harmonics</span></div><section class="card card-cyan"><div class="eyebrow">MULTIBAND SATURATION &amp; HARMONICS CHAIN &middot; NEUROFUNK DNB</div><h1>Neurofunk DnB Multiband Saturation &amp; Analog Harmonics: Chroma Signal Chain</h1><p>Neurofunk pushes 172 BPM breakbeats and morphing Reese mid-basses to extreme loudness. Splitting the pure sine sub (&lt;145 Hz) cleanly from hyper-saturated mid bands and shaving snare spikes before limiting is mandatory.</p><div class="grid-4" style="margin-top:14px;"><div class="stat-box"><div class="stat-lbl">Target Loudness</div><div class="stat-val" style="font-size:15px;">-6.5 to -5.5 LUFS</div><div class="stat-sub">Ceiling -0.3 dBTP &middot; Crest 5-6.5 dB</div></div><div class="stat-box"><div class="stat-lbl">Tempo &amp; Anchor</div><div class="stat-val" style="font-size:15px;">170-176 BPM</div><div class="stat-sub">Sub-Mono 145 Hz &middot; HPF 30 Hz</div></div><div class="stat-box"><div class="stat-lbl">Chain CPU (48 kHz)</div><div class="stat-val" style="font-size:15px;">9.90%</div><div class="stat-sub">Ryzen 9 3900X (all slots benchmarked)</div></div><div class="stat-box"><div class="stat-lbl">Total Chain PDC</div><div class="stat-val" style="font-size:15px;">198 smp</div><div class="stat-sub">4.12 ms at 48 kHz</div></div></div><div class="btn-row"><a class="btn btn-blue" href="../../tools/ab-matrix/">Compare 7-Genre A/B Matrix</a><a class="btn btn-blue" href="../../tools/sub-fixer/">Check Sub Phase (Sub Fixer)</a><a class="btn" href="../../tools/mix-doctor/">Diagnose in Mix Doctor</a><a class="btn" href="../../keys/f-minor-172bpm/">F Minor at 172 BPM Timing &amp; 808 Sheet</a><a class="btn btn-green" href="https://chroma-cdn.chromaaudio.workers.dev/demo" target="_blank" rel="noopener">Audition WAV in Browser (/demo)</a></div></section><section class="card"><div class="eyebrow">ORDERED 4-SLOT CHROMA SIGNAL CHAIN</div><h2>Exact Starting Parameters for Neurofunk DnB Multiband Saturation &amp; Analog Harmonics</h2><p class="muted" style="margin-bottom:12px;">Insert plugins in top-to-bottom order on your Neurofunk DnB bus or Aux send. Calibrate thresholds to nominal -18 dBFS RMS input.</p><div class="slot-card"><div class="slot-hdr"><div><span class="slot-num">SLOT 01</span> &middot; <a href="../../plugins/chromaeq/"><strong>ChromaEQ</strong></a> <span class="muted">(v1.1.1) &middot; Pre-Saturation Resonance Cleanup</span></div><div><span class="pill pill-green">48 kHz CPU: 0.14% &middot; PDC: 0 smp</span></div></div><p><strong>Starting Targets:</strong> <code>HPF 30 Hz (24 dB/oct), narrow mud dip 310 Hz (-2.2 dB Q 1.8), tame sharp 3300 Hz (-1.2 dB).</code></p><p class="muted" style="margin-top:5px;">Cleaning mud and harsh peaks BEFORE drive ensures saturation generates warm musical harmonics instead of ugly intermodulation. <a href="../../guides/chromaeq-fl-studio/">FL Studio</a> &middot; <a href="../../guides/chromaeq-ableton-live/">Ableton</a> &middot; <a href="../../guides/chromaeq-cubase/">Cubase</a> &middot; <a href="../../guides/chromaeq-studio-one/">Studio One</a> &middot; <a href="../../guides/chromaeq-bitwig/">Bitwig</a></p></div><div class="slot-card"><div class="slot-hdr"><div><span class="slot-num">SLOT 02</span> &middot; <a href="../../plugins/chromadrive/"><strong>ChromaDrive</strong></a> <span class="muted">(v1.2.1) &middot; Phase-Coherent 4-Band 4-Band Comb/Acid Reactor Reactor</span></div><div><span class="pill pill-green">48 kHz CPU: 1.02% &middot; PDC: 0 smp</span></div></div><p><strong>Starting Targets:</strong> <code>LR4 Crossovers 130 Hz / 680 Hz / 3.4 kHz. Band 1 Clean, Band 2-3 4-Band Comb/Acid Reactor +9.0 dB, Band 4 Tape +2.0 dB, Mix 55%, BS.1770 Match ON.</code></p><p class="muted" style="margin-top:5px;">2x ADAA oversampling delivers rich Neurofunk DnB analog weight and small-speaker translation with zero digital aliasing. <a href="../../guides/chromadrive-fl-studio/">FL Studio</a> &middot; <a href="../../guides/chromadrive-ableton-live/">Ableton</a> &middot; <a href="../../guides/chromadrive-cubase/">Cubase</a> &middot; <a href="../../guides/chromadrive-studio-one/">Studio One</a> &middot; <a href="../../guides/chromadrive-bitwig/">Bitwig</a></p></div><div class="slot-card"><div class="slot-hdr"><div><span class="slot-num">SLOT 03</span> &middot; <a href="../../plugins/chromadarkheart/"><strong>ChromaDarkHeart</strong></a> <span class="muted">(v1.2.2) &middot; Bio-Analog Sub &amp; Upper Harmonics</span></div><div><span class="pill pill-green">48 kHz CPU: 4.45% &middot; PDC: 0 smp</span></div></div><p><strong>Starting Targets:</strong> <code>Sub Crossover 125 Hz, Organic mode ON, Growl +32%, BS.1770 Match ON, Mix 32%.</code></p><p class="muted" style="margin-top:5px;">Injects aggressive harmonic density tailored to loud Neurofunk DnB drops while keeping 20-65 Hz fundamentals pure. <a href="../../guides/chromadarkheart-fl-studio/">FL Studio</a> &middot; <a href="../../guides/chromadarkheart-ableton-live/">Ableton</a> &middot; <a href="../../guides/chromadarkheart-cubase/">Cubase</a> &middot; <a href="../../guides/chromadarkheart-studio-one/">Studio One</a> &middot; <a href="../../guides/chromadarkheart-bitwig/">Bitwig</a></p></div><div class="slot-card"><div class="slot-hdr"><div><span class="slot-num">SLOT 04</span> &middot; <a href="../../plugins/chromamaster/"><strong>ChromaMaster</strong></a> <span class="muted">(v1.3.0) &middot; Harmonic Containment &amp; True-Peak Finish</span></div><div><span class="pill pill-green">48 kHz CPU: 4.29% &middot; PDC: 198 smp</span></div></div><p><strong>Starting Targets:</strong> <code>Min-Phase tone polish + Bark Tamer + 4x True-Peak Limiter ceiling -0.3 dBTP, target -6.5 to -5.5 LUFS.</code></p><p class="muted" style="margin-top:5px;">Locks saturated Neurofunk DnB density safely under -0.3 dBTP with zero inter-sample distortion on streaming codecs. <a href="../../guides/chromamaster-fl-studio/">FL Studio</a> &middot; <a href="../../guides/chromamaster-ableton-live/">Ableton</a> &middot; <a href="../../guides/chromamaster-cubase/">Cubase</a> &middot; <a href="../../guides/chromamaster-studio-one/">Studio One</a> &middot; <a href="../../guides/chromamaster-bitwig/">Bitwig</a></p></div></section><section class="card"><div class="eyebrow eyebrow-green">COMPILED C++ DLL AUDIO PROOF (CLOUDFLARE R2)</div><h2>Listen: ChromaDrive 4-Band Bass Saturation A/B (Compiled C++ DLL)</h2><div class="audio-box"><p class="muted" style="margin-bottom:4px;">Clean bass stem followed by ChromaDrive phase-coherent LR4 4-band saturation and filter drive.</p><audio controls preload="metadata" src="https://chroma-cdn.chromaaudio.workers.dev/assets/audio/ChromaDrive_Bass_Dry_vs_Wet.mp3">Your browser does not support HTML5 audio.</audio></div></section><section class="card"><div class="eyebrow">TRANSLATION &amp; QUALITY CHECKLIST (NEUROFUNK DNB)</div><h2>3 Checks Before Bouncing Your Neurofunk DnB Mix</h2><ol class="step-list"><li>ALWAYS toggle BS.1770 Auto-Gain Match ON in ChromaDrive so louder output never fools your ears into over-driving.</li><li>Keep Band 1 (&lt;130 Hz) clean and verify +0.98 sub correlation in Sub Fixer.</li><li>Compare saturated bounce vs dry reference in Chroma A/B Matrix and verify -0.3 dBTP True Peak in Mix Doctor.</li></ol></section><section class="card"><div class="eyebrow">RELATED SIGNAL CHAINS</div><h2>All Neurofunk DnB Chains &amp; Adjacent Genres</h2><div class="btn-row" style="margin-top:6px;"><a class="btn" href="../../recipes/neurofunk-808-sub-mono/">Neurofunk DnB: 808 &amp; Sub-Bass Mono Anchor</a><a class="btn" href="../../recipes/neurofunk-drum-punch/">Neurofunk DnB: Drum Bus Punch &amp; Transient Control</a><a class="btn" href="../../recipes/neurofunk-vocal-chain/">Neurofunk DnB: Lead Vocal Chain &amp; Presence</a><a class="btn" href="../../recipes/neurofunk-stereo-width-space/">Neurofunk DnB: Stereo Width, Reverb &amp; Spatial Depth</a><a class="btn" href="../../recipes/neurofunk-mastering-loudness/">Neurofunk DnB: Mastering Loudness &amp; True-Peak Ceiling</a><a class="btn" href="../../recipes/neurofunk-parallel-drum-crush/">Neurofunk DnB: Parallel Drum Crush &amp; Bus Energy</a><a class="btn" href="../../recipes/liquid-dnb-saturation-harmonics/">Liquid DnB Multiband Saturation &amp; Analog Harmonics</a><a class="btn" href="../../recipes/dubstep-saturation-harmonics/">Dubstep Multiband Saturation &amp; Analog Harmonics</a><a class="btn" href="../../recipes/acid-techno-saturation-harmonics/">Acid Techno Multiband Saturation &amp; Analog Harmonics</a><a class="btn" href="../../recipes/melodic-techno-saturation-harmonics/">Melodic Techno Multiband Saturation &amp; Analog Harmonics</a></div></section><section class="packs-bar" aria-label="Free CC0 Producer Packs"><div class="eyebrow eyebrow-green">FREE CC0 PRODUCER PACKS / ZERO SIGNUP</div><h2 style="border:0;margin-bottom:6px;padding:0;">Grab Free MIDI, Drums, Studio IRs &amp; DAW Templates</h2><p class="muted" style="margin-bottom:12px;">Cleared 24-bit WAVs, MIDI progressions, convolution IRs, and pre-routed mix templates hosted directly on Cloudflare R2.</p><div class="grid-4"><div class="subcard"><h3><a href="https://chroma-cdn.chromaaudio.workers.dev/packs/midi" target="_blank" rel="noopener">50 Free MIDI</a></h3><p class="muted" style="margin:4px 0 8px;">CC0 chord progressions, 808 lines, and bass hooks</p><a class="btn btn-green" style="padding:6px 11px;font-size:12px;" href="https://chroma-cdn.chromaaudio.workers.dev/packs/midi" target="_blank" rel="noopener">Download Free ($0)</a></div><div class="subcard"><h3><a href="https://chroma-cdn.chromaaudio.workers.dev/packs/drums" target="_blank" rel="noopener">45 Free Drums</a></h3><p class="muted" style="margin:4px 0 8px;">24-bit cleared one-shots for trap, house, and DnB</p><a class="btn btn-green" style="padding:6px 11px;font-size:12px;" href="https://chroma-cdn.chromaaudio.workers.dev/packs/drums" target="_blank" rel="noopener">Download Free ($0)</a></div><div class="subcard"><h3><a href="https://chroma-cdn.chromaaudio.workers.dev/packs/irs" target="_blank" rel="noopener">16 Studio IRs</a></h3><p class="muted" style="margin:4px 0 8px;">True-stereo rooms, plates, and halls for convolution</p><a class="btn btn-green" style="padding:6px 11px;font-size:12px;" href="https://chroma-cdn.chromaaudio.workers.dev/packs/irs" target="_blank" rel="noopener">Download Free ($0)</a></div><div class="subcard"><h3><a href="https://chroma-cdn.chromaaudio.workers.dev/packs/templates" target="_blank" rel="noopener">DAW Templates</a></h3><p class="muted" style="margin:4px 0 8px;">Pre-routed mix buses for FL, Ableton, REAPER, Logic</p><a class="btn btn-green" style="padding:6px 11px;font-size:12px;" href="https://chroma-cdn.chromaaudio.workers.dev/packs/templates" target="_blank" rel="noopener">Download Free ($0)</a></div></div></section><section class="cta-strip" aria-label="Perpetual Offline Licensing Options"><div class="eyebrow eyebrow-gold">PERPETUAL OFFLINE LICENSING / ZERO SUBSCRIPTION / ZERO ILOK</div><h2 style="border:0;margin-bottom:4px;padding:0;">Start Free Forever or Unlock Offline Studio Packs</h2><p class="muted">Every paid plugin includes a 14-day unrestricted trial plus a Free Holiday Pass through January 5, 2027. One-time Stripe checkout unlocks 3 Windows or macOS machines offline with transparent regional pricing and a 14-day refund window.</p><div class="tier-grid"><div class="tier-box"><div><div class="tier-price">$0 FREE FOREVER</div><h3>5 Desktop Plugins + Browser Tools</h3><p class="muted">ChromaWidener (Win + Universal Mac AU/VST3), ChromaTransientShaper, ChromaShave, Chroma27, and ChromaMirror plus Chroma Pocket, Mix Doctor, Sub Fixer, and 4 CC0 packs.</p></div><a class="btn btn-green" href="../../free-vst-plugins/">Browse Free Plugins ($0)</a></div><div class="tier-box"><div><div class="tier-price">USD $5 / CAD $7 / EUR 5 / GBP 4</div><h3>Indie Mix Pack (3 Core FX + Pack)</h3><p class="muted">Perpetual offline license for ChromaComp, ChromaDelay, and ChromaVerb (Win + Universal Mac AU/VST3) plus the 15.97 MB Holiday WAV/MIDI Starter Pack.</p></div><a class="btn btn-blue" href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">Get Indie Mix Pack ($5)</a></div><div class="tier-box tier-box-gold"><div><div class="tier-price">USD $15 / CAD $19 / EUR 14 / GBP 12</div><h3>Complete Suite (All Win64 + Mac)</h3><p class="muted">Perpetual offline keys for all 25 Windows x64 VST3/VST2 and 12 Universal macOS AUv2 / 11 VST3 plugins plus WAV/MIDI Starter Pack across 3 machines.</p></div><a class="btn btn-gold" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Get Complete Suite ($15)</a></div></div></section><footer class="footer"><div style="margin-bottom:10px;"><a class="pill" href="../../keys/f-minor-172bpm/">F Minor at 172 BPM Timing &amp; 808 Sheet</a><a class="pill" href="../../recipes/neurofunk-808-sub-mono/">Neurofunk DnB: 808 &amp; Sub-Bass Mono Anchor</a><a class="pill" href="../../recipes/neurofunk-drum-punch/">Neurofunk DnB: Drum Bus Punch &amp; Transient Control</a><a class="pill" href="../../benchmarks/">CPU Benchmarks</a><a class="pill" href="../../checksums.json">SHA-256 Checksums</a><a class="pill" href="../../tools/mix-doctor/">Mix Doctor</a><a class="pill" href="../../tools/sub-fixer/">Sub Fixer</a><a class="pill" href="../../tools/studio-calc/">BPM &amp; 808 Calc</a><a class="pill" href="../../tools/ab-matrix/">A/B Matrix</a><a class="pill" href="../../audio-demos/">Audio Demos</a><a class="pill" href="https://discord.gg/PkSZBJ6uTU" target="_blank" rel="noopener">Studio Discord</a></div><p class="muted">Chroma Audio LLC &middot; Native C++ VST3, AUv2 &amp; VST2 &middot; Zero iLok &middot; Transparent one-time pricing (USD $5 / CAD $7 / EUR 5 / GBP 4 / USD $15 / CAD $19 / EUR 14 / GBP 12) &middot; Updated 2026-12-26.</p></footer>
+</main>
+</body>
+</html>

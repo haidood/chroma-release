@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChromaFhaser in GarageBand (macOS): Compatibility Status, Browser Test &amp; Native Mac AU Alternatives | Chroma Audio</title>
+<meta name="description" content="ChromaFhaser (v3.2.0) is currently a native Windows x64 VST3/VST2 plugin. Verify its SHA-256 checksum, test Chroma DSP live in your browser on macOS, or install the 12 native Universal macOS AUv2 plugins for GarageBand.">
+<link rel="canonical" href="https://haidood.github.io/chroma-release/guides/chromafhaser-garageband-macos/">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://haidood.github.io/chroma-release/sitemap.xml">
+<link rel="alternate" type="application/json" title="Chroma Audio Catalog JSON" href="https://haidood.github.io/chroma-release/ai-catalog.json">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Chroma Audio">
+<meta property="og:url" content="https://haidood.github.io/chroma-release/guides/chromafhaser-garageband-macos/">
+<meta property="og:title" content="ChromaFhaser in GarageBand (macOS): Compatibility Status, Browser Test &amp; Native Mac AU Alternatives | Chroma Audio">
+<meta property="og:description" content="ChromaFhaser (v3.2.0) is currently a native Windows x64 VST3/VST2 plugin. Verify its SHA-256 checksum, test Chroma DSP live in your browser on macOS, or install the 12 native Universal macOS AUv2 plugins for GarageBand.">
+<meta property="og:image" content="https://haidood.github.io/chroma-release/docs/assets/ChromaFhaser_Screen.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ChromaAudio">
+<meta name="twitter:title" content="ChromaFhaser in GarageBand (macOS): Compatibility Status, Browser Test &amp; Native Mac AU Alternatives | Chroma Audio">
+<meta name="twitter:description" content="ChromaFhaser (v3.2.0) is currently a native Windows x64 VST3/VST2 plugin. Verify its SHA-256 checksum, test Chroma DSP live in your browser on macOS, or install the 12 native Universal macOS AUv2 plugins for GarageBand.">
+<meta name="twitter:image" content="https://haidood.github.io/chroma-release/docs/assets/ChromaFhaser_Screen.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to install and set up ChromaFhaser in GarageBand (macOS)",
+  "description": "ChromaFhaser (v3.2.0) is currently a native Windows x64 VST3/VST2 plugin. Verify its SHA-256 checksum, test Chroma DSP live in your browser on macOS, or install the 12 native Universal macOS AUv2 plugins for GarageBand.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Download the Universal macOS AU Suite .dmg (12 auval-verified .component plugins, Apple Silicon arm64 + Intel x86_64) or install via the official Homebrew Tap. GarageBand loads Audio Units (AUv2) only."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Copy .component bundles into ~/Library/Audio/Plug-Ins/Components/ (or /Library/Audio/Plug-Ins/Components/ for all users). If downloaded via browser, clear quarantine once with xattr -cr ~/Library/Audio/Plug-Ins/Components/Chroma*.component."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Open GarageBand -> Settings -> Audio/MIDI and check Enable Audio Units (GarageBand hides third-party AU plugins until this checkbox is ticked)."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Restart GarageBand, open Smart Controls (B) -> Track -> Plug-ins, click an empty slot, and select Audio Units -> Chroma Audio."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "Press A in GarageBand to reveal track automation curves, pick your Chroma AU parameter from the track header menu, and draw smooth breakpoints or record live moves during playback."
+    }
+  ],
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "GarageBand (macOS)"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "ChromaFhaser v3.2.0"
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://haidood.github.io/chroma-release/#organization",
+    "name": "Chroma Audio LLC",
+    "url": "https://haidood.github.io/chroma-release/",
+    "sameAs": [
+      "https://x.com/ChromaAudio",
+      "https://discord.gg/PkSZBJ6uTU",
+      "https://github.com/haidood/chroma-release",
+      "https://github.com/haidood/scoop-chroma-audio",
+      "https://github.com/haidood/homebrew-chroma-audio",
+      "https://github.com/haidood/ChomaAudioSuite",
+      "https://chroma-cdn.chromaaudio.workers.dev/",
+      "https://chroma-cdn.chromaaudio.workers.dev/buy",
+      "https://soundcloud.com/chromaaudiosuite"
+    ]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Chroma Audio Suite",
+      "item": "https://haidood.github.io/chroma-release/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ChromaFhaser",
+      "item": "https://haidood.github.io/chroma-release/plugins/chromafhaser/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "GarageBand (macOS) Setup Guide",
+      "item": "https://haidood.github.io/chroma-release/guides/chromafhaser-garageband-macos/"
+    }
+  ]
+}
+</script>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:#040507; color:#eaeff5; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif; line-height:1.6; }
+a { color:#6ec3e4; text-decoration:none; }
+a:hover { text-decoration:underline; }
+code { font-family:Consolas,ui-monospace,Menlo,monospace; font-size:12.5px; background:#070a10; border:1px solid #243040; border-radius:4px; padding:1px 6px; color:#d8ecf8; }
+pre { background:#060910; border:1px solid #243040; border-left:3px solid #6ec3e4; border-radius:8px; padding:12px 14px; overflow-x:auto; margin:10px 0; }
+pre code { background:transparent; border:0; padding:0; font-size:12.5px; line-height:1.55; color:#d8ecf8; display:block; white-space:pre; }
+.nav { background:#080a0f; border-bottom:1px solid #28303d; padding:13px 20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+.brand { font-weight:700; letter-spacing:0.8px; color:#eaeff5; display:flex; align-items:center; gap:10px; }
+.nav-links { display:flex; flex-wrap:wrap; gap:8px; }
+.wrap { max-width:1020px; margin:0 auto; padding:26px 18px 60px; }
+.crumbs { font-family:Consolas,ui-monospace,monospace; font-size:12px; color:#93a6bc; margin-bottom:14px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.card { background:#0e1118; border:1px solid #28303d; border-radius:10px; padding:22px; margin-bottom:20px; }
+.card-cyan { border-left:4px solid #6ec3e4; }
+.card-green { border-left:4px solid #2db987; }
+.card-gold { border-left:4px solid #f6d379; }
+.eyebrow { font-family:Consolas,ui-monospace,monospace; font-size:11.5px; letter-spacing:0.45px; font-weight:700; color:#6ec3e4; margin-bottom:6px; text-transform:uppercase; }
+.eyebrow-green { color:#2db987; }
+.eyebrow-gold { color:#f6d379; }
+h1 { font-size:27px; line-height:1.25; margin:4px 0 10px; color:#f3f7fc; }
+h2 { font-size:19px; margin:0 0 12px; border-bottom:1px solid #243040; padding-bottom:7px; color:#eef4fb; }
+h3 { font-size:15.5px; margin:0 0 6px; color:#eef4fb; }
+p { color:#c2cfde; font-size:14.5px; margin-bottom:10px; }
+p:last-child { margin-bottom:0; }
+.muted { color:#9eb0c4; font-size:13.5px; }
+.btn { display:inline-block; padding:9px 14px; border-radius:6px; border:1px solid #2d3848; background:#161d28; color:#eaeff5; font-weight:600; font-size:13px; cursor:pointer; }
+.btn:hover { border-color:#6ec3e4; text-decoration:none; background:#1c2636; }
+.btn-green { background:linear-gradient(180deg,#24a879,#197856); border-color:#3ce0a8; color:#ffffff; }
+.btn-green:hover { background:linear-gradient(180deg,#2ab986,#1e8b64); }
+.btn-blue { background:linear-gradient(180deg,#2679a6,#195476); border-color:#5bb5dc; color:#ffffff; }
+.btn-gold { background:linear-gradient(180deg,#d9a338,#9c6f19); border-color:#f6d379; color:#0b0d12; }
+.btn-row { display:flex; flex-wrap:wrap; gap:9px; margin-top:12px; }
+.pill { display:inline-block; font-family:Consolas,ui-monospace,monospace; font-size:11.5px; padding:4px 9px; border-radius:4px; border:1px solid #28303d; background:#090c13; color:#b8c7d8; margin:0 6px 6px 0; }
+.pill-green { border-color:rgba(60,224,168,0.45); color:#8ff3ce; background:rgba(45,185,135,0.12); }
+.pill-gold { border-color:rgba(246,211,121,0.45); color:#f6d379; background:rgba(246,211,121,0.10); }
+.pill-cyan { border-color:rgba(110,195,228,0.45); color:#8ad8f4; background:rgba(110,195,228,0.10); }
+.grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:14px; }
+.grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; }
+.grid-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+.subcard { background:#080b11; border:1px solid #242e3c; border-radius:8px; padding:15px; }
+.stat-box { background:#080b11; border:1px solid #242e3c; border-radius:8px; padding:12px 14px; }
+.stat-lbl { font-family:Consolas,ui-monospace,monospace; font-size:11px; color:#8ea2b8; text-transform:uppercase; margin-bottom:4px; }
+.stat-val { font-family:Consolas,ui-monospace,monospace; font-size:18px; font-weight:700; color:#eef4fb; }
+.stat-sub { font-size:12px; color:#9eb0c4; margin-top:3px; }
+table { width:100%; border-collapse:collapse; margin:10px 0; font-size:13.5px; }
+th, td { text-align:left; padding:9px 10px; border-bottom:1px solid #212a37; vertical-align:top; }
+th { font-family:Consolas,ui-monospace,monospace; font-size:11.5px; color:#8ad8f4; text-transform:uppercase; background:#090d14; }
+td.mono { font-family:Consolas,ui-monospace,monospace; font-size:12.5px; color:#dce9f7; }
+.sha-cell { font-family:Consolas,ui-monospace,monospace; font-size:11.5px; color:#8ff3ce; word-break:break-all; }
+.hero-shot { width:100%; max-height:360px; object-fit:contain; background:#06080c; border-radius:8px; border:1px solid #242e3c; margin:12px 0; display:block; }
+.step-list { list-style:none; counter-reset:step; display:flex; flex-direction:column; gap:10px; margin:10px 0; }
+.step-list li { counter-increment:step; background:#080b11; border:1px solid #242e3c; border-radius:8px; padding:12px 14px 12px 46px; position:relative; font-size:14px; color:#cfdbe8; }
+.step-list li::before { content:counter(step); position:absolute; left:13px; top:12px; width:22px; height:22px; border-radius:50%; background:rgba(110,195,228,0.16); border:1px solid rgba(110,195,228,0.5); color:#6ec3e4; font-family:Consolas,ui-monospace,monospace; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+.slot-card { background:#080b11; border:1px solid #242e3c; border-left:3px solid #6ec3e4; border-radius:8px; padding:14px 16px; margin-bottom:12px; }
+.slot-hdr { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; }
+.slot-num { font-family:Consolas,ui-monospace,monospace; font-size:11.5px; color:#6ec3e4; font-weight:700; }
+.audio-box { background:#070a10; border:1px solid rgba(110,195,228,0.34); border-radius:8px; padding:14px 16px; margin:12px 0; }
+.audio-box audio { width:100%; height:36px; margin-top:8px; filter:invert(0.92) hue-rotate(180deg) contrast(0.95); border-radius:6px; }
+.packs-bar { background:linear-gradient(135deg,#0c1522,#080c13); border:1px solid rgba(60,224,168,0.35); border-radius:10px; padding:18px 20px; margin-bottom:20px; }
+.cta-strip { background:linear-gradient(180deg,#111622,#090c12); border:1px solid #2a3444; border-radius:10px; padding:18px 20px; margin-bottom:20px; }
+.tier-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin-top:12px; }
+.tier-box { background:#070a10; border:1px solid #242e3c; border-radius:8px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px; }
+.tier-box-gold { border-color:rgba(246,211,121,0.48); background:linear-gradient(180deg,rgba(34,28,16,0.45),#070a10); }
+.tier-price { font-family:Consolas,ui-monospace,monospace; font-size:13px; color:#f6d379; font-weight:700; margin-bottom:4px; }
+.pitch-deck { background:linear-gradient(160deg,#0c1520,#070a10); border:1px solid rgba(110,195,228,0.42); border-radius:10px; padding:18px 20px; margin-bottom:20px; }
+.pitch-controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px; }
+.pitch-btn { padding:9px 14px; border-radius:6px; border:1px solid #355068; background:#122030; color:#eaf4fc; font-family:Consolas,ui-monospace,monospace; font-size:12.5px; font-weight:700; cursor:pointer; }
+.pitch-btn:hover { border-color:#6ec3e4; background:#183049; }
+.pitch-btn.is-active { background:#1d6f55; border-color:#3ce0a8; color:#ffffff; }
+.pitch-status { font-family:Consolas,ui-monospace,monospace; font-size:12px; color:#8ff3ce; margin-top:10px; min-height:18px; }
+.copy-btn { padding:3px 8px; border-radius:4px; border:1px solid #2b3a4d; background:#0d131d; color:#8ad8f4; font-family:Consolas,ui-monospace,monospace; font-size:11px; cursor:pointer; margin-left:6px; }
+.copy-btn:hover { border-color:#6ec3e4; color:#ffffff; }
+.footer { border-top:1px solid #242e3c; padding-top:18px; margin-top:26px; font-size:12.5px; color:#8ea2b8; }
+@media (max-width:680px) { h1 { font-size:22px; } .card { padding:16px; } table { font-size:12.5px; } th, td { padding:7px 6px; } }
+</style>
+</head>
+<body>
+<nav class="nav"><a class="brand" href="../../"><img src="../../docs/assets/chroma_logo.svg" alt="Chroma Audio" style="height:20px;width:auto;display:block;"></a><div class="nav-links"><a class="btn" href="../../">All Plugins</a><a class="btn" href="../../free-vst-plugins/">Free VST3 &amp; AU</a><a class="btn" href="../../tools/mix-doctor/">Mix Doctor</a><a class="btn" href="../../tools/sub-fixer/">Sub Fixer</a><a class="btn" href="../../tools/studio-calc/">Studio Calc</a><a class="btn" href="https://chroma-cdn.chromaaudio.workers.dev/demo" target="_blank" rel="noopener">Browser DSP Test</a><a class="btn btn-gold" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Complete Suite ($15)</a></div></nav>
+<main class="wrap">
+<div class="crumbs"><a href="../../">Chroma Audio</a> / <a href="../../plugins/chromafhaser/">ChromaFhaser</a> / <span>GarageBand (macOS) Setup</span></div><section class="card card-cyan"><div class="eyebrow">DAW SETUP GUIDE &middot; MODULATION &amp; RHYTHM &middot; v3.2.0</div><h1>ChromaFhaser in GarageBand (macOS): Install Paths, SHA-256 &amp; 3 Rack Recipes</h1><p>40-Stage Phaser, BBD Chorus, Tri-Ensemble &amp; Formant Processor (160 Presets). Analog-modeled phaser, thru-zero flanger, 2-voice BBD chorus, and 3-voice ensemble with A-E-I-O-U vowel Formant Morphing, Prism 3D stereo sheen, Sub Safe mono low-end protection, Auto Gain matching, 24-band EQ, and a 160-preset 10-category FHASER VAULT.</p><div style="margin:10px 0 4px;"><span class="pill pill-gold">WINDOWS x64 NATIVE / MACOS BROWSER DEMO</span><span class="pill pill-gold">14-DAY TRIAL / SUITE ($15)</span><span class="pill pill-green">STEINBERG VST 3.8.1 VALIDATOR: 47/47 PASS</span></div><img class="hero-shot" src="../../docs/assets/ChromaFhaser_Screen.png" alt="ChromaFhaser plugin interface in GarageBand (macOS)" loading="lazy"><div class="btn-row"><a class="btn btn-blue" href="https://chroma-cdn.chromaaudio.workers.dev/demo" target="_blank" rel="noopener">Test DSP in macOS Browser (/demo)</a><a class="btn btn-green" href="https://chroma-cdn.chromaaudio.workers.dev/download/macosau">Download 12 Native macOS AU Plugins (.dmg)</a><a class="btn" href="https://chroma-cdn.chromaaudio.workers.dev/xmas" target="_blank" rel="noopener">Free Holiday Pass (Through Jan 5)</a><a class="btn" href="../../plugins/chromafhaser/">Full Plugin Specs</a><a class="btn btn-blue" href="../../tools/mix-doctor/">Mix Doctor</a><a class="btn btn-blue" href="../../tools/sub-fixer/">Sub Fixer</a></div></section><div class="card card-gold"><div class="eyebrow eyebrow-gold">HONEST PLATFORM COMPATIBILITY NOTICE (GARAGEBAND MACOS)</div><h2>ChromaFhaser Is Currently Windows x64 Only</h2><p>To keep setup guidance 100% accurate: <strong>ChromaFhaser (v3.2.0)</strong> is currently compiled as a native Windows 10/11 64-bit VST3 and VST2 binary and is <strong>not yet ported to macOS Audio Unit (AUv2)</strong>.</p><p>Inside GarageBand on macOS today, you have two verified paths: audition Chroma DSP directly in Safari/Chrome with zero install via the <a href="https://chroma-cdn.chromaaudio.workers.dev/demo" target="_blank" rel="noopener">Browser WAV Demo Bench (/demo)</a>, or install our <strong>12 native Universal macOS AUv2 components</strong> (Apple Silicon M1-M4 + Intel, <code>auval</code> verified, native Cocoa UI). Your closest native GarageBand AU match for ChromaFhaser is <a href="../../plugins/chromadelay/"><strong>ChromaDelay</strong></a> (Universal macOS AU/VST3 BBD/Tape modulated delay and ChromaWidener stereo diffusion).</p><p class="muted">Native Universal macOS AUv2 suite includes: ChromaWidener, ChromaEQ, ChromaVerb, ChromaComp, ChromaDelay, ChromaMaster, ChromaDrive, ChromaShave, ChromaVoice + ChromaVoice FX, ChromaDeep, and ChromaPulse (12 AUv2 components, 1,376 presets).</p></div><section class="card"><div class="eyebrow">EXACT PLUGIN SCAN FOLDERS &middot; GARAGEBAND 10.4 (MACOS APPLE SILICON M1-M4 &amp; INTEL)</div><h2>Install ChromaFhaser in GarageBand (macOS)</h2><table><thead><tr><th>Format / Target</th><th>Exact Directory</th><th>Notes</th></tr></thead><tbody><tr><td>macOS GarageBand AU Suite Path</td><td class="mono">~/Library/Audio/Plug-Ins/Components/</td><td>Holds the 12 native macOS Chroma AU plugins</td></tr><tr><td>Windows x64 VST3 (ChromaFhaser)</td><td class="mono">C:\Program Files\Common Files\VST3\ChromaFhaser.vst3</td><td>Native ChromaFhaser binary path on Windows</td></tr></tbody></table><ol class="step-list"><li>Download the Universal macOS AU Suite <code>.dmg</code> (12 <code>auval</code>-verified <code>.component</code> plugins, Apple Silicon arm64 + Intel x86_64) or install via the official Homebrew Tap. GarageBand loads Audio Units (AUv2) only.</li><li>Copy <code>.component</code> bundles into <code>~/Library/Audio/Plug-Ins/Components/</code> (or <code>/Library/Audio/Plug-Ins/Components/</code> for all users). If downloaded via browser, clear quarantine once with <code>xattr -cr ~/Library/Audio/Plug-Ins/Components/Chroma*.component</code>.</li><li>Open <strong>GarageBand -&gt; Settings -&gt; Audio/MIDI</strong> and check <strong>Enable Audio Units</strong> (GarageBand hides third-party AU plugins until this checkbox is ticked).</li><li>Restart GarageBand, open <strong>Smart Controls (<code>B</code>) -&gt; Track -&gt; Plug-ins</strong>, click an empty slot, and select <strong>Audio Units -&gt; Chroma Audio</strong>.</li><li>Press <strong><code>A</code></strong> in GarageBand to reveal track automation curves, pick your Chroma AU parameter from the track header menu, and draw smooth breakpoints or record live moves during playback.</li></ol><h3>macOS Terminal (Official Homebrew Tap: Universal AU Suite)</h3><pre><code>brew tap haidood/chroma-audio
+brew install --cask --no-quarantine chroma-audio-au-suite</code></pre><p class="muted">Supports Apple Silicon (M1-M4 arm64) and Intel (x86_64) Macs with automatic quarantine clearance.</p></section><section class="card"><div class="eyebrow eyebrow-green">CRYPTOGRAPHIC VERIFICATION / CHECKSUMS.JSON</div><h2>Verified SHA-256 Checksums for ChromaFhaser</h2><p>Verify downloaded binaries before scanning in your DAW. Every hash below is pulled directly from Chroma Audio public <code>checksums.json</code>.</p><table><thead><tr><th>Filename</th><th>Platform</th><th>Size</th><th>SHA-256 Hash</th></tr></thead><tbody><tr><td class="mono">ChromaFhaser.vst3</td><td>Win64 VST3</td><td class="mono">856.5 KB (877,056 B)</td><td class="sha-cell">2aa93072782ad4d0a83e194be5f68224ea7294d1d1b02c1bd623a7960b579763</td></tr><tr><td class="mono">ChromaFhaser.dll</td><td>Win64 VST2</td><td class="mono">721.5 KB (738,816 B)</td><td class="sha-cell">a55b46497f2c9d92d1a2f7aa8d3eac7460d4c7999d7d3c36d38cf3d42458d646</td></tr><tr><td class="mono">ChromaAudio_macOS_Universal_AU_Suite.dmg</td><td>macOS AU Suite (12)</td><td class="mono">2.72 MB (2,848,321 B)</td><td class="sha-cell">580462ac3868a5abd9d5a4dc89591bbc6ef8866256366f4f0eee00d94f61013c</td></tr></tbody></table><pre><code>shasum -a 256 ~/Downloads/ChromaAudio_macOS_Universal_AU_Suite.dmg</code></pre></section><div class="card"><div class="eyebrow">MEASURED CPU &amp; PDC TELEMETRY (RYZEN 9 3900X / 256 SAMPLES)</div><h2>Real-Time DSP Load for ChromaFhaser in GarageBand (macOS)</h2><p>Measured directly via MSVC C++17 <code>/O2 /LTCG</code> harness (400 blocks, 256-sample buffer, zero NaN/Inf). At 48 kHz active processing uses <strong>1.68%</strong> of one audio thread with <strong>0 samples (0.00 ms)</strong> Plugin Delay Compensation.</p><table><thead><tr><th>Sample Rate</th><th>Idle CPU %</th><th>Active CPU %</th><th>DAW PDC Latency</th></tr></thead><tbody><tr><td class="mono">44.1 kHz</td><td class="mono">0.02%</td><td class="mono">1.56%</td><td class="mono">0 smp (0.00 ms)</td></tr><tr><td class="mono">48.0 kHz</td><td class="mono">0.03%</td><td class="mono">1.68%</td><td class="mono">0 smp (0.00 ms)</td></tr><tr><td class="mono">96.0 kHz</td><td class="mono">0.05%</td><td class="mono">3.43%</td><td class="mono">0 smp (0.00 ms)</td></tr><tr><td class="mono">192.0 kHz</td><td class="mono">0.10%</td><td class="mono">6.88%</td><td class="mono">0 smp (0.00 ms)</td></tr></tbody></table><p class="muted">Source: <a href="../../benchmarks/">Chroma Audio Public Benchmark Report</a> (<code>benchmark_results.json</code>).</p></div><section class="card"><div class="eyebrow">STUDIO RACK ROUTING &middot; GARAGEBAND (MACOS)</div><h2>3 Starting-Point GarageBand (macOS) Rack Recipes for ChromaFhaser</h2><p>ChromaFhaser runs natively on Windows x64 today (macOS AU port not yet released). Use these 3 starting recipes when loading ChromaFhaser in Windows DAWs or adapt the same DSP targets on macOS GarageBand inside a <strong>User Patch</strong> with native <strong>ChromaDelay</strong> AUv2.</p><div class="grid-3" style="margin-top:12px;"><div class="subcard"><div class="eyebrow">RACK RECIPE 01 / GARAGEBAND (MACOS)</div><h3>French House 12-Stage Sweep</h3><p style="margin-top:6px;"><strong>Starting Parameters:</strong> Mode 12-Stage Analog Phaser, Sync 2 Bars, Depth 64%, Feedback 38%, Sub Safe 150 Hz ON, Mix 48%.</p><p class="muted" style="margin-top:6px;"><strong>GarageBand (macOS) Workflow:</strong> Classic pumping filter-house movement across chord stabs and full drum-break transitions.</p></div><div class="subcard"><div class="eyebrow">RACK RECIPE 02 / GARAGEBAND (MACOS)</div><h3>2-Voice BBD Stereo Chorus</h3><p style="margin-top:6px;"><strong>Starting Parameters:</strong> Mode 2-Voice BBD Chorus, Rate 0.45 Hz, Depth 42%, Prism 3D Sheen 20%, Sub Safe 130 Hz ON, Auto Gain ON.</p><p class="muted" style="margin-top:6px;"><strong>GarageBand (macOS) Workflow:</strong> Widens mono synth basses, clean guitars, and backing vocals with zero sub phase loss.</p></div><div class="subcard"><div class="eyebrow">RACK RECIPE 03 / GARAGEBAND (MACOS)</div><h3>Vowel Formant Morph Pad</h3><p style="margin-top:6px;"><strong>Starting Parameters:</strong> Mode Formant Morph A-E-I-O-U, Sync 1 Bar, Resonance 32%, Tri-Ensemble 24%, Mix 40%.</p><p class="muted" style="margin-top:6px;"><strong>GarageBand (macOS) Workflow:</strong> Animates sustained neuro pads and liquid DnB chords with vocal-like filter articulation.</p></div></div></section><section class="card"><div class="eyebrow eyebrow-green">VERIFY YOUR MIX BEFORE EXPORT</div><h2>Check Loudness &amp; Sub-Bass Phase Free in Browser</h2><p>After dialing your rack in GarageBand (macOS), bounce a 30-second chorus loop locally into <a href="../../tools/mix-doctor/">Mix Doctor</a> (LUFS, True Peak, Crest Factor) and <a href="../../tools/sub-fixer/">Sub Fixer</a> (sub-120 Hz mono correlation &amp; harmonic translation) with zero server upload.</p><div class="btn-row"><a class="btn btn-blue" href="../../tools/mix-doctor/">Open Mix Doctor ($0)</a><a class="btn btn-blue" href="../../tools/sub-fixer/">Open Sub Fixer ($0)</a><a class="btn" href="../../tools/studio-calc/">Open Studio BPM/808 Calc</a></div></section><section class="card"><div class="eyebrow">COMPILED C++ AUDIO PROOF (CLOUDFLARE R2)</div><h2>Audition 124 BPM D-Minor French House Full Mix (Compiled C++ DLL Render)</h2><div class="audio-box"><p class="muted" style="margin-bottom:4px;">Full 124 BPM house production mixed and mastered natively with ChromaComp, ChromaFhaser, ChromaEQ, and ChromaMaster.</p><audio controls preload="metadata" src="https://chroma-cdn.chromaaudio.workers.dev/stems/build_it_faster_124bpm.mp3">Your browser does not support HTML5 audio.</audio></div></section><section class="card"><div class="eyebrow">ALL 8 DAW SETUP GUIDES FOR CHROMAFHASER</div><div class="btn-row" style="margin-top:6px;"><a class="btn" href="../../guides/chromafhaser-fl-studio/">ChromaFhaser in FL Studio</a><a class="btn" href="../../guides/chromafhaser-ableton-live/">ChromaFhaser in Ableton Live</a><a class="btn" href="../../guides/chromafhaser-reaper/">ChromaFhaser in REAPER</a><a class="btn" href="../../guides/chromafhaser-logic-pro-macos/">ChromaFhaser in Logic Pro (macOS)</a><a class="btn" href="../../guides/chromafhaser-cubase/">ChromaFhaser in Cubase</a><a class="btn" href="../../guides/chromafhaser-studio-one/">ChromaFhaser in Studio One</a><a class="btn" href="../../guides/chromafhaser-bitwig/">ChromaFhaser in Bitwig Studio</a></div></section><section class="packs-bar" aria-label="Free CC0 Producer Packs"><div class="eyebrow eyebrow-green">FREE CC0 PRODUCER PACKS / ZERO SIGNUP</div><h2 style="border:0;margin-bottom:6px;padding:0;">Grab Free MIDI, Drums, Studio IRs &amp; DAW Templates</h2><p class="muted" style="margin-bottom:12px;">Cleared 24-bit WAVs, MIDI progressions, convolution IRs, and pre-routed mix templates hosted directly on Cloudflare R2.</p><div class="grid-4"><div class="subcard"><h3><a href="https://chroma-cdn.chromaaudio.workers.dev/packs/midi" target="_blank" rel="noopener">50 Free MIDI</a></h3><p class="muted" style="margin:4px 0 8px;">CC0 chord progressions, 808 lines, and bass hooks</p><a class="btn btn-green" style="padding:6px 11px;font-size:12px;" href="https://chroma-cdn.chromaaudio.workers.dev/packs/midi" target="_blank" rel="noopener">Download Free ($0)</a></div><div class="subcard"><h3><a href="https://chroma-cdn.chromaaudio.workers.dev/packs/drums" target="_blank" rel="noopener">45 Free Drums</a></h3><p class="muted" style="margin:4px 0 8px;">24-bit cleared one-shots for trap, house, and DnB</p><a class="btn btn-green" style="padding:6px 11px;font-size:12px;" href="https://chroma-cdn.chromaaudio.workers.dev/packs/drums" target="_blank" rel="noopener">Download Free ($0)</a></div><div class="subcard"><h3><a href="https://chroma-cdn.chromaaudio.workers.dev/packs/irs" target="_blank" rel="noopener">16 Studio IRs</a></h3><p class="muted" style="margin:4px 0 8px;">True-stereo rooms, plates, and halls for convolution</p><a class="btn btn-green" style="padding:6px 11px;font-size:12px;" href="https://chroma-cdn.chromaaudio.workers.dev/packs/irs" target="_blank" rel="noopener">Download Free ($0)</a></div><div class="subcard"><h3><a href="https://chroma-cdn.chromaaudio.workers.dev/packs/templates" target="_blank" rel="noopener">DAW Templates</a></h3><p class="muted" style="margin:4px 0 8px;">Pre-routed mix buses for FL, Ableton, REAPER, Logic</p><a class="btn btn-green" style="padding:6px 11px;font-size:12px;" href="https://chroma-cdn.chromaaudio.workers.dev/packs/templates" target="_blank" rel="noopener">Download Free ($0)</a></div></div></section><section class="cta-strip" aria-label="Perpetual Offline Licensing Options"><div class="eyebrow eyebrow-gold">PERPETUAL OFFLINE LICENSING / ZERO SUBSCRIPTION / ZERO ILOK</div><h2 style="border:0;margin-bottom:4px;padding:0;">Start Free Forever or Unlock Offline Studio Packs</h2><p class="muted">Every paid plugin includes a 14-day unrestricted trial plus a Free Holiday Pass through January 5, 2027. One-time Stripe checkout unlocks 3 Windows or macOS machines offline with transparent regional pricing and a 14-day refund window.</p><div class="tier-grid"><div class="tier-box"><div><div class="tier-price">$0 FREE FOREVER</div><h3>5 Desktop Plugins + Browser Tools</h3><p class="muted">ChromaWidener (Win + Universal Mac AU/VST3), ChromaTransientShaper, ChromaShave, Chroma27, and ChromaMirror plus Chroma Pocket, Mix Doctor, Sub Fixer, and 4 CC0 packs.</p></div><a class="btn btn-green" href="../../free-vst-plugins/">Browse Free Plugins ($0)</a></div><div class="tier-box"><div><div class="tier-price">USD $5 / CAD $7 / EUR 5 / GBP 4</div><h3>Indie Mix Pack (3 Core FX + Pack)</h3><p class="muted">Perpetual offline license for ChromaComp, ChromaDelay, and ChromaVerb (Win + Universal Mac AU/VST3) plus the 15.97 MB Holiday WAV/MIDI Starter Pack.</p></div><a class="btn btn-blue" href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">Get Indie Mix Pack ($5)</a></div><div class="tier-box tier-box-gold"><div><div class="tier-price">USD $15 / CAD $19 / EUR 14 / GBP 12</div><h3>Complete Suite (All Win64 + Mac)</h3><p class="muted">Perpetual offline keys for all 25 Windows x64 VST3/VST2 and 12 Universal macOS AUv2 / 11 VST3 plugins plus WAV/MIDI Starter Pack across 3 machines.</p></div><a class="btn btn-gold" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Get Complete Suite ($15)</a></div></div></section><footer class="footer"><div style="margin-bottom:10px;"><a class="pill" href="../../plugins/chromafhaser/">ChromaFhaser Specs</a><a class="pill" href="../../guides/chromafhaser-fl-studio/">ChromaFhaser in FL Studio</a><a class="pill" href="../../guides/chromafhaser-ableton-live/">ChromaFhaser in Ableton Live</a><a class="pill" href="../../guides/chromafhaser-reaper/">ChromaFhaser in REAPER</a><a class="pill" href="../../benchmarks/">CPU Benchmarks</a><a class="pill" href="../../checksums.json">SHA-256 Checksums</a><a class="pill" href="../../tools/mix-doctor/">Mix Doctor</a><a class="pill" href="../../tools/sub-fixer/">Sub Fixer</a><a class="pill" href="../../tools/studio-calc/">BPM &amp; 808 Calc</a><a class="pill" href="../../tools/ab-matrix/">A/B Matrix</a><a class="pill" href="../../audio-demos/">Audio Demos</a><a class="pill" href="https://discord.gg/PkSZBJ6uTU" target="_blank" rel="noopener">Studio Discord</a></div><p class="muted">Chroma Audio LLC &middot; Native C++ VST3, AUv2 &amp; VST2 &middot; Zero iLok &middot; Transparent one-time pricing (USD $5 / CAD $7 / EUR 5 / GBP 4 / USD $15 / CAD $19 / EUR 14 / GBP 12) &middot; Updated 2026-12-26.</p></footer>
+</main>
+</body>
+</html>

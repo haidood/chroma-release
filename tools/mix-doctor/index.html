@@ -51,7 +51,8 @@
     "Crest factor transient punch measurement in dB",
     "Sub-bass mono phase correlation below 120 Hz (-1.00 to +1.00) via 2nd-order Butterworth lowpass filter",
     "Upper stereo width Side/Mid ratio above 250 Hz and live Mono Check playback audition",
-    "4-band spectral balance chart (<120 Hz, 120 to 600 Hz, 600 to 4k Hz, >4k Hz) with interactive waveform scrubber"
+    "4-band spectral balance chart (<120 Hz, 120 to 600 Hz, 600 to 4k Hz, >4k Hz) with interactive waveform scrubber",
+    "1-click shareable Mix Readiness Score Card PNG exporter (1200x630 landscape and 1080x1920 vertical) with transparent grade scoring"
   ],
   "offers": {
     "@type": "Offer",
@@ -588,7 +589,142 @@
   }
   .tier-price-free { color: var(--green-hi); }
   .tier-price-cyan { color: var(--cyan); }
+  .price-multi {
+    font-family: Consolas, Menlo, monospace;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin: -2px 0 8px;
+  }
   .tier-copy { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  .scorecard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 18px;
+    align-items: center;
+    margin-top: 12px;
+  }
+  .grade-banner {
+    background: #080c14;
+    border: 1px solid var(--border-hi);
+    border-left: 4px solid var(--cyan);
+    border-radius: 9px;
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .grade-banner.grade-pass { border-left-color: var(--green-hi); }
+  .grade-banner.grade-info { border-left-color: var(--cyan); }
+  .grade-banner.grade-warn { border-left-color: var(--gold); }
+  .grade-banner.grade-flag { border-left-color: var(--red); }
+  .grade-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .grade-pill-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .grade-code {
+    font-family: Consolas, Menlo, monospace;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--cyan);
+  }
+  .grade-banner.grade-pass .grade-code { color: var(--green-hi); }
+  .grade-banner.grade-info .grade-code { color: var(--cyan); }
+  .grade-banner.grade-warn .grade-code { color: var(--gold); }
+  .grade-banner.grade-flag .grade-code { color: var(--red); }
+  .grade-score-meta {
+    font-family: Consolas, Menlo, monospace;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .grade-tip {
+    font-size: 13.5px;
+    color: var(--text);
+    line-height: 1.48;
+  }
+  .scorecard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 4px;
+  }
+  .btn-fix {
+    background: linear-gradient(180deg, #1f8e88, #146368);
+    border-color: #4de0d6;
+    color: #f4fffe;
+  }
+  .scorecard-note {
+    font-family: Consolas, Menlo, monospace;
+    font-size: 11.5px;
+    color: var(--dim);
+  }
+  .scorecard-preview-box {
+    background: #05070c;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  canvas.scorecard-preview-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 630;
+    border-radius: 6px;
+    border: 1px solid #222b39;
+    background: #040507;
+  }
+  .scorecard-preview-caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-family: Consolas, Menlo, monospace;
+    font-size: 11px;
+    color: var(--dim);
+  }
+  .subfixer-cta-bar {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 9px;
+    border: 1px solid rgba(77, 224, 214, 0.42);
+    background: linear-gradient(135deg, rgba(16, 44, 48, 0.72) 0%, rgba(10, 15, 24, 0.92) 100%);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .subfixer-cta-copy {
+    flex: 1 1 360px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .subfixer-cta-copy strong { color: var(--text); }
+  .pricing-transparency-bar {
+    margin-top: 12px;
+    padding: 10px 13px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: #070a10;
+    font-family: Consolas, Menlo, monospace;
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .pricing-transparency-bar strong { color: var(--text); }
 
   .faq-card {
     background: var(--panel);
@@ -612,6 +748,7 @@
     .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .band-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .tier-grid { grid-template-columns: 1fr; }
+    .scorecard-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 540px) {
     .metrics-grid { grid-template-columns: 1fr; }
@@ -626,9 +763,10 @@
     <div class="nav-links">
       <a class="btn" href="../../">All Plugins</a>
       <a class="btn" href="../../free-vst-plugins/">Free Plugins</a>
+      <a class="btn" href="../sub-fixer/">Online Sub-Fixer</a>
       <a class="btn" href="../../download/">Download</a>
       <a class="btn" href="https://chroma-cdn.chromaaudio.workers.dev/demo">Browser DSP Test</a>
-      <a class="btn btn-gold" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Complete Suite ($15)</a>
+      <a class="btn btn-gold" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Complete Suite ($15 USD)</a>
     </div>
   </nav>
 
@@ -648,6 +786,7 @@
         <span class="pill">Club Master: -8 to -10 LUFS</span>
         <span class="pill">Sub Mono Safe (&lt;120 Hz): &gt;= +0.92</span>
         <span class="pill">Healthy Punch: 7.5 to 16.0 dB Crest</span>
+        <span class="pill">1-Click Score Card PNG (1200x630 &amp; 1080x1920)</span>
       </div>
     </section>
 
@@ -756,6 +895,45 @@
       </div>
     </section>
 
+    <section class="card" id="scorecard-section" aria-labelledby="scorecard-heading">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+        <div>
+          <div class="eyebrow">SHAREABLE MIX SCORE CARD / PURE CLIENT-SIDE PNG EXPORTER</div>
+          <h2 id="scorecard-heading" style="margin:4px 0 0;border:0;padding:0;">Mix Readiness Grade &amp; 1-Click Score-Card PNG Export</h2>
+        </div>
+        <span id="grade-status-badge" class="badge">AWAITING TRACK</span>
+      </div>
+      <div class="scorecard-grid">
+        <div id="grade-banner" class="grade-banner">
+          <div class="grade-row">
+            <div class="grade-pill-wrap">
+              <span id="grade-code" class="grade-code">Ready</span>
+              <span id="grade-score-meta" class="grade-score-meta">Scored strictly from LUFS, True Peak, &lt;120 Hz Phase &amp; Crest</span>
+            </div>
+            <span id="grade-label-pill" class="badge badge-info">TRANSPARENT RUBRIC</span>
+          </div>
+          <div id="grade-tip" class="grade-tip">
+            Drop a mix or load the 140 BPM sample above to calculate an honest Mix Readiness Grade (A+, A, B, C, Needs Sub Fix, or Clipping) and export crisp PNG report cards locally in your browser.
+          </div>
+          <div class="scorecard-actions">
+            <button type="button" id="export-landscape-btn" class="btn btn-blue btn-sm" disabled>Save Discord / X Score Card (1200x630 PNG)</button>
+            <button type="button" id="export-story-btn" class="btn btn-green btn-sm" disabled>Save Story / Reels Score Card (1080x1920 PNG)</button>
+            <a class="btn btn-fix btn-sm" href="../sub-fixer/">Fix This Mix Online Free -&gt; Sub-Fixer &amp; Master</a>
+          </div>
+          <div id="scorecard-note" class="scorecard-note">
+            100% client-side HTML5 Canvas export. Zero external fonts, zero trackers, zero audio uploads.
+          </div>
+        </div>
+        <div class="scorecard-preview-box">
+          <canvas id="scorecard-preview-canvas" class="scorecard-preview-canvas" width="1200" height="630" aria-label="Live preview of shareable 1200x630 Mix Doctor Score Card PNG"></canvas>
+          <div class="scorecard-preview-caption">
+            <span id="scorecard-preview-label">Preview: 1200x630 Landscape Card</span>
+            <span>Ready for Discord, X, Reddit &amp; Stories</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="card" aria-labelledby="spectral-heading">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
         <div>
@@ -809,11 +987,24 @@
             Once your audio is analyzed locally, this panel flags sub-bass phase cancellation below 120 Hz, flattened or spiky transient crest factor, inter-sample true peak overs, and loudness shortfalls, mapping each issue to exact DAW fixes and zero-signup tools.
           </p>
           <div class="rx-actions">
+            <a class="btn btn-fix btn-sm" href="../sub-fixer/">Fix This Mix Online Free -&gt; Sub-Fixer &amp; Master</a>
             <a class="btn btn-green btn-sm" href="https://chroma-cdn.chromaaudio.workers.dev/download/chromawidener/vst3">Free ChromaWidener (Win VST3)</a>
             <a class="btn btn-sm" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaTransientShaper">Free ChromaTransientShaper</a>
             <a class="btn btn-sm" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaShave">Free ChromaShave</a>
           </div>
         </div>
+      </div>
+      <div class="subfixer-cta-bar">
+        <div class="subfixer-cta-copy">
+          <strong>Want to fix sub-bass phase or true-peak clipping right in your browser?</strong> Run your mix locally through our zero-upload mono-anchor and mastering ceiling utility, then re-check your grade here.
+        </div>
+        <a class="btn btn-fix btn-sm" href="../sub-fixer/">Fix This Mix Online Free -&gt; Sub-Fixer &amp; Master</a>
+      </div>
+      <div class="pricing-transparency-bar">
+        <strong>Transparent Multi-Currency Licensing (One-Time Lifetime, Zero Subscriptions):</strong>
+        Free Mix Rescue Trio + Browser Tools: <strong>$0 forever</strong> |
+        Indie Mix Pack: <strong>$5 USD / CA$7 / EUR 5 / GBP 4</strong> |
+        Complete Suite (38 Plugins): <strong>$15 USD / CA$19 / EUR 14 / GBP 12</strong>
       </div>
     </section>
 
@@ -828,6 +1019,7 @@
           <div>
             <h3>Free Mix Rescue Trio</h3>
             <div class="tier-price tier-price-free">$0 forever (No Signup)</div>
+            <div class="price-multi">Free native Win VST3 &amp; Universal macOS AU/VST3</div>
             <p class="tier-copy">
               <strong>ChromaWidener</strong> (48 dB/oct sub mono anchor + comb-free width, Win VST3 &amp; Universal macOS AU/VST3), <strong>ChromaTransientShaper</strong> (drum attack &amp; sustain), and <strong>ChromaShave</strong> (clean peak clipper + tuned air).
             </p>
@@ -842,23 +1034,25 @@
         <div class="tier-card">
           <div>
             <h3>Indie Mix Pack</h3>
-            <div class="tier-price tier-price-cyan">$5 one-time (Lifetime)</div>
+            <div class="tier-price tier-price-cyan">$5 USD / CA$7 / EUR 5 / GBP 4</div>
+            <div class="price-multi">One-time lifetime offline license</div>
             <p class="tier-copy">
               Adds <strong>ChromaComp</strong> (96 presets, 64-bit precision bus glue &amp; parallel punch), <strong>ChromaDelay</strong> (5 physical delay models), and <strong>ChromaVerb</strong> (16/16 FDN reverb), plus the 15.97 MB Holiday WAV/MIDI Pack.
             </p>
           </div>
-          <a class="btn btn-blue btn-sm" style="width:100%;" href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">Get Indie Mix Pack ($5)</a>
+          <a class="btn btn-blue btn-sm" style="width:100%;" href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">Get Indie Mix Pack ($5 USD / CA$7 / EUR 5 / GBP 4)</a>
         </div>
 
         <div class="tier-card tier-card-featured">
           <div>
             <h3>Complete Suite (38 Plugins)</h3>
-            <div class="tier-price">$15 one-time (Lifetime)</div>
+            <div class="tier-price">$15 USD / CA$19 / EUR 14 / GBP 12</div>
+            <div class="price-multi">One-time lifetime offline license</div>
             <p class="tier-copy">
               Unlocks <strong>ChromaMaster</strong> (true-peak mastering limiter, 5-band EQ, GPU spectrum &amp; 3D waterfall), <strong>ChromaEQ</strong> (8-band M/S &amp; dynamic EQ), and all 26 Win64 + 12 Universal macOS plugins.
             </p>
           </div>
-          <a class="btn btn-gold btn-sm" style="width:100%;" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Get Complete Suite ($15)</a>
+          <a class="btn btn-gold btn-sm" style="width:100%;" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Get Complete Suite ($15 USD / CA$19 / EUR 14 / GBP 12)</a>
         </div>
       </div>
     </section>
@@ -879,7 +1073,7 @@
       </div>
       <div class="faq-card">
         <h3>What is a healthy Crest Factor for modern mixes and masters?</h3>
-        <p>Most punchy masters sit between 7.5 dB and 14 dB Crest Factor (Peak minus active RMS). Below 7.5 dB often indicates flattened drum transients from heavy limiting; above 16 dB usually means spiky uncompressed peaks that hold back loudness. Free tools like <a href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaTransientShaper">ChromaTransientShaper</a> and <a href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaShave">ChromaShave</a> or <strong>ChromaComp</strong> in the <a href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">$5 Indie Mix Pack</a> help balance transient punch and density.</p>
+        <p>Most punchy masters sit between 7.5 dB and 14 dB Crest Factor (Peak minus active RMS). Below 7.5 dB often indicates flattened drum transients from heavy limiting; above 16 dB usually means spiky uncompressed peaks that hold back loudness. Free tools like <a href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaTransientShaper">ChromaTransientShaper</a> and <a href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaShave">ChromaShave</a> or <strong>ChromaComp</strong> in the <a href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">Indie Mix Pack ($5 USD / CA$7 / EUR 5 / GBP 4)</a> help balance transient punch and density.</p>
       </div>
     </section>
 
@@ -897,6 +1091,7 @@
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:6px;">
         <a class="pill" href="../../">Storefront</a>
+        <a class="pill" href="../sub-fixer/">Online Sub-Fixer &amp; Master</a>
         <a class="pill" href="../../free-vst-plugins/">Free VST3 &amp; AU Plugins</a>
         <a class="pill" href="../../download/">Download Suite</a>
         <a class="pill" href="https://chroma-cdn.chromaaudio.workers.dev/demo">Browser DSP Test</a>
@@ -927,7 +1122,8 @@
     shave: "https://chroma-cdn.chromaaudio.workers.dev/download/ChromaShave",
     mixPack: "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5",
     suite: "https://chroma-cdn.chromaaudio.workers.dev/buy",
-    demo: "https://chroma-cdn.chromaaudio.workers.dev/demo"
+    demo: "https://chroma-cdn.chromaaudio.workers.dev/demo",
+    subFixer: "../sub-fixer/"
   };
 
   var dropzone = document.getElementById("dropzone");
@@ -951,6 +1147,18 @@
 
   var rxList = document.getElementById("rx-list");
   var rxSummaryBadge = document.getElementById("rx-summary-badge");
+
+  var gradeBanner = document.getElementById("grade-banner");
+  var gradeCodeEl = document.getElementById("grade-code");
+  var gradeScoreMetaEl = document.getElementById("grade-score-meta");
+  var gradeLabelPill = document.getElementById("grade-label-pill");
+  var gradeStatusBadge = document.getElementById("grade-status-badge");
+  var gradeTipEl = document.getElementById("grade-tip");
+  var exportLandscapeBtn = document.getElementById("export-landscape-btn");
+  var exportStoryBtn = document.getElementById("export-story-btn");
+  var scorecardNoteEl = document.getElementById("scorecard-note");
+  var scorecardPreviewCanvas = document.getElementById("scorecard-preview-canvas");
+  var scorecardPreviewLabel = document.getElementById("scorecard-preview-label");
 
   var state = {
     audioCtx: null,
@@ -1663,6 +1871,157 @@
       : "0 clipped samples (>= 0.999 FS) detected";
   }
 
+  function computeMixGrade(r) {
+    var lufs = isFinite(r.integratedLufs) ? r.integratedLufs : -120.0;
+    var tp = isFinite(r.truePeakDb) ? r.truePeakDb : -120.0;
+    var clips = r.clipCount || 0;
+    var crest = isFinite(r.crestDb) ? r.crestDb : 0.0;
+    var subCorr = isFinite(r.subCorr) ? r.subCorr : 1.0;
+    var subRmsDb = isFinite(r.subRmsDb) ? r.subRmsDb : -120.0;
+    var hasSubEnergy = !r.isMono && subRmsDb > -55.0;
+
+    var lufsPts = 5;
+    if (lufs >= -14.5 && lufs <= -7.5) {
+      lufsPts = 25;
+    } else if ((lufs >= -16.0 && lufs < -14.5) || (lufs > -7.5 && lufs <= -6.0)) {
+      lufsPts = 19;
+    } else if ((lufs >= -18.5 && lufs < -16.0) || (lufs > -6.0 && lufs <= -4.5)) {
+      lufsPts = 12;
+    }
+
+    var tpPts = 0;
+    var isClipping = tp >= 0.0 || clips > 0;
+    if (!isClipping) {
+      if (tp <= -1.0) {
+        tpPts = 25;
+      } else if (tp <= -0.5) {
+        tpPts = 19;
+      } else {
+        tpPts = 12;
+      }
+    }
+
+    var subPts = 25;
+    var needsSubFix = false;
+    if (hasSubEnergy) {
+      if (subCorr >= 0.96) {
+        subPts = 25;
+      } else if (subCorr >= 0.92) {
+        subPts = 22;
+      } else if (subCorr >= 0.80) {
+        subPts = 11;
+        needsSubFix = true;
+      } else if (subCorr >= 0.65) {
+        subPts = 5;
+        needsSubFix = true;
+      } else {
+        subPts = 0;
+        needsSubFix = true;
+      }
+    }
+
+    var crestPts = 4;
+    if (crest >= 8.5 && crest <= 14.5) {
+      crestPts = 25;
+    } else if ((crest >= 7.5 && crest < 8.5) || (crest > 14.5 && crest <= 16.0)) {
+      crestPts = 20;
+    } else if ((crest >= 6.0 && crest < 7.5) || (crest > 16.0 && crest <= 18.5)) {
+      crestPts = 11;
+    }
+
+    var score = Math.round(clamp(lufsPts + tpPts + subPts + crestPts, 0, 100));
+    var grade = "C";
+    var shortBadge = "C";
+    var label = "Needs Headroom or Dynamics Work";
+    var shortLabel = "NEEDS POLISH";
+    var accent = "#f6d379";
+    var badgeKind = "warn";
+
+    if (isClipping) {
+      grade = "Clipping";
+      shortBadge = "CLIPPING";
+      label = "Digital Overs Detected";
+      shortLabel = "CLIP RISK";
+      accent = "#f06a78";
+      badgeKind = "flag";
+    } else if (needsSubFix) {
+      grade = "Needs Sub Fix";
+      shortBadge = "SUB FIX";
+      label = "Sub-Bass Phase Spread (<120 Hz)";
+      shortLabel = subCorr < 0.70 ? "PHASE CANCEL" : "PHASE DRIFT";
+      accent = subCorr < 0.70 ? "#f06a78" : "#f6d379";
+      badgeKind = subCorr < 0.70 ? "flag" : "warn";
+    } else if (score >= 95 && tp <= -1.0 && lufs >= -14.5 && lufs <= -7.5 && crest >= 8.5 && crest <= 14.5) {
+      grade = "A+";
+      shortBadge = "A+";
+      label = "Release-Ready Master";
+      shortLabel = "RELEASE READY";
+      accent = "#3ce0a8";
+      badgeKind = "pass";
+    } else if (score >= 85) {
+      grade = "A";
+      shortBadge = "A";
+      label = "Clean Translation Ready";
+      shortLabel = "TRANSLATION READY";
+      accent = "#3ce0a8";
+      badgeKind = "pass";
+    } else if (score >= 68) {
+      grade = "B";
+      shortBadge = "B";
+      label = "Solid Mix, Minor Polish Needed";
+      shortLabel = "MINOR POLISH";
+      accent = "#6ec3e4";
+      badgeKind = "info";
+    }
+
+    var tpText = (tp >= 0 ? "+" : "") + tp.toFixed(2) + " dBTP";
+    var subText = (subCorr >= 0 ? "+" : "") + subCorr.toFixed(2);
+    var topTip = "";
+    if (isClipping) {
+      topTip = "4x True Peak reached " + tpText + " (" + clips.toLocaleString() + " clips). Pull ceiling to -1.0 dBTP in Online Sub-Fixer or ChromaMaster.";
+    } else if (needsSubFix) {
+      topTip = "Sub-bass (<120 Hz) correlation is " + subText + " (below +0.92 safe floor). Anchor low end mono in Online Sub-Fixer or free ChromaWidener.";
+    } else if (crest < 7.5) {
+      topTip = "Crest Factor reads " + crest.toFixed(1) + " dB (heavily compressed transients). Restore kick and snare snap with free ChromaTransientShaper.";
+    } else if (crest > 16.0) {
+      topTip = "Crest Factor reads " + crest.toFixed(1) + " dB (spiky peaks holding back volume). Trim 1 to 2 dB off sharp hits with free ChromaShave.";
+    } else if (tp > -1.0) {
+      topTip = "4x True Peak sits at " + tpText + " (above -1.0 dBTP streaming safe ceiling). Set final limiter ceiling to -1.0 dBTP for clean encoding.";
+    } else if (lufs < -14.5) {
+      topTip = "Integrated loudness is " + lufs.toFixed(1) + " LUFS (" + (-14.0 - lufs).toFixed(1) + " dB under -14 LUFS target). Bring up level cleanly in Online Sub-Fixer or ChromaMaster.";
+    } else if (lufs > -6.0) {
+      topTip = "Integrated loudness is " + lufs.toFixed(1) + " LUFS (very hot). Ease limiting slightly to keep drum punch open after streaming normalization.";
+    } else {
+      topTip = "All core targets clean: safe true-peak ceiling, mono-locked sub (<120 Hz), and balanced transient punch ready for release.";
+    }
+
+    return {
+      grade: grade,
+      shortBadge: shortBadge,
+      label: label,
+      shortLabel: shortLabel,
+      score: score,
+      accent: accent,
+      badgeKind: badgeKind,
+      subScore: {
+        lufs: lufsPts,
+        truePeak: tpPts,
+        subPhase: subPts,
+        crest: crestPts
+      },
+      flags: {
+        clipping: isClipping,
+        needsSubFix: needsSubFix,
+        hotPeak: !isClipping && tp > -1.0,
+        lowCrest: crest < 7.5,
+        highCrest: crest > 16.0,
+        underLoud: lufs < -14.5,
+        overLoud: lufs > -6.0
+      },
+      topTip: topTip
+    };
+  }
+
   function renderPrescriptions(r) {
     var items = [];
     var hasSubEnergy = r.subRmsDb > -55.0;
@@ -1673,8 +2032,9 @@
         kind: severeSub ? "flag" : "warn",
         badge: severeSub ? "CRITICAL PHASE RISK" : "SUB PHASE WARNING",
         title: "Sub-Bass Phase Cancellation Below 120 Hz (" + (r.subCorr >= 0 ? "+" : "") + r.subCorr.toFixed(2) + " Correlation)",
-        copy: "Your low end below 120 Hz carries stereo phase drift below the +0.92 mono-safe floor. When played on club subwoofers or mono speakers, left and right sub cycles partially cancel and thin out bass weight. Place free ChromaWidener on your bass or mix bus and engage its 48 dB/oct sub-bass mono anchor (100 to 140 Hz) while preserving upper stereo width.",
+        copy: "Your low end below 120 Hz carries stereo phase drift below the +0.92 mono-safe floor. When played on club subwoofers or mono speakers, left and right sub cycles partially cancel and thin out bass weight. Fix this immediately in your browser with our free Online Sub-Fixer, or place free ChromaWidener on your bass or mix bus with its 48 dB/oct sub-bass mono anchor (100 to 140 Hz).",
         actions: [
+          { label: "Fix This Mix Online Free -> Sub-Fixer & Master", href: URLS.subFixer, cls: "btn-fix" },
           { label: "Free ChromaWidener (Win VST3)", href: URLS.widenerWin, cls: "btn-green" },
           { label: "Free Mac Widener (AU + VST3)", href: URLS.widenerMac, cls: "btn-green" },
           { label: "macOS Homebrew Tap", href: URLS.homebrew, cls: "", ext: true }
@@ -1688,11 +2048,12 @@
         kind: "flag",
         badge: "LOW CREST FACTOR",
         title: "Compressed Transient Punch (" + r.crestDb.toFixed(1) + " dB Crest Factor)",
-        copy: "Peak-to-RMS margin sits below 7.5 dB, meaning kick and snare attacks are flattened by heavy limiting or bus compression. Restore attack snap cleanly ahead of your limiter using free ChromaTransientShaper, shave micro-peaks transparently with free ChromaShave, or reshape bus glue with ChromaComp in the $5 Indie Mix Pack.",
+        copy: "Peak-to-RMS margin sits below 7.5 dB, meaning kick and snare attacks are flattened by heavy limiting or bus compression. Restore attack snap cleanly ahead of your limiter using free ChromaTransientShaper, shave micro-peaks transparently with free ChromaShave, or reshape bus glue with ChromaComp in the Indie Mix Pack ($5 USD / CA$7 / EUR 5 / GBP 4).",
         actions: [
+          { label: "Fix This Mix Online Free -> Sub-Fixer & Master", href: URLS.subFixer, cls: "btn-fix" },
           { label: "Free ChromaTransientShaper (VST3)", href: URLS.transient, cls: "btn-green" },
           { label: "Free ChromaShave (VST3)", href: URLS.shave, cls: "btn-green" },
-          { label: "Indie Mix Pack ($5: ChromaComp)", href: URLS.mixPack, cls: "btn-blue", ext: true }
+          { label: "Indie Mix Pack ($5 USD / CA$7 / EUR 5 / GBP 4)", href: URLS.mixPack, cls: "btn-blue", ext: true }
         ]
       });
     } else if (r.crestDb > 16.0) {
@@ -1700,11 +2061,12 @@
         kind: "warn",
         badge: "WIDE CREST FACTOR",
         title: "Spiky Transient Peaks Holding Back Loudness (" + r.crestDb.toFixed(1) + " dB Crest Factor)",
-        copy: "Crest Factor exceeds 16.0 dB, indicating isolated snare or percussive spikes that hit the ceiling before your average mix body reaches competitive loudness. Trim 1 to 2 dB off sharp peaks using free ChromaShave (converting clip residue into tuned air), smooth hits with free ChromaTransientShaper, or tighten mix-bus cohesion with ChromaComp ($5 Indie Mix Pack).",
+        copy: "Crest Factor exceeds 16.0 dB, indicating isolated snare or percussive spikes that hit the ceiling before your average mix body reaches competitive loudness. Trim 1 to 2 dB off sharp peaks using free ChromaShave (converting clip residue into tuned air), smooth hits with free ChromaTransientShaper, or tighten mix-bus cohesion with ChromaComp ($5 USD / CA$7 / EUR 5 / GBP 4 Indie Mix Pack).",
         actions: [
+          { label: "Fix This Mix Online Free -> Sub-Fixer & Master", href: URLS.subFixer, cls: "btn-fix" },
           { label: "Free ChromaShave Clipper (VST3)", href: URLS.shave, cls: "btn-green" },
           { label: "Free ChromaTransientShaper (VST3)", href: URLS.transient, cls: "btn-green" },
-          { label: "Indie Mix Pack ($5: ChromaComp)", href: URLS.mixPack, cls: "btn-blue", ext: true }
+          { label: "Indie Mix Pack ($5 USD / CA$7 / EUR 5 / GBP 4)", href: URLS.mixPack, cls: "btn-blue", ext: true }
         ]
       });
     }
@@ -1723,7 +2085,7 @@
       if (lufsIssue) {
         copyParts.push("Integrated loudness sits " + (-14.0 - r.integratedLufs).toFixed(1) + " dB below -14.0 LUFS streaming level, leaving noticeable perceived volume on the table.");
       }
-      copyParts.push("Use ChromaMaster in the $15 Complete Suite for true-peak ceiling limiting and 5-band mastering EQ, or build density first with ChromaComp in the $5 Indie Mix Pack.");
+      copyParts.push("Run a fast browser ceiling fix in Online Sub-Fixer & Master, use ChromaMaster in the Complete Suite ($15 USD / CA$19 / EUR 14 / GBP 12) for native true-peak limiting and 5-band mastering EQ, or build density first with ChromaComp in the Indie Mix Pack ($5 USD / CA$7 / EUR 5 / GBP 4).");
 
       items.push({
         kind: (r.truePeakDb >= 0.0 || r.clipCount > 0) ? "flag" : "warn",
@@ -1731,8 +2093,9 @@
         title: titleParts.join(" and "),
         copy: copyParts.join(" "),
         actions: [
-          { label: "Complete Suite ($15: ChromaMaster + 38 Plugins)", href: URLS.suite, cls: "btn-gold", ext: true },
-          { label: "Indie Mix Pack ($5 Lifetime)", href: URLS.mixPack, cls: "btn-blue", ext: true },
+          { label: "Fix This Mix Online Free -> Sub-Fixer & Master", href: URLS.subFixer, cls: "btn-fix" },
+          { label: "Complete Suite ($15 USD / CA$19 / EUR 14 / GBP 12)", href: URLS.suite, cls: "btn-gold", ext: true },
+          { label: "Indie Mix Pack ($5 USD / CA$7 / EUR 5 / GBP 4)", href: URLS.mixPack, cls: "btn-blue", ext: true },
           { label: "Free ChromaShave (VST3)", href: URLS.shave, cls: "btn-green" }
         ]
       });
@@ -1745,6 +2108,7 @@
         title: "Narrow Upper Stereo Field (" + r.stereoWidthPct.toFixed(1) + "% Side/Mid Above 250 Hz)",
         copy: "Your upper mids and highs stay tightly centered. You can open stereo air and depth without introducing comb-filtering or losing sub-bass punch by inserting free ChromaWidener with its allpass diffuser and Side Air Silk.",
         actions: [
+          { label: "Fix This Mix Online Free -> Sub-Fixer & Master", href: URLS.subFixer, cls: "btn-fix" },
           { label: "Free ChromaWidener (Win VST3)", href: URLS.widenerWin, cls: "btn-green" },
           { label: "Free Mac Widener (AU + VST3)", href: URLS.widenerMac, cls: "btn-green" }
         ]
@@ -1761,12 +2125,13 @@
             '<span class="badge badge-pass">PASS</span>' +
           '</div>' +
           '<p class="rx-copy">' +
-            'Your track measured ' + r.integratedLufs.toFixed(1) + ' LUFS, ' + (r.truePeakDb >= 0 ? "+" : "") + r.truePeakDb.toFixed(2) + ' dBTP, ' + r.crestDb.toFixed(1) + ' dB Crest Factor, and ' + (r.subCorr >= 0 ? "+" : "") + r.subCorr.toFixed(2) + ' sub-bass phase correlation. If you want extra stereo polish, transparent clipping, or a full native mastering bench in your DAW, explore the free tools or lifetime packs below.' +
+            'Your track measured ' + r.integratedLufs.toFixed(1) + ' LUFS, ' + (r.truePeakDb >= 0 ? "+" : "") + r.truePeakDb.toFixed(2) + ' dBTP, ' + r.crestDb.toFixed(1) + ' dB Crest Factor, and ' + (r.subCorr >= 0 ? "+" : "") + r.subCorr.toFixed(2) + ' sub-bass phase correlation. Want a quick final ceiling check online or native DAW tools? Open Sub-Fixer or explore the free and lifetime packs below.' +
           '</p>' +
           '<div class="rx-actions">' +
+            '<a class="btn btn-fix btn-sm" href="' + URLS.subFixer + '">Fix This Mix Online Free -&gt; Sub-Fixer &amp; Master</a>' +
             '<a class="btn btn-green btn-sm" href="' + URLS.widenerWin + '">Free ChromaWidener</a>' +
-            '<a class="btn btn-blue btn-sm" href="' + URLS.mixPack + '" target="_blank" rel="noopener">Indie Mix Pack ($5)</a>' +
-            '<a class="btn btn-gold btn-sm" href="' + URLS.suite + '" target="_blank" rel="noopener">Complete Suite ($15)</a>' +
+            '<a class="btn btn-blue btn-sm" href="' + URLS.mixPack + '" target="_blank" rel="noopener">Indie Mix Pack ($5 USD / CA$7 / EUR 5 / GBP 4)</a>' +
+            '<a class="btn btn-gold btn-sm" href="' + URLS.suite + '" target="_blank" rel="noopener">Complete Suite ($15 USD / CA$19 / EUR 14 / GBP 12)</a>' +
           '</div>' +
         '</div>';
       return;
@@ -2076,6 +2441,827 @@
     state.rafId = requestAnimationFrame(tick);
   }
 
+  function hexToRgba(hex, alpha) {
+    var clean = String(hex || "#6ec3e4").replace("#", "");
+    if (clean.length !== 6) return "rgba(110, 195, 228, " + alpha + ")";
+    var r = parseInt(clean.slice(0, 2), 16);
+    var g = parseInt(clean.slice(2, 4), 16);
+    var b = parseInt(clean.slice(4, 6), 16);
+    return "rgba(" + r + ", " + g + ", " + b + ", " + alpha + ")";
+  }
+
+  function drawRoundRect(ctx, x, y, w, h, radius) {
+    var r = Math.min(radius, w * 0.5, h * 0.5);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function truncateCanvasText(ctx, text, maxWidth) {
+    var str = String(text || "");
+    if (ctx.measureText(str).width <= maxWidth) return str;
+    var ellipsis = "...";
+    var lo = 0;
+    var hi = str.length;
+    while (lo < hi) {
+      var mid = Math.ceil((lo + hi) * 0.5);
+      if (ctx.measureText(str.slice(0, mid) + ellipsis).width <= maxWidth) {
+        lo = mid;
+      } else {
+        hi = mid - 1;
+      }
+    }
+    return str.slice(0, Math.max(1, lo)) + ellipsis;
+  }
+
+  function wrapCanvasText(ctx, text, maxWidth, maxLines) {
+    var words = String(text || "").split(/\s+/);
+    var lines = [];
+    var current = "";
+    for (var i = 0; i < words.length; i += 1) {
+      var word = words[i];
+      if (!word) continue;
+      var testLine = current ? (current + " " + word) : word;
+      if (ctx.measureText(testLine).width <= maxWidth) {
+        current = testLine;
+      } else {
+        if (current) lines.push(current);
+        current = word;
+        if (lines.length === maxLines - 1) {
+          var rest = [current].concat(words.slice(i + 1)).join(" ");
+          lines.push(truncateCanvasText(ctx, rest, maxWidth));
+          return lines;
+        }
+      }
+    }
+    if (current) lines.push(current);
+    return lines.slice(0, maxLines);
+  }
+
+  function getBadgePalette(kind) {
+    if (kind === "pass") {
+      return { bg: "rgba(25, 120, 86, 0.30)", stroke: "rgba(60, 224, 168, 0.65)", text: "#7df0c4" };
+    }
+    if (kind === "warn") {
+      return { bg: "rgba(156, 111, 25, 0.30)", stroke: "rgba(246, 211, 121, 0.68)", text: "#fae094" };
+    }
+    if (kind === "flag") {
+      return { bg: "rgba(158, 36, 52, 0.34)", stroke: "rgba(240, 106, 120, 0.72)", text: "#ffadb6" };
+    }
+    return { bg: "rgba(38, 121, 166, 0.28)", stroke: "rgba(110, 195, 228, 0.62)", text: "#a6e0f7" };
+  }
+
+  function drawBadgePill(ctx, text, anchorX, centerY, kind, fontSize, alignRight) {
+    var pal = getBadgePalette(kind);
+    ctx.save();
+    ctx.font = "bold " + fontSize + "px Consolas, Menlo, monospace";
+    var textW = ctx.measureText(text).width;
+    var padX = Math.round(fontSize * 0.85);
+    var pillH = Math.round(fontSize * 1.85);
+    var pillW = Math.round(textW + padX * 2);
+    var x = alignRight ? (anchorX - pillW) : anchorX;
+    var y = Math.round(centerY - pillH * 0.5);
+
+    drawRoundRect(ctx, x, y, pillW, pillH, Math.round(pillH * 0.5));
+    ctx.fillStyle = pal.bg;
+    ctx.fill();
+    ctx.strokeStyle = pal.stroke;
+    ctx.lineWidth = 1.25;
+    ctx.stroke();
+
+    ctx.fillStyle = pal.text;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, x + pillW * 0.5, y + pillH * 0.5 + 0.5);
+    ctx.restore();
+    return pillW;
+  }
+
+  function getMetricBadges(r) {
+    var lufs = { text: "IN RANGE", kind: "pass" };
+    if (r.integratedLufs < -14.5) lufs = { text: "UNDER TARGET", kind: "warn" };
+    else if (r.integratedLufs > -6.0) lufs = { text: "VERY LOUD", kind: "warn" };
+
+    var tp = { text: "SAFE CEILING", kind: "pass" };
+    if (r.truePeakDb >= 0.0 || r.clipCount > 0) tp = { text: "CLIP RISK", kind: "flag" };
+    else if (r.truePeakDb > -1.0) tp = { text: "HOT PEAK", kind: "warn" };
+
+    var crest = { text: "PUNCHY", kind: "pass" };
+    if (r.crestDb < 7.5) crest = { text: "SQUASHED", kind: "flag" };
+    else if (r.crestDb > 16.0) crest = { text: "SPIKY PEAKS", kind: "warn" };
+
+    var sub = { text: "MONO SAFE", kind: "pass" };
+    if (r.isMono) sub = { text: "MONO FILE", kind: "info" };
+    else if (r.subRmsDb <= -55.0) sub = { text: "LOW SUB", kind: "info" };
+    else if (r.subCorr < 0.70) sub = { text: "PHASE CANCEL", kind: "flag" };
+    else if (r.subCorr < 0.92) sub = { text: "PHASE WARN", kind: "warn" };
+
+    var width = { text: "BALANCED", kind: "pass" };
+    if (r.isMono) width = { text: "MONO FILE", kind: "info" };
+    else if (r.stereoWidthPct < 18.0) width = { text: "NARROW", kind: "warn" };
+    else if (r.stereoWidthPct > 85.0) width = { text: "VERY WIDE", kind: "warn" };
+
+    return { lufs: lufs, tp: tp, crest: crest, sub: sub, width: width };
+  }
+
+  function drawPhaseBarCanvas(ctx, x, y, w, h, r, badges, isVertical) {
+    var padX = isVertical ? 28 : 18;
+    var rBox = isVertical ? 16 : 11;
+    drawRoundRect(ctx, x, y, w, h, rBox);
+    ctx.fillStyle = "#0a0e16";
+    ctx.fill();
+    ctx.strokeStyle = "#28303d";
+    ctx.lineWidth = isVertical ? 1.5 : 1.2;
+    ctx.stroke();
+
+    var headY = y + (isVertical ? 34 : 21);
+    ctx.font = "bold " + (isVertical ? 17 : 11.5) + "px Consolas, Menlo, monospace";
+    ctx.fillStyle = "#9fb0c4";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText("<120 Hz SUB-BASS MONO CORRELATION", x + padX, headY);
+
+    var pillW = drawBadgePill(ctx, badges.sub.text, x + w - padX, headY, badges.sub.kind, isVertical ? 15 : 10.5, true);
+
+    var corrVal = (r.subCorr >= 0 ? "+" : "") + r.subCorr.toFixed(2);
+    ctx.font = "bold " + (isVertical ? 30 : 20) + "px Consolas, Menlo, monospace";
+    ctx.fillStyle = badges.sub.kind === "flag" ? "#f06a78" : (badges.sub.kind === "warn" ? "#f6d379" : "#3ce0a8");
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    ctx.fillText(corrVal, x + w - padX - pillW - (isVertical ? 16 : 10), headY);
+
+    var trackX = x + padX;
+    var trackW = w - padX * 2;
+    var trackH = isVertical ? 22 : 14;
+    var trackY = y + (isVertical ? 78 : 44);
+
+    drawRoundRect(ctx, trackX, trackY, trackW, trackH, trackH * 0.5);
+    var grad = ctx.createLinearGradient(trackX, 0, trackX + trackW, 0);
+    grad.addColorStop(0.0, "rgba(240, 106, 120, 0.72)");
+    grad.addColorStop(0.5, "rgba(246, 211, 121, 0.58)");
+    grad.addColorStop(0.92, "rgba(60, 224, 168, 0.78)");
+    grad.addColorStop(1.0, "rgba(60, 224, 168, 0.95)");
+    ctx.fillStyle = grad;
+    ctx.fill();
+    ctx.strokeStyle = "#2b3547";
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    var safeNorm = (0.92 + 1.0) * 0.5;
+    var safeX = trackX + safeNorm * trackW;
+    ctx.save();
+    ctx.strokeStyle = "rgba(234, 239, 245, 0.75)";
+    ctx.lineWidth = isVertical ? 2 : 1.5;
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath();
+    ctx.moveTo(safeX, trackY - 5);
+    ctx.lineTo(safeX, trackY + trackH + 5);
+    ctx.stroke();
+    ctx.restore();
+
+    var pinNorm = clamp((r.subCorr + 1.0) * 0.5, 0.02, 0.98);
+    var pinX = trackX + pinNorm * trackW;
+    var pinW = isVertical ? 10 : 7;
+    var pinH = trackH + (isVertical ? 14 : 10);
+    ctx.save();
+    ctx.shadowColor = "rgba(255, 255, 255, 0.85)";
+    ctx.shadowBlur = isVertical ? 12 : 8;
+    drawRoundRect(ctx, pinX - pinW * 0.5, trackY - (pinH - trackH) * 0.5, pinW, pinH, 3);
+    ctx.fillStyle = "#ffffff";
+    ctx.fill();
+    ctx.restore();
+
+    var lblY = trackY + trackH + (isVertical ? 28 : 19);
+    ctx.font = (isVertical ? 15.5 : 10.5) + "px Consolas, Menlo, monospace";
+    ctx.fillStyle = "#8a99ae";
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "left";
+    ctx.fillText("-1.0 Cancel", trackX, lblY);
+    ctx.textAlign = "center";
+    ctx.fillText("0.0 Wide", trackX + trackW * 0.5, lblY);
+    ctx.fillStyle = "#b7f5de";
+    ctx.textAlign = "right";
+    ctx.fillText("+0.92 Floor", safeX - (isVertical ? 28 : 18), lblY);
+    ctx.fillStyle = "#8a99ae";
+    ctx.textAlign = "right";
+    ctx.fillText("+1.0 Mono", trackX + trackW, lblY);
+  }
+
+  function drawSpectralPanelCanvas(ctx, x, y, w, h, r, isVertical) {
+    var padX = isVertical ? 28 : 18;
+    var rBox = isVertical ? 16 : 11;
+    drawRoundRect(ctx, x, y, w, h, rBox);
+    ctx.fillStyle = "#0a0e16";
+    ctx.fill();
+    ctx.strokeStyle = "#28303d";
+    ctx.lineWidth = isVertical ? 1.5 : 1.2;
+    ctx.stroke();
+
+    var headY = y + (isVertical ? 34 : 21);
+    ctx.font = "bold " + (isVertical ? 17 : 11.5) + "px Consolas, Menlo, monospace";
+    ctx.fillStyle = "#9fb0c4";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText("4-BAND SPECTRAL BALANCE", x + padX, headY);
+
+    ctx.fillStyle = "#7f8ea3";
+    ctx.textAlign = "right";
+    ctx.fillText("RMS dBFS + ENERGY SHARE", x + w - padX, headY);
+
+    var plotL = x + (isVertical ? 76 : 52);
+    var plotR = x + w - (isVertical ? 28 : 18);
+    var plotT = y + (isVertical ? 72 : 46);
+    var plotB = y + h - (isVertical ? 66 : 44);
+    var plotW = plotR - plotL;
+    var plotH = plotB - plotT;
+
+    var dbTicks = [0, -12, -24, -36, -48];
+    ctx.font = (isVertical ? 15 : 10.5) + "px Consolas, Menlo, monospace";
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    for (var t = 0; t < dbTicks.length; t += 1) {
+      var dbTick = dbTicks[t];
+      var ty = plotT + ((-dbTick) / 54.0) * plotH;
+      ctx.strokeStyle = "rgba(58, 71, 92, 0.48)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(plotL, ty + 0.5);
+      ctx.lineTo(plotR, ty + 0.5);
+      ctx.stroke();
+      ctx.fillStyle = "#7f8ea3";
+      ctx.fillText(dbTick + " dB", plotL - (isVertical ? 10 : 7), ty);
+    }
+
+    var bandNames = ["Sub", "Low-Mid", "Presence", "Air"];
+    var bandRanges = ["<120 Hz", "120-600 Hz", "600-4k Hz", ">4k Hz"];
+    var colors = ["#6ec3e4", "#3ce0a8", "#5bb5dc", "#f6d379"];
+    var slotW = plotW / 4.0;
+    var barW = Math.min(isVertical ? 116 : 68, slotW * 0.58);
+
+    for (var b = 0; b < 4; b += 1) {
+      var band = r.bands[b];
+      var cx = plotL + slotW * (b + 0.5);
+      var bx = cx - barW * 0.5;
+      var dbVal = clamp(isFinite(band.db) ? band.db : -54, -54, 0);
+      var pctVal = clamp(isFinite(band.pct) ? band.pct : 0, 0, 100);
+      var norm = clamp((dbVal + 54.0) / 54.0, 0.04, 1.0);
+      var bh = norm * plotH;
+      var by = plotB - bh;
+
+      var barGrad = ctx.createLinearGradient(0, by, 0, plotB);
+      barGrad.addColorStop(0, colors[b]);
+      barGrad.addColorStop(1, "rgba(14, 17, 24, 0.55)");
+      drawRoundRect(ctx, bx, by, barW, bh, isVertical ? 8 : 5);
+      ctx.fillStyle = barGrad;
+      ctx.globalAlpha = 0.88;
+      ctx.fill();
+      ctx.globalAlpha = 1.0;
+      ctx.strokeStyle = colors[b];
+      ctx.lineWidth = isVertical ? 2 : 1.4;
+      ctx.stroke();
+
+      var labelBaseY = Math.max(plotT + (isVertical ? 26 : 18), by - (isVertical ? 10 : 6));
+      ctx.textAlign = "center";
+      ctx.textBaseline = "bottom";
+      ctx.font = "bold " + (isVertical ? 18 : 11.5) + "px Consolas, Menlo, monospace";
+      ctx.fillStyle = "#eaeff5";
+      ctx.fillText(dbVal.toFixed(1) + " dB", cx, labelBaseY - (isVertical ? 18 : 12));
+      ctx.font = "bold " + (isVertical ? 16 : 10.5) + "px Consolas, Menlo, monospace";
+      ctx.fillStyle = colors[b];
+      ctx.fillText(pctVal.toFixed(0) + "% share", cx, labelBaseY);
+
+      ctx.textBaseline = "top";
+      ctx.font = "bold " + (isVertical ? 18 : 11.5) + "px Consolas, Menlo, monospace";
+      ctx.fillStyle = "#eaeff5";
+      ctx.fillText(bandNames[b], cx, plotB + (isVertical ? 12 : 8));
+      ctx.font = (isVertical ? 15 : 10) + "px Consolas, Menlo, monospace";
+      ctx.fillStyle = "#8a99ae";
+      ctx.fillText(bandRanges[b], cx, plotB + (isVertical ? 36 : 24));
+    }
+  }
+
+  function renderLandscapeScoreCard(canvas, r, gradeInfo) {
+    var W = 1200;
+    var H = 630;
+    canvas.width = W;
+    canvas.height = H;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.imageSmoothingEnabled = true;
+
+    var bgGrad = ctx.createLinearGradient(0, 0, W, H);
+    bgGrad.addColorStop(0, "#040507");
+    bgGrad.addColorStop(0.55, "#090d16");
+    bgGrad.addColorStop(1, "#05070c");
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    var glow = ctx.createRadialGradient(1010, 96, 20, 1010, 96, 440);
+    glow.addColorStop(0, hexToRgba(gradeInfo.accent, 0.16));
+    glow.addColorStop(1, "rgba(4, 5, 7, 0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    var frameX = 18;
+    var frameY = 18;
+    var frameW = W - 36;
+    var frameH = H - 36;
+    drawRoundRect(ctx, frameX, frameY, frameW, frameH, 16);
+    ctx.fillStyle = "rgba(12, 15, 23, 0.90)";
+    ctx.fill();
+    ctx.strokeStyle = "#28303d";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.save();
+    drawRoundRect(ctx, frameX, frameY, frameW, frameH, 16);
+    ctx.clip();
+    ctx.fillStyle = gradeInfo.accent;
+    ctx.fillRect(frameX, frameY, frameW, 6);
+    ctx.restore();
+
+    ctx.font = "bold 13px Consolas, Menlo, monospace";
+    ctx.fillStyle = "#6ec3e4";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "top";
+    ctx.fillText("CHROMA AUDIO  /  MIX DOCTOR SCORE CARD", 46, 42);
+
+    ctx.font = "bold 26px 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillStyle = "#eaeff5";
+    ctx.fillText(truncateCanvasText(ctx, r.trackName, 775), 46, 65);
+
+    var chLabel = r.isMono ? "Mono" : (r.numChannels + "ch Stereo");
+    var metaLine = (r.sampleRate / 1000).toFixed(1) + " kHz  |  " + chLabel + "  |  " + formatTime(r.durationSec) + "  |  BS.1770 LUFS + 4x True Peak";
+    ctx.font = "13px Consolas, Menlo, monospace";
+    ctx.fillStyle = "#8e9db2";
+    ctx.fillText(metaLine, 46, 102);
+
+    var gBoxX = 852;
+    var gBoxY = 38;
+    var gBoxW = 302;
+    var gBoxH = 92;
+    drawRoundRect(ctx, gBoxX, gBoxY, gBoxW, gBoxH, 12);
+    ctx.fillStyle = "#080b12";
+    ctx.fill();
+    ctx.strokeStyle = gradeInfo.accent;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = "bold 11px Consolas, Menlo, monospace";
+    ctx.fillStyle = "#9fb0c4";
+    ctx.fillText("MIX READINESS GRADE", gBoxX + gBoxW * 0.5, gBoxY + 17);
+
+    var gradeFontPx = gradeInfo.grade.length <= 2 ? 38 : (gradeInfo.grade.length <= 9 ? 29 : 23);
+    ctx.font = "bold " + gradeFontPx + "px Consolas, Menlo, monospace";
+    ctx.fillStyle = gradeInfo.accent;
+    ctx.fillText(gradeInfo.grade, gBoxX + gBoxW * 0.5, gBoxY + 51);
+
+    ctx.font = "bold 11px Consolas, Menlo, monospace";
+    ctx.fillStyle = "#d7e2ee";
+    ctx.fillText("SCORE " + gradeInfo.score + "/100  |  " + gradeInfo.shortLabel, gBoxX + gBoxW * 0.5, gBoxY + 78);
+
+    ctx.strokeStyle = "#232c3a";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(46, 142.5);
+    ctx.lineTo(1154, 142.5);
+    ctx.stroke();
+
+    var badges = getMetricBadges(r);
+    var metricCards = [
+      {
+        label: "INTEGRATED LUFS",
+        val: r.integratedLufs.toFixed(1) + " LUFS",
+        sub: "Active RMS " + r.activeRmsDb.toFixed(1) + " dBFS  |  ST " + r.shortTermMaxLufs.toFixed(1),
+        badge: badges.lufs
+      },
+      {
+        label: "4x TRUE PEAK",
+        val: (r.truePeakDb >= 0 ? "+" : "") + r.truePeakDb.toFixed(2) + " dBTP",
+        sub: "Sample " + r.samplePeakDb.toFixed(2) + " dBFS  |  " + r.clipCount + " clips",
+        badge: badges.tp
+      },
+      {
+        label: "CREST FACTOR",
+        val: r.crestDb.toFixed(1) + " dB",
+        sub: "Target Punch Window: 7.5 to 16.0 dB",
+        badge: badges.crest
+      },
+      {
+        label: "STEREO WIDTH (>250 Hz)",
+        val: r.stereoWidthPct.toFixed(1) + "%",
+        sub: "Side/Mid Ratio  |  Full Corr " + (r.fullCorr >= 0 ? "+" : "") + r.fullCorr.toFixed(2),
+        badge: badges.width
+      }
+    ];
+
+    var cardW = 274;
+    var cardH = 102;
+    var gap = 16;
+    for (var m = 0; m < metricCards.length; m += 1) {
+      var col = m % 2;
+      var row = Math.floor(m / 2);
+      var cx = 46 + col * (cardW + gap);
+      var cy = 156 + row * (cardH + 14);
+      var mc = metricCards[m];
+
+      drawRoundRect(ctx, cx, cy, cardW, cardH, 11);
+      ctx.fillStyle = "#0a0e16";
+      ctx.fill();
+      ctx.strokeStyle = "#28303d";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      ctx.font = "bold 11px Consolas, Menlo, monospace";
+      ctx.fillStyle = "#9fb0c4";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(mc.label, cx + 15, cy + 21);
+
+      drawBadgePill(ctx, mc.badge.text, cx + cardW - 14, cy + 21, mc.badge.kind, 10, true);
+
+      ctx.font = "bold 26px Consolas, Menlo, monospace";
+      ctx.fillStyle = "#eaeff5";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(mc.val, cx + 15, cy + 56);
+
+      ctx.font = "11px Consolas, Menlo, monospace";
+      ctx.fillStyle = "#8a99ae";
+      ctx.fillText(truncateCanvasText(ctx, mc.sub, cardW - 28), cx + 15, cy + 84);
+    }
+
+    drawPhaseBarCanvas(ctx, 46, 388, 564, 94, r, badges, false);
+    drawSpectralPanelCanvas(ctx, 630, 156, 524, 326, r, false);
+
+    var tipY = 496;
+    var tipH = 60;
+    drawRoundRect(ctx, 46, tipY, 1108, tipH, 10);
+    ctx.fillStyle = "#0a0e16";
+    ctx.fill();
+    ctx.strokeStyle = "#28303d";
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.save();
+    drawRoundRect(ctx, 46, tipY, 1108, tipH, 10);
+    ctx.clip();
+    ctx.fillStyle = gradeInfo.accent;
+    ctx.fillRect(46, tipY, 5, tipH);
+    ctx.restore();
+
+    var tipPillW = drawBadgePill(ctx, "TOP PRESCRIPTION", 64, tipY + tipH * 0.5, gradeInfo.badgeKind, 11, false);
+    var tipTextX = 64 + tipPillW + 16;
+    var tipTextMaxW = 1154 - tipTextX - 18;
+    ctx.font = "14px 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillStyle = "#eaeff5";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    var tipLines = wrapCanvasText(ctx, gradeInfo.topTip, tipTextMaxW, 2);
+    if (tipLines.length === 1) {
+      ctx.fillText(tipLines[0], tipTextX, tipY + tipH * 0.5);
+    } else {
+      ctx.fillText(tipLines[0], tipTextX, tipY + 21);
+      ctx.fillText(tipLines[1], tipTextX, tipY + 41);
+    }
+
+    ctx.font = "bold 13px Consolas, Menlo, monospace";
+    ctx.fillStyle = "#6ec3e4";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText("Analyzed locally at haidood.github.io/chroma-release/tools/mix-doctor", 46, 586);
+
+    ctx.font = "12px Consolas, Menlo, monospace";
+    ctx.fillStyle = "#8a99ae";
+    ctx.textAlign = "right";
+    ctx.fillText("100% Client-Side WebAudio DSP  |  Zero File Uploads  |  Chroma Audio", 1154, 586);
+  }
+
+  function renderVerticalScoreCard(canvas, r, gradeInfo) {
+    var W = 1080;
+    var H = 1920;
+    canvas.width = W;
+    canvas.height = H;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.imageSmoothingEnabled = true;
+
+    var bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+    bgGrad.addColorStop(0, "#040507");
+    bgGrad.addColorStop(0.45, "#0a0f19");
+    bgGrad.addColorStop(1, "#05070c");
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    var glow = ctx.createRadialGradient(W * 0.5, 400, 30, W * 0.5, 400, 520);
+    glow.addColorStop(0, hexToRgba(gradeInfo.accent, 0.17));
+    glow.addColorStop(1, "rgba(4, 5, 7, 0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    var frameX = 40;
+    var frameY = 76;
+    var frameW = W - 80;
+    var frameH = 1740;
+    drawRoundRect(ctx, frameX, frameY, frameW, frameH, 28);
+    ctx.fillStyle = "rgba(12, 15, 23, 0.92)";
+    ctx.fill();
+    ctx.strokeStyle = "#28303d";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.save();
+    drawRoundRect(ctx, frameX, frameY, frameW, frameH, 28);
+    ctx.clip();
+    ctx.fillStyle = gradeInfo.accent;
+    ctx.fillRect(frameX, frameY, frameW, 8);
+    ctx.restore();
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = "bold 20px Consolas, Menlo, monospace";
+    ctx.fillStyle = "#6ec3e4";
+    ctx.fillText("CHROMA AUDIO  /  MIX DOCTOR SCORE CARD", W * 0.5, 130);
+
+    ctx.font = "bold 38px 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillStyle = "#eaeff5";
+    ctx.fillText(truncateCanvasText(ctx, r.trackName, 900), W * 0.5, 184);
+
+    var chLabel = r.isMono ? "Mono" : (r.numChannels + "ch Stereo");
+    var metaLine = (r.sampleRate / 1000).toFixed(1) + " kHz  |  " + chLabel + "  |  " + formatTime(r.durationSec) + "  |  BS.1770 + 4x True Peak";
+    ctx.font = "19px Consolas, Menlo, monospace";
+    ctx.fillStyle = "#9eb0c4";
+    ctx.fillText(metaLine, W * 0.5, 234);
+
+    var gBoxX = 84;
+    var gBoxY = 278;
+    var gBoxW = 912;
+    var gBoxH = 232;
+    drawRoundRect(ctx, gBoxX, gBoxY, gBoxW, gBoxH, 20);
+    ctx.fillStyle = "#080b12";
+    ctx.fill();
+    ctx.strokeStyle = gradeInfo.accent;
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    ctx.font = "bold 17px Consolas, Menlo, monospace";
+    ctx.fillStyle = "#9fb0c4";
+    ctx.fillText("OVERALL MIX READINESS GRADE", W * 0.5, gBoxY + 38);
+
+    var bigGradePx = gradeInfo.grade.length <= 2 ? 96 : (gradeInfo.grade.length <= 9 ? 72 : 58);
+    ctx.font = "bold " + bigGradePx + "px Consolas, Menlo, monospace";
+    ctx.fillStyle = gradeInfo.accent;
+    ctx.fillText(gradeInfo.grade, W * 0.5, gBoxY + 122);
+
+    ctx.font = "bold 19px Consolas, Menlo, monospace";
+    ctx.fillStyle = "#e3ecf5";
+    ctx.fillText("READINESS SCORE " + gradeInfo.score + " / 100   |   " + gradeInfo.label.toUpperCase(), W * 0.5, gBoxY + 196);
+
+    var badges = getMetricBadges(r);
+    var metricCards = [
+      {
+        label: "INTEGRATED LUFS",
+        val: r.integratedLufs.toFixed(1) + " LUFS",
+        sub: "RMS " + r.activeRmsDb.toFixed(1) + " dBFS  |  ST " + r.shortTermMaxLufs.toFixed(1),
+        badge: badges.lufs
+      },
+      {
+        label: "4x TRUE PEAK",
+        val: (r.truePeakDb >= 0 ? "+" : "") + r.truePeakDb.toFixed(2) + " dBTP",
+        sub: "Sample " + r.samplePeakDb.toFixed(2) + " dBFS  |  " + r.clipCount + " clips",
+        badge: badges.tp
+      },
+      {
+        label: "CREST FACTOR",
+        val: r.crestDb.toFixed(1) + " dB",
+        sub: "Healthy Punch: 7.5 to 16.0 dB",
+        badge: badges.crest
+      },
+      {
+        label: "STEREO WIDTH (>250 Hz)",
+        val: r.stereoWidthPct.toFixed(1) + "%",
+        sub: "Side/Mid  |  Full Corr " + (r.fullCorr >= 0 ? "+" : "") + r.fullCorr.toFixed(2),
+        badge: badges.width
+      }
+    ];
+
+    var cardW = 442;
+    var cardH = 164;
+    var colGap = 28;
+    var rowGap = 24;
+    for (var m = 0; m < metricCards.length; m += 1) {
+      var col = m % 2;
+      var row = Math.floor(m / 2);
+      var cx = 84 + col * (cardW + colGap);
+      var cy = 538 + row * (cardH + rowGap);
+      var mc = metricCards[m];
+
+      drawRoundRect(ctx, cx, cy, cardW, cardH, 16);
+      ctx.fillStyle = "#0a0e16";
+      ctx.fill();
+      ctx.strokeStyle = "#28303d";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.font = "bold 16px Consolas, Menlo, monospace";
+      ctx.fillStyle = "#9fb0c4";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(mc.label, cx + 24, cy + 34);
+
+      drawBadgePill(ctx, mc.badge.text, cx + cardW - 22, cy + 34, mc.badge.kind, 13.5, true);
+
+      ctx.font = "bold 44px Consolas, Menlo, monospace";
+      ctx.fillStyle = "#eaeff5";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(mc.val, cx + 24, cy + 92);
+
+      ctx.font = "16px Consolas, Menlo, monospace";
+      ctx.fillStyle = "#8e9db2";
+      ctx.fillText(truncateCanvasText(ctx, mc.sub, cardW - 44), cx + 24, cy + 136);
+    }
+
+    drawPhaseBarCanvas(ctx, 84, 914, 912, 166, r, badges, true);
+    drawSpectralPanelCanvas(ctx, 84, 1104, 912, 382, r, true);
+
+    var tipY = 1510;
+    var tipH = 162;
+    drawRoundRect(ctx, 84, tipY, 912, tipH, 16);
+    ctx.fillStyle = "#0a0e16";
+    ctx.fill();
+    ctx.strokeStyle = "#28303d";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.save();
+    drawRoundRect(ctx, 84, tipY, 912, tipH, 16);
+    ctx.clip();
+    ctx.fillStyle = gradeInfo.accent;
+    ctx.fillRect(84, tipY, 7, tipH);
+    ctx.restore();
+
+    drawBadgePill(ctx, "TOP PRESCRIPTION", 112, tipY + 34, gradeInfo.badgeKind, 15, false);
+
+    ctx.font = "22px 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillStyle = "#eaeff5";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "top";
+    var vLines = wrapCanvasText(ctx, gradeInfo.topTip, 854, 3);
+    for (var li = 0; li < vLines.length; li += 1) {
+      ctx.fillText(vLines[li], 112, tipY + 62 + li * 30);
+    }
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = "bold 20px Consolas, Menlo, monospace";
+    ctx.fillStyle = "#6ec3e4";
+    ctx.fillText("Analyzed locally at haidood.github.io/chroma-release/tools/mix-doctor", W * 0.5, 1732);
+
+    ctx.font = "17px Consolas, Menlo, monospace";
+    ctx.fillStyle = "#8a99ae";
+    ctx.fillText("100% Client-Side WebAudio DSP  |  Zero File Uploads  |  Chroma Audio", W * 0.5, 1770);
+  }
+
+  function drawStandbyPreviewCard(canvas) {
+    if (!canvas) return;
+    canvas.width = 1200;
+    canvas.height = 630;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    var bgGrad = ctx.createLinearGradient(0, 0, 1200, 630);
+    bgGrad.addColorStop(0, "#040507");
+    bgGrad.addColorStop(1, "#0b101b");
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, 1200, 630);
+
+    drawRoundRect(ctx, 22, 22, 1156, 586, 16);
+    ctx.fillStyle = "rgba(12, 16, 24, 0.90)";
+    ctx.fill();
+    ctx.strokeStyle = "#28303d";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.fillStyle = "#6ec3e4";
+    ctx.fillRect(22, 22, 1156, 5);
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = "bold 18px Consolas, Menlo, monospace";
+    ctx.fillStyle = "#6ec3e4";
+    ctx.fillText("CHROMA AUDIO  /  SHAREABLE MIX SCORE CARD", 600, 185);
+
+    ctx.font = "bold 38px 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif";
+    ctx.fillStyle = "#eaeff5";
+    ctx.fillText("Drop Any Track or Load the 140 BPM Sample", 600, 265);
+
+    ctx.font = "22px Consolas, Menlo, monospace";
+    ctx.fillStyle = "#9eb0c4";
+    ctx.fillText("Generates 1200x630 (Discord / X) & 1080x1920 (Story / Reels) PNGs", 600, 330);
+
+    ctx.font = "18px Consolas, Menlo, monospace";
+    ctx.fillStyle = "#7f8ea3";
+    ctx.fillText("Grade (A+ / A / B / C / Needs Sub Fix / Clipping) + LUFS + 4x True Peak + Sub Phase + 4-Band Chart", 600, 390);
+
+    ctx.font = "bold 17px Consolas, Menlo, monospace";
+    ctx.fillStyle = "#3ce0a8";
+    ctx.fillText("Analyzed locally at haidood.github.io/chroma-release/tools/mix-doctor", 600, 535);
+  }
+
+  function renderScoreCardPanel(r, gradeInfo) {
+    if (!gradeBanner || !gradeCodeEl) return;
+    gradeBanner.className = "grade-banner grade-" + gradeInfo.badgeKind;
+    gradeCodeEl.textContent = gradeInfo.grade;
+    gradeScoreMetaEl.textContent = "Readiness Score: " + gradeInfo.score + "/100 (" + gradeInfo.label + ")";
+    gradeLabelPill.textContent = gradeInfo.shortLabel;
+    gradeLabelPill.className = "badge badge-" + gradeInfo.badgeKind;
+    gradeStatusBadge.textContent = "GRADE: " + gradeInfo.grade.toUpperCase();
+    gradeStatusBadge.className = "badge badge-" + gradeInfo.badgeKind;
+    gradeTipEl.textContent = gradeInfo.topTip;
+
+    exportLandscapeBtn.disabled = false;
+    exportStoryBtn.disabled = false;
+    scorecardNoteEl.textContent = "Ready to export locally for " + r.trackName + " (1200x630 PNG or 1080x1920 PNG).";
+    if (scorecardPreviewLabel) {
+      scorecardPreviewLabel.textContent = "Live Preview: 1200x630 PNG (" + gradeInfo.grade + ")";
+    }
+    if (scorecardPreviewCanvas) {
+      renderLandscapeScoreCard(scorecardPreviewCanvas, r, gradeInfo);
+    }
+  }
+
+  function sanitizeFileSlug(name) {
+    var base = String(name || "mix").replace(/\.[^.]+$/, "").toLowerCase();
+    var slug = base.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48);
+    return slug || "mix";
+  }
+
+  function triggerBlobDownload(blob, fileName) {
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement("a");
+    link.href = url;
+    link.download = fileName;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  }
+
+  function exportScoreCardPng(format) {
+    var r = state.lastReport;
+    if (!r) return;
+    var gradeInfo = r.gradeInfo || computeMixGrade(r);
+    var offscreen = document.createElement("canvas");
+    var isStory = format === "story";
+    var btn = isStory ? exportStoryBtn : exportLandscapeBtn;
+    var originalLabel = isStory
+      ? "Save Story / Reels Score Card (1080x1920 PNG)"
+      : "Save Discord / X Score Card (1200x630 PNG)";
+
+    if (isStory) {
+      renderVerticalScoreCard(offscreen, r, gradeInfo);
+    } else {
+      renderLandscapeScoreCard(offscreen, r, gradeInfo);
+    }
+
+    var dimTag = isStory ? "1080x1920" : "1200x630";
+    var fileName = "chroma-mix-doctor-" + dimTag + "-" + sanitizeFileSlug(r.trackName) + ".png";
+
+    function markSaved() {
+      btn.textContent = "Saved " + dimTag + " PNG";
+      scorecardNoteEl.textContent = "Exported " + fileName + " locally (" + dimTag + " PNG, zero server uploads).";
+      setTimeout(function () { btn.textContent = originalLabel; }, 2000);
+    }
+
+    if (offscreen.toBlob) {
+      offscreen.toBlob(function (blob) {
+        if (!blob) return;
+        triggerBlobDownload(blob, fileName);
+        markSaved();
+      }, "image/png");
+    } else {
+      var dataUrl = offscreen.toDataURL("image/png");
+      var link = document.createElement("a");
+      link.href = dataUrl;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      markSaved();
+    }
+  }
+
   function processDecodedBuffer(audioBuffer, fileName) {
     stopPlayback(true);
     state.audioBuffer = audioBuffer;
@@ -2084,15 +3270,18 @@
     requestAnimationFrame(function () {
       try {
         var report = analyzeAudioBuffer(audioBuffer, fileName);
+        var gradeInfo = computeMixGrade(report);
+        report.gradeInfo = gradeInfo;
         state.lastReport = report;
         renderMetrics(report);
+        renderScoreCardPanel(report, gradeInfo);
         renderPrescriptions(report);
         playerDeck.classList.add("is-visible");
         updateTimeLabel();
         drawWaveform();
         drawSpectrum();
         var chLabel = report.isMono ? "Mono" : (report.numChannels + "ch Stereo");
-        var metaStr = (report.sampleRate / 1000).toFixed(1) + " kHz | " + chLabel + " | " + formatTime(report.durationSec) + " | " + report.elapsedMs + " ms";
+        var metaStr = "Grade: " + gradeInfo.grade + " (" + gradeInfo.score + "/100) | " + (report.sampleRate / 1000).toFixed(1) + " kHz | " + chLabel + " | " + formatTime(report.durationSec) + " | " + report.elapsedMs + " ms";
         setStatus("Analyzed " + fileName + " locally (zero bytes uploaded).", metaStr, "ready");
       } catch (err) {
         setStatus("Analysis failed: " + (err && err.message ? err.message : String(err)), "Error", "error");
@@ -2243,21 +3432,37 @@
   copyReportBtn.addEventListener("click", function () {
     var r = state.lastReport;
     if (!r || !navigator.clipboard) return;
+    var g = r.gradeInfo || computeMixGrade(r);
     var lines = [
       "Chroma Audio Mix Doctor Report",
       "Track: " + r.trackName + " (" + (r.sampleRate / 1000).toFixed(1) + " kHz, " + (r.isMono ? "Mono" : "Stereo") + ", " + formatTime(r.durationSec) + ")",
+      "Mix Readiness Grade: " + g.grade + " (" + g.score + "/100, " + g.label + ")",
       "Integrated LUFS (BS.1770): " + r.integratedLufs.toFixed(1) + " LUFS (Active RMS: " + r.activeRmsDb.toFixed(1) + " dBFS)",
       "4x True Peak: " + (r.truePeakDb >= 0 ? "+" : "") + r.truePeakDb.toFixed(2) + " dBTP (Sample Peak: " + r.samplePeakDb.toFixed(2) + " dBFS, Clips >= 0.999: " + r.clipCount + ")",
       "Crest Factor: " + r.crestDb.toFixed(1) + " dB",
       "Sub Phase (<120 Hz): " + (r.subCorr >= 0 ? "+" : "") + r.subCorr.toFixed(2) + " (Full-Band: " + (r.fullCorr >= 0 ? "+" : "") + r.fullCorr.toFixed(2) + ")",
       "Stereo Width (>250 Hz Side/Mid): " + r.stereoWidthPct.toFixed(1) + "%",
-      "4-Band Balance: Sub " + r.bands[0].db.toFixed(1) + " dB (" + r.bands[0].pct.toFixed(0) + "%), Low-Mid " + r.bands[1].db.toFixed(1) + " dB (" + r.bands[1].pct.toFixed(0) + "%), Presence " + r.bands[2].db.toFixed(1) + " dB (" + r.bands[2].pct.toFixed(0) + "%), Air " + r.bands[3].db.toFixed(1) + " dB (" + r.bands[3].pct.toFixed(0) + "%)"
+      "4-Band Balance: Sub " + r.bands[0].db.toFixed(1) + " dB (" + r.bands[0].pct.toFixed(0) + "%), Low-Mid " + r.bands[1].db.toFixed(1) + " dB (" + r.bands[1].pct.toFixed(0) + "%), Presence " + r.bands[2].db.toFixed(1) + " dB (" + r.bands[2].pct.toFixed(0) + "%), Air " + r.bands[3].db.toFixed(1) + " dB (" + r.bands[3].pct.toFixed(0) + "%)",
+      "Top Tip: " + g.topTip,
+      "Analyzed locally at https://haidood.github.io/chroma-release/tools/mix-doctor/"
     ];
     navigator.clipboard.writeText(lines.join("\n")).then(function () {
       copyReportBtn.textContent = "Copied";
       setTimeout(function () { copyReportBtn.textContent = "Copy Report"; }, 1800);
     }).catch(function () {});
   });
+
+  if (exportLandscapeBtn) {
+    exportLandscapeBtn.addEventListener("click", function () {
+      exportScoreCardPng("landscape");
+    });
+  }
+
+  if (exportStoryBtn) {
+    exportStoryBtn.addEventListener("click", function () {
+      exportScoreCardPng("story");
+    });
+  }
 
   waveCanvas.addEventListener("mousedown", function (ev) {
     state.draggingWave = true;
@@ -2285,7 +3490,15 @@
     drawSpectrum();
   });
 
+  window.ChromaMixDoctor = {
+    computeMixGrade: computeMixGrade,
+    renderLandscapeScoreCard: renderLandscapeScoreCard,
+    renderVerticalScoreCard: renderVerticalScoreCard,
+    sanitizeFileSlug: sanitizeFileSlug
+  };
+
   drawSpectrum();
+  drawStandbyPreviewCard(scorecardPreviewCanvas);
 })();
 </script>
 </body>

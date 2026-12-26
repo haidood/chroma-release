@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Install &amp; Set Up ChromaEQ in Bitwig Studio (SHA-256, CPU &amp; 3 Racks) | Chroma Audio</title>
+<meta name="description" content="Exact Bitwig Studio scan path, verified SHA-256 hash, real 48 kHz CPU metrics, and 3 starting-point recipes for ChromaEQ v1.1.1 on Windows x64 VST3/VST2 and Universal macOS AUv2/VST3 (USD $5 / CAD $7 / EUR 5 / GBP 4 or USD $15 / CAD $19 / EUR 14 / GBP 12).">
+<link rel="canonical" href="https://haidood.github.io/chroma-release/guides/chromaeq-bitwig/">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://haidood.github.io/chroma-release/sitemap.xml">
+<link rel="alternate" type="application/json" title="Chroma Audio Catalog JSON" href="https://haidood.github.io/chroma-release/ai-catalog.json">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Chroma Audio">
+<meta property="og:url" content="https://haidood.github.io/chroma-release/guides/chromaeq-bitwig/">
+<meta property="og:title" content="How to Install &amp; Set Up ChromaEQ in Bitwig Studio (SHA-256, CPU &amp; 3 Racks) | Chroma Audio">
+<meta property="og:description" content="Exact Bitwig Studio scan path, verified SHA-256 hash, real 48 kHz CPU metrics, and 3 starting-point recipes for ChromaEQ v1.1.1 on Windows x64 VST3/VST2 and Universal macOS AUv2/VST3 (USD $5 / CAD $7 / EUR 5 / GBP 4 or USD $15 / CAD $19 / EUR 14 / GBP 12).">
+<meta property="og:image" content="https://haidood.github.io/chroma-release/docs/assets/ChromaEQ_Screen.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ChromaAudio">
+<meta name="twitter:title" content="How to Install &amp; Set Up ChromaEQ in Bitwig Studio (SHA-256, CPU &amp; 3 Racks) | Chroma Audio">
+<meta name="twitter:description" content="Exact Bitwig Studio scan path, verified SHA-256 hash, real 48 kHz CPU metrics, and 3 starting-point recipes for ChromaEQ v1.1.1 on Windows x64 VST3/VST2 and Universal macOS AUv2/VST3 (USD $5 / CAD $7 / EUR 5 / GBP 4 or USD $15 / CAD $19 / EUR 14 / GBP 12).">
+<meta name="twitter:image" content="https://haidood.github.io/chroma-release/docs/assets/ChromaEQ_Screen.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to install and set up ChromaEQ in Bitwig Studio",
+  "description": "Exact Bitwig Studio scan path, verified SHA-256 hash, real 48 kHz CPU metrics, and 3 starting-point recipes for ChromaEQ v1.1.1 on Windows x64 VST3/VST2 and Universal macOS AUv2/VST3 (USD $5 / CAD $7 / EUR 5 / GBP 4 or USD $15 / CAD $19 / EUR 14 / GBP 12).",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Copy the verified .vst3 binary into C:\\Program Files\\Common Files\\VST3\\ on Windows (or ~/Library/Audio/Plug-Ins/VST3/ on macOS for Universal Mac ports)."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "text": "Open Bitwig Studio, click the Bitwig Logo (Dashboard) -> Settings -> Locations -> Plug-in Locations."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "text": "Confirm your VST3 directory is listed (Bitwig watches standard VST3 folders automatically and rescans in the background)."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "text": "Under Settings -> Plug-ins, keep Plug-in Hosting Mode set to Individually or By plug-in for isolated crash protection, then press + on any track to insert the Chroma VST3."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "text": "Right-click any parameter in the Bitwig Device Panel strip and select Add Automation Lane (or arm Transport Automation Write) to record clip-level or arranger automation cleanly."
+    }
+  ],
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "Bitwig Studio"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "ChromaEQ v1.1.1"
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://haidood.github.io/chroma-release/#organization",
+    "name": "Chroma Audio LLC",
+    "url": "https://haidood.github.io/chroma-release/",
+    "sameAs": [
+      "https://x.com/ChromaAudio",
+      "https://discord.gg/PkSZBJ6uTU",
+      "https://github.com/haidood/chroma-release",
+      "https://github.com/haidood/scoop-chroma-audio",
+      "https://github.com/haidood/homebrew-chroma-audio",
+      "https://github.com/haidood/ChomaAudioSuite",
+      "https://chroma-cdn.chromaaudio.workers.dev/",
+      "https://chroma-cdn.chromaaudio.workers.dev/buy",
+      "https://soundcloud.com/chromaaudiosuite"
+    ]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Chroma Audio Suite",
+      "item": "https://haidood.github.io/chroma-release/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ChromaEQ",
+      "item": "https://haidood.github.io/chroma-release/plugins/chromaeq/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Bitwig Studio Setup Guide",
+      "item": "https://haidood.github.io/chroma-release/guides/chromaeq-bitwig/"
+    }
+  ]
+}
+</script>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:#040507; color:#eaeff5; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif; line-height:1.6; }
+a { color:#6ec3e4; text-decoration:none; }
+a:hover { text-decoration:underline; }
+code { font-family:Consolas,ui-monospace,Menlo,monospace; font-size:12.5px; background:#070a10; border:1px solid #243040; border-radius:4px; padding:1px 6px; color:#d8ecf8; }
+pre { background:#060910; border:1px solid #243040; border-left:3px solid #6ec3e4; border-radius:8px; padding:12px 14px; overflow-x:auto; margin:10px 0; }
+pre code { background:transparent; border:0; padding:0; font-size:12.5px; line-height:1.55; color:#d8ecf8; display:block; white-space:pre; }
+.nav { background:#080a0f; border-bottom:1px solid #28303d; padding:13px 20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+.brand { font-weight:700; letter-spacing:0.8px; color:#eaeff5; display:flex; align-items:center; gap:10px; }
+.nav-links { display:flex; flex-wrap:wrap; gap:8px; }
+.wrap { max-width:1020px; margin:0 auto; padding:26px 18px 60px; }
+.crumbs { font-family:Consolas,ui-monospace,monospace; font-size:12px; color:#93a6bc; margin-bottom:14px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.card { background:#0e1118; border:1px solid #28303d; border-radius:10px; padding:22px; margin-bottom:20px; }
+.card-cyan { border-left:4px solid #6ec3e4; }
+.card-green { border-left:4px solid #2db987; }
+.card-gold { border-left:4px solid #f6d379; }
+.eyebrow { font-family:Consolas,ui-monospace,monospace; font-size:11.5px; letter-spacing:0.45px; font-weight:700; color:#6ec3e4; margin-bottom:6px; text-transform:uppercase; }
+.eyebrow-green { color:#2db987; }
+.eyebrow-gold { color:#f6d379; }
+h1 { font-size:27px; line-height:1.25; margin:4px 0 10px; color:#f3f7fc; }
+h2 { font-size:19px; margin:0 0 12px; border-bottom:1px solid #243040; padding-bottom:7px; color:#eef4fb; }
+h3 { font-size:15.5px; margin:0 0 6px; color:#eef4fb; }
+p { color:#c2cfde; font-size:14.5px; margin-bottom:10px; }
+p:last-child { margin-bottom:0; }
+.muted { color:#9eb0c4; font-size:13.5px; }
+.btn { display:inline-block; padding:9px 14px; border-radius:6px; border:1px solid #2d3848; background:#161d28; color:#eaeff5; font-weight:600; font-size:13px; cursor:pointer; }
+.btn:hover { border-color:#6ec3e4; text-decoration:none; background:#1c2636; }
+.btn-green { background:linear-gradient(180deg,#24a879,#197856); border-color:#3ce0a8; color:#ffffff; }
+.btn-green:hover { background:linear-gradient(180deg,#2ab986,#1e8b64); }
+.btn-blue { background:linear-gradient(180deg,#2679a6,#195476); border-color:#5bb5dc; color:#ffffff; }
+.btn-gold { background:linear-gradient(180deg,#d9a338,#9c6f19); border-color:#f6d379; color:#0b0d12; }
+.btn-row { display:flex; flex-wrap:wrap; gap:9px; margin-top:12px; }
+.pill { display:inline-block; font-family:Consolas,ui-monospace,monospace; font-size:11.5px; padding:4px 9px; border-radius:4px; border:1px solid #28303d; background:#090c13; color:#b8c7d8; margin:0 6px 6px 0; }
+.pill-green { border-color:rgba(60,224,168,0.45); color:#8ff3ce; background:rgba(45,185,135,0.12); }
+.pill-gold { border-color:rgba(246,211,121,0.45); color:#f6d379; background:rgba(246,211,121,0.10); }
+.pill-cyan { border-color:rgba(110,195,228,0.45); color:#8ad8f4; background:rgba(110,195,228,0.10); }
+.grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:14px; }
+.grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; }
+.grid-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+.subcard { background:#080b11; border:1px solid #242e3c; border-radius:8px; padding:15px; }
+.stat-box { background:#080b11; border:1px solid #242e3c; border-radius:8px; padding:12px 14px; }
+.stat-lbl { font-family:Consolas,ui-monospace,monospace; font-size:11px; color:#8ea2b8; text-transform:uppercase; margin-bottom:4px; }
+.stat-val { font-family:Consolas,ui-monospace,monospace; font-size:18px; font-weight:700; color:#eef4fb; }
+.stat-sub { font-size:12px; color:#9eb0c4; margin-top:3px; }
+table { width:100%; border-collapse:collapse; margin:10px 0; font-size:13.5px; }
+th, td { text-align:left; padding:9px 10px; border-bottom:1px solid #212a37; vertical-align:top; }
+th { font-family:Consolas,ui-monospace,monospace; font-size:11.5px; color:#8ad8f4; text-transform:uppercase; background:#090d14; }
+td.mono { font-family:Consolas,ui-monospace,monospace; font-size:12.5px; color:#dce9f7; }
+.sha-cell { font-family:Consolas,ui-monospace,monospace; font-size:11.5px; color:#8ff3ce; word-break:break-all; }
+.hero-shot { width:100%; max-height:360px; object-fit:contain; background:#06080c; border-radius:8px; border:1px solid #242e3c; margin:12px 0; display:block; }
+.step-list { list-style:none; counter-reset:step; display:flex; flex-direction:column; gap:10px; margin:10px 0; }
+.step-list li { counter-increment:step; background:#080b11; border:1px solid #242e3c; border-radius:8px; padding:12px 14px 12px 46px; position:relative; font-size:14px; color:#cfdbe8; }
+.step-list li::before { content:counter(step); position:absolute; left:13px; top:12px; width:22px; height:22px; border-radius:50%; background:rgba(110,195,228,0.16); border:1px solid rgba(110,195,228,0.5); color:#6ec3e4; font-family:Consolas,ui-monospace,monospace; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+.slot-card { background:#080b11; border:1px solid #242e3c; border-left:3px solid #6ec3e4; border-radius:8px; padding:14px 16px; margin-bottom:12px; }
+.slot-hdr { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; }
+.slot-num { font-family:Consolas,ui-monospace,monospace; font-size:11.5px; color:#6ec3e4; font-weight:700; }
+.audio-box { background:#070a10; border:1px solid rgba(110,195,228,0.34); border-radius:8px; padding:14px 16px; margin:12px 0; }
+.audio-box audio { width:100%; height:36px; margin-top:8px; filter:invert(0.92) hue-rotate(180deg) contrast(0.95); border-radius:6px; }
+.packs-bar { background:linear-gradient(135deg,#0c1522,#080c13); border:1px solid rgba(60,224,168,0.35); border-radius:10px; padding:18px 20px; margin-bottom:20px; }
+.cta-strip { background:linear-gradient(180deg,#111622,#090c12); border:1px solid #2a3444; border-radius:10px; padding:18px 20px; margin-bottom:20px; }
+.tier-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin-top:12px; }
+.tier-box { background:#070a10; border:1px solid #242e3c; border-radius:8px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px; }
+.tier-box-gold { border-color:rgba(246,211,121,0.48); background:linear-gradient(180deg,rgba(34,28,16,0.45),#070a10); }
+.tier-price { font-family:Consolas,ui-monospace,monospace; font-size:13px; color:#f6d379; font-weight:700; margin-bottom:4px; }
+.pitch-deck { background:linear-gradient(160deg,#0c1520,#070a10); border:1px solid rgba(110,195,228,0.42); border-radius:10px; padding:18px 20px; margin-bottom:20px; }
+.pitch-controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px; }
+.pitch-btn { padding:9px 14px; border-radius:6px; border:1px solid #355068; background:#122030; color:#eaf4fc; font-family:Consolas,ui-monospace,monospace; font-size:12.5px; font-weight:700; cursor:pointer; }
+.pitch-btn:hover { border-color:#6ec3e4; background:#183049; }
+.pitch-btn.is-active { background:#1d6f55; border-color:#3ce0a8; color:#ffffff; }
+.pitch-status { font-family:Consolas,ui-monospace,monospace; font-size:12px; color:#8ff3ce; margin-top:10px; min-height:18px; }
+.copy-btn { padding:3px 8px; border-radius:4px; border:1px solid #2b3a4d; background:#0d131d; color:#8ad8f4; font-family:Consolas,ui-monospace,monospace; font-size:11px; cursor:pointer; margin-left:6px; }
+.copy-btn:hover { border-color:#6ec3e4; color:#ffffff; }
+.footer { border-top:1px solid #242e3c; padding-top:18px; margin-top:26px; font-size:12.5px; color:#8ea2b8; }
+@media (max-width:680px) { h1 { font-size:22px; } .card { padding:16px; } table { font-size:12.5px; } th, td { padding:7px 6px; } }
+</style>
+</head>
+<body>
+<nav class="nav"><a class="brand" href="../../"><img src="../../docs/assets/chroma_logo.svg" alt="Chroma Audio" style="height:20px;width:auto;display:block;"></a><div class="nav-links"><a class="btn" href="../../">All Plugins</a><a class="btn" href="../../free-vst-plugins/">Free VST3 &amp; AU</a><a class="btn" href="../../tools/mix-doctor/">Mix Doctor</a><a class="btn" href="../../tools/sub-fixer/">Sub Fixer</a><a class="btn" href="../../tools/studio-calc/">Studio Calc</a><a class="btn" href="https://chroma-cdn.chromaaudio.workers.dev/demo" target="_blank" rel="noopener">Browser DSP Test</a><a class="btn btn-gold" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Complete Suite ($15)</a></div></nav>
+<main class="wrap">
+<div class="crumbs"><a href="../../">Chroma Audio</a> / <a href="../../plugins/chromaeq/">ChromaEQ</a> / <span>Bitwig Studio Setup</span></div><section class="card card-cyan"><div class="eyebrow">DAW SETUP GUIDE &middot; MASTERING &middot; v1.1.1</div><h1>ChromaEQ in Bitwig Studio: Install Paths, SHA-256 &amp; 3 Rack Recipes</h1><p>8-Band Surgical &amp; Natural-Phase M/S Dynamic Studio Equalizer. A complete mixing and mastering parametric EQ housed in bead-blasted anodized aluminum with knurled metal dials, 1-swipe plot band creation, forgiving node targets, Natural Analog Air (NAT 2X), TIGHT adaptive dynamic carving, 6-96 dB/oct brickwall slopes, Stereo/Mid/Side/Left/Right routing &amp; soloing, [MATCH], 2048-pt FFT peak hold, and 64 studio presets.</p><div style="margin:10px 0 4px;"><span class="pill pill-green">WIN x64 VST3/VST2 + UNIVERSAL MACOS AU/VST3</span><span class="pill pill-gold">14-DAY TRIAL / SUITE ($15)</span><span class="pill pill-green">STEINBERG VST 3.8.1 VALIDATOR: 47/47 PASS</span></div><img class="hero-shot" src="../../docs/assets/ChromaEQ_Screen.png" alt="ChromaEQ plugin interface in Bitwig Studio" loading="lazy"><div class="btn-row"><a class="btn btn-green" href="https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaEQ.vst3">Direct Win64 VST3 (14-Day Trial)</a><a class="btn" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe" download="ChromaUpdater.exe">Windows Suite Installer</a><a class="btn" href="https://chroma-cdn.chromaaudio.workers.dev/download/macosvst3">macOS Universal VST3 (.dmg)</a><a class="btn" href="https://chroma-cdn.chromaaudio.workers.dev/xmas" target="_blank" rel="noopener">Free Holiday Pass (Through Jan 5)</a><a class="btn" href="../../plugins/chromaeq/">Full Plugin Specs</a><a class="btn btn-blue" href="../../tools/mix-doctor/">Mix Doctor</a><a class="btn btn-blue" href="../../tools/sub-fixer/">Sub Fixer</a></div></section><div class="card card-green"><div class="eyebrow eyebrow-green">CROSS-PLATFORM SUPPORT VERIFIED</div><h2>Windows x64 + Universal macOS Support for ChromaEQ</h2><p>ChromaEQ is natively compiled for both Windows x64 and Universal macOS (Apple Silicon M1-M4 arm64 + Intel x86_64) as AUv2 (.component) and VST3 (.vst3). Matching Windows/macOS VST3 FUIDs preserve project recall cleanly when sharing Bitwig Studio sessions across studios.</p></div><section class="card"><div class="eyebrow">EXACT PLUGIN SCAN FOLDERS &middot; BITWIG STUDIO 5 (PRODUCER, ESSENTIALS, STUDIO)</div><h2>Install ChromaEQ in Bitwig Studio</h2><table><thead><tr><th>Format / Target</th><th>Exact Directory</th><th>Notes</th></tr></thead><tbody><tr><td>Windows x64 VST3 (System)</td><td class="mono">C:\Program Files\Common Files\VST3\ChromaEQ.vst3</td><td>Recommended Steinberg VST 3.8.1 path for Bitwig Studio</td></tr><tr><td>Windows x64 VST3 (User / Scoop)</td><td class="mono">%LOCALAPPDATA%\Programs\Common\VST3\ChromaEQ.vst3</td><td>Zero-admin per-user install path</td></tr><tr><td>Windows x64 VST2 (Legacy)</td><td class="mono">C:\Program Files\VstPlugins\ChromaEQ.dll</td><td>Optional legacy VST2 fallback alongside native VST3 sandboxing</td></tr><tr><td>macOS Universal AUv2 (.component)</td><td class="mono">~/Library/Audio/Plug-Ins/Components/</td><td>Apple Silicon M1-M4 + Intel, auval verified</td></tr><tr><td>macOS Universal VST3 (.vst3)</td><td class="mono">~/Library/Audio/Plug-Ins/VST3/</td><td>47/47 Steinberg VST 3.8 validated</td></tr></tbody></table><ol class="step-list"><li>Copy the verified <code>.vst3</code> binary into <code>C:\Program Files\Common Files\VST3\</code> on Windows (or <code>~/Library/Audio/Plug-Ins/VST3/</code> on macOS for Universal Mac ports).</li><li>Open Bitwig Studio, click the <strong>Bitwig Logo (Dashboard) -&gt; Settings -&gt; Locations -&gt; Plug-in Locations</strong>.</li><li>Confirm your VST3 directory is listed (Bitwig watches standard VST3 folders automatically and rescans in the background).</li><li>Under <strong>Settings -&gt; Plug-ins</strong>, keep <strong>Plug-in Hosting Mode</strong> set to <strong>Individually</strong> or <strong>By plug-in</strong> for isolated crash protection, then press <code>+</code> on any track to insert the Chroma VST3.</li><li>Right-click any parameter in the Bitwig Device Panel strip and select <strong>Add Automation Lane</strong> (or arm Transport <strong>Automation Write</strong>) to record clip-level or arranger automation cleanly.</li></ol><h3>Windows PowerShell (Official Scoop Bucket)</h3><pre><code>scoop bucket add chroma https://github.com/haidood/scoop-chroma-audio
+scoop install chroma-audio-updater</code></pre><p class="muted">Installs verified binaries automatically into <code>%LOCALAPPDATA%\Programs\Common\VST3\</code> with zero admin prompt.</p><h3>macOS Terminal (Official Homebrew Tap)</h3><pre><code>brew tap haidood/chroma-audio
+brew install --cask --no-quarantine chroma-audio-vst3-suite</code></pre><p class="muted">Supports Apple Silicon (M1-M4 arm64) and Intel (x86_64) Macs with automatic quarantine clearance.</p></section><section class="card"><div class="eyebrow eyebrow-green">CRYPTOGRAPHIC VERIFICATION / CHECKSUMS.JSON</div><h2>Verified SHA-256 Checksums for ChromaEQ</h2><p>Verify downloaded binaries before scanning in your DAW. Every hash below is pulled directly from Chroma Audio public <code>checksums.json</code>.</p><table><thead><tr><th>Filename</th><th>Platform</th><th>Size</th><th>SHA-256 Hash</th></tr></thead><tbody><tr><td class="mono">ChromaEQ.vst3</td><td>Win64 VST3</td><td class="mono">820.0 KB (839,680 B)</td><td class="sha-cell">69b8661426f04701083868bfec373cea99622dba0981078aaaf6e012be163623</td></tr><tr><td class="mono">ChromaEQ.dll</td><td>Win64 VST2</td><td class="mono">683.0 KB (699,392 B)</td><td class="sha-cell">5b2669c538968c8199e638fefa9ce0348cfacf27cb27f56bdb9716d06c964002</td></tr><tr><td class="mono">ChromaAudio_macOS_Universal_AU_Suite.dmg</td><td>macOS AU Suite (12)</td><td class="mono">2.72 MB (2,848,321 B)</td><td class="sha-cell">580462ac3868a5abd9d5a4dc89591bbc6ef8866256366f4f0eee00d94f61013c</td></tr><tr><td class="mono">ChromaAudio_macOS_Universal_VST3_Suite.dmg</td><td>macOS VST3 Suite (11)</td><td class="mono">3.45 MB (3,615,992 B)</td><td class="sha-cell">c92b26f46a8d91a85a905d7ae0e70e5c14d191e23c6ad5605133881807b4d7c5</td></tr></tbody></table><pre><code>certutil -hashfile &quot;C:\Program Files\Common Files\VST3\ChromaEQ.vst3&quot; SHA256</code></pre></section><div class="card"><div class="eyebrow">MEASURED CPU &amp; PDC TELEMETRY (RYZEN 9 3900X / 256 SAMPLES)</div><h2>Real-Time DSP Load for ChromaEQ in Bitwig Studio</h2><p>Measured directly via MSVC C++17 <code>/O2 /LTCG</code> harness (400 blocks, 256-sample buffer, zero NaN/Inf). At 48 kHz active processing uses <strong>0.14%</strong> of one audio thread with <strong>0 samples (0.00 ms)</strong> Plugin Delay Compensation.</p><table><thead><tr><th>Sample Rate</th><th>Idle CPU %</th><th>Active CPU %</th><th>DAW PDC Latency</th></tr></thead><tbody><tr><td class="mono">44.1 kHz</td><td class="mono">0.13%</td><td class="mono">0.13%</td><td class="mono">0 smp (0.00 ms)</td></tr><tr><td class="mono">48.0 kHz</td><td class="mono">0.13%</td><td class="mono">0.14%</td><td class="mono">0 smp (0.00 ms)</td></tr><tr><td class="mono">96.0 kHz</td><td class="mono">0.26%</td><td class="mono">0.27%</td><td class="mono">0 smp (0.00 ms)</td></tr><tr><td class="mono">192.0 kHz</td><td class="mono">0.51%</td><td class="mono">0.51%</td><td class="mono">0 smp (0.00 ms)</td></tr></tbody></table><p class="muted">Source: <a href="../../benchmarks/">Chroma Audio Public Benchmark Report</a> (<code>benchmark_results.json</code>).</p></div><section class="card"><div class="eyebrow">STUDIO RACK ROUTING &middot; BITWIG STUDIO</div><h2>3 Starting-Point Bitwig Studio Rack Recipes for ChromaEQ</h2><p>Wrap any Chroma processor inside Bitwig&#x27;s <strong>FX Layer</strong>, <strong>Multiband FX-2 / FX-3</strong>, or <strong>Mid-Side Split</strong> device, and attach Bitwig <strong>Audio Sidechain</strong>, <strong>LFO</strong>, or <strong>MSEG</strong> modulators directly to exposed Chroma VST3 knobs.</p><div class="grid-3" style="margin-top:12px;"><div class="subcard"><div class="eyebrow">RACK RECIPE 01 / BITWIG STUDIO</div><h3>Surgical Mix-Bus M/S Cleanup</h3><p style="margin-top:6px;"><strong>Starting Parameters:</strong> Natural-Phase mode, Side HPF 125 Hz 24 dB/oct, Mid dip 280 Hz -1.5 dB Q 1.6, Side high shelf 9 kHz +1.4 dB, [MATCH] ON.</p><p class="muted" style="margin-top:6px;"><strong>Bitwig Studio Workflow:</strong> Clears center mud and adds wide studio air without shifting vocal balance.</p></div><div class="subcard"><div class="eyebrow">RACK RECIPE 02 / BITWIG STUDIO</div><h3>Dynamic Vocal Harshness Tamer</h3><p style="margin-top:6px;"><strong>Starting Parameters:</strong> HPF 85 Hz 24 dB/oct, Dynamic Bell at 3.2 kHz threshold -18 dB max -3.5 dB Q 3.2, Gentle Air Bell 12 kHz +1.8 dB.</p><p class="muted" style="margin-top:6px;"><strong>Bitwig Studio Workflow:</strong> Only pulls down shrill frequencies when the singer belts, keeping quiet verses warm.</p></div><div class="subcard"><div class="eyebrow">RACK RECIPE 03 / BITWIG STUDIO</div><h3>Kick &amp; 808 Frequency Pocket Carve</h3><p style="margin-top:6px;"><strong>Starting Parameters:</strong> HPF 28 Hz 24 dB/oct, narrow dip at kick fundamental (55 Hz -2.5 dB) on bass bus, gentle +1.5 dB boost at 650 Hz for translation.</p><p class="muted" style="margin-top:6px;"><strong>Bitwig Studio Workflow:</strong> Resolves low-end masking in seconds using the built-in real-time FFT analyzer.</p></div></div></section><section class="card"><div class="eyebrow eyebrow-green">VERIFY YOUR MIX BEFORE EXPORT</div><h2>Check Loudness &amp; Sub-Bass Phase Free in Browser</h2><p>After dialing your rack in Bitwig Studio, bounce a 30-second chorus loop locally into <a href="../../tools/mix-doctor/">Mix Doctor</a> (LUFS, True Peak, Crest Factor) and <a href="../../tools/sub-fixer/">Sub Fixer</a> (sub-120 Hz mono correlation &amp; harmonic translation) with zero server upload.</p><div class="btn-row"><a class="btn btn-blue" href="../../tools/mix-doctor/">Open Mix Doctor ($0)</a><a class="btn btn-blue" href="../../tools/sub-fixer/">Open Sub Fixer ($0)</a><a class="btn" href="../../tools/studio-calc/">Open Studio BPM/808 Calc</a></div></section><section class="card"><div class="eyebrow">COMPILED C++ AUDIO PROOF (CLOUDFLARE R2)</div><h2>Audition ChromaMaster Bus &amp; True-Peak Master A/B (Compiled C++ DLL)</h2><div class="audio-box"><p class="muted" style="margin-bottom:4px;">Unmastered mix compared directly against ChromaMaster 6-slot mastering chain with -1.0 dBTP limiting.</p><audio controls preload="metadata" src="https://chroma-cdn.chromaaudio.workers.dev/assets/audio/ChromaMaster_Mix_Dry_vs_Wet.mp3">Your browser does not support HTML5 audio.</audio></div></section><section class="card"><div class="eyebrow">ALL 8 DAW SETUP GUIDES FOR CHROMAEQ</div><div class="btn-row" style="margin-top:6px;"><a class="btn" href="../../guides/chromaeq-fl-studio/">ChromaEQ in FL Studio</a><a class="btn" href="../../guides/chromaeq-ableton-live/">ChromaEQ in Ableton Live</a><a class="btn" href="../../guides/chromaeq-reaper/">ChromaEQ in REAPER</a><a class="btn" href="../../guides/chromaeq-logic-pro-macos/">ChromaEQ in Logic Pro (macOS)</a><a class="btn" href="../../guides/chromaeq-cubase/">ChromaEQ in Cubase</a><a class="btn" href="../../guides/chromaeq-studio-one/">ChromaEQ in Studio One</a><a class="btn" href="../../guides/chromaeq-garageband-macos/">ChromaEQ in GarageBand (macOS)</a></div></section><section class="packs-bar" aria-label="Free CC0 Producer Packs"><div class="eyebrow eyebrow-green">FREE CC0 PRODUCER PACKS / ZERO SIGNUP</div><h2 style="border:0;margin-bottom:6px;padding:0;">Grab Free MIDI, Drums, Studio IRs &amp; DAW Templates</h2><p class="muted" style="margin-bottom:12px;">Cleared 24-bit WAVs, MIDI progressions, convolution IRs, and pre-routed mix templates hosted directly on Cloudflare R2.</p><div class="grid-4"><div class="subcard"><h3><a href="https://chroma-cdn.chromaaudio.workers.dev/packs/midi" target="_blank" rel="noopener">50 Free MIDI</a></h3><p class="muted" style="margin:4px 0 8px;">CC0 chord progressions, 808 lines, and bass hooks</p><a class="btn btn-green" style="padding:6px 11px;font-size:12px;" href="https://chroma-cdn.chromaaudio.workers.dev/packs/midi" target="_blank" rel="noopener">Download Free ($0)</a></div><div class="subcard"><h3><a href="https://chroma-cdn.chromaaudio.workers.dev/packs/drums" target="_blank" rel="noopener">45 Free Drums</a></h3><p class="muted" style="margin:4px 0 8px;">24-bit cleared one-shots for trap, house, and DnB</p><a class="btn btn-green" style="padding:6px 11px;font-size:12px;" href="https://chroma-cdn.chromaaudio.workers.dev/packs/drums" target="_blank" rel="noopener">Download Free ($0)</a></div><div class="subcard"><h3><a href="https://chroma-cdn.chromaaudio.workers.dev/packs/irs" target="_blank" rel="noopener">16 Studio IRs</a></h3><p class="muted" style="margin:4px 0 8px;">True-stereo rooms, plates, and halls for convolution</p><a class="btn btn-green" style="padding:6px 11px;font-size:12px;" href="https://chroma-cdn.chromaaudio.workers.dev/packs/irs" target="_blank" rel="noopener">Download Free ($0)</a></div><div class="subcard"><h3><a href="https://chroma-cdn.chromaaudio.workers.dev/packs/templates" target="_blank" rel="noopener">DAW Templates</a></h3><p class="muted" style="margin:4px 0 8px;">Pre-routed mix buses for FL, Ableton, REAPER, Logic</p><a class="btn btn-green" style="padding:6px 11px;font-size:12px;" href="https://chroma-cdn.chromaaudio.workers.dev/packs/templates" target="_blank" rel="noopener">Download Free ($0)</a></div></div></section><section class="cta-strip" aria-label="Perpetual Offline Licensing Options"><div class="eyebrow eyebrow-gold">PERPETUAL OFFLINE LICENSING / ZERO SUBSCRIPTION / ZERO ILOK</div><h2 style="border:0;margin-bottom:4px;padding:0;">Start Free Forever or Unlock Offline Studio Packs</h2><p class="muted">Every paid plugin includes a 14-day unrestricted trial plus a Free Holiday Pass through January 5, 2027. One-time Stripe checkout unlocks 3 Windows or macOS machines offline with transparent regional pricing and a 14-day refund window.</p><div class="tier-grid"><div class="tier-box"><div><div class="tier-price">$0 FREE FOREVER</div><h3>5 Desktop Plugins + Browser Tools</h3><p class="muted">ChromaWidener (Win + Universal Mac AU/VST3), ChromaTransientShaper, ChromaShave, Chroma27, and ChromaMirror plus Chroma Pocket, Mix Doctor, Sub Fixer, and 4 CC0 packs.</p></div><a class="btn btn-green" href="../../free-vst-plugins/">Browse Free Plugins ($0)</a></div><div class="tier-box"><div><div class="tier-price">USD $5 / CAD $7 / EUR 5 / GBP 4</div><h3>Indie Mix Pack (3 Core FX + Pack)</h3><p class="muted">Perpetual offline license for ChromaComp, ChromaDelay, and ChromaVerb (Win + Universal Mac AU/VST3) plus the 15.97 MB Holiday WAV/MIDI Starter Pack.</p></div><a class="btn btn-blue" href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">Get Indie Mix Pack ($5)</a></div><div class="tier-box tier-box-gold"><div><div class="tier-price">USD $15 / CAD $19 / EUR 14 / GBP 12</div><h3>Complete Suite (All Win64 + Mac)</h3><p class="muted">Perpetual offline keys for all 25 Windows x64 VST3/VST2 and 12 Universal macOS AUv2 / 11 VST3 plugins plus WAV/MIDI Starter Pack across 3 machines.</p></div><a class="btn btn-gold" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Get Complete Suite ($15)</a></div></div></section><footer class="footer"><div style="margin-bottom:10px;"><a class="pill" href="../../plugins/chromaeq/">ChromaEQ Specs</a><a class="pill" href="../../guides/chromaeq-fl-studio/">ChromaEQ in FL Studio</a><a class="pill" href="../../guides/chromaeq-ableton-live/">ChromaEQ in Ableton Live</a><a class="pill" href="../../guides/chromaeq-reaper/">ChromaEQ in REAPER</a><a class="pill" href="../../benchmarks/">CPU Benchmarks</a><a class="pill" href="../../checksums.json">SHA-256 Checksums</a><a class="pill" href="../../tools/mix-doctor/">Mix Doctor</a><a class="pill" href="../../tools/sub-fixer/">Sub Fixer</a><a class="pill" href="../../tools/studio-calc/">BPM &amp; 808 Calc</a><a class="pill" href="../../tools/ab-matrix/">A/B Matrix</a><a class="pill" href="../../audio-demos/">Audio Demos</a><a class="pill" href="https://discord.gg/PkSZBJ6uTU" target="_blank" rel="noopener">Studio Discord</a></div><p class="muted">Chroma Audio LLC &middot; Native C++ VST3, AUv2 &amp; VST2 &middot; Zero iLok &middot; Transparent one-time pricing (USD $5 / CAD $7 / EUR 5 / GBP 4 / USD $15 / CAD $19 / EUR 14 / GBP 12) &middot; Updated 2026-12-26.</p></footer>
+</main>
+</body>
+</html>
