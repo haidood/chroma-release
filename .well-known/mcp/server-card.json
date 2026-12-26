@@ -2,11 +2,11 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.haidood/chroma-audio-mcp",
   "title": "Chroma Audio Suite MCP Server",
-  "description": "Public read-only MCP server for searching 26 native Windows VST3/VST2 studio plugins plus Universal macOS Apple Silicon and Intel AUv2 (12 auval verified: /download/macosau) and VST3 (11 47/47 Steinberg validated: /download/macosvst3) plugins. Includes 5 free forever plugins (ChromaWidener Win+Mac via /download/macoswidener, ChromaTransientShaper, ChromaShave, Chroma27, ChromaMirror), Chroma Pocket ($0 browser/mobile synth), the $5 Indie Mix Pack (/buy?sku=CHRM-SUPPORTER-5), the $15 lifetime Complete Suite (/buy), Free Holiday Pass through Jan 5 (/xmas), and SHA-256 verification proofs.",
-  "version": "2026.12.26",
+  "description": "9-tool public read-only MCP server for 25 native Win64 VST3/VST2 and 12 Universal macOS AUv2 / 11 VST3 plugins (v2026.12.26), 5 free forever plugins plus Chroma Pocket v0.3.0, 4 free CC0 studio packs, 3 browser utilities, Homebrew and Scoop install commands, $5 Indie Mix Pack, $10 Complete Suite Upgrade, $15 Lifetime Complete Suite, and SHA-256 verification proofs.",
+  "version": "1.2.0",
   "websiteUrl": "https://haidood.github.io/chroma-release/",
   "repository": {
-    "url": "https://github.com/haidood/chroma-release",
+    "url": "https://github.com/haidood/chroma-audio-mcp",
     "source": "github"
   },
   "remotes": [
@@ -24,11 +24,24 @@
     "calculate_bundle_quote",
     "get_free_downloads",
     "get_verification_proofs",
-    "get_live_traction_stats"
+    "get_live_traction_stats",
+    "get_plugin_details",
+    "list_bundles_and_licensing",
+    "get_install_commands"
   ],
   "resources": [
     "chroma://catalog",
     "chroma://checksums",
     "chroma://llms"
+  ],
+  "resource_templates": [
+    "chroma://plugin/{id}",
+    "chroma://demos/{plugin_id}"
+  ],
+  "prompts": [
+    "build_mix_chain",
+    "install_free_starter",
+    "escape_bandlab_2027",
+    "compare_indie_vs_suite"
   ]
 }

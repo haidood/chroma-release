@@ -1,0 +1,348 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Chroma Audio Suite: Releases, Free Studio Packs, Browser Utilities & MCP",
+  "home_page_url": "https://haidood.github.io/chroma-release/",
+  "feed_url": "https://haidood.github.io/chroma-release/feed.json",
+  "description": "Official JSON Feed 1.1 for Chroma Audio LLC: 25 native Win64 VST3/VST2 plugins, 12 Universal macOS AUv2 / 11 VST3 plugins, 4 free CC0 studio packs, 3 browser utilities, 7 compiled A/B audio proofs, $0/$5/$10/$15 perpetual licensing, and MCP v1.2.0.",
+  "icon": "https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png",
+  "language": "en-US",
+  "authors": [
+    {
+      "name": "Chroma Audio LLC",
+      "url": "https://haidood.github.io/chroma-release/"
+    }
+  ],
+  "hubs": [
+    {
+      "type": "WebSub",
+      "url": "https://pubsubhubbub.appspot.com/"
+    }
+  ],
+  "items": [
+    {
+      "id": "https://haidood.github.io/chroma-release/feeds/v2026-12-26-25-plugin-release",
+      "url": "https://github.com/haidood/chroma-release/releases/tag/v2026.12.26",
+      "title": "Chroma Audio Suite v2026.12.26: 25 Native Win64 VST3/VST2 Plugins, 5 Free Forever & SHA-256 Proofs",
+      "summary": "Official v2026.12.26 desktop release shipping all 25 native 64-bit Windows VST3 and VST2 plugins in ChromaAudioSuite_Setup_x64.exe plus ChromaUpdater.exe, 5 permanently free plugins (ChromaWidener, ChromaTransientShaper, ChromaShave, Chroma27, ChromaMirror), Scoop bucket installs (haidood/scoop-chroma-audio), and verified SHA256SUMS.txt checksums.",
+      "content_text": "Chroma Audio Suite v2026.12.26 packages all 25 native C++17 Win64 VST3 and VST2 plugins with zero iLok, zero subscriptions, and 14-day unrestricted trials. Install directly via ChromaAudioSuite_Setup_x64.exe or Windows Scoop (scoop bucket add chroma-audio https://github.com/haidood/scoop-chroma-audio). Every binary publishes matching SHA-256 verification proofs in checksums.json and ai-catalog.json.",
+      "date_published": "2026-12-26T20:45:00Z",
+      "date_modified": "2026-12-26T20:45:00Z",
+      "tags": [
+        "Releases",
+        "v2026.12.26",
+        "vst3",
+        "vst2",
+        "windows",
+        "release"
+      ],
+      "authors": [
+        {
+          "name": "Chroma Audio LLC",
+          "url": "https://haidood.github.io/chroma-release/"
+        }
+      ]
+    },
+    {
+      "id": "https://haidood.github.io/chroma-release/feeds/universal-macos-homebrew-tap",
+      "url": "https://github.com/haidood/homebrew-chroma-audio",
+      "title": "Universal macOS AUv2 & VST3 Homebrew Tap (Apple Silicon M1-M4 & Intel)",
+      "summary": "Install 12 auval-verified Universal macOS AUv2 components and 11 Steinberg-validated VST3 bundles directly from Homebrew tap haidood/chroma-audio, including permanently free ChromaWidener AU and VST3 for Logic Pro, GarageBand, Ableton Live, FL Studio Mac, and REAPER.",
+      "content_text": "The official Chroma Audio Homebrew Tap (haidood/homebrew-chroma-audio) ships three Universal Binary (arm64 + x86_64) casks: chroma-widener ($0 free forever), chroma-audio-au-suite (12 AUv2 components with native Cocoa UI and 1,376 presets), and chroma-audio-vst3-suite (11 VST3 bundles with matching Windows FUIDs). Add the tap with 'brew tap haidood/chroma-audio' and install straight into macOS Audio Plug-Ins folders.",
+      "date_published": "2026-12-26T20:40:00Z",
+      "date_modified": "2026-12-26T20:40:00Z",
+      "tags": [
+        "macOS",
+        "macos",
+        "homebrew",
+        "auv2",
+        "vst3",
+        "apple-silicon"
+      ],
+      "authors": [
+        {
+          "name": "Chroma Audio LLC",
+          "url": "https://haidood.github.io/chroma-release/"
+        }
+      ],
+      "attachments": [
+        {
+          "url": "https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaWidener_macOS_Free_Universal.zip",
+          "mime_type": "application/zip",
+          "title": "Free Universal macOS ChromaWidener AU + VST3 ZIP",
+          "size_in_bytes": 433619
+        }
+      ]
+    },
+    {
+      "id": "https://haidood.github.io/chroma-release/feeds/free-50-midi-pack",
+      "url": "https://chroma-cdn.chromaaudio.workers.dev/packs/midi",
+      "title": "Free 50-MIDI Starter Pack (CC0 Royalty-Free Progressions, 808s & Melodies)",
+      "summary": "Direct zero-login download of 50 CC0 public-domain MIDI files labeled with BPM and key across Trap/808, Lo-Fi, House, Neuro, and Cinematic styles (41.7 KB ZIP).",
+      "content_text": "Download ChromaAudio_50_Free_MIDI_Starter.zip straight from Cloudflare R2 with zero email gate or account wall. Includes 50 original CC0 MIDI compositions spanning Trap bells, 808 basslines, boom-bap chords, house stabs, neuro hooks, and ambient pads ready to drag into any DAW.",
+      "date_published": "2026-12-26T20:35:00Z",
+      "date_modified": "2026-12-26T20:35:00Z",
+      "tags": [
+        "Free Studio Packs",
+        "free",
+        "midi",
+        "cc0",
+        "pack",
+        "royalty-free"
+      ],
+      "authors": [
+        {
+          "name": "Chroma Audio LLC",
+          "url": "https://haidood.github.io/chroma-release/"
+        }
+      ],
+      "attachments": [
+        {
+          "url": "https://chroma-cdn.chromaaudio.workers.dev/packs/midi",
+          "mime_type": "application/zip",
+          "title": "ChromaAudio_50_Free_MIDI_Starter.zip",
+          "size_in_bytes": 41715
+        }
+      ]
+    },
+    {
+      "id": "https://haidood.github.io/chroma-release/feeds/free-45-file-compiled-drum-kit",
+      "url": "https://chroma-cdn.chromaaudio.workers.dev/packs/drums",
+      "title": "Free 45-File Compiled Drum Kit (24-bit/48 kHz WAV One-Shots, 808s & Loops)",
+      "summary": "Direct zero-login download of 45 stereo 24-bit/48 kHz CC0 WAV drum one-shots, tuned 808 subs, snares, claps, hats, and loops processed through compiled Chroma Audio C++ plugins (54.86 MB ZIP).",
+      "content_text": "ChromaAudio_Compiled_Drum_Kit_WAV.zip delivers 45 production-ready 24-bit/48 kHz CC0 WAV files shaped through compiled ChromaTransientShaper, ChromaDrive, ChromaDarkHeart, ChromaShave, and ChromaComp binaries. Zero signup, zero attribution required, 100% cleared for commercial releases.",
+      "date_published": "2026-12-26T20:30:00Z",
+      "date_modified": "2026-12-26T20:30:00Z",
+      "tags": [
+        "Free Studio Packs",
+        "free",
+        "drums",
+        "wav",
+        "808",
+        "cc0"
+      ],
+      "authors": [
+        {
+          "name": "Chroma Audio LLC",
+          "url": "https://haidood.github.io/chroma-release/"
+        }
+      ],
+      "attachments": [
+        {
+          "url": "https://chroma-cdn.chromaaudio.workers.dev/packs/drums",
+          "mime_type": "application/zip",
+          "title": "ChromaAudio_Compiled_Drum_Kit_WAV.zip",
+          "size_in_bytes": 54856069
+        }
+      ]
+    },
+    {
+      "id": "https://haidood.github.io/chroma-release/feeds/free-16-chromaverb-irs",
+      "url": "https://chroma-cdn.chromaaudio.workers.dev/packs/irs",
+      "title": "Free 16 ChromaVerb Studio Impulse Responses (24-bit/48 kHz Stereo WAV IRs)",
+      "summary": "Direct zero-login download of 16 CC0 stereo WAV convolution impulse responses captured from ChromaVerb across vocal booths, drum rooms, plates, concert halls, and cathedrals (17.11 MB ZIP).",
+      "content_text": "Load ChromaAudio_Free_Studio_IRs_WAV.zip into any convolution reverb in Logic Pro Space Designer, Ableton Convolution Reverb, FL Fruity Convolver, or REAPER ReaVerb. Includes 16 studio-tuned spaces captured directly from ChromaVerb's 16x16 prime unitary FDN engine.",
+      "date_published": "2026-12-26T20:25:00Z",
+      "date_modified": "2026-12-26T20:25:00Z",
+      "tags": [
+        "Free Studio Packs",
+        "free",
+        "impulse-responses",
+        "reverb",
+        "chromaverb",
+        "cc0"
+      ],
+      "authors": [
+        {
+          "name": "Chroma Audio LLC",
+          "url": "https://haidood.github.io/chroma-release/"
+        }
+      ],
+      "attachments": [
+        {
+          "url": "https://chroma-cdn.chromaaudio.workers.dev/packs/irs",
+          "mime_type": "application/zip",
+          "title": "ChromaAudio_Free_Studio_IRs_WAV.zip",
+          "size_in_bytes": 17109269
+        }
+      ]
+    },
+    {
+      "id": "https://haidood.github.io/chroma-release/feeds/free-daw-routing-templates",
+      "url": "https://chroma-cdn.chromaaudio.workers.dev/packs/templates",
+      "title": "Free DAW Routing Templates & Signal Chain Guides (REAPER, Ableton, FL Studio, Logic, OBS)",
+      "summary": "Direct zero-login download of 3 REAPER .RPP project templates (Beat Mix, Vocal Recording, Mastering) plus written routing guides for Ableton Live, FL Studio, Logic Pro macOS AU, and OBS Studio (24.2 KB ZIP).",
+      "content_text": "ChromaAudio_DAW_Routing_Templates.zip gives producers pre-routed Beat Mix, Vocal Chain, and Mastering templates alongside clear signal-chain walkthroughs for Ableton Live, FL Studio, Logic Pro AUv2, and OBS Studio 5ms live voice processing.",
+      "date_published": "2026-12-26T20:20:00Z",
+      "date_modified": "2026-12-26T20:20:00Z",
+      "tags": [
+        "Free Studio Packs",
+        "free",
+        "daw-templates",
+        "reaper",
+        "ableton",
+        "fl-studio",
+        "logic"
+      ],
+      "authors": [
+        {
+          "name": "Chroma Audio LLC",
+          "url": "https://haidood.github.io/chroma-release/"
+        }
+      ],
+      "attachments": [
+        {
+          "url": "https://chroma-cdn.chromaaudio.workers.dev/packs/templates",
+          "mime_type": "application/zip",
+          "title": "ChromaAudio_DAW_Routing_Templates.zip",
+          "size_in_bytes": 24228
+        }
+      ]
+    },
+    {
+      "id": "https://haidood.github.io/chroma-release/feeds/free-mix-doctor-lufs-analyzer",
+      "url": "https://haidood.github.io/chroma-release/tools/mix-doctor/",
+      "title": "Free Browser Utility: Mix Doctor LUFS, True Peak, Crest Factor & Sub-Bass Phase Analyzer",
+      "summary": "Drop any WAV, MP3, OGG, or FLAC locally in your browser to inspect ITU-R BS.1770 LUFS, 4x True Peak, Crest Factor, sub-bass mono correlation, stereo width, and 4-band balance with zero server uploads.",
+      "content_text": "Mix Doctor runs 100% locally via WebAudio in Chrome, Firefox, Safari, or Edge with zero file uploads and zero login. Check streaming loudness targets, true-peak headroom, punch vs dynamics (Crest Factor), and club sub-bass phase compatibility in seconds.",
+      "date_published": "2026-12-26T20:15:00Z",
+      "date_modified": "2026-12-26T20:15:00Z",
+      "tags": [
+        "Browser Utilities",
+        "free",
+        "lufs",
+        "mastering",
+        "browser-tool",
+        "metering"
+      ],
+      "authors": [
+        {
+          "name": "Chroma Audio LLC",
+          "url": "https://haidood.github.io/chroma-release/"
+        }
+      ]
+    },
+    {
+      "id": "https://haidood.github.io/chroma-release/feeds/free-studio-bpm-808-calc",
+      "url": "https://haidood.github.io/chroma-release/tools/studio-calc/",
+      "title": "Free Browser Utility: Studio Calc BPM-to-ms Delay, Reverb & Interactive 808 Frequency Keyboard",
+      "summary": "Bookmarkable studio calculator for exact straight, dotted, and triplet delay milliseconds, LFO Hz sync, reverb pre-delay/decay, and a playable WebAudio 808 sub-bass keyboard (C1 32.70 Hz to B2 123.47 Hz).",
+      "content_text": "Studio Calc computes exact BPM-locked delay times, LFO rates, and reverb decay timings alongside a playable WebAudio 808 reference keyboard with fundamental frequencies, mono crossover points, and EQ high-pass guides.",
+      "date_published": "2026-12-26T20:10:00Z",
+      "date_modified": "2026-12-26T20:10:00Z",
+      "tags": [
+        "Browser Utilities",
+        "free",
+        "bpm-calculator",
+        "delay",
+        "808",
+        "browser-tool"
+      ],
+      "authors": [
+        {
+          "name": "Chroma Audio LLC",
+          "url": "https://haidood.github.io/chroma-release/"
+        }
+      ]
+    },
+    {
+      "id": "https://haidood.github.io/chroma-release/feeds/7-genre-ab-listening-matrix",
+      "url": "https://haidood.github.io/chroma-release/tools/ab-matrix/",
+      "title": "7-Genre Compiled-DLL A/B Listening Matrix & Interactive Proof Player",
+      "summary": "Audition all 7 unedited compiled-DLL MP3 showcases (Indie Mix Pack, French-House, Neuro 808, Lo-Fi Tape, Techno Acid, Modern Vocal Chain, Cinematic Shimmer) with real-time 48-bar FFT and L/R correlation metering.",
+      "content_text": "The 7-Genre A/B Listening Matrix streams all 7 live compiled C++ audio proof stems directly from Cloudflare R2: indie_mix_pack_ab_demo.mp3, build_it_faster_124bpm.mp3, neuro_808_benchmark_140bpm.mp3, lofi_tape_90bpm.mp3, techno_acid_136bpm.mp3, vocal_chain_ab_demo.mp3, and cinematic_shimmer_demo.mp3. Jump straight between Dry and Wet timestamps while inspecting exact plugin chains and stereo correlation.",
+      "date_published": "2026-12-26T20:05:00Z",
+      "date_modified": "2026-12-26T20:05:00Z",
+      "tags": [
+        "Audio Proofs",
+        "audio-demos",
+        "ab-matrix",
+        "compiled-dsp",
+        "vst3",
+        "proof"
+      ],
+      "authors": [
+        {
+          "name": "Chroma Audio LLC",
+          "url": "https://haidood.github.io/chroma-release/"
+        }
+      ],
+      "attachments": [
+        {
+          "url": "https://chroma-cdn.chromaaudio.workers.dev/stems/indie_mix_pack_ab_demo.mp3",
+          "mime_type": "audio/mpeg",
+          "title": "Indie Mix Pack ($5) 24s Dry vs Wet A/B Showcase MP3",
+          "size_in_bytes": 962046
+        }
+      ]
+    },
+    {
+      "id": "https://haidood.github.io/chroma-release/feeds/5-dollar-indie-mix-pack",
+      "url": "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5",
+      "title": "$5 Indie Mix Pack: ChromaComp, ChromaDelay & ChromaVerb + Holiday WAV/MIDI Pack ($10 Upgrade Path)",
+      "summary": "One-time $5 perpetual offline CHRM-V2 key unlocking ChromaComp, ChromaDelay, and ChromaVerb on up to 3 Windows or macOS workstations plus the 15.97 MB Holiday WAV & MIDI Starter Pack, with a $10 upgrade bridge to the Complete Suite.",
+      "content_text": "Start with the three everyday mixing essentials for $5 once (SKU CHRM-SUPPORTER-5): ChromaComp (VCA/FET/Opto + 20-band EQ), ChromaDelay (8-engine stereo delay + Freeze), and ChromaVerb (16x16 prime FDN reverb + 112 presets). Includes instant offline CHRM-V2 activation for 3 machines, zero iLok, 14-day full refund, and a $10 upgrade link (CHRM-UPGRADE-10) whenever you want the full suite.",
+      "date_published": "2026-12-26T20:00:00Z",
+      "date_modified": "2026-12-26T20:00:00Z",
+      "tags": [
+        "Pricing & Licensing",
+        "indie-mix-pack",
+        "pricing",
+        "chromacomp",
+        "chromadelay",
+        "chromaverb"
+      ],
+      "authors": [
+        {
+          "name": "Chroma Audio LLC",
+          "url": "https://haidood.github.io/chroma-release/"
+        }
+      ]
+    },
+    {
+      "id": "https://haidood.github.io/chroma-release/feeds/15-dollar-complete-suite",
+      "url": "https://chroma-cdn.chromaaudio.workers.dev/buy",
+      "title": "$15 Complete Suite: All 25 Win64 VST3/VST2 + 12 Universal macOS AUv2 / 11 VST3 Plugins Permanently",
+      "summary": "One-time $15 perpetual offline license covering all 25 native Win64 VST3/VST2 plugins and 12 Universal macOS AUv2 / 11 VST3 builds plus the Holiday WAV & MIDI Pack on up to 3 machines. Zero subscription, zero iLok, 14-day refund.",
+      "content_text": "Own the entire Chroma Audio catalog forever for $15 once (SKU CHRM-BUNDLE-ALL), or upgrade from the $5 Indie Mix Pack for just $10 (SKU CHRM-UPGRADE-10). Includes synthesizers (ChromaCore, ChromaDeep, ChromaX, ChromaPulse, ChromaVeyra), mixing and mastering tools (ChromaEQ, ChromaMaster, ChromaComp, ChromaDrive, ChromaDarkHeart, ChromaVoice, ChromaVerb, ChromaDelay, ChromaFhaser, ChromaScramble, ChromaSlice, ChromaDesigner, ChromaCrush, ChromaPolygonal, ChromaLattice), and all 5 free forever plugins.",
+      "date_published": "2026-12-26T19:55:00Z",
+      "date_modified": "2026-12-26T19:55:00Z",
+      "tags": [
+        "Pricing & Licensing",
+        "complete-suite",
+        "pricing",
+        "perpetual-license",
+        "no-ilok",
+        "no-subscription"
+      ],
+      "authors": [
+        {
+          "name": "Chroma Audio LLC",
+          "url": "https://haidood.github.io/chroma-release/"
+        }
+      ]
+    },
+    {
+      "id": "https://haidood.github.io/chroma-release/feeds/official-mcp-server-v1-2-0",
+      "url": "https://chroma-cdn.chromaaudio.workers.dev/.well-known/mcp.json",
+      "title": "Official Chroma Audio MCP Server v1.2.0: 9 Read-Only Tools, CLI Install Commands & Verified Checksums",
+      "summary": "Public zero-auth Streamable HTTP Model Context Protocol server (io.github.haidood/chroma-audio-mcp v1.2.0) providing 9 read-only tools including get_install_commands, 3 resources, 4 prompts, and SHA-256 verification proofs.",
+      "content_text": "Connect Claude Desktop, Cursor, Antigravity, Gemini CLI, or any Streamable HTTP MCP client directly to https://chroma-cdn.chromaaudio.workers.dev/mcp with zero authentication. Version 1.2.0 syncs all 9 read-only tools (search_chroma_plugins, recommend_plugin_chain, calculate_bundle_quote, get_free_downloads, get_verification_proofs, get_live_traction_stats, get_plugin_details, list_bundles_and_licensing, get_install_commands) with live SHA-256 binary hashes and $0/$5/$10/$15 tiers.",
+      "date_published": "2026-12-26T19:50:00Z",
+      "date_modified": "2026-12-26T19:50:00Z",
+      "tags": [
+        "AI & MCP",
+        "mcp",
+        "v1.2.0",
+        "ai-agents",
+        "streamable-http",
+        "developer"
+      ],
+      "authors": [
+        {
+          "name": "Chroma Audio LLC",
+          "url": "https://haidood.github.io/chroma-release/"
+        }
+      ]
+    }
+  ]
+}

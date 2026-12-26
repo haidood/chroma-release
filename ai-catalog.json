@@ -17,19 +17,29 @@
       "https://chroma-cdn.chromaaudio.workers.dev/buy",
       "https://haidood.github.io/chroma-release/server.json",
       "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.haidood%2Fchroma-audio-mcp/versions/latest",
-      "https://soundcloud.com/chromaaudiosuite"
+      "https://soundcloud.com/chromaaudiosuite",
+      "https://github.com/haidood/chroma-audio-mcp",
+      "https://haidood.github.io/chroma-release/rss.xml",
+      "https://haidood.github.io/chroma-release/atom.xml",
+      "https://haidood.github.io/chroma-release/feed.json"
     ]
   },
   "site_url": "https://haidood.github.io/chroma-release/",
-  "installer_url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe",
+  "installer_url": "https://github.com/haidood/chroma-release/releases/download/v2026.12.26/ChromaAudioSuite_Setup_x64.exe",
   "latest_release": {
     "tag": "v2026.12.26",
     "url": "https://github.com/haidood/chroma-release/releases/tag/v2026.12.26",
-    "summary": "All 25 Win64 plugins in ChromaAudioSuite_Setup_x64.exe + ChromaUpdater.exe + 5 free plugins + SHA256SUMS.txt",
+    "macos_tag": "v2026.12.28-macos",
+    "macos_url": "https://github.com/haidood/chroma-release/releases/tag/v2026.12.28-macos",
+    "summary": "All 25 native Win64 VST3/VST2 plugins in ChromaAudioSuite_Setup_x64.exe plus ChromaUpdater.exe, 5 permanently free plugins, 12 Universal macOS AUv2 / 11 VST3 builds, and SHA256SUMS.txt.",
+    "installer_sha256": "6afa30ecec43103ed4facc3c66cbde066057de6b75c32afb9a82bbe22adaa580",
+    "installer_bytes": 23019518,
+    "updater_sha256": "53dcf94d0a9e0ad96cddeb7a9edb75f45c0fd817edfe54cd7577ba0ea0a7cca5",
+    "updater_bytes": 246784,
     "assets": [
       "ChromaAudioSuite_Setup_x64.exe",
       "ChromaUpdater.exe",
-      "5 free forever plugins",
+      "5 free forever desktop plugins",
       "SHA256SUMS.txt"
     ]
   },
@@ -49,10 +59,10 @@
     "free_forever_desktop_plugin_count": 5,
     "free_forever_summary": "5 permanently free desktop plugins plus free Chroma Pocket forever (browser, iOS, and Android) with zero login, zero ads, and zero subscription.",
     "all_plugins_free_pass_until": "2027-01-05",
-    "total_native_plugins": 38,
-    "all_plugins_free_pass_summary": "All 38 native Win64 VST3/VST2 and Universal macOS AU/VST3 plugins unlocked free through 01/05/2027.",
+    "total_native_plugins": 37,
+    "all_plugins_free_pass_summary": "All 25 native Win64 VST3/VST2 plugins plus 12 Universal macOS AUv2 and 11 macOS VST3 builds unlocked free through 01/05/2027.",
     "post_pass_lifetime_price_usd": 15.0,
-    "post_pass_pricing_summary": "$5 Indie Mix Pack (ChromaComp, ChromaDelay, ChromaVerb + Holiday WAV/MIDI Pack) or $15 once for lifetime offline keys covering all 38 native Win64 VST3/VST2 and Universal macOS AU/VST3 plugins (zero subscription, zero ads, zero login, zero cloud lock-in).",
+    "post_pass_pricing_summary": "$0 free forever (5 desktop plugins + Chroma Pocket + 4 CC0 studio packs + 3 browser utilities), $5 Indie Mix Pack (ChromaComp, ChromaDelay, ChromaVerb + Holiday WAV/MIDI Pack), $10 upgrade from Indie Mix Pack to Complete Suite, or $15 once for lifetime offline keys covering all 25 native Win64 VST3/VST2 and 12 Universal macOS AUv2 / 11 VST3 plugins (zero subscription, zero ads, zero login, zero cloud lock-in).",
     "guarantees": [
       "Zero subscription",
       "Zero ads",
@@ -67,7 +77,8 @@
       "chroma_pocket_studio": "https://haidood.github.io/chroma-release/pocket/",
       "discord_migration_support": "https://discord.gg/PkSZBJ6uTU",
       "indie_mix_pack_checkout": "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5",
-      "complete_suite_checkout": "https://chroma-cdn.chromaaudio.workers.dev/buy"
+      "complete_suite_checkout": "https://chroma-cdn.chromaaudio.workers.dev/buy",
+      "suite_upgrade_checkout": "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-UPGRADE-10"
     },
     "migration_steps": [
       "Export individual WAV stems and final bounces from BandLab Studio before January 22, 2027.",
@@ -88,9 +99,9 @@
     ]
   },
   "platforms": {
-    "windows": "Windows 10/11 64-bit: 26 native Steinberg VST 3.8.1 & VST2 plugins",
+    "windows": "Windows 10/11 64-bit: 25 native Steinberg VST 3.8.1 & VST2 plugins",
     "macos": "Universal macOS (Apple Silicon M1-M4 arm64 + Intel x86_64): 12 AUv2 components (auval verified, Cocoa UI, 1,376 presets) + 11 VST3 bundles (47/47 Steinberg VST 3.8 validated, matching Windows FUIDs) + Free Forever ChromaWidener AU & VST3",
-    "mobile_web": "Chroma Pocket ($0 forever: iOS Safari PWA / AltStore IPA, Android APK, Web)"
+    "mobile_web": "Chroma Pocket v0.3.0 ($0 forever: iOS Safari PWA / AltStore IPA, Android APK, Web)"
   },
   "verification": {
     "checksums_json_url": "https://chroma-cdn.chromaaudio.workers.dev/checksums.json",
@@ -273,8 +284,9 @@
         "REAPER"
       ],
       "download_url": "https://chroma-cdn.chromaaudio.workers.dev/download/macosau",
-      "size_mb": 2.83,
-      "bytes": 2831010
+      "size_mb": 2.85,
+      "bytes": 2848321,
+      "sha256": "580462ac3868a5abd9d5a4dc89591bbc6ef8866256366f4f0eee00d94f61013c"
     },
     "vst3_suite_dmg": {
       "label": "macOS Universal VST3 Suite (11 Plugins .dmg)",
@@ -303,8 +315,9 @@
         "Studio One"
       ],
       "download_url": "https://chroma-cdn.chromaaudio.workers.dev/download/macosvst3",
-      "size_mb": 3.61,
-      "bytes": 3614045
+      "size_mb": 3.62,
+      "bytes": 3615992,
+      "sha256": "c92b26f46a8d91a85a905d7ae0e70e5c14d191e23c6ad5605133881807b4d7c5"
     },
     "free_widener_zip": {
       "label": "Free Mac ChromaWidener (AU + VST3 .zip)",
@@ -312,12 +325,18 @@
       "price_usd": 0.0,
       "signup_required": false,
       "download_url": "https://chroma-cdn.chromaaudio.workers.dev/download/macoswidener",
-      "size_kb": 432,
-      "bytes": 432212
+      "size_kb": 434,
+      "bytes": 433619,
+      "sha256": "87dfb4dc1d2b620583dacd99224fd6619a6b5071ff956ca748521e65309e0ad0"
     },
     "homebrew_tap": {
       "repo_url": "https://github.com/haidood/homebrew-chroma-audio",
       "tap": "haidood/chroma-audio",
+      "casks": [
+        "chroma-widener",
+        "chroma-audio-au-suite",
+        "chroma-audio-vst3-suite"
+      ],
       "install_command": "brew tap haidood/chroma-audio && brew install --cask --no-quarantine chroma-widener"
     }
   },
@@ -361,19 +380,49 @@
   },
   "bundles": [
     {
+      "sku": "CHRM-FREE-STARTER",
+      "name": "Free Forever Studio Starter (5 Desktop Plugins + Chroma Pocket + 4 CC0 Studio Packs + 3 Browser Utilities)",
+      "description": "Permanently free Win64 VST3/VST2 plugins (ChromaWidener Win+Mac, ChromaTransientShaper, ChromaShave, Chroma27, ChromaMirror), Chroma Pocket v0.3.0, 4 CC0 studio packs, and 3 local browser utilities with zero signup and zero iLok.",
+      "price_usd": 0.0,
+      "count": 5,
+      "checkout_url": "https://haidood.github.io/chroma-release/free-vst-plugins/"
+    },
+    {
       "sku": "CHRM-SUPPORTER-5",
-      "name": "Indie Mix Pack (3 Plugins + 15.97 MB Holiday WAV & MIDI Starter Pack)",
-      "description": "Perpetual offline license for ChromaComp, ChromaDelay, and ChromaVerb on up to 3 Windows or macOS machines, plus the 15.97 MB Holiday WAV and MIDI Starter Pack.",
+      "name": "Indie Mix Pack (3 Mix Essentials + 15.97 MB Holiday WAV & MIDI Starter Pack)",
+      "description": "Perpetual offline CHRM-V2 license for ChromaComp, ChromaDelay, and ChromaVerb on up to 3 Windows or macOS machines, plus the 15.97 MB Holiday WAV and MIDI Starter Pack. Upgrade anytime to the Complete Suite for only the $10 difference.",
       "price_usd": 5.0,
       "count": 3,
+      "included_plugins": [
+        "ChromaComp",
+        "ChromaDelay",
+        "ChromaVerb"
+      ],
+      "audio_demo_url": "https://chroma-cdn.chromaaudio.workers.dev/stems/indie_mix_pack_ab_demo.mp3",
       "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5"
     },
     {
+      "sku": "CHRM-UPGRADE-10",
+      "canonical_sku": "CHRM-BUNDLE-ALL",
+      "name": "Complete Suite Upgrade (From $5 Indie Mix Pack)",
+      "description": "Pay only the $10 difference after purchasing the $5 Indie Mix Pack to receive an instant perpetual CHRM-V2 key unlocking all 25 native Win64 VST3/VST2 and 12 Universal macOS AUv2 / 11 VST3 plugins on up to 3 machines.",
+      "price_usd": 10.0,
+      "count": 25,
+      "win64_count": 25,
+      "macos_au_count": 12,
+      "macos_vst3_count": 11,
+      "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-UPGRADE-10",
+      "stripe_payment_link_url": "https://buy.stripe.com/eVq3cv3I05pcaRi9Qbbwk0E"
+    },
+    {
       "sku": "CHRM-BUNDLE-ALL",
-      "name": "Chroma Complete Suite (26 Win64 + 12 Universal macOS Plugins + Holiday WAV/MIDI Pack)",
-      "description": "Perpetual offline license for all 26 Windows VST3/VST2 and 12 Universal macOS AU/VST3 plugins plus the 15.97 MB Holiday WAV and MIDI Starter Pack on up to 3 workstations, 14-day refund.",
+      "name": "Chroma Complete Suite (25 Win64 VST3/VST2 + 12 Universal macOS AUv2 / 11 VST3 + Holiday Pack)",
+      "description": "Perpetual offline CHRM-V2 license for all 25 native Windows VST3/VST2 and 12 Universal macOS AUv2 / 11 VST3 plugins plus the 15.97 MB Holiday WAV and MIDI Starter Pack on up to 3 workstations, zero subscription, zero iLok, 14-day full refund.",
       "price_usd": 15.0,
-      "count": 38,
+      "count": 25,
+      "win64_count": 25,
+      "macos_au_count": 12,
+      "macos_vst3_count": 11,
       "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/buy"
     }
   ],
@@ -384,7 +433,7 @@
       "version": "v3.0.0",
       "category": "Synthesizers",
       "type": "Hyper-Kinetic Wavetable, FM, Resampler & Performer Workstation (256 Presets)",
-      "summary": "Our high-voltage 10-tab modern workstation synthesizer built to stand completely apart from ChromaDeep: 3× 81-wavetable oscillators, Osc 4 Internal Live Resampler, audio-rate Mod Osc (RM/Phase-FM/PosMod/Filter-FM/Wavefold), true 2× oversampled Ladder/Scream/Acid filters, 16-step PERFORM curve sequencer, 16-step HARM SEQ 1-finger riff engine, 3-band Multiband Distortion, Upward/Downward MB DYN (OTT), 12-band EQ, BIBO-safe BBD Delay, per-preset named M1–M4 macros, live 60 FPS knob mod-ring comet pips, [A/B] compare, Ctrl+Z/Y undo, and 256 zero-leak presets inside the in-canvas CORE VAULT (led by #256 'Hypernova Apex Engine', 28.6% max 8v CPU, 47/47 Steinberg VST 3.8.1).",
+      "summary": "Our high-voltage 10-tab modern workstation synthesizer built to stand completely apart from ChromaDeep: 3x 81-wavetable oscillators, Osc 4 Internal Live Resampler, audio-rate Mod Osc (RM/Phase-FM/PosMod/Filter-FM/Wavefold), true 2x oversampled Ladder/Scream/Acid filters, 16-step PERFORM curve sequencer, 16-step HARM SEQ 1-finger riff engine, 3-band Multiband Distortion, Upward/Downward MB DYN (OTT), 12-band EQ, BIBO-safe BBD Delay, per-preset named M1-M4 macros, live 60 FPS knob mod-ring comet pips, [A/B] compare, Ctrl+Z/Y undo, and 256 zero-leak presets inside the in-canvas CORE VAULT (led by #256 'Hypernova Apex Engine', 28.6% max 8v CPU, 47/47 Steinberg VST 3.8.1).",
       "free": false,
       "price_usd": 15.0,
       "included_in_suite": true,
@@ -395,11 +444,23 @@
       "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/buy",
       "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaCore_Screen.png",
       "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaCoreVST.vst3",
-      "sha256_vst3": "15936e85a24db40dcfb2d7a16f4e82d6637a6e34b7c3a00a6e1325212b95bbb0",
-      "bytes_vst3": 1649152,
+      "sha256_vst3": "f997873b08b1e54c3043a6a3893859732d13956d3f9c568964f606ee4e648ce9",
+      "bytes_vst3": 1675776,
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaCoreVST.dll",
-      "sha256_vst2": "ecb19fa599007ce6d5d9909be483bc0cf1fb20de632794cc093521faccc441f7",
-      "bytes_vst2": 1507840
+      "sha256_vst2": "17937c9b0c5a720021538550a8f0acc5c45b289d667421539cb25fa224d5d344",
+      "bytes_vst2": 1531392,
+      "macos_au": false,
+      "macos_vst3": false,
+      "platforms": [
+        "win64_vst3",
+        "win64_vst2"
+      ],
+      "included_in_indie_mix_pack": false,
+      "audio_demo_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaCore_Dark_Pad_Seq.mp3",
+      "install_cli": {
+        "scoop": "scoop install chroma-audio-updater",
+        "homebrew": null
+      }
     },
     {
       "id": "chromax",
@@ -418,11 +479,23 @@
       "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/buy",
       "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaX_Screen.png",
       "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaX.vst3",
-      "sha256_vst3": "8a8129bfc3946865f9397b941d592318fbb6f42528ab1c61cbca9fc0972b37ab",
-      "bytes_vst3": 881152,
+      "sha256_vst3": "0f6a833737c0150b36e53286e4d6c80a70a29375306d1e2618e375a592256fb6",
+      "bytes_vst3": 891392,
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaX.dll",
-      "sha256_vst2": "946943785a44406b99ad6b0c14623d19b3bcaa9c6cea7d2d425d8ef6766800cc",
-      "bytes_vst2": 739840
+      "sha256_vst2": "1d0cd5913db9063b068ea7f3e3ee8e26ab3110e25658b0b1a3c9347aa129a6f4",
+      "bytes_vst2": 747520,
+      "macos_au": false,
+      "macos_vst3": false,
+      "platforms": [
+        "win64_vst3",
+        "win64_vst2"
+      ],
+      "included_in_indie_mix_pack": false,
+      "audio_demo_url": null,
+      "install_cli": {
+        "scoop": "scoop install chroma-audio-updater",
+        "homebrew": null
+      }
     },
     {
       "id": "chromapulse",
@@ -441,11 +514,25 @@
       "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/buy",
       "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaPulse_Screen.png",
       "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaPulse.vst3",
-      "sha256_vst3": "7e11f13bc25915168a54452b96b2ae25b1c1fef89a87a16509106651063313d9",
-      "bytes_vst3": 1086464,
+      "sha256_vst3": "23442e6c62da3d5b4b41c7c763fd074ebe0934af4351ed215c76cdc9a5166a5a",
+      "bytes_vst3": 1097216,
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaPulse.dll",
-      "sha256_vst2": "c318b85da6f48fe047ed9852a6b15bbf1519d0baad18f32c330640003fa17a7c",
-      "bytes_vst2": 940032
+      "sha256_vst2": "d3f6239241e2297216d17f352c93733643c40b9de952c953411516fceb49dcb2",
+      "bytes_vst2": 949760,
+      "macos_au": true,
+      "macos_vst3": true,
+      "platforms": [
+        "win64_vst3",
+        "win64_vst2",
+        "macos_au_universal",
+        "macos_vst3_universal"
+      ],
+      "included_in_indie_mix_pack": false,
+      "audio_demo_url": null,
+      "install_cli": {
+        "scoop": "scoop install chroma-audio-updater",
+        "homebrew": "brew install --cask --no-quarantine chroma-audio-au-suite"
+      }
     },
     {
       "id": "chromaveyra",
@@ -464,11 +551,22 @@
       "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/buy",
       "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaVeyra_Screen.png",
       "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaVeyra.vst3",
-      "sha256_vst3": "76f4bfec365bbbf22f36be4490da8f2cc87fb6412233dc11c12618da569837cc",
-      "bytes_vst3": 783360,
+      "sha256_vst3": "463021a7b5be5d7fb64c5941e5d6f72b4ff94fc97192cbaa1d93b88331319deb",
+      "bytes_vst3": 786944,
       "cdn_vst2_url": null,
       "sha256_vst2": null,
-      "bytes_vst2": null
+      "bytes_vst2": null,
+      "macos_au": false,
+      "macos_vst3": false,
+      "platforms": [
+        "win64_vst3"
+      ],
+      "included_in_indie_mix_pack": false,
+      "audio_demo_url": null,
+      "install_cli": {
+        "scoop": "scoop install chroma-audio-updater",
+        "homebrew": null
+      }
     },
     {
       "id": "chromadeep",
@@ -487,11 +585,25 @@
       "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/buy",
       "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaDeep_Screen.png",
       "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDeep.vst3",
-      "sha256_vst3": "03c778f7c81a9e87e5d8da2eb6f5ec2f32d98fd44becb3f4842e681a29d2e50e",
-      "bytes_vst3": 1310720,
+      "sha256_vst3": "a5f7247b18e0a20a536611c26043259fa3ef5ddb90cd1b4346c47d52d07f572b",
+      "bytes_vst3": 1314816,
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDeep.dll",
-      "sha256_vst2": "bc1cd281083ab35b32c80051c3dd013c655e99870377e4e8e83bc91e0e8b48c9",
-      "bytes_vst2": 1169408
+      "sha256_vst2": "7595df111a8ed2d8398ef7c68ccbdadc65cac598208b1089b99e26309ace5789",
+      "bytes_vst2": 1172992,
+      "macos_au": true,
+      "macos_vst3": true,
+      "platforms": [
+        "win64_vst3",
+        "win64_vst2",
+        "macos_au_universal",
+        "macos_vst3_universal"
+      ],
+      "included_in_indie_mix_pack": false,
+      "audio_demo_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaDeep_Fractal_Lattice.mp3",
+      "install_cli": {
+        "scoop": "scoop install chroma-audio-updater",
+        "homebrew": "brew install --cask --no-quarantine chroma-audio-au-suite"
+      }
     },
     {
       "id": "chromaverb",
@@ -510,12 +622,27 @@
       "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5",
       "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaVerb_Screen.png",
       "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaVerb.vst3",
-      "sha256_vst3": "08075c0fe0a0f4cdca61bdbac760d4e4100e4bc04868edf3bf81fc8fee098cb2",
-      "bytes_vst3": 984576,
+      "sha256_vst3": "e1da63c8ad5e80505030166a6d8f306f9091fd7c89a2030438ae670f2a290a1d",
+      "bytes_vst3": 990208,
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaVerb.dll",
-      "sha256_vst2": "7cda200c99474398c1cfedf8bb975db0db732706daf68f1d07266846fdcea393",
-      "bytes_vst2": 842752,
-      "indie_mix_pack_url": "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5"
+      "sha256_vst2": "a85751b7e4b8b40daf0b92297f32dd13fb64a8d2bcf9a6f300208badc9dbcd40",
+      "bytes_vst2": 846848,
+      "indie_mix_pack_url": "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5",
+      "macos_au": true,
+      "macos_vst3": true,
+      "platforms": [
+        "win64_vst3",
+        "win64_vst2",
+        "macos_au_universal",
+        "macos_vst3_universal"
+      ],
+      "included_in_indie_mix_pack": true,
+      "suite_upgrade_url": "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-UPGRADE-10",
+      "audio_demo_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaVerb_Eclipse_Dry_vs_Wet.mp3",
+      "install_cli": {
+        "scoop": "scoop install chroma-audio-updater",
+        "homebrew": "brew install --cask --no-quarantine chroma-audio-au-suite"
+      }
     },
     {
       "id": "chromadelay",
@@ -534,12 +661,27 @@
       "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5",
       "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaDelay_Screen.png",
       "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDelay.vst3",
-      "sha256_vst3": "afd64b4d69bcd1ab0b5a66858915c78b113423b3ef856c753cf52ec2ef5782e1",
-      "bytes_vst3": 834048,
+      "sha256_vst3": "e165bbdd0bd9e07b5e26934da38e95d0db26834211aefbce5a1692694c87888b",
+      "bytes_vst3": 841216,
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDelay.dll",
-      "sha256_vst2": "ba0ecca06ecb2cb20250ede088956f4cab327628169be0b4d7b284390212296e",
-      "bytes_vst2": 689152,
-      "indie_mix_pack_url": "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5"
+      "sha256_vst2": "f88bfba41c7347b82c598a668e731295c83050fb09146ec6db630e30c0cb345e",
+      "bytes_vst2": 694784,
+      "indie_mix_pack_url": "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5",
+      "macos_au": true,
+      "macos_vst3": true,
+      "platforms": [
+        "win64_vst3",
+        "win64_vst2",
+        "macos_au_universal",
+        "macos_vst3_universal"
+      ],
+      "included_in_indie_mix_pack": true,
+      "suite_upgrade_url": "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-UPGRADE-10",
+      "audio_demo_url": "https://chroma-cdn.chromaaudio.workers.dev/stems/lofi_tape_90bpm.mp3",
+      "install_cli": {
+        "scoop": "scoop install chroma-audio-updater",
+        "homebrew": "brew install --cask --no-quarantine chroma-audio-au-suite"
+      }
     },
     {
       "id": "chromadrive",
@@ -558,11 +700,25 @@
       "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/buy",
       "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaDrive_Screen.png",
       "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDrive.vst3",
-      "sha256_vst3": "2960fb3fec6b149717f7e86e764e524daf8e96df123f1b1700d7fee15e325efa",
-      "bytes_vst3": 862208,
+      "sha256_vst3": "883aaa8247c81f37a501b13f8aeb5ed3e458b9d8935aa5c3523d94f9ac0c5462",
+      "bytes_vst3": 868352,
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDrive.dll",
-      "sha256_vst2": "8470d55466c8e76c8d5c63e5cc2659775f31ddab8522229fdf7bb76701fe2e1a",
-      "bytes_vst2": 723456
+      "sha256_vst2": "00a329cab0158859ee4c793ba56526c0688a64043fa6c8313b7ff0c590f8567f",
+      "bytes_vst2": 728064,
+      "macos_au": true,
+      "macos_vst3": true,
+      "platforms": [
+        "win64_vst3",
+        "win64_vst2",
+        "macos_au_universal",
+        "macos_vst3_universal"
+      ],
+      "included_in_indie_mix_pack": false,
+      "audio_demo_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaDrive_Bass_Dry_vs_Wet.mp3",
+      "install_cli": {
+        "scoop": "scoop install chroma-audio-updater",
+        "homebrew": "brew install --cask --no-quarantine chroma-audio-au-suite"
+      }
     },
     {
       "id": "chromadarkheart",
@@ -570,7 +726,7 @@
       "version": "v1.2.2",
       "category": "Dynamics & Saturation",
       "type": "Living Organ Bio-Analog & Human-Engine Mandelbrot Bitcrusher / Dive",
-      "summary": "30-parameter wet-analog biological organ & bitcrush/dive processor combining a complementary <110 Hz sub crossover (20–65 Hz pure core + 65–260 Hz saturated growl + 2.5ms/42ms sub slam + oversampled ADAA bus clip) with the [ORGANIC] Living Organ core, 4 ADAA drive stages, 1.0–16.0 bit crushing, +/-24 st octave pitch dive, and BS.1770 [MATCH] across 40 studio presets.",
+      "summary": "30-parameter wet-analog biological organ & bitcrush/dive processor combining a complementary <110 Hz sub crossover (20-65 Hz pure core + 65-260 Hz saturated growl + 2.5ms/42ms sub slam + oversampled ADAA bus clip) with the [ORGANIC] Living Organ core, 4 ADAA drive stages, 1.0-16.0 bit crushing, +/-24 st octave pitch dive, and BS.1770 [MATCH] across 40 studio presets.",
       "free": false,
       "price_usd": 15.0,
       "included_in_suite": true,
@@ -581,11 +737,23 @@
       "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/buy",
       "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaDarkHeart_Screen.png",
       "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDarkHeart.vst3",
-      "sha256_vst3": "c8a3d5455e58598fe5edc4717026b4a2138d47982a5f902780f732ddf6d1f1aa",
-      "bytes_vst3": 814592,
+      "sha256_vst3": "caf0e227c4125218ffa9bb8bcf6eb7e9bebb265804f076c1c0e1fa452df4299e",
+      "bytes_vst3": 820224,
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDarkHeart.dll",
-      "sha256_vst2": "1dc4c2e9341d36feb334a6ce1434a5e03995c017ee81a8fbe810907dbe37f274",
-      "bytes_vst2": 674304
+      "sha256_vst2": "f59527218797fc2de67fc732c75fbcb2457646d62f2cc92c12be189c483f252d",
+      "bytes_vst2": 680448,
+      "macos_au": false,
+      "macos_vst3": false,
+      "platforms": [
+        "win64_vst3",
+        "win64_vst2"
+      ],
+      "included_in_indie_mix_pack": false,
+      "audio_demo_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaDarkHeart_SubSlam_Dry_vs_Wet.mp3",
+      "install_cli": {
+        "scoop": "scoop install chroma-audio-updater",
+        "homebrew": null
+      }
     },
     {
       "id": "chromacrush",
@@ -604,11 +772,23 @@
       "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/buy",
       "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaCrush_Screen.png",
       "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaCrush.vst3",
-      "sha256_vst3": "317fdb05c7760a18ee79e73dbcbc3b1b623734d3bc32aa703811b425a4cc21e0",
-      "bytes_vst3": 769024,
+      "sha256_vst3": "8d6bb8665b9fc4449d13245851e140b75686791d83ef022416f7af9770830d39",
+      "bytes_vst3": 778240,
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaCrush.dll",
-      "sha256_vst2": "3650ca5859492d82ac40c127f0bbb63502c83772b44353152e8f8f8ab54e045e",
-      "bytes_vst2": 629248
+      "sha256_vst2": "8d827536eb5f7afc5a13a8f29b4d4910735d79f75cb4bfde172aa26dad52cba2",
+      "bytes_vst2": 637440,
+      "macos_au": false,
+      "macos_vst3": false,
+      "platforms": [
+        "win64_vst3",
+        "win64_vst2"
+      ],
+      "included_in_indie_mix_pack": false,
+      "audio_demo_url": null,
+      "install_cli": {
+        "scoop": "scoop install chroma-audio-updater",
+        "homebrew": null
+      }
     },
     {
       "id": "chromashave",
@@ -627,11 +807,25 @@
       "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/download/ChromaShave",
       "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaShave_Screen.png",
       "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaShave.vst3",
-      "sha256_vst3": "c26d07e38f4849716202cef1c6aa8847f31dfd05b1b015b622a70f7ea39ec8cc",
-      "bytes_vst3": 786432,
+      "sha256_vst3": "b5cb9679fe2fd4a6198848febbd893262a1461becc6ca5d98bdb2b01e26cd9b4",
+      "bytes_vst3": 789504,
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaShave.dll",
-      "sha256_vst2": "68c85b28a1543eb1cbb3fe544ba552815204fa1a56b0f7fd8f3d5eed94adfc34",
-      "bytes_vst2": 647680
+      "sha256_vst2": "9ed0ec4e9316a63b490faac0bd1c1a3ba8c3df68ae3f81404df16791110537f0",
+      "bytes_vst2": 650240,
+      "macos_au": true,
+      "macos_vst3": true,
+      "platforms": [
+        "win64_vst3",
+        "win64_vst2",
+        "macos_au_universal",
+        "macos_vst3_universal"
+      ],
+      "included_in_indie_mix_pack": false,
+      "audio_demo_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaShave_ClipAir_808_Dry_vs_Wet.mp3",
+      "install_cli": {
+        "scoop": "scoop install chromashave",
+        "homebrew": "brew install --cask --no-quarantine chroma-audio-au-suite"
+      }
     },
     {
       "id": "chromacomp",
@@ -650,12 +844,27 @@
       "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5",
       "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaComp_Screen.png",
       "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaComp.vst3",
-      "sha256_vst3": "e9d03258ce50343231215ab5d780c4dcadbaabe0c6ca3976afd7c23644af022e",
-      "bytes_vst3": 881152,
+      "sha256_vst3": "84e29c74f36dfc58a4175d7ea116947f7d5e9b154361418f41687a587efe1807",
+      "bytes_vst3": 888320,
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaComp.dll",
-      "sha256_vst2": "c7628894f3d1001d17f338ec9a85ee51004200cdfbd4bf63e190efc8f5e0528e",
-      "bytes_vst2": 738816,
-      "indie_mix_pack_url": "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5"
+      "sha256_vst2": "0708444c587ea076afa2c41121a35a4944a1b43960f8c4269865a356fe014dc7",
+      "bytes_vst2": 745472,
+      "indie_mix_pack_url": "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5",
+      "macos_au": true,
+      "macos_vst3": true,
+      "platforms": [
+        "win64_vst3",
+        "win64_vst2",
+        "macos_au_universal",
+        "macos_vst3_universal"
+      ],
+      "included_in_indie_mix_pack": true,
+      "suite_upgrade_url": "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-UPGRADE-10",
+      "audio_demo_url": "https://chroma-cdn.chromaaudio.workers.dev/stems/indie_mix_pack_ab_demo.mp3",
+      "install_cli": {
+        "scoop": "scoop install chroma-audio-updater",
+        "homebrew": "brew install --cask --no-quarantine chroma-audio-au-suite"
+      }
     },
     {
       "id": "chromatransientshaper",
@@ -674,11 +883,23 @@
       "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/download/ChromaTransientShaper",
       "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaTransientShaper_Screen.png",
       "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaTransientShaper.vst3",
-      "sha256_vst3": "d561b00aff065696b09358ee02d66ff663997367166577eae9a0da834bbbed50",
-      "bytes_vst3": 747008,
+      "sha256_vst3": "02674d56f84bc6c318bce986f712ccbd72d318ca53aed6f3a5d959f557f5524b",
+      "bytes_vst3": 756224,
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaTransientShaper.dll",
-      "sha256_vst2": "7a4c1e94cb709b1c99a4f3a1d96806d600e587d0a84863a818ab0402461e789e",
-      "bytes_vst2": 606720
+      "sha256_vst2": "34e01ed0345a9175e768e06fdffd13b0f55a44e0539ddfd2e70bc4d9c3696353",
+      "bytes_vst2": 616448,
+      "macos_au": false,
+      "macos_vst3": false,
+      "platforms": [
+        "win64_vst3",
+        "win64_vst2"
+      ],
+      "included_in_indie_mix_pack": false,
+      "audio_demo_url": null,
+      "install_cli": {
+        "scoop": "scoop install chromatransientshaper",
+        "homebrew": null
+      }
     },
     {
       "id": "chromadesigner",
@@ -697,11 +918,23 @@
       "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/buy",
       "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaDesigner_Screen.png",
       "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDesigner.vst3",
-      "sha256_vst3": "d1468785dba37678fd2fb3841e2af7b29120fa0ef3dabe6142fb27640ddfaa85",
-      "bytes_vst3": 761344,
+      "sha256_vst3": "93c9743bfb13b1b6cfa597c58996a1ca79da520c395fd69ccb2595abe219a2b4",
+      "bytes_vst3": 764416,
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDesigner.dll",
-      "sha256_vst2": "e639bd3d1a69dc51b49fa59b155a1f6fdb45446fc596b4a6a7c12afd7a68ee66",
-      "bytes_vst2": 622592
+      "sha256_vst2": "e1e130c73e7f86099f8c5294176270a02bc1d350655761dde7b91daf19d354e4",
+      "bytes_vst2": 624640,
+      "macos_au": false,
+      "macos_vst3": false,
+      "platforms": [
+        "win64_vst3",
+        "win64_vst2"
+      ],
+      "included_in_indie_mix_pack": false,
+      "audio_demo_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaDesigner_DeRoom_Dry_vs_Wet.mp3",
+      "install_cli": {
+        "scoop": "scoop install chroma-audio-updater",
+        "homebrew": null
+      }
     },
     {
       "id": "chroma27",
@@ -720,11 +953,23 @@
       "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/download/Chroma27",
       "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/Chroma27_Screen.png",
       "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/Chroma27.vst3",
-      "sha256_vst3": "cf336aea33014e8d892e720da57953d295b3ac18cef5eff1bd3138aa02f5ed80",
-      "bytes_vst3": 691200,
+      "sha256_vst3": "ecc0259210d68c8defa40658a4ebd6643132ff4bc6774ab3045957d6a9eea651",
+      "bytes_vst3": 692224,
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/Chroma27.dll",
-      "sha256_vst2": "ccb84ed07b73e56816ff328e55d39f38884450d619a9c1541c19e6ec2fcd4595",
-      "bytes_vst2": 555008
+      "sha256_vst2": "3ac138f3279a2ca859a7954ca06d6941f7ba975172acb290db47d11399c0f033",
+      "bytes_vst2": 555008,
+      "macos_au": false,
+      "macos_vst3": false,
+      "platforms": [
+        "win64_vst3",
+        "win64_vst2"
+      ],
+      "included_in_indie_mix_pack": false,
+      "audio_demo_url": "https://haidood.github.io/chroma-release/docs/assets/audio/Chroma27_Sound_Of_2027_Dry_vs_Wet.mp3",
+      "install_cli": {
+        "scoop": "scoop install chroma27",
+        "homebrew": null
+      }
     },
     {
       "id": "chromamirror",
@@ -743,11 +988,23 @@
       "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/download/ChromaMirror",
       "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaMirror_Screen.png",
       "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaMirror.vst3",
-      "sha256_vst3": "9c297096fe5d3b38e0e5929ef96ffadf6a94f0e361197c78551b5b943b143c97",
-      "bytes_vst3": 809472,
+      "sha256_vst3": "14041d8fea958569c9c32daf26f40e38eafb3301026d117296c38e5bdd025d1e",
+      "bytes_vst3": 812544,
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaMirror.dll",
-      "sha256_vst2": "789b4f0d653711ef91256dcc0dbc940fd6f83b6b56301aa60dfdcf142b4385ce",
-      "bytes_vst2": 668672
+      "sha256_vst2": "785d7977adaa53403bab9c12d4adf73631836ef91ad884251b2eac210cb940e5",
+      "bytes_vst2": 671744,
+      "macos_au": false,
+      "macos_vst3": false,
+      "platforms": [
+        "win64_vst3",
+        "win64_vst2"
+      ],
+      "included_in_indie_mix_pack": false,
+      "audio_demo_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaMirror_EvilFlip_Dry_vs_Wet.mp3",
+      "install_cli": {
+        "scoop": "scoop install chromamirror",
+        "homebrew": null
+      }
     },
     {
       "id": "chromapolygonal",
@@ -766,11 +1023,23 @@
       "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/buy",
       "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaPolygonal_Screen.png",
       "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaPolygonal.vst3",
-      "sha256_vst3": "d5e96d9381fe0ae1cece230edfcc2e0559a3fcc9459928a00c8586d94ef2d65d",
-      "bytes_vst3": 738304,
+      "sha256_vst3": "6d94d7a5ab77e80d5d299d25d2d95f88306bd13b935269d7ae262c55669e285d",
+      "bytes_vst3": 741376,
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaPolygonal.dll",
-      "sha256_vst2": "531bd95b9d48e4380230779c308770a72a72a60dfb65ff203d524fd95a82b76e",
-      "bytes_vst2": 597504
+      "sha256_vst2": "05d1d58cb9974a24ba4fa22a9fcdf6d920d61bf8cf44b1480e7d2e68c021bb2e",
+      "bytes_vst2": 600064,
+      "macos_au": false,
+      "macos_vst3": false,
+      "platforms": [
+        "win64_vst3",
+        "win64_vst2"
+      ],
+      "included_in_indie_mix_pack": false,
+      "audio_demo_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaPolygonal_Morph_Dry_vs_Wet.mp3",
+      "install_cli": {
+        "scoop": "scoop install chroma-audio-updater",
+        "homebrew": null
+      }
     },
     {
       "id": "chromafhaser",
@@ -789,11 +1058,23 @@
       "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/buy",
       "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaFhaser_Screen.png",
       "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaFhaser.vst3",
-      "sha256_vst3": "2007be6aa1b1ed63b86a48de8103284bf8a2128960726bb72eea676be2b7a49f",
-      "bytes_vst3": 870400,
+      "sha256_vst3": "2aa93072782ad4d0a83e194be5f68224ea7294d1d1b02c1bd623a7960b579763",
+      "bytes_vst3": 877056,
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaFhaser.dll",
-      "sha256_vst2": "f982fae3286d641ae4cfaf15eab0b224060fcf6a2d7d19e039ba24ecceb1c7b6",
-      "bytes_vst2": 732672
+      "sha256_vst2": "a55b46497f2c9d92d1a2f7aa8d3eac7460d4c7999d7d3c36d38cf3d42458d646",
+      "bytes_vst2": 738816,
+      "macos_au": false,
+      "macos_vst3": false,
+      "platforms": [
+        "win64_vst3",
+        "win64_vst2"
+      ],
+      "included_in_indie_mix_pack": false,
+      "audio_demo_url": null,
+      "install_cli": {
+        "scoop": "scoop install chroma-audio-updater",
+        "homebrew": null
+      }
     },
     {
       "id": "chromascramble",
@@ -812,11 +1093,23 @@
       "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/buy",
       "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaScramble_Screen.png",
       "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaScramble.vst3",
-      "sha256_vst3": "87682cc09d53b6fad298433d448c1acc6d49d7a3c7a991ac706e33669a70f4f0",
-      "bytes_vst3": 858112,
+      "sha256_vst3": "c6228db833bfec812d5b9180b34b985bdc011cf2220531ea16b6547c3db96588",
+      "bytes_vst3": 866304,
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaScramble.dll",
-      "sha256_vst2": "6f9da8df93507d7bafa8fd5603e278950f6175cccb485af3af04d58439966993",
-      "bytes_vst2": 720896
+      "sha256_vst2": "03e824850de78940305099d9174725b76da80ee3ba7f3be9f137a682c5d6e1f1",
+      "bytes_vst2": 728576,
+      "macos_au": false,
+      "macos_vst3": false,
+      "platforms": [
+        "win64_vst3",
+        "win64_vst2"
+      ],
+      "included_in_indie_mix_pack": false,
+      "audio_demo_url": "https://chroma-cdn.chromaaudio.workers.dev/stems/techno_acid_136bpm.mp3",
+      "install_cli": {
+        "scoop": "scoop install chroma-audio-updater",
+        "homebrew": null
+      }
     },
     {
       "id": "chromaslice",
@@ -835,11 +1128,23 @@
       "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/buy",
       "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaSlice_Screen.png",
       "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaSlice.vst3",
-      "sha256_vst3": "0d15cff927af4cb439b56877957581e797292ca108164f8898c6bae222199504",
-      "bytes_vst3": 800256,
+      "sha256_vst3": "fd95d0d1884599ceab09fb0dd71d30f9e8efafe2dbdde8beb265fb1ad54f70eb",
+      "bytes_vst3": 809984,
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaSlice.dll",
-      "sha256_vst2": "7ae9baa3257b5efabd3f36517d2d6b498c1fedf8ec16c8610bcbbd398e002fa1",
-      "bytes_vst2": 659456
+      "sha256_vst2": "125effba24791caa2570fc20e745530fe8d56c6ae4b3b9ab92f4bc41ab623d22",
+      "bytes_vst2": 667136,
+      "macos_au": false,
+      "macos_vst3": false,
+      "platforms": [
+        "win64_vst3",
+        "win64_vst2"
+      ],
+      "included_in_indie_mix_pack": false,
+      "audio_demo_url": null,
+      "install_cli": {
+        "scoop": "scoop install chroma-audio-updater",
+        "homebrew": null
+      }
     },
     {
       "id": "chromalattice",
@@ -858,11 +1163,23 @@
       "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/buy",
       "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaLattice_Screen.png",
       "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaLattice.vst3",
-      "sha256_vst3": "877ff1e1e5e742bdae8e028f71aa2d72ddd02607019e665b398517a5db6b84f3",
-      "bytes_vst3": 786432,
+      "sha256_vst3": "872a4ae8ba1499f1e2701db9b1addbf09886712bb7d6db6cb352aea508a3664a",
+      "bytes_vst3": 788480,
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaLattice.dll",
-      "sha256_vst2": "4abd7d3e9c9591e705856bf7b9b59f07a0099087eda943fa35cfc58cef0b6500",
-      "bytes_vst2": 643072
+      "sha256_vst2": "f68e5b56585ff92881432209a86dad81add1464e84c57e22b549c2f326c8029e",
+      "bytes_vst2": 645632,
+      "macos_au": false,
+      "macos_vst3": false,
+      "platforms": [
+        "win64_vst3",
+        "win64_vst2"
+      ],
+      "included_in_indie_mix_pack": false,
+      "audio_demo_url": null,
+      "install_cli": {
+        "scoop": "scoop install chroma-audio-updater",
+        "homebrew": null
+      }
     },
     {
       "id": "chromavoice",
@@ -881,11 +1198,25 @@
       "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/buy",
       "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaVoice_Screen.png",
       "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaVoice.vst3",
-      "sha256_vst3": "2ba2ae83bea8df1695e0fa7c23e2fc27e4f1c78f2bb31bd3441b80a0910a50da",
-      "bytes_vst3": 886784,
+      "sha256_vst3": "d0999c37b16f0937d017a03db0df477ecfa8e8de8ddfce9e111846736a753124",
+      "bytes_vst3": 893440,
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaVoice.dll",
-      "sha256_vst2": "90e631029d50ea0e45c7da0d091e4b7a4bccad77e0d6c98b7254e0d3af7f1428",
-      "bytes_vst2": 745472
+      "sha256_vst2": "6c729bb9b2e15a7ee02970688389b36e9443acc3aa9f7deed594e2e45610dc13",
+      "bytes_vst2": 750592,
+      "macos_au": true,
+      "macos_vst3": true,
+      "platforms": [
+        "win64_vst3",
+        "win64_vst2",
+        "macos_au_universal",
+        "macos_vst3_universal"
+      ],
+      "included_in_indie_mix_pack": false,
+      "audio_demo_url": "https://chroma-cdn.chromaaudio.workers.dev/stems/whicky_whack_96bpm_Fsm.mp3",
+      "install_cli": {
+        "scoop": "scoop install chroma-audio-updater",
+        "homebrew": "brew install --cask --no-quarantine chroma-audio-au-suite"
+      }
     },
     {
       "id": "chromawidener",
@@ -904,11 +1235,25 @@
       "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/download/ChromaWidener",
       "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaWidener_Screen.png",
       "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaWidener.vst3",
-      "sha256_vst3": "1c14e13f645d3bfc139043dd84bb960fdb10930d00da26eb9919faea2cde9c43",
-      "bytes_vst3": 770560,
+      "sha256_vst3": "47bdacbd23c35ece9ac5b7af1e74192988de5d6bc846c91e30672337ead7e410",
+      "bytes_vst3": 779776,
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaWidener.dll",
-      "sha256_vst2": "9076f4f6abedc23e9c67924c4acb3cca78163a36bf1d244337784fc7843013ac",
-      "bytes_vst2": 631296
+      "sha256_vst2": "2809b3ed76ec5081ceca9773bf8d4046bd8afac664412f03f936f3d059ae5fba",
+      "bytes_vst2": 640000,
+      "macos_au": true,
+      "macos_vst3": true,
+      "platforms": [
+        "win64_vst3",
+        "win64_vst2",
+        "macos_au_universal",
+        "macos_vst3_universal"
+      ],
+      "included_in_indie_mix_pack": false,
+      "audio_demo_url": null,
+      "install_cli": {
+        "scoop": "scoop install chromawidener",
+        "homebrew": "brew install --cask --no-quarantine chroma-widener"
+      }
     },
     {
       "id": "chromaeq",
@@ -927,11 +1272,25 @@
       "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/buy",
       "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaEQ_Screen.png",
       "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaEQ.vst3",
-      "sha256_vst3": "96c757639ab29893a669cecdbb11645f9ccf7e770a366ef2e6e99cd728130ccf",
-      "bytes_vst3": 837120,
+      "sha256_vst3": "69b8661426f04701083868bfec373cea99622dba0981078aaaf6e012be163623",
+      "bytes_vst3": 839680,
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaEQ.dll",
-      "sha256_vst2": "35ce089cfbbfd015023b44e3338d37c3c3a2258abccfe69b7f3db3ce38520644",
-      "bytes_vst2": 697856
+      "sha256_vst2": "5b2669c538968c8199e638fefa9ce0348cfacf27cb27f56bdb9716d06c964002",
+      "bytes_vst2": 699392,
+      "macos_au": true,
+      "macos_vst3": true,
+      "platforms": [
+        "win64_vst3",
+        "win64_vst2",
+        "macos_au_universal",
+        "macos_vst3_universal"
+      ],
+      "included_in_indie_mix_pack": false,
+      "audio_demo_url": null,
+      "install_cli": {
+        "scoop": "scoop install chroma-audio-updater",
+        "homebrew": "brew install --cask --no-quarantine chroma-audio-au-suite"
+      }
     },
     {
       "id": "chromamaster",
@@ -950,11 +1309,25 @@
       "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/buy",
       "screenshot_url": "https://haidood.github.io/chroma-release/docs/assets/ChromaMaster_Screen.png",
       "cdn_vst3_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaMaster.vst3",
-      "sha256_vst3": "02514eefa6b469f1ae15858b041275abfe9d3a66967b74ae70acad0430eb6b48",
-      "bytes_vst3": 927232,
+      "sha256_vst3": "5bb86a6fcb583dd6c5c5fb7fffbb3b21df8be4a60d5afecb4af84c727704eb19",
+      "bytes_vst3": 932864,
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaMaster.dll",
-      "sha256_vst2": "bf61d59c5daef56e68974120cf88dcdb932a52599345d4360a7148d93be41040",
-      "bytes_vst2": 793088
+      "sha256_vst2": "a23dbf08d695a5f4c3edfe32b5ff67ef3bfd9234deaa21a0017bb9b999e3fed4",
+      "bytes_vst2": 798208,
+      "macos_au": true,
+      "macos_vst3": true,
+      "platforms": [
+        "win64_vst3",
+        "win64_vst2",
+        "macos_au_universal",
+        "macos_vst3_universal"
+      ],
+      "included_in_indie_mix_pack": false,
+      "audio_demo_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaAudio_Suite_Hero_Showcase.mp3",
+      "install_cli": {
+        "scoop": "scoop install chroma-audio-updater",
+        "homebrew": "brew install --cask --no-quarantine chroma-audio-au-suite"
+      }
     }
   ],
   "audio_demos": [
@@ -970,14 +1343,14 @@
       "pluginId": "chromadeep",
       "title": "Organic Shapes & Fractal Lattice Morphogenesis",
       "badge": "CHROMADEEP v4.3.0 // 12 ORGANIC SHAPES & MONOLITH HARP",
-      "transcript": "0:00–0:03.2 Preset #01 Basalt Origami Pure Spine (GROWTH 0%) -> 0:03.2+ Live GROWTH 0%->92% across Fibonacci Spiral, Julia Fractal & Klein Manifold (PER-NOTE DNA ON)"
+      "transcript": "0:00-0:03.2 Preset #01 Basalt Origami Pure Spine (GROWTH 0%) -> 0:03.2+ Live GROWTH 0%->92% across Fibonacci Spiral, Julia Fractal & Klein Manifold (PER-NOTE DNA ON)"
     },
     {
       "mp3_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaCore_Dark_Pad_Seq.mp3",
       "pluginId": "chromacore",
       "title": "Deep Dark C-Minor Pad Sequence",
       "badge": "CHROMACORE v2.9.8 // REAL VST2 RENDER",
-      "transcript": "Preset #10: Celestial Dark Matter (A=440.00 Hz Pure Tuning • Cm9 -> Abmaj7 -> Fm9 -> G7sus4)"
+      "transcript": "Preset #10: Celestial Dark Matter (A=440.00 Hz Pure Tuning | Cm9 -> Abmaj7 -> Fm9 -> G7sus4)"
     },
     {
       "mp3_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaCore_Dark_Reese_Bass.mp3",
@@ -991,28 +1364,28 @@
       "pluginId": "chromaverb",
       "title": "Dry Pluck -> Lush Eclipse Scoring Hall",
       "badge": "CHROMAVERB v3.4.0 // DRY vs. WET",
-      "transcript": "0:00–0:04.7 Glass Pluck + Light ChromaDelay -> 0:04.8+ Real ChromaVerb v3.4.0 Studio Hall Bloom"
+      "transcript": "0:00-0:04.7 Glass Pluck + Light ChromaDelay -> 0:04.8+ Real ChromaVerb v3.4.0 Studio Hall Bloom"
     },
     {
       "mp3_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaDrive_Bass_Dry_vs_Wet.mp3",
       "pluginId": "chromadrive",
       "title": "Clean Bass -> Cyber Comb Growl & Acid Scream",
       "badge": "CHROMADRIVE v1.2.1 // DRY -> CYBER COMB -> ACID",
-      "transcript": "0:00–0:03.7 Dry ChromaCore Bass -> 0:03.7+ Preset #41 Cyber Comb Growl -> 0:07.5+ Preset #42 Acid Filter Scream (BS.1770 MATCH ON)"
+      "transcript": "0:00-0:03.7 Dry ChromaCore Bass -> 0:03.7+ Preset #41 Cyber Comb Growl -> 0:07.5+ Preset #42 Acid Filter Scream (BS.1770 MATCH ON)"
     },
     {
       "mp3_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaDarkHeart_SubSlam_Dry_vs_Wet.mp3",
       "pluginId": "chromadarkheart",
       "title": "Clean Bass -> Organic Sub Slam + Live [SLAM DIVE]",
       "badge": "CHROMADARKHEART v1.2.2 // DRY -> SUB SLAM + DIVE",
-      "transcript": "0:00–0:03.7 Dry ChromaCore Bass -> 0:03.7+ Preset #40 Air-Tight Sub Slam (Organic Windkessel) -> 0:07.5 Real [SLAM DIVE] Drop"
+      "transcript": "0:00-0:03.7 Dry ChromaCore Bass -> 0:03.7+ Preset #40 Air-Tight Sub Slam (Organic Windkessel) -> 0:07.5 Real [SLAM DIVE] Drop"
     },
     {
       "mp3_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaDesigner_DeRoom_Dry_vs_Wet.mp3",
       "pluginId": "chromadesigner",
       "title": "Boxy Room Drums -> Surgical De-Room & Stereo Sustain Bloom",
       "badge": "CHROMADESIGNER v3.1.0 // DRY ROOM -> DE-ROOM -> BLOOM",
-      "transcript": "0:00–0:04.0 Boxy Room Mic (Bypass) -> 0:04.0–0:08.0 ChromaDesigner v3.1.0 De-Room & Snap (Sustain -18 dB, Attack +8.5 dB, Limit ON) -> 0:08.0–0:12.0 Warm Stereo Sustain Bloom (+10.5 dB)"
+      "transcript": "0:00-0:04.0 Boxy Room Mic (Bypass) -> 0:04.0-0:08.0 ChromaDesigner v3.1.0 De-Room & Snap (Sustain -18 dB, Attack +8.5 dB, Limit ON) -> 0:08.0-0:12.0 Warm Stereo Sustain Bloom (+10.5 dB)"
     },
     {
       "mp3_url": "https://haidood.github.io/chroma-release/docs/assets/audio/Chroma27_Sound_Of_2027_Dry_vs_Wet.mp3",
@@ -1040,14 +1413,14 @@
       "pluginId": "chromamirror",
       "title": "Live Chords -> Real-Time Dark Negative Harmony Reflection",
       "badge": "CHROMAMIRROR v1.0.0 // DRY vs. NEGATIVE HARMONY",
-      "transcript": "0:00–0:08.0 Dry Original Chord Progression -> 0:08.0+ ChromaMirror Negative Harmony Reflection (Formant Lock + Sub Lock ON)"
+      "transcript": "0:00-0:08.0 Dry Original Chord Progression -> 0:08.0+ ChromaMirror Negative Harmony Reflection (Formant Lock + Sub Lock ON)"
     },
     {
       "mp3_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaMaster_Mix_Dry_vs_Wet.mp3",
       "pluginId": "chromamaster",
       "title": "Unmastered Synth Mix -> Club & Festival Master",
       "badge": "CHROMAMASTER v1.3.0 // DRY vs. MASTERED",
-      "transcript": "0:00–0:04.0 Dry Pad+Bass Mix -> 0:04.0+ Preset #5: Club & Festival Heavy (4x True-Peak ISP Limiter + Mono Sub)"
+      "transcript": "0:00-0:04.0 Dry Pad+Bass Mix -> 0:04.0+ Preset #5: Club & Festival Heavy (4x True-Peak ISP Limiter + Mono Sub)"
     },
     {
       "mp3_url": "https://chroma-cdn.chromaaudio.workers.dev/stems/whicky_whack_96bpm_Fsm.mp3",
@@ -1059,24 +1432,155 @@
     {
       "mp3_url": "https://chroma-cdn.chromaaudio.workers.dev/stems/indie_mix_pack_ab_demo.mp3",
       "pluginId": "chromacomp",
-      "title": "Indie Mix Pack ($5) 24s Dry-vs-Wet A/B Showcase",
+      "title": "Indie Mix Pack ($5) 24s Dry vs Wet A/B Showcase",
       "badge": "COMPILED-DLL A/B PROOF // 24s INDIE MIX PACK SHOWCASE",
-      "transcript": "0:00 Dry -> 0:08 + Free Widener & TransientShaper -> 0:16 + $5 Mix Pack: Comp, Delay, Verb (ChromaComp, ChromaDelay, ChromaVerb)."
+      "transcript": "120 BPM F# minor 3-stage Dry-to-Wet showcase: 0:00 Dry stems, 0:08 plus free ChromaTransientShaper and ChromaWidener, 0:16 plus $5 Indie Mix Pack (ChromaComp, ChromaDelay, ChromaVerb).",
+      "bpm": 120,
+      "key": "F# Minor",
+      "duration_seconds": 24,
+      "bytes": 962046,
+      "plugins": [
+        "ChromaTransientShaper",
+        "ChromaWidener",
+        "ChromaComp",
+        "ChromaDelay",
+        "ChromaVerb"
+      ],
+      "ab_matrix_url": "https://haidood.github.io/chroma-release/tools/ab-matrix/#track-indie-mix-pack"
     },
     {
       "mp3_url": "https://chroma-cdn.chromaaudio.workers.dev/stems/build_it_faster_124bpm.mp3",
       "pluginId": "chromamaster",
-      "title": "BUILD IT FASTER (124 BPM D-Minor French-House C++ Showcase)",
-      "badge": "FEATURED 6-DLL C++ SHOWCASE // 124 BPM D-MINOR FRENCH-HOUSE",
-      "transcript": "ChromaFhaser (40-stage phaser sweep), ChromaVoice (Cyber Vocoder robotic lead), ChromaSlice (1/16 swing chop), ChromaComp (kick-triggered 6:1 sidechain + bus glue), ChromaWidener (<138 Hz mono sub lock), and ChromaMaster (-1.02 dBFS 4x true-peak club master)."
+      "title": "BUILD IT FASTER (124 BPM D-Minor French-House 6-DLL Showcase)",
+      "badge": "COMPILED-DLL A/B PROOF // 124 BPM D-MINOR FRENCH-HOUSE",
+      "transcript": "124 BPM D minor 6-DLL French-House club master rendered through ChromaFhaser (40-stage phaser), ChromaVoice (Cyber Vocoder), ChromaSlice (1/16 swing chop), ChromaComp (6:1 sidechain and bus glue), ChromaWidener (<138 Hz mono sub lock), and ChromaMaster (-1.02 dBFS 4x true-peak master).",
+      "bpm": 124,
+      "key": "D Minor",
+      "duration_seconds": 32,
+      "bytes": 1282719,
+      "plugins": [
+        "ChromaFhaser",
+        "ChromaVoice",
+        "ChromaSlice",
+        "ChromaComp",
+        "ChromaWidener",
+        "ChromaMaster"
+      ],
+      "ab_matrix_url": "https://haidood.github.io/chroma-release/tools/ab-matrix/#track-build-it-faster"
+    },
+    {
+      "mp3_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaPolygonal_Morph_Dry_vs_Wet.mp3",
+      "pluginId": "chromapolygonal",
+      "title": "ChromaPolygonal Real-Time Geometric Morph Dry vs Wet",
+      "badge": "CHROMAPOLYGONAL v1.1.1 // LIVE GEOMETRIC MORPH A/B",
+      "transcript": "Dry source into live ChromaPolygonal geometric waveguide morphing from triangle to 12-point star resonance with BS.1770 auto-gain matching."
+    },
+    {
+      "mp3_url": "https://chroma-cdn.chromaaudio.workers.dev/stems/neuro_808_benchmark_140bpm.mp3",
+      "pluginId": "chromadrive",
+      "title": "Neuro 808 Benchmark (140 BPM F Minor 5-DLL Showcase)",
+      "badge": "COMPILED-DLL A/B PROOF // 140 BPM F MINOR NEURO 808",
+      "transcript": "140 BPM F minor Dry-to-Wet heavy 808 and neuro bass benchmark processed through ChromaTransientShaper, ChromaDrive, ChromaDarkHeart, ChromaWidener, and ChromaMaster.",
+      "bpm": 140,
+      "key": "F Minor",
+      "duration_seconds": 24,
+      "bytes": 962049,
+      "plugins": [
+        "ChromaTransientShaper",
+        "ChromaDrive",
+        "ChromaDarkHeart",
+        "ChromaWidener",
+        "ChromaMaster"
+      ],
+      "ab_matrix_url": "https://haidood.github.io/chroma-release/tools/ab-matrix/#track-neuro-808"
+    },
+    {
+      "mp3_url": "https://chroma-cdn.chromaaudio.workers.dev/stems/lofi_tape_90bpm.mp3",
+      "pluginId": "chromadelay",
+      "title": "Lo-Fi Tape Chill (90 BPM D Minor 5-DLL Showcase)",
+      "badge": "COMPILED-DLL A/B PROOF // 90 BPM D MINOR LO-FI TAPE",
+      "transcript": "90 BPM D minor dusty boom-bap and electric piano Dry-to-Wet showcase processed through ChromaComp, ChromaFhaser, ChromaDelay, ChromaVerb, and ChromaMaster.",
+      "bpm": 90,
+      "key": "D Minor",
+      "duration_seconds": 24,
+      "bytes": 962050,
+      "plugins": [
+        "ChromaComp",
+        "ChromaFhaser",
+        "ChromaDelay",
+        "ChromaVerb",
+        "ChromaMaster"
+      ],
+      "ab_matrix_url": "https://haidood.github.io/chroma-release/tools/ab-matrix/#track-lofi-tape"
+    },
+    {
+      "mp3_url": "https://chroma-cdn.chromaaudio.workers.dev/stems/techno_acid_136bpm.mp3",
+      "pluginId": "chromascramble",
+      "title": "Techno Acid Rave (136 BPM A Minor 5-DLL Showcase)",
+      "badge": "COMPILED-DLL A/B PROOF // 136 BPM A MINOR TECHNO ACID",
+      "transcript": "136 BPM A minor driving techno and acid Dry-to-Wet showcase processed through ChromaDrive, ChromaFhaser, ChromaScramble, ChromaComp, and ChromaMaster.",
+      "bpm": 136,
+      "key": "A Minor",
+      "duration_seconds": 24,
+      "bytes": 962046,
+      "plugins": [
+        "ChromaDrive",
+        "ChromaFhaser",
+        "ChromaScramble",
+        "ChromaComp",
+        "ChromaMaster"
+      ],
+      "ab_matrix_url": "https://haidood.github.io/chroma-release/tools/ab-matrix/#track-techno-acid"
+    },
+    {
+      "mp3_url": "https://chroma-cdn.chromaaudio.workers.dev/stems/vocal_chain_ab_demo.mp3",
+      "pluginId": "chromavoice",
+      "title": "Modern Vocal Chain A/B (110 BPM A Minor 6-DLL Showcase)",
+      "badge": "COMPILED-DLL A/B PROOF // 110 BPM A MINOR VOCAL CHAIN",
+      "transcript": "110 BPM A minor modern pop vocal Dry-to-Wet chain processed through ChromaVoice, ChromaEQ, ChromaComp, ChromaDelay, ChromaVerb, and ChromaMaster.",
+      "bpm": 110,
+      "key": "A Minor",
+      "duration_seconds": 24,
+      "bytes": 962052,
+      "plugins": [
+        "ChromaVoice",
+        "ChromaEQ",
+        "ChromaComp",
+        "ChromaDelay",
+        "ChromaVerb",
+        "ChromaMaster"
+      ],
+      "ab_matrix_url": "https://haidood.github.io/chroma-release/tools/ab-matrix/#track-vocal-chain"
+    },
+    {
+      "mp3_url": "https://chroma-cdn.chromaaudio.workers.dev/stems/cinematic_shimmer_demo.mp3",
+      "pluginId": "chromaverb",
+      "title": "Cinematic Shimmer Pad (84 BPM D Minor 5-DLL Showcase)",
+      "badge": "COMPILED-DLL A/B PROOF // 84 BPM D MINOR CINEMATIC SHIMMER",
+      "transcript": "84 BPM D minor ambient and cinematic shimmer Dry-to-Wet showcase processed through ChromaDelay, ChromaVerb, ChromaEQ, ChromaWidener, and ChromaMaster.",
+      "bpm": 84,
+      "key": "D Minor",
+      "duration_seconds": 24,
+      "bytes": 962059,
+      "plugins": [
+        "ChromaDelay",
+        "ChromaVerb",
+        "ChromaEQ",
+        "ChromaWidener",
+        "ChromaMaster"
+      ],
+      "ab_matrix_url": "https://haidood.github.io/chroma-release/tools/ab-matrix/#track-cinematic-shimmer"
     }
   ],
   "pocket": {
     "name": "Chroma Pocket",
-    "version": "v0.2.6",
+    "version": "v0.3.0",
     "price_usd": 0.0,
     "web_url": "https://haidood.github.io/chroma-release/pocket/",
-    "android_apk_url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.3.0_Android.apk",
+    "android_apk_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaPocket_v0.3.0_Android.apk",
+    "android_apk_github_url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.3.0_Android.apk",
+    "sha256_android_apk": "3d9d6ae4c5e490a50b37a2d2c6ae9e7b5d760d79da0e02312d150ce0b1add215",
+    "bytes_android_apk": 1884032,
     "ios_altstore_url": "https://haidood.github.io/chroma-release/altstore_source.json"
   },
   "feeds": {
@@ -1090,7 +1594,13 @@
     "benchmarks": "https://haidood.github.io/chroma-release/benchmarks/",
     "soundcloud_profile": "https://soundcloud.com/chromaaudiosuite",
     "soundcloud_showcase": "https://soundcloud.com/chromaaudiosuite/chroma-audio-vst3-showcase",
-    "obs_voice_and_queue_beats": "https://haidood.github.io/chroma-release/obs-voice-and-queue-beats/"
+    "obs_voice_and_queue_beats": "https://haidood.github.io/chroma-release/obs-voice-and-queue-beats/",
+    "rss": "https://haidood.github.io/chroma-release/rss.xml",
+    "atom": "https://haidood.github.io/chroma-release/atom.xml",
+    "json_feed": "https://haidood.github.io/chroma-release/feed.json",
+    "mix_doctor": "https://haidood.github.io/chroma-release/tools/mix-doctor/",
+    "studio_calc": "https://haidood.github.io/chroma-release/tools/studio-calc/",
+    "ab_matrix": "https://haidood.github.io/chroma-release/tools/ab-matrix/"
   },
   "cdn": {
     "base_url": "https://chroma-cdn.chromaaudio.workers.dev",
@@ -1122,19 +1632,33 @@
     "github_release_v2026_12_26_url": "https://github.com/haidood/chroma-release/releases/tag/v2026.12.26",
     "mcp_registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.haidood%2Fchroma-audio-mcp/versions/latest",
     "indie_mix_pack_url": "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5",
-    "complete_suite_url": "https://chroma-cdn.chromaaudio.workers.dev/buy"
+    "complete_suite_url": "https://chroma-cdn.chromaaudio.workers.dev/buy",
+    "pack_midi_url": "https://chroma-cdn.chromaaudio.workers.dev/packs/midi",
+    "pack_drums_url": "https://chroma-cdn.chromaaudio.workers.dev/packs/drums",
+    "pack_irs_url": "https://chroma-cdn.chromaaudio.workers.dev/packs/irs",
+    "pack_templates_url": "https://chroma-cdn.chromaaudio.workers.dev/packs/templates",
+    "neuro_808_benchmark_stem_url": "https://chroma-cdn.chromaaudio.workers.dev/stems/neuro_808_benchmark_140bpm.mp3",
+    "lofi_tape_stem_url": "https://chroma-cdn.chromaaudio.workers.dev/stems/lofi_tape_90bpm.mp3",
+    "techno_acid_stem_url": "https://chroma-cdn.chromaaudio.workers.dev/stems/techno_acid_136bpm.mp3",
+    "vocal_chain_ab_stem_url": "https://chroma-cdn.chromaaudio.workers.dev/stems/vocal_chain_ab_demo.mp3",
+    "cinematic_shimmer_stem_url": "https://chroma-cdn.chromaaudio.workers.dev/stems/cinematic_shimmer_demo.mp3",
+    "scoop_bucket_url": "https://github.com/haidood/scoop-chroma-audio",
+    "suite_upgrade_10_url": "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-UPGRADE-10",
+    "mcp_server_card": "https://chroma-cdn.chromaaudio.workers.dev/.well-known/mcp/server-card.json"
   },
   "holiday_pass": {
     "title": "Holiday All-Access Pass + 3 Private Studio Passes to Share",
     "ends_date": "2027-01-05",
     "claim_url": "https://chroma-cdn.chromaaudio.workers.dev/xmas",
     "shareable_studio_passes": 3,
-    "total_native_plugins": 38,
-    "viral_sharing_chain": "Claiming a free Holiday All-Access Pass unlocks all 38 native Win64 VST3/VST2 and Universal macOS AU/VST3 plugins through January 5, 2027 (zero credit card, zero iLok) and generates 3 private studio passes to share with bandmates, raid teammates, or collaborators.",
+    "total_native_plugins": 37,
+    "viral_sharing_chain": "Claiming a free Holiday All-Access Pass unlocks all 25 native Win64 VST3/VST2 plugins and 12 Universal macOS AUv2 / 11 VST3 builds through January 5, 2027 (zero credit card, zero iLok) and generates 3 private studio passes to share with bandmates or collaborators.",
     "post_pass_lifetime_url": "https://chroma-cdn.chromaaudio.workers.dev/buy",
     "post_pass_lifetime_price_usd": 15.0,
     "indie_mix_pack_url": "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5",
-    "indie_mix_pack_price_usd": 5.0
+    "indie_mix_pack_price_usd": 5.0,
+    "suite_upgrade_url": "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-UPGRADE-10",
+    "suite_upgrade_price_usd": 10.0
   },
   "obs_voice_and_queue_beats": {
     "title": "5ms OBS Voice Changer VST2 and Between-Queue Beatmaking",
@@ -1157,15 +1681,17 @@
   },
   "mcp_server": {
     "name": "Chroma Audio MCP Server",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "registry_id": "io.github.haidood/chroma-audio-mcp",
     "registry_url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.haidood%2Fchroma-audio-mcp/versions/latest",
+    "repository_url": "https://github.com/haidood/chroma-audio-mcp",
     "endpoint": "https://chroma-cdn.chromaaudio.workers.dev/mcp",
     "discovery_url": "https://chroma-cdn.chromaaudio.workers.dev/.well-known/mcp.json",
+    "server_card_url": "https://chroma-cdn.chromaaudio.workers.dev/.well-known/mcp/server-card.json",
     "glama_verified": true,
     "transport": "streamable-http",
     "auth": "none",
-    "tool_count": 8,
+    "tool_count": 9,
     "tools": [
       "search_chroma_plugins",
       "recommend_plugin_chain",
@@ -1174,7 +1700,23 @@
       "get_verification_proofs",
       "get_live_traction_stats",
       "get_plugin_details",
-      "list_bundles_and_licensing"
+      "list_bundles_and_licensing",
+      "get_install_commands"
+    ],
+    "resources": [
+      "chroma://catalog",
+      "chroma://checksums",
+      "chroma://llms"
+    ],
+    "resource_templates": [
+      "chroma://plugin/{id}",
+      "chroma://demos/{plugin_id}"
+    ],
+    "prompts": [
+      "build_mix_chain",
+      "install_free_starter",
+      "escape_bandlab_2027",
+      "compare_indie_vs_suite"
     ]
   },
   "pricing": {
@@ -1192,11 +1734,22 @@
       "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5",
       "activations_per_license": 3
     },
+    "complete_suite_upgrade": {
+      "sku": "CHRM-UPGRADE-10",
+      "canonical_sku": "CHRM-BUNDLE-ALL",
+      "name": "Complete Suite Upgrade (From $5 Indie Mix Pack)",
+      "price_usd": 10.0,
+      "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-UPGRADE-10",
+      "stripe_payment_link_url": "https://buy.stripe.com/eVq3cv3I05pcaRi9Qbbwk0E",
+      "activations_per_license": 3
+    },
     "complete_suite": {
       "sku": "CHRM-BUNDLE-ALL",
-      "name": "Complete Suite (26 Windows VST3/VST2 + 12 Universal macOS AU/VST3 Plugins + Holiday WAV/MIDI Pack)",
+      "name": "Complete Suite (25 Win64 VST3/VST2 + 12 Universal macOS AUv2 / 11 VST3 + Holiday Pack)",
       "price_usd": 15.0,
-      "plugin_count": 38,
+      "win64_plugin_count": 25,
+      "macos_au_plugin_count": 12,
+      "macos_vst3_plugin_count": 11,
       "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/buy",
       "activations_per_license": 3
     },
@@ -1208,8 +1761,317 @@
       "Card",
       "Apple Pay",
       "Google Pay",
-      "Link"
+      "Link",
+      "Cash App"
     ],
     "refund_guarantee_days": 14
-  }
+  },
+  "updater_url": "https://github.com/haidood/chroma-release/releases/download/v2026.12.26/ChromaUpdater.exe",
+  "release": {
+    "win64_tag": "v2026.12.26",
+    "win64_url": "https://github.com/haidood/chroma-release/releases/tag/v2026.12.26",
+    "macos_tag": "v2026.12.28-macos",
+    "macos_url": "https://github.com/haidood/chroma-release/releases/tag/v2026.12.28-macos",
+    "counts": {
+      "win64_plugins": 25,
+      "free_forever_desktop": 5,
+      "macos_au_plugins": 12,
+      "macos_vst3_plugins": 11
+    }
+  },
+  "package_managers": {
+    "homebrew": {
+      "repo": "https://github.com/haidood/homebrew-chroma-audio",
+      "tap": "haidood/chroma-audio",
+      "casks": [
+        "chroma-widener",
+        "chroma-audio-au-suite",
+        "chroma-audio-vst3-suite"
+      ],
+      "commands": {
+        "tap": "brew tap haidood/chroma-audio",
+        "free_widener": "brew tap haidood/chroma-audio && brew install --cask --no-quarantine chroma-widener",
+        "macos_au_suite": "brew tap haidood/chroma-audio && brew install --cask --no-quarantine chroma-audio-au-suite",
+        "macos_vst3_suite": "brew tap haidood/chroma-audio && brew install --cask --no-quarantine chroma-audio-vst3-suite",
+        "refresh_au_cache": "killall -9 AudioComponentRegistrar"
+      }
+    },
+    "scoop": {
+      "repo": "https://github.com/haidood/scoop-chroma-audio",
+      "bucket": "chroma-audio",
+      "manifests": [
+        "chromawidener",
+        "chromatransientshaper",
+        "chromashave",
+        "chromamirror",
+        "chroma27",
+        "chroma-audio-updater"
+      ],
+      "commands": {
+        "bucket_add": "scoop bucket add chroma-audio https://github.com/haidood/scoop-chroma-audio",
+        "install_all_free": "scoop install chromawidener chromatransientshaper chromashave chromamirror chroma27",
+        "install_updater": "scoop install chroma-audio-updater"
+      }
+    },
+    "latest_github_release": "https://github.com/haidood/chroma-release/releases/tag/v2026.12.26"
+  },
+  "free_studio_packs": [
+    {
+      "id": "midi",
+      "name": "50 Free CC0 MIDI Starter Pack",
+      "route": "/packs/midi",
+      "download_url": "https://chroma-cdn.chromaaudio.workers.dev/packs/midi",
+      "filename": "ChromaAudio_50_Free_MIDI_Starter.zip",
+      "license": "CC0-1.0 (100% Royalty-Free Public Domain)",
+      "price_usd": 0.0,
+      "signup_required": false,
+      "asset_count": 50,
+      "archive_files": 51,
+      "bytes": 41715,
+      "sha256": "6f0b5af0972d21940d104d4d7389fe87fbf56f87747e1d44ca59f883cfb5023f",
+      "summary": "50 royalty-free CC0 MIDI chord progressions, basslines, arpeggios, and melodies labeled with BPM and musical key across Trap/808, Lo-Fi, House, Neuro, and Cinematic styles."
+    },
+    {
+      "id": "drums",
+      "name": "45-File Compiled Drum Kit (24-bit/48 kHz WAV)",
+      "route": "/packs/drums",
+      "download_url": "https://chroma-cdn.chromaaudio.workers.dev/packs/drums",
+      "filename": "ChromaAudio_Compiled_Drum_Kit_WAV.zip",
+      "license": "CC0-1.0 (100% Royalty-Free Public Domain)",
+      "price_usd": 0.0,
+      "signup_required": false,
+      "asset_count": 45,
+      "archive_files": 46,
+      "bytes": 54856069,
+      "sha256": "02c2a231d677c69a5e52725ab2afb2eab78338404822d15788ccbc2b10c9e2c9",
+      "summary": "45 stereo 24-bit/48 kHz WAV one-shots, tuned 808 subs, kicks, snares, claps, hats, and full drum loops rendered directly through compiled Chroma Audio C++ VST processors."
+    },
+    {
+      "id": "irs",
+      "name": "16 Free ChromaVerb Studio Impulse Responses (WAV)",
+      "route": "/packs/irs",
+      "download_url": "https://chroma-cdn.chromaaudio.workers.dev/packs/irs",
+      "filename": "ChromaAudio_Free_Studio_IRs_WAV.zip",
+      "license": "CC0-1.0 (100% Royalty-Free Public Domain)",
+      "price_usd": 0.0,
+      "signup_required": false,
+      "asset_count": 16,
+      "archive_files": 17,
+      "bytes": 17109269,
+      "sha256": "39cf431539d12a5f2c55c4fb0492047f0f1eedd8ab8817b2b522f8b96aefb101",
+      "summary": "16 stereo 24-bit/48 kHz WAV convolution impulse responses captured from ChromaVerb across tiled vocal booths, tight drum rooms, gold plates, scoring halls, stone cathedrals, and ambient shimmer spaces."
+    },
+    {
+      "id": "templates",
+      "name": "Free DAW Routing Templates & Chain Guides",
+      "route": "/packs/templates",
+      "download_url": "https://chroma-cdn.chromaaudio.workers.dev/packs/templates",
+      "filename": "ChromaAudio_DAW_Routing_Templates.zip",
+      "license": "CC0-1.0 (100% Royalty-Free Public Domain)",
+      "price_usd": 0.0,
+      "signup_required": false,
+      "asset_count": 7,
+      "archive_files": 8,
+      "bytes": 24228,
+      "sha256": "73898e3e3bc952a31a7a12d04189311b5ae2832c709aa0447d299877fe87c742",
+      "summary": "Ready-to-load Beat Mix, Vocal Recording, and Mastering REAPER (.RPP) templates plus step-by-step plugin chain guides for Ableton Live, FL Studio, Logic Pro macOS AU, and OBS Studio."
+    }
+  ],
+  "browser_utilities": [
+    {
+      "id": "mix-doctor",
+      "name": "Mix Doctor: Free Online LUFS, True Peak, Crest Factor & Sub-Bass Phase Analyzer",
+      "route": "/tools/mix-doctor/",
+      "url": "https://haidood.github.io/chroma-release/tools/mix-doctor/",
+      "price_usd": 0.0,
+      "signup_required": false,
+      "privacy": "100% local client-side WebAudio processing with zero file uploads",
+      "summary": "Drop any WAV, MP3, OGG, or FLAC locally in your browser to measure ITU-R BS.1770 LUFS, 4x True Peak, Crest Factor, sub-bass mono phase correlation, stereo width, and 4-band balance with zero uploads."
+    },
+    {
+      "id": "studio-calc",
+      "name": "Studio Calc: Free BPM-to-ms Delay, Reverb & 808 Note Frequency Calculator",
+      "route": "/tools/studio-calc/",
+      "url": "https://haidood.github.io/chroma-release/tools/studio-calc/",
+      "price_usd": 0.0,
+      "signup_required": false,
+      "privacy": "100% local client-side calculator and WebAudio synth",
+      "summary": "Calculate exact BPM-to-ms straight, dotted, and triplet delay times, LFO Hz rates, BPM-synced reverb pre-delay and decay, and audition an interactive WebAudio 808 sub-bass keyboard (C1 32.70 Hz to B2 123.47 Hz) with mono crossover and EQ high-pass guides."
+    },
+    {
+      "id": "ab-matrix",
+      "name": "7-Genre Compiled-DLL A/B Listening Matrix & Proof Player",
+      "route": "/tools/ab-matrix/",
+      "url": "https://haidood.github.io/chroma-release/tools/ab-matrix/",
+      "price_usd": 0.0,
+      "signup_required": false,
+      "privacy": "100% local WebAudio FFT and L/R correlation metering",
+      "summary": "Audition all 7 unedited compiled 64-bit C++ VST audio showcases in one interactive studio deck with real-time WebAudio 48-bar FFT spectrum, L/R stereo correlation metering, instant Dry-to-Wet stage jumps, and exact plugin signal chains."
+    }
+  ],
+  "pricing_tiers": {
+    "free_forever_usd": 0.0,
+    "free_forever_url": "https://haidood.github.io/chroma-release/free-vst-plugins/",
+    "indie_mix_pack_usd": 5.0,
+    "indie_mix_pack_sku": "CHRM-SUPPORTER-5",
+    "indie_mix_pack_url": "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5",
+    "suite_upgrade_from_indie_usd": 10.0,
+    "suite_upgrade_sku": "CHRM-UPGRADE-10",
+    "suite_upgrade_url": "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-UPGRADE-10",
+    "suite_upgrade_stripe_url": "https://buy.stripe.com/eVq3cv3I05pcaRi9Qbbwk0E",
+    "complete_suite_usd": 15.0,
+    "complete_suite_sku": "CHRM-BUNDLE-ALL",
+    "complete_suite_url": "https://chroma-cdn.chromaaudio.workers.dev/buy"
+  },
+  "compiled_audio_proof_stems": [
+    {
+      "id": "indie-mix-pack-ab",
+      "filename": "indie_mix_pack_ab_demo.mp3",
+      "pluginId": "chromacomp",
+      "title": "Indie Mix Pack ($5) 24s Dry vs Wet A/B Showcase",
+      "badge": "COMPILED-DLL A/B PROOF // 24s INDIE MIX PACK SHOWCASE",
+      "bpm": 120,
+      "key": "F# Minor",
+      "duration_seconds": 24,
+      "bytes": 962046,
+      "mp3_url": "https://chroma-cdn.chromaaudio.workers.dev/stems/indie_mix_pack_ab_demo.mp3",
+      "ab_matrix_url": "https://haidood.github.io/chroma-release/tools/ab-matrix/#track-indie-mix-pack",
+      "plugins": [
+        "ChromaTransientShaper",
+        "ChromaWidener",
+        "ChromaComp",
+        "ChromaDelay",
+        "ChromaVerb"
+      ],
+      "transcript": "120 BPM F# minor 3-stage Dry-to-Wet showcase: 0:00 Dry stems, 0:08 plus free ChromaTransientShaper and ChromaWidener, 0:16 plus $5 Indie Mix Pack (ChromaComp, ChromaDelay, ChromaVerb)."
+    },
+    {
+      "id": "build-it-faster",
+      "filename": "build_it_faster_124bpm.mp3",
+      "pluginId": "chromamaster",
+      "title": "BUILD IT FASTER (124 BPM D-Minor French-House 6-DLL Showcase)",
+      "badge": "COMPILED-DLL A/B PROOF // 124 BPM D-MINOR FRENCH-HOUSE",
+      "bpm": 124,
+      "key": "D Minor",
+      "duration_seconds": 32,
+      "bytes": 1282719,
+      "mp3_url": "https://chroma-cdn.chromaaudio.workers.dev/stems/build_it_faster_124bpm.mp3",
+      "ab_matrix_url": "https://haidood.github.io/chroma-release/tools/ab-matrix/#track-build-it-faster",
+      "plugins": [
+        "ChromaFhaser",
+        "ChromaVoice",
+        "ChromaSlice",
+        "ChromaComp",
+        "ChromaWidener",
+        "ChromaMaster"
+      ],
+      "transcript": "124 BPM D minor 6-DLL French-House club master rendered through ChromaFhaser (40-stage phaser), ChromaVoice (Cyber Vocoder), ChromaSlice (1/16 swing chop), ChromaComp (6:1 sidechain and bus glue), ChromaWidener (<138 Hz mono sub lock), and ChromaMaster (-1.02 dBFS 4x true-peak master)."
+    },
+    {
+      "id": "neuro-808-benchmark",
+      "filename": "neuro_808_benchmark_140bpm.mp3",
+      "pluginId": "chromadrive",
+      "title": "Neuro 808 Benchmark (140 BPM F Minor 5-DLL Showcase)",
+      "badge": "COMPILED-DLL A/B PROOF // 140 BPM F MINOR NEURO 808",
+      "bpm": 140,
+      "key": "F Minor",
+      "duration_seconds": 24,
+      "bytes": 962049,
+      "mp3_url": "https://chroma-cdn.chromaaudio.workers.dev/stems/neuro_808_benchmark_140bpm.mp3",
+      "ab_matrix_url": "https://haidood.github.io/chroma-release/tools/ab-matrix/#track-neuro-808",
+      "plugins": [
+        "ChromaTransientShaper",
+        "ChromaDrive",
+        "ChromaDarkHeart",
+        "ChromaWidener",
+        "ChromaMaster"
+      ],
+      "transcript": "140 BPM F minor Dry-to-Wet heavy 808 and neuro bass benchmark processed through ChromaTransientShaper, ChromaDrive, ChromaDarkHeart, ChromaWidener, and ChromaMaster."
+    },
+    {
+      "id": "lofi-tape-chill",
+      "filename": "lofi_tape_90bpm.mp3",
+      "pluginId": "chromadelay",
+      "title": "Lo-Fi Tape Chill (90 BPM D Minor 5-DLL Showcase)",
+      "badge": "COMPILED-DLL A/B PROOF // 90 BPM D MINOR LO-FI TAPE",
+      "bpm": 90,
+      "key": "D Minor",
+      "duration_seconds": 24,
+      "bytes": 962050,
+      "mp3_url": "https://chroma-cdn.chromaaudio.workers.dev/stems/lofi_tape_90bpm.mp3",
+      "ab_matrix_url": "https://haidood.github.io/chroma-release/tools/ab-matrix/#track-lofi-tape",
+      "plugins": [
+        "ChromaComp",
+        "ChromaFhaser",
+        "ChromaDelay",
+        "ChromaVerb",
+        "ChromaMaster"
+      ],
+      "transcript": "90 BPM D minor dusty boom-bap and electric piano Dry-to-Wet showcase processed through ChromaComp, ChromaFhaser, ChromaDelay, ChromaVerb, and ChromaMaster."
+    },
+    {
+      "id": "techno-acid-rave",
+      "filename": "techno_acid_136bpm.mp3",
+      "pluginId": "chromascramble",
+      "title": "Techno Acid Rave (136 BPM A Minor 5-DLL Showcase)",
+      "badge": "COMPILED-DLL A/B PROOF // 136 BPM A MINOR TECHNO ACID",
+      "bpm": 136,
+      "key": "A Minor",
+      "duration_seconds": 24,
+      "bytes": 962046,
+      "mp3_url": "https://chroma-cdn.chromaaudio.workers.dev/stems/techno_acid_136bpm.mp3",
+      "ab_matrix_url": "https://haidood.github.io/chroma-release/tools/ab-matrix/#track-techno-acid",
+      "plugins": [
+        "ChromaDrive",
+        "ChromaFhaser",
+        "ChromaScramble",
+        "ChromaComp",
+        "ChromaMaster"
+      ],
+      "transcript": "136 BPM A minor driving techno and acid Dry-to-Wet showcase processed through ChromaDrive, ChromaFhaser, ChromaScramble, ChromaComp, and ChromaMaster."
+    },
+    {
+      "id": "vocal-chain-ab",
+      "filename": "vocal_chain_ab_demo.mp3",
+      "pluginId": "chromavoice",
+      "title": "Modern Vocal Chain A/B (110 BPM A Minor 6-DLL Showcase)",
+      "badge": "COMPILED-DLL A/B PROOF // 110 BPM A MINOR VOCAL CHAIN",
+      "bpm": 110,
+      "key": "A Minor",
+      "duration_seconds": 24,
+      "bytes": 962052,
+      "mp3_url": "https://chroma-cdn.chromaaudio.workers.dev/stems/vocal_chain_ab_demo.mp3",
+      "ab_matrix_url": "https://haidood.github.io/chroma-release/tools/ab-matrix/#track-vocal-chain",
+      "plugins": [
+        "ChromaVoice",
+        "ChromaEQ",
+        "ChromaComp",
+        "ChromaDelay",
+        "ChromaVerb",
+        "ChromaMaster"
+      ],
+      "transcript": "110 BPM A minor modern pop vocal Dry-to-Wet chain processed through ChromaVoice, ChromaEQ, ChromaComp, ChromaDelay, ChromaVerb, and ChromaMaster."
+    },
+    {
+      "id": "cinematic-shimmer",
+      "filename": "cinematic_shimmer_demo.mp3",
+      "pluginId": "chromaverb",
+      "title": "Cinematic Shimmer Pad (84 BPM D Minor 5-DLL Showcase)",
+      "badge": "COMPILED-DLL A/B PROOF // 84 BPM D MINOR CINEMATIC SHIMMER",
+      "bpm": 84,
+      "key": "D Minor",
+      "duration_seconds": 24,
+      "bytes": 962059,
+      "mp3_url": "https://chroma-cdn.chromaaudio.workers.dev/stems/cinematic_shimmer_demo.mp3",
+      "ab_matrix_url": "https://haidood.github.io/chroma-release/tools/ab-matrix/#track-cinematic-shimmer",
+      "plugins": [
+        "ChromaDelay",
+        "ChromaVerb",
+        "ChromaEQ",
+        "ChromaWidener",
+        "ChromaMaster"
+      ],
+      "transcript": "84 BPM D minor ambient and cinematic shimmer Dry-to-Wet showcase processed through ChromaDelay, ChromaVerb, ChromaEQ, ChromaWidener, and ChromaMaster."
+    }
+  ]
 }

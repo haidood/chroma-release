@@ -1,7 +1,8 @@
 {
   "schema_version": "2025-03-26",
   "name": "Chroma Audio MCP Server",
-  "description": "Glama-verified 8-tool public read-only Model Context Protocol server for searching 38 Chroma Audio Win64 and Universal macOS AU/VST3 plugins, building signal chains, comparing $0 free forever tools, the $5 Indie Mix Pack (/buy?sku=CHRM-SUPPORTER-5), the $15 Lifetime Complete Suite (/buy), and the Free Holiday Pass through Jan 5 (/xmas), fetching direct Windows and macOS (/download/macosau, /download/macosvst3, /download/macoswidener) downloads, verifying SHA-256 and Steinberg validator evidence, and reading live traction stats.",
+  "version": "1.2.0",
+  "description": "Glama-verified 9-tool public read-only Model Context Protocol server for searching 25 native Win64 VST3/VST2 and 12 Universal macOS AUv2 / 11 VST3 Chroma Audio plugins (v2026.12.26), building signal chains, generating Homebrew and Scoop install commands, comparing $0 free forever tools and 4 CC0 studio packs against the $5 Indie Mix Pack (/buy?sku=CHRM-SUPPORTER-5), $10 Complete Suite Upgrade (/buy?sku=CHRM-UPGRADE-10), and $15 Lifetime Complete Suite (/buy), verifying SHA-256 and Steinberg validator evidence, and reading live traction stats.",
   "endpoint": "https://chroma-cdn.chromaaudio.workers.dev/mcp",
   "transport": "streamable-http",
   "auth": {
@@ -166,12 +167,25 @@
     "calculate_bundle_quote",
     "get_free_downloads",
     "get_verification_proofs",
-    "get_live_traction_stats"
+    "get_live_traction_stats",
+    "get_plugin_details",
+    "list_bundles_and_licensing",
+    "get_install_commands"
   ],
   "resources": [
     "chroma://catalog",
     "chroma://checksums",
     "chroma://llms"
+  ],
+  "resource_templates": [
+    "chroma://plugin/{id}",
+    "chroma://demos/{plugin_id}"
+  ],
+  "prompts": [
+    "build_mix_chain",
+    "install_free_starter",
+    "escape_bandlab_2027",
+    "compare_indie_vs_suite"
   ],
   "glama_verified": true
 }

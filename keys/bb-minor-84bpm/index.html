@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bb Minor at 84 BPM: 808 Sub Hz, Delay ms, LFO Hz &amp; Reverb Pre-Delay | Chroma Audio</title>
+<meta name="description" content="Exact Bb Minor 808 frequencies (Bb1 58.27 Hz, Bb2 116.54 Hz, 145 Hz mono crossover) plus 84 BPM straight/dotted/triplet delay ms, LFO Hz, and reverb pre-delay/decay settings with playable WebAudio 808 pitch.">
+<link rel="canonical" href="https://haidood.github.io/chroma-release/keys/bb-minor-84bpm/">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://haidood.github.io/chroma-release/sitemap.xml">
+<link rel="alternate" type="application/json" title="Chroma Audio Catalog JSON" href="https://haidood.github.io/chroma-release/ai-catalog.json">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Chroma Audio">
+<meta property="og:url" content="https://haidood.github.io/chroma-release/keys/bb-minor-84bpm/">
+<meta property="og:title" content="Bb Minor at 84 BPM: 808 Sub Hz, Delay ms, LFO Hz &amp; Reverb Pre-Delay | Chroma Audio">
+<meta property="og:description" content="Exact Bb Minor 808 frequencies (Bb1 58.27 Hz, Bb2 116.54 Hz, 145 Hz mono crossover) plus 84 BPM straight/dotted/triplet delay ms, LFO Hz, and reverb pre-delay/decay settings with playable WebAudio 808 pitch.">
+<meta property="og:image" content="https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ChromaAudio">
+<meta name="twitter:title" content="Bb Minor at 84 BPM: 808 Sub Hz, Delay ms, LFO Hz &amp; Reverb Pre-Delay | Chroma Audio">
+<meta name="twitter:description" content="Exact Bb Minor 808 frequencies (Bb1 58.27 Hz, Bb2 116.54 Hz, 145 Hz mono crossover) plus 84 BPM straight/dotted/triplet delay ms, LFO Hz, and reverb pre-delay/decay settings with playable WebAudio 808 pitch.">
+<meta name="twitter:image" content="https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Bb Minor at 84 BPM: 808 Sub Hz, Delay ms, LFO Hz & Reverb Pre-Delay | Chroma Audio",
+  "description": "Exact Bb Minor 808 frequencies (Bb1 58.27 Hz, Bb2 116.54 Hz, 145 Hz mono crossover) plus 84 BPM straight/dotted/triplet delay ms, LFO Hz, and reverb pre-delay/decay settings with playable WebAudio 808 pitch.",
+  "dateModified": "2026-12-26",
+  "about": [
+    "Bb Minor 808 Sub-Bass Frequency (58.27 Hz)",
+    "84 BPM Delay Milliseconds (714.29 ms quarter note)",
+    "ChromaWidener 145 Hz Mono Crossover"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://haidood.github.io/chroma-release/#organization",
+    "name": "Chroma Audio LLC",
+    "url": "https://haidood.github.io/chroma-release/",
+    "sameAs": [
+      "https://x.com/ChromaAudio",
+      "https://discord.gg/PkSZBJ6uTU",
+      "https://github.com/haidood/chroma-release",
+      "https://github.com/haidood/scoop-chroma-audio",
+      "https://github.com/haidood/homebrew-chroma-audio",
+      "https://github.com/haidood/ChomaAudioSuite",
+      "https://chroma-cdn.chromaaudio.workers.dev/",
+      "https://chroma-cdn.chromaaudio.workers.dev/buy",
+      "https://soundcloud.com/chromaaudiosuite"
+    ]
+  },
+  "mainEntityOfPage": "https://haidood.github.io/chroma-release/keys/bb-minor-84bpm/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Chroma Audio Suite",
+      "item": "https://haidood.github.io/chroma-release/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Studio BPM & 808 Calculator",
+      "item": "https://haidood.github.io/chroma-release/tools/studio-calc/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Bb Minor at 84 BPM",
+      "item": "https://haidood.github.io/chroma-release/keys/bb-minor-84bpm/"
+    }
+  ]
+}
+</script>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:#040507; color:#eaeff5; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif; line-height:1.6; }
+a { color:#6ec3e4; text-decoration:none; }
+a:hover { text-decoration:underline; }
+code { font-family:Consolas,ui-monospace,Menlo,monospace; font-size:12.5px; background:#070a10; border:1px solid #243040; border-radius:4px; padding:1px 6px; color:#d8ecf8; }
+pre { background:#060910; border:1px solid #243040; border-left:3px solid #6ec3e4; border-radius:8px; padding:12px 14px; overflow-x:auto; margin:10px 0; }
+pre code { background:transparent; border:0; padding:0; font-size:12.5px; line-height:1.55; color:#d8ecf8; display:block; white-space:pre; }
+.nav { background:#080a0f; border-bottom:1px solid #28303d; padding:13px 20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+.brand { font-weight:700; letter-spacing:0.8px; color:#eaeff5; display:flex; align-items:center; gap:10px; }
+.nav-links { display:flex; flex-wrap:wrap; gap:8px; }
+.wrap { max-width:1020px; margin:0 auto; padding:26px 18px 60px; }
+.crumbs { font-family:Consolas,ui-monospace,monospace; font-size:12px; color:#93a6bc; margin-bottom:14px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.card { background:#0e1118; border:1px solid #28303d; border-radius:10px; padding:22px; margin-bottom:20px; }
+.card-cyan { border-left:4px solid #6ec3e4; }
+.card-green { border-left:4px solid #2db987; }
+.card-gold { border-left:4px solid #f6d379; }
+.eyebrow { font-family:Consolas,ui-monospace,monospace; font-size:11.5px; letter-spacing:0.45px; font-weight:700; color:#6ec3e4; margin-bottom:6px; text-transform:uppercase; }
+.eyebrow-green { color:#2db987; }
+.eyebrow-gold { color:#f6d379; }
+h1 { font-size:27px; line-height:1.25; margin:4px 0 10px; color:#f3f7fc; }
+h2 { font-size:19px; margin:0 0 12px; border-bottom:1px solid #243040; padding-bottom:7px; color:#eef4fb; }
+h3 { font-size:15.5px; margin:0 0 6px; color:#eef4fb; }
+p { color:#c2cfde; font-size:14.5px; margin-bottom:10px; }
+p:last-child { margin-bottom:0; }
+.muted { color:#9eb0c4; font-size:13.5px; }
+.btn { display:inline-block; padding:9px 14px; border-radius:6px; border:1px solid #2d3848; background:#161d28; color:#eaeff5; font-weight:600; font-size:13px; cursor:pointer; }
+.btn:hover { border-color:#6ec3e4; text-decoration:none; background:#1c2636; }
+.btn-green { background:linear-gradient(180deg,#24a879,#197856); border-color:#3ce0a8; color:#ffffff; }
+.btn-green:hover { background:linear-gradient(180deg,#2ab986,#1e8b64); }
+.btn-blue { background:linear-gradient(180deg,#2679a6,#195476); border-color:#5bb5dc; color:#ffffff; }
+.btn-gold { background:linear-gradient(180deg,#d9a338,#9c6f19); border-color:#f6d379; color:#0b0d12; }
+.btn-row { display:flex; flex-wrap:wrap; gap:9px; margin-top:12px; }
+.pill { display:inline-block; font-family:Consolas,ui-monospace,monospace; font-size:11.5px; padding:4px 9px; border-radius:4px; border:1px solid #28303d; background:#090c13; color:#b8c7d8; margin:0 6px 6px 0; }
+.pill-green { border-color:rgba(60,224,168,0.45); color:#8ff3ce; background:rgba(45,185,135,0.12); }
+.pill-gold { border-color:rgba(246,211,121,0.45); color:#f6d379; background:rgba(246,211,121,0.10); }
+.pill-cyan { border-color:rgba(110,195,228,0.45); color:#8ad8f4; background:rgba(110,195,228,0.10); }
+.grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:14px; }
+.grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; }
+.grid-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+.subcard { background:#080b11; border:1px solid #242e3c; border-radius:8px; padding:15px; }
+.stat-box { background:#080b11; border:1px solid #242e3c; border-radius:8px; padding:12px 14px; }
+.stat-lbl { font-family:Consolas,ui-monospace,monospace; font-size:11px; color:#8ea2b8; text-transform:uppercase; margin-bottom:4px; }
+.stat-val { font-family:Consolas,ui-monospace,monospace; font-size:18px; font-weight:700; color:#eef4fb; }
+.stat-sub { font-size:12px; color:#9eb0c4; margin-top:3px; }
+table { width:100%; border-collapse:collapse; margin:10px 0; font-size:13.5px; }
+th, td { text-align:left; padding:9px 10px; border-bottom:1px solid #212a37; vertical-align:top; }
+th { font-family:Consolas,ui-monospace,monospace; font-size:11.5px; color:#8ad8f4; text-transform:uppercase; background:#090d14; }
+td.mono { font-family:Consolas,ui-monospace,monospace; font-size:12.5px; color:#dce9f7; }
+.sha-cell { font-family:Consolas,ui-monospace,monospace; font-size:11.5px; color:#8ff3ce; word-break:break-all; }
+.hero-shot { width:100%; max-height:360px; object-fit:contain; background:#06080c; border-radius:8px; border:1px solid #242e3c; margin:12px 0; display:block; }
+.step-list { list-style:none; counter-reset:step; display:flex; flex-direction:column; gap:10px; margin:10px 0; }
+.step-list li { counter-increment:step; background:#080b11; border:1px solid #242e3c; border-radius:8px; padding:12px 14px 12px 46px; position:relative; font-size:14px; color:#cfdbe8; }
+.step-list li::before { content:counter(step); position:absolute; left:13px; top:12px; width:22px; height:22px; border-radius:50%; background:rgba(110,195,228,0.16); border:1px solid rgba(110,195,228,0.5); color:#6ec3e4; font-family:Consolas,ui-monospace,monospace; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+.slot-card { background:#080b11; border:1px solid #242e3c; border-left:3px solid #6ec3e4; border-radius:8px; padding:14px 16px; margin-bottom:12px; }
+.slot-hdr { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; }
+.slot-num { font-family:Consolas,ui-monospace,monospace; font-size:11.5px; color:#6ec3e4; font-weight:700; }
+.audio-box { background:#070a10; border:1px solid rgba(110,195,228,0.34); border-radius:8px; padding:14px 16px; margin:12px 0; }
+.audio-box audio { width:100%; height:36px; margin-top:8px; filter:invert(0.92) hue-rotate(180deg) contrast(0.95); border-radius:6px; }
+.packs-bar { background:linear-gradient(135deg,#0c1522,#080c13); border:1px solid rgba(60,224,168,0.35); border-radius:10px; padding:18px 20px; margin-bottom:20px; }
+.cta-strip { background:linear-gradient(180deg,#111622,#090c12); border:1px solid #2a3444; border-radius:10px; padding:18px 20px; margin-bottom:20px; }
+.tier-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin-top:12px; }
+.tier-box { background:#070a10; border:1px solid #242e3c; border-radius:8px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px; }
+.tier-box-gold { border-color:rgba(246,211,121,0.48); background:linear-gradient(180deg,rgba(34,28,16,0.45),#070a10); }
+.tier-price { font-family:Consolas,ui-monospace,monospace; font-size:13px; color:#f6d379; font-weight:700; margin-bottom:4px; }
+.pitch-deck { background:linear-gradient(160deg,#0c1520,#070a10); border:1px solid rgba(110,195,228,0.42); border-radius:10px; padding:18px 20px; margin-bottom:20px; }
+.pitch-controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px; }
+.pitch-btn { padding:9px 14px; border-radius:6px; border:1px solid #355068; background:#122030; color:#eaf4fc; font-family:Consolas,ui-monospace,monospace; font-size:12.5px; font-weight:700; cursor:pointer; }
+.pitch-btn:hover { border-color:#6ec3e4; background:#183049; }
+.pitch-btn.is-active { background:#1d6f55; border-color:#3ce0a8; color:#ffffff; }
+.pitch-status { font-family:Consolas,ui-monospace,monospace; font-size:12px; color:#8ff3ce; margin-top:10px; min-height:18px; }
+.copy-btn { padding:3px 8px; border-radius:4px; border:1px solid #2b3a4d; background:#0d131d; color:#8ad8f4; font-family:Consolas,ui-monospace,monospace; font-size:11px; cursor:pointer; margin-left:6px; }
+.copy-btn:hover { border-color:#6ec3e4; color:#ffffff; }
+.footer { border-top:1px solid #242e3c; padding-top:18px; margin-top:26px; font-size:12.5px; color:#8ea2b8; }
+@media (max-width:680px) { h1 { font-size:22px; } .card { padding:16px; } table { font-size:12.5px; } th, td { padding:7px 6px; } }
+</style>
+</head>
+<body>
+<nav class="nav"><a class="brand" href="../../"><img src="../../docs/assets/chroma_logo.svg" alt="Chroma Audio" style="height:20px;width:auto;display:block;"></a><div class="nav-links"><a class="btn" href="../../">All Plugins</a><a class="btn" href="../../free-vst-plugins/">Free VST3 &amp; AU</a><a class="btn" href="../../tools/studio-calc/">Studio Calc</a><a class="btn" href="../../tools/mix-doctor/">Mix Doctor</a><a class="btn" href="https://chroma-cdn.chromaaudio.workers.dev/demo" target="_blank" rel="noopener">Browser DSP Test</a><a class="btn btn-gold" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Complete Suite ($15)</a></div></nav>
+<main class="wrap">
+<div class="crumbs"><a href="../../">Chroma Audio</a> / <a href="../../tools/studio-calc/">Studio Timing &amp; 808 Sheets</a> / <span>Bb Minor &middot; 84 BPM</span></div><section class="card card-cyan"><div class="eyebrow">INTERACTIVE STUDIO PITCH &amp; TIMING SHEET &middot; SLOW TRAP, CONTEMPORARY R&amp;B &amp; HALF-TIME</div><h1>Bb Minor at 84 BPM: 808 Pitch, Delay ms &amp; Reverb Sheet</h1><p>Exact A4 = 440 Hz tuning and millisecond timing reference for <strong>Bb Minor</strong> (relative major: Db Major) at <strong>84 BPM</strong>. Dial these values straight into <a href="../../plugins/chromawidener/">ChromaWidener</a>, <a href="../../plugins/chromadelay/">ChromaDelay</a>, <a href="../../plugins/chromaverb/">ChromaVerb</a>, and <a href="../../plugins/chromaeq/">ChromaEQ</a>.</p><div class="grid-4" style="margin-top:14px;"><div class="stat-box"><div class="stat-lbl">Root 808 (Oct 1 / Oct 2)</div><div class="stat-val">58.27 Hz</div><div class="stat-sub">Bb1 (5.89 m) &middot; Bb2 116.54 Hz</div></div><div class="stat-box"><div class="stat-lbl">2nd / 3rd / 4th Harmonics</div><div class="stat-val" style="font-size:15.5px;">116.5 / 174.8 Hz</div><div class="stat-sub">4th harmonic: 233.08 Hz (speaker cut)</div></div><div class="stat-box"><div class="stat-lbl">ChromaWidener Sub-Mono</div><div class="stat-val">145 Hz</div><div class="stat-sub">48 dB/oct anchor &middot; EQ HPF 40 Hz</div></div><div class="stat-box"><div class="stat-lbl">1 Beat (1/4) / 1 Bar</div><div class="stat-val">714.29 ms</div><div class="stat-sub">1 Bar: 2857.1 ms &middot; 34,286 smp @48k</div></div></div></section><section class="pitch-deck" aria-label="Interactive WebAudio Root 808 Pitch Player"><div class="eyebrow eyebrow-green">WEBAUDIO 808 PITCH REFERENCE / CLICK TO AUDITION</div><h2 style="border:0;margin-bottom:6px;padding:0;">Play Bb Minor Root 808 Pitch (Bb1 &amp; In-Key Intervals)</h2><p class="muted">Zone: <strong>Upper Sub / Punch Zone (tight chest impact)</strong>. Click any button below to tune your 808 sample or synth oscillator by ear against the exact A4 = 440 Hz reference.</p><div class="pitch-controls"><button type="button" class="pitch-btn btn-green" data-play-freq="58.2705" data-play-label="Bb1">Play Root 808 (Bb1 58.27 Hz)</button><button type="button" class="pitch-btn" data-play-freq="116.5409" data-play-label="Bb2">Play Oct 2 (Bb2 116.54 Hz)</button><button type="button" class="pitch-btn" data-play-freq="69.2957" data-play-label="Db2">Play b3 (Db2 69.30 Hz)</button><button type="button" class="pitch-btn" data-play-freq="87.3071" data-play-label="F2">Play 5 (F2 87.31 Hz)</button><button type="button" class="pitch-btn" data-play-freq="103.8262" data-play-label="Ab2">Play b7 (Ab2 103.83 Hz)</button></div><div class="pitch-controls"><button type="button" class="pitch-btn is-active" id="mode-harm">Tone: 808 Soft Harmonics</button><button type="button" class="pitch-btn" id="mode-sine">Tone: Pure Sine Sub</button><button type="button" class="pitch-btn" id="pitch-stop">Stop</button><a class="btn btn-blue" href="../../tools/studio-calc/?bpm=84&amp;note=Bb1">Open Full 2-Octave Calc</a><a class="btn" href="../../tools/mix-doctor/">Run Mix Doctor</a></div><div class="pitch-status" id="pitch-status" aria-live="polite">Ready. Click Play Root 808 to audition Bb1 (58.27 Hz) in WebAudio.</div></section><section class="card"><div class="eyebrow">CHROMAWIDENER &amp; CHROMAEQ LOW-END ANCHOR (BB MINOR)</div><h2>Bb Minor Natural Minor 808 Scale &amp; Harmonic Chart</h2><p>Set <strong>ChromaWidener</strong> 48 dB/oct Sub-Mono Crossover to <strong>145 Hz</strong> for Octave-1 basslines (or <strong>280 Hz</strong> if heavy Octave-2 slides dominate), and apply a 24 dB/oct sub-bus rumble HPF in <strong>ChromaEQ</strong> at <strong>40 Hz</strong>.</p><table><thead><tr><th>Scale Degree</th><th>Octave 1 Sub</th><th>Octave 2 (2nd Harm)</th><th>3rd Harmonic</th><th>Mono Anchor</th></tr></thead><tbody><tr><td>1 (Root)</td><td class="mono">Bb1 &middot; 58.27 Hz <button type="button" class="copy-btn" data-play-freq="58.2705" data-play-label="Bb1">Play</button></td><td class="mono">Bb2 &middot; 116.54 Hz <button type="button" class="copy-btn" data-play-freq="116.5409" data-play-label="Bb2">Play</button></td><td class="mono">174.81 Hz</td><td class="mono">145 Hz</td></tr><tr><td>2 (Major 2nd)</td><td class="mono">C2 &middot; 65.41 Hz <button type="button" class="copy-btn" data-play-freq="65.4064" data-play-label="C2">Play</button></td><td class="mono">C3 &middot; 130.81 Hz <button type="button" class="copy-btn" data-play-freq="130.8128" data-play-label="C3">Play</button></td><td class="mono">196.22 Hz</td><td class="mono">165 Hz</td></tr><tr><td>b3 (Minor 3rd)</td><td class="mono">Db2 &middot; 69.30 Hz <button type="button" class="copy-btn" data-play-freq="69.2957" data-play-label="Db2">Play</button></td><td class="mono">Db3 &middot; 138.59 Hz <button type="button" class="copy-btn" data-play-freq="138.5913" data-play-label="Db3">Play</button></td><td class="mono">207.89 Hz</td><td class="mono">175 Hz</td></tr><tr><td>4 (Perfect 4th)</td><td class="mono">Eb2 &middot; 77.78 Hz <button type="button" class="copy-btn" data-play-freq="77.7817" data-play-label="Eb2">Play</button></td><td class="mono">Eb3 &middot; 155.56 Hz <button type="button" class="copy-btn" data-play-freq="155.5635" data-play-label="Eb3">Play</button></td><td class="mono">233.35 Hz</td><td class="mono">195 Hz</td></tr><tr><td>5 (Perfect 5th)</td><td class="mono">F2 &middot; 87.31 Hz <button type="button" class="copy-btn" data-play-freq="87.3071" data-play-label="F2">Play</button></td><td class="mono">F3 &middot; 174.61 Hz <button type="button" class="copy-btn" data-play-freq="174.6141" data-play-label="F3">Play</button></td><td class="mono">261.92 Hz</td><td class="mono">220 Hz</td></tr><tr><td>b6 (Minor 6th)</td><td class="mono">Gb2 &middot; 92.50 Hz <button type="button" class="copy-btn" data-play-freq="92.4986" data-play-label="Gb2">Play</button></td><td class="mono">Gb3 &middot; 185.00 Hz <button type="button" class="copy-btn" data-play-freq="184.9972" data-play-label="Gb3">Play</button></td><td class="mono">277.50 Hz</td><td class="mono">230 Hz</td></tr><tr><td>b7 (Minor 7th)</td><td class="mono">Ab2 &middot; 103.83 Hz <button type="button" class="copy-btn" data-play-freq="103.8262" data-play-label="Ab2">Play</button></td><td class="mono">Ab3 &middot; 207.65 Hz <button type="button" class="copy-btn" data-play-freq="207.6523" data-play-label="Ab3">Play</button></td><td class="mono">311.48 Hz</td><td class="mono">260 Hz</td></tr></tbody></table></section><section class="card"><div class="eyebrow">CHROMADELAY &amp; CHROMAFHASER TIMING MATRIX &middot; 84 BPM</div><h2>Exact 84 BPM Delay Times (ms) &amp; LFO Modulation Rates (Hz)</h2><p>1 Beat = <strong>714.29 ms</strong> (34,286 samples at 48 kHz / 31,500 samples at 44.1 kHz). For rhythmic bus pumping in <strong>ChromaComp</strong> at 84 BPM, set fast release to <strong>89.3 ms</strong> (1/32), groove release to <strong>178.6 ms</strong> (1/16), or heavy sidechain pump to <strong>357.1 ms</strong> (1/8).</p><table><thead><tr><th>Division</th><th>Straight (ms / LFO Hz)</th><th>Dotted 1.5x (ms / Hz)</th><th>Triplet 0.67x (ms / Hz)</th></tr></thead><tbody><tr><td class="mono">1/1</td><td class="mono">2857.14 ms (0.350 Hz)<button type="button" class="copy-btn" data-copy="2857.14 ms">Copy</button></td><td class="mono">4285.71 ms (0.233 Hz)<button type="button" class="copy-btn" data-copy="4285.71 ms">Copy</button></td><td class="mono">1904.76 ms (0.525 Hz)<button type="button" class="copy-btn" data-copy="1904.76 ms">Copy</button></td></tr><tr><td class="mono">1/2</td><td class="mono">1428.57 ms (0.700 Hz)<button type="button" class="copy-btn" data-copy="1428.57 ms">Copy</button></td><td class="mono">2142.86 ms (0.467 Hz)<button type="button" class="copy-btn" data-copy="2142.86 ms">Copy</button></td><td class="mono">952.38 ms (1.050 Hz)<button type="button" class="copy-btn" data-copy="952.38 ms">Copy</button></td></tr><tr><td class="mono">1/4</td><td class="mono">714.29 ms (1.400 Hz)<button type="button" class="copy-btn" data-copy="714.29 ms">Copy</button></td><td class="mono">1071.43 ms (0.933 Hz)<button type="button" class="copy-btn" data-copy="1071.43 ms">Copy</button></td><td class="mono">476.19 ms (2.100 Hz)<button type="button" class="copy-btn" data-copy="476.19 ms">Copy</button></td></tr><tr><td class="mono">1/8</td><td class="mono">357.14 ms (2.800 Hz)<button type="button" class="copy-btn" data-copy="357.14 ms">Copy</button></td><td class="mono">535.71 ms (1.867 Hz)<button type="button" class="copy-btn" data-copy="535.71 ms">Copy</button></td><td class="mono">238.10 ms (4.200 Hz)<button type="button" class="copy-btn" data-copy="238.10 ms">Copy</button></td></tr><tr><td class="mono">1/16</td><td class="mono">178.57 ms (5.600 Hz)<button type="button" class="copy-btn" data-copy="178.57 ms">Copy</button></td><td class="mono">267.86 ms (3.733 Hz)<button type="button" class="copy-btn" data-copy="267.86 ms">Copy</button></td><td class="mono">119.05 ms (8.400 Hz)<button type="button" class="copy-btn" data-copy="119.05 ms">Copy</button></td></tr><tr><td class="mono">1/32</td><td class="mono">89.29 ms (11.200 Hz)<button type="button" class="copy-btn" data-copy="89.29 ms">Copy</button></td><td class="mono">133.93 ms (7.467 Hz)<button type="button" class="copy-btn" data-copy="133.93 ms">Copy</button></td><td class="mono">59.52 ms (16.800 Hz)<button type="button" class="copy-btn" data-copy="59.52 ms">Copy</button></td></tr><tr><td class="mono">1/64</td><td class="mono">44.64 ms (22.400 Hz)<button type="button" class="copy-btn" data-copy="44.64 ms">Copy</button></td><td class="mono">66.96 ms (14.933 Hz)<button type="button" class="copy-btn" data-copy="66.96 ms">Copy</button></td><td class="mono">29.76 ms (33.600 Hz)<button type="button" class="copy-btn" data-copy="29.76 ms">Copy</button></td></tr></tbody></table></section><section class="card"><div class="eyebrow">CHROMAVERB PRE-DELAY &amp; DECAY TARGETS &middot; 84 BPM</div><h2>Tempo-Locked 84 BPM Reverb Windows</h2><p>Total window equals Pre-Delay plus Decay so reverb tails clear cleanly on the grid before the next phrase starts.</p><table><thead><tr><th>Space Profile</th><th>Pre-Delay (ms)</th><th>Decay Time (ms / s)</th><th>Return HPF</th></tr></thead><tbody><tr><td><strong>Tight Room</strong><div class="muted">1 Beat (714.3 ms)</div></td><td class="mono">22.32 ms (1/128)<button type="button" class="copy-btn" data-copy="22.32 ms">Copy</button></td><td class="mono">691.96 ms (0.69 s)<button type="button" class="copy-btn" data-copy="691.96 ms">Copy</button></td><td class="mono">HPF 225 Hz</td></tr><tr><td><strong>Vocal Plate</strong><div class="muted">1 Bar (2857.1 ms)</div></td><td class="mono">44.64 ms (1/64)<button type="button" class="copy-btn" data-copy="44.64 ms">Copy</button></td><td class="mono">2812.50 ms (2.81 s)<button type="button" class="copy-btn" data-copy="2812.50 ms">Copy</button></td><td class="mono">HPF 225 Hz</td></tr><tr><td><strong>Big Hall</strong><div class="muted">2 Bars (5714.3 ms)</div></td><td class="mono">89.29 ms (1/32)<button type="button" class="copy-btn" data-copy="89.29 ms">Copy</button></td><td class="mono">5625.00 ms (5.62 s)<button type="button" class="copy-btn" data-copy="5625.00 ms">Copy</button></td><td class="mono">HPF 225 Hz</td></tr><tr><td><strong>Shimmer Tail</strong><div class="muted">4 Bars (11428.6 ms)</div></td><td class="mono">178.57 ms (1/16)<button type="button" class="copy-btn" data-copy="178.57 ms">Copy</button></td><td class="mono">11250.00 ms (11.25 s)<button type="button" class="copy-btn" data-copy="11250.00 ms">Copy</button></td><td class="mono">HPF 225 Hz</td></tr></tbody></table></section><section class="card"><div class="eyebrow eyebrow-green">TEMPO-MATCHED COMPILED C++ AUDIO PROOF (84 BPM)</div><h2>Listen: ChromaShave 808 &amp; Drum Peak-Residue Air A/B (Compiled C++ DLL)</h2><div class="audio-box"><p class="muted" style="margin-bottom:4px;">Dry drums and 808 followed by ChromaShave tuned clip-residue air and adaptive sub body.</p><audio controls preload="metadata" src="https://chroma-cdn.chromaaudio.workers.dev/assets/audio/ChromaShave_ClipAir_808_Dry_vs_Wet.mp3">Your browser does not support HTML5 audio.</audio></div></section><section class="card"><div class="eyebrow">ADJACENT KEYS, BPMS &amp; SIGNAL CHAINS</div><h2>Jump to Related Bb Minor &amp; 84 BPM Studio Sheets</h2><div class="btn-row" style="margin-top:6px;"><a class="btn" href="../../keys/bb-minor-172bpm/">Bbm 172 BPM</a><a class="btn" href="../../keys/bb-minor-90bpm/">Bbm 90 BPM</a><a class="btn" href="../../keys/bb-minor-96bpm/">Bbm 96 BPM</a><a class="btn" href="../../keys/a-minor-84bpm/">A Minor 84 BPM</a><a class="btn" href="../../keys/c-minor-84bpm/">C Minor 84 BPM</a><a class="btn" href="../../keys/cs-minor-84bpm/">C# Minor 84 BPM</a><a class="btn btn-blue" href="../../recipes/rnb-vocals-808-sub-mono/">Contemporary R&amp;B 808 Sub Chain</a><a class="btn btn-blue" href="../../recipes/trap-808-sub-mono/">Trap 808 Sub Chain</a><a class="btn btn-blue" href="../../recipes/rnb-vocals-stereo-width-space/">Contemporary R&amp;B Stereo &amp; Reverb Chain</a></div></section><section class="packs-bar" aria-label="Free CC0 Producer Packs"><div class="eyebrow eyebrow-green">FREE CC0 PRODUCER PACKS / ZERO SIGNUP</div><h2 style="border:0;margin-bottom:6px;padding:0;">Grab Free MIDI, Drums, Studio IRs &amp; DAW Templates</h2><p class="muted" style="margin-bottom:12px;">Cleared 24-bit WAVs, MIDI progressions, convolution IRs, and pre-routed mix templates hosted directly on Cloudflare R2.</p><div class="grid-4"><div class="subcard"><h3><a href="https://chroma-cdn.chromaaudio.workers.dev/packs/midi" target="_blank" rel="noopener">50 Free MIDI</a></h3><p class="muted" style="margin:4px 0 8px;">CC0 chord progressions, 808 lines, and bass hooks</p><a class="btn btn-green" style="padding:6px 11px;font-size:12px;" href="https://chroma-cdn.chromaaudio.workers.dev/packs/midi" target="_blank" rel="noopener">Download Free ($0)</a></div><div class="subcard"><h3><a href="https://chroma-cdn.chromaaudio.workers.dev/packs/drums" target="_blank" rel="noopener">45 Free Drums</a></h3><p class="muted" style="margin:4px 0 8px;">24-bit cleared one-shots for trap, house, and DnB</p><a class="btn btn-green" style="padding:6px 11px;font-size:12px;" href="https://chroma-cdn.chromaaudio.workers.dev/packs/drums" target="_blank" rel="noopener">Download Free ($0)</a></div><div class="subcard"><h3><a href="https://chroma-cdn.chromaaudio.workers.dev/packs/irs" target="_blank" rel="noopener">16 Studio IRs</a></h3><p class="muted" style="margin:4px 0 8px;">True-stereo rooms, plates, and halls for convolution</p><a class="btn btn-green" style="padding:6px 11px;font-size:12px;" href="https://chroma-cdn.chromaaudio.workers.dev/packs/irs" target="_blank" rel="noopener">Download Free ($0)</a></div><div class="subcard"><h3><a href="https://chroma-cdn.chromaaudio.workers.dev/packs/templates" target="_blank" rel="noopener">DAW Templates</a></h3><p class="muted" style="margin:4px 0 8px;">Pre-routed mix buses for FL, Ableton, REAPER, Logic</p><a class="btn btn-green" style="padding:6px 11px;font-size:12px;" href="https://chroma-cdn.chromaaudio.workers.dev/packs/templates" target="_blank" rel="noopener">Download Free ($0)</a></div></div></section><section class="cta-strip" aria-label="Perpetual Offline Licensing Options"><div class="eyebrow eyebrow-gold">PERPETUAL OFFLINE LICENSING / ZERO SUBSCRIPTION / ZERO ILOK</div><h2 style="border:0;margin-bottom:4px;padding:0;">Start Free Forever or Unlock Offline Studio Packs</h2><p class="muted">Every paid plugin includes a 14-day unrestricted trial plus a Free Holiday Pass through January 5, 2027. One-time Stripe checkout unlocks 3 Windows or macOS machines offline with a 14-day refund window.</p><div class="tier-grid"><div class="tier-box"><div><div class="tier-price">$0 FREE FOREVER</div><h3>5 Desktop Plugins + Chroma Pocket</h3><p class="muted">ChromaWidener (Win + Universal Mac AU/VST3), ChromaTransientShaper, ChromaShave, Chroma27, and ChromaMirror with zero account required.</p></div><a class="btn btn-green" href="../../free-vst-plugins/">Browse Free Plugins ($0)</a></div><div class="tier-box"><div><div class="tier-price">$5 ONE-TIME</div><h3>Indie Mix Pack (3 Core FX + Pack)</h3><p class="muted">Perpetual offline license for ChromaComp, ChromaDelay, and ChromaVerb (Win + Universal Mac AU/VST3) plus the 15.97 MB Holiday WAV/MIDI Starter Pack.</p></div><a class="btn btn-blue" href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">Get Indie Mix Pack ($5)</a></div><div class="tier-box tier-box-gold"><div><div class="tier-price">$15 ONE-TIME</div><h3>Complete Suite (All Win64 + Mac)</h3><p class="muted">Perpetual offline keys for all Windows x64 VST3/VST2 and Universal macOS AUv2/VST3 plugins plus WAV/MIDI Starter Pack across 3 machines.</p></div><a class="btn btn-gold" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Get Complete Suite ($15)</a></div></div></section><footer class="footer"><div style="margin-bottom:10px;"><a class="pill" href="../../keys/bb-minor-172bpm/">Bbm 172 BPM</a><a class="pill" href="../../keys/bb-minor-90bpm/">Bbm 90 BPM</a><a class="pill" href="../../recipes/rnb-vocals-808-sub-mono/">Contemporary R&amp;B 808 Sub Chain</a><a class="pill" href="../../recipes/trap-808-sub-mono/">Trap 808 Sub Chain</a><a class="pill" href="../../benchmarks/">CPU Benchmarks</a><a class="pill" href="../../checksums.json">SHA-256 Checksums</a><a class="pill" href="../../tools/studio-calc/">BPM &amp; 808 Calculator</a><a class="pill" href="../../tools/mix-doctor/">Mix Doctor</a><a class="pill" href="../../audio-demos/">Audio Demos</a><a class="pill" href="https://discord.gg/PkSZBJ6uTU" target="_blank" rel="noopener">Studio Discord</a></div><p class="muted">Chroma Audio LLC &middot; Native C++ VST3, AUv2 &amp; VST2 &middot; Zero iLok &middot; Ground-truth checksums &amp; benchmarks updated 2026-12-26.</p></footer>
+</main>
+<script>
+(function () {
+  'use strict';
+  var audioCtx = null;
+  var activeVoice = null;
+  var toneMode = 'harmonics';
+  var statusEl = document.getElementById('pitch-status');
+  var modeHarmBtn = document.getElementById('mode-harm');
+  var modeSineBtn = document.getElementById('mode-sine');
+  var stopBtn = document.getElementById('pitch-stop');
+  var noteBtns = document.querySelectorAll('[data-play-freq]');
+  var copyBtns = document.querySelectorAll('[data-copy]');
+
+  function ensureCtx() {
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    if (!audioCtx) audioCtx = new Ctx();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+
+  function makeCurve() {
+    var n = 512;
+    var curve = new Float32Array(n);
+    var norm = Math.tanh(1.45);
+    for (var i = 0; i < n; i += 1) {
+      var x = (i * 2) / n - 1;
+      curve[i] = Math.tanh(x * 1.45) / norm;
+    }
+    return curve;
+  }
+
+  function stopVoice() {
+    if (!activeVoice || !audioCtx) return;
+    try {
+      var now = audioCtx.currentTime;
+      activeVoice.master.gain.cancelScheduledValues(now);
+      activeVoice.master.gain.setValueAtTime(Math.max(0.0001, activeVoice.master.gain.value), now);
+      activeVoice.master.gain.exponentialRampToValueAtTime(0.0001, now + 0.02);
+      var oscs = activeVoice.oscs;
+      window.setTimeout(function () {
+        for (var i = 0; i < oscs.length; i += 1) {
+          try { oscs[i].stop(); } catch (e) {}
+        }
+      }, 30);
+    } catch (e) {}
+    activeVoice = null;
+  }
+
+  function playPitch(freq, label) {
+    var ctx = ensureCtx();
+    if (!ctx) {
+      if (statusEl) statusEl.textContent = 'WebAudio is unavailable in this browser.';
+      return;
+    }
+    stopVoice();
+    var now = ctx.currentTime;
+    var dur = 1.25;
+    var master = ctx.createGain();
+    master.gain.setValueAtTime(0.0001, now);
+    master.gain.linearRampToValueAtTime(0.46, now + 0.008);
+    master.gain.setValueAtTime(0.46, now + 0.10);
+    master.gain.exponentialRampToValueAtTime(0.0006, now + dur);
+
+    var shaper = ctx.createWaveShaper();
+    shaper.curve = makeCurve();
+    shaper.oversample = '2x';
+
+    var lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(toneMode === 'harmonics' ? Math.min(960, freq * 7.5) : Math.min(380, freq * 3.5), now);
+    lp.Q.setValueAtTime(0.7, now);
+
+    var osc1 = ctx.createOscillator();
+    osc1.type = 'sine';
+    osc1.frequency.setValueAtTime(freq, now);
+    var g1 = ctx.createGain();
+    g1.gain.setValueAtTime(0.84, now);
+    osc1.connect(g1);
+    g1.connect(shaper);
+    var oscs = [osc1];
+
+    if (toneMode === 'harmonics') {
+      var osc2 = ctx.createOscillator();
+      osc2.type = 'sine';
+      osc2.frequency.setValueAtTime(freq * 2, now);
+      var g2 = ctx.createGain();
+      g2.gain.setValueAtTime(0.19, now);
+      g2.gain.exponentialRampToValueAtTime(0.04, now + dur);
+      osc2.connect(g2);
+      g2.connect(shaper);
+      oscs.push(osc2);
+
+      var osc3 = ctx.createOscillator();
+      osc3.type = 'sine';
+      osc3.frequency.setValueAtTime(freq * 3, now);
+      var g3 = ctx.createGain();
+      g3.gain.setValueAtTime(0.07, now);
+      g3.gain.exponentialRampToValueAtTime(0.01, now + 0.75);
+      osc3.connect(g3);
+      g3.connect(shaper);
+      oscs.push(osc3);
+    }
+
+    shaper.connect(lp);
+    lp.connect(master);
+    master.connect(ctx.destination);
+
+    for (var k = 0; k < oscs.length; k += 1) {
+      oscs[k].start(now);
+      oscs[k].stop(now + dur + 0.03);
+    }
+    activeVoice = { master: master, oscs: oscs };
+    if (statusEl) {
+      statusEl.textContent = 'Playing ' + label + ' (' + freq.toFixed(2) + ' Hz, ' + (toneMode === 'harmonics' ? '808 soft harmonics' : 'pure sine sub') + ')';
+    }
+  }
+
+  for (var i = 0; i < noteBtns.length; i += 1) {
+    noteBtns[i].addEventListener('click', function () {
+      var f = parseFloat(this.getAttribute('data-play-freq'));
+      var lbl = this.getAttribute('data-play-label') || '808';
+      if (isFinite(f) && f > 15) playPitch(f, lbl);
+    });
+  }
+
+  if (modeHarmBtn && modeSineBtn) {
+    modeHarmBtn.addEventListener('click', function () {
+      toneMode = 'harmonics';
+      modeHarmBtn.classList.add('is-active');
+      modeSineBtn.classList.remove('is-active');
+      if (statusEl) statusEl.textContent = 'Tone mode: 808 Soft Harmonics (audible on laptops and headphones).';
+    });
+    modeSineBtn.addEventListener('click', function () {
+      toneMode = 'sine';
+      modeSineBtn.classList.add('is-active');
+      modeHarmBtn.classList.remove('is-active');
+      if (statusEl) statusEl.textContent = 'Tone mode: Pure Sine Sub (check on subwoofer or studio headphones).';
+    });
+  }
+
+  if (stopBtn) {
+    stopBtn.addEventListener('click', function () {
+      stopVoice();
+      if (statusEl) statusEl.textContent = 'Audio stopped.';
+    });
+  }
+
+  for (var c = 0; c < copyBtns.length; c += 1) {
+    copyBtns[c].addEventListener('click', function () {
+      var val = this.getAttribute('data-copy') || '';
+      var self = this;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(function () {
+          var prev = self.textContent;
+          self.textContent = 'Copied';
+          window.setTimeout(function () { self.textContent = prev; }, 900);
+        }).catch(function () {});
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
