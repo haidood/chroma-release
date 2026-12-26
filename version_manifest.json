@@ -1,7 +1,7 @@
 {
   "suite_name": "Chroma Audio Suite",
   "suite_version": "2026.12.29",
-  "release_date": "2026-12-29",
+  "release_date": "2026-12-26",
   "formats": [
     "VST3 (Steinberg VST 3.8.1 Official Validator Verified)",
     "VST2 (64-bit Windows)"
@@ -10,157 +10,157 @@
   "plugins": {
     "ChromaCore": {
       "version": "3.0.0",
-      "build": 20261214,
+      "build": 20261227,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaCoreVST.dll",
       "notes": "ChromaCoreVST v3.0.0 (2026.12.14: HYPER-KINETIC WORKSTATION EDITION): 256 presets (0-91 DAW-compatible + 164 new Kinetic Flagships led by #256 Hypernova Apex Engine), true 2x oversampled Ladder/Scream/Acid filters w/ anti-whistle damping, Rule-20 BIBO delay unity & mono/legato retrigger fix, zero-leak preset isolation, live PERFORM 16-step curves, HARM SEQ 1-finger riffs, MB DYN upward/downward OTT, per-preset named M1-M4 macros, multi-destination Mod Wheel, theme-matched in-canvas CORE VAULT 256-preset browser, live 60 FPS mod-ring comet pips, [A/B] compare, and 24-step Ctrl+Z/Y undo."
     },
     "ChromaCorePro": {
       "version": "3.0.0",
-      "build": 20261214,
+      "build": 20261227,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaCoreVST.dll",
       "notes": "Unified into ChromaCoreVST v3.0.0 HYPER-KINETIC WORKSTATION: 256 presets (164 new Kinetic/Performer/HarmSeq/Neuro/OTT/Comb/Club/Grain flagships), 2x oversampled Ladder/Scream/Acid filters, named M1-M4 macros, in-canvas CORE VAULT browser, live 60 FPS mod rings, [A/B] compare, and Ctrl+Z/Y undo."
     },
     "ChromaPulse": {
       "version": "3.6.1",
-      "build": 20261223,
+      "build": 20261227,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPulse.dll",
       "notes": "ChromaPulse v3.6.1: Loading a WAV onto an individual pad now keeps the rest of your drum kit intact (use CHOP TO PADS whenever you want to slice a loop across all 16 pads), plus synced VST2/VST3 version metadata and shared licensing updates."
     },
     "ChromaDeep": {
       "version": "5.1.1",
-      "build": 20261222,
+      "build": 20261227,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaDeep.dll",
       "notes": "ChromaDeep v5.1.1: Your mod wheel and pitch wheel now stay exactly where you left them when you switch presets, and every sound generator gets its own OCT -3..+3 button on the SYNTH tab so you can drop a layer down an octave (or lift it up) in one click. Fully automatable and saved with your project."
     },
     "ChromaX": {
       "version": "3.1.0",
-      "build": 20261216,
+      "build": 20261227,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaX.dll",
       "notes": "ChromaX v3.1.0 (2026.12.16: WEST-COAST WAVEFOLD & VECTOR SYNTH REBIRTH): Full DSP rebirth into a 3rd flagship synth: 2x oversampled nonlinear ZDF/TPT ModularFilter w/ Vactrol LPG optocoupler transient bloom across all 6 modes, 4x cubic-oversampled ADAA 2-stage West-Coast Wavefolder (+14.7 dB cleaner anti-aliasing), true 3-voice 120-degree quadrature cubic BBD Stereo Ensemble Chorus, cubic-interpolated Studio Tape Echo w/ wow/flutter & BIBO ADAA feedback, 4-channel Hadamard FDN Space Reverb, per-voice analog thermal drift, wired warp/TZPM/FilterFM/unison controls, Rule-16 zero-leak preset reset, Rule-20 release-tail retrigger safety, and 64 handcrafted flagship presets (21.6% mean 8v CPU)."
     },
     "ChromaComp": {
       "version": "3.1.0",
-      "build": 20261219,
+      "build": 20261227,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaComp.dll",
       "notes": "ChromaComp v3.1.0: Expanded from 30 to 96 curated studio compression presets across 8 categories (Vocals, Drum Loops, Kick & Snare, Bass & 808, Synths & Keys, Guitars, Mix Bus & Master, Parallel) and added the non-modal 2-pane COMP VAULT browser."
     },
     "ChromaVerb": {
       "version": "3.6.1",
-      "build": 20261223,
+      "build": 20261227,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaVerb.dll",
       "notes": "ChromaVerb v3.6.1: Improved DAW session recall for EQ curve states with full backwards compatibility for legacy projects, plus cleaner VERB VAULT browser rendering."
     },
     "ChromaDelay": {
       "version": "3.2.0",
-      "build": 20261224,
+      "build": 20261227,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaDelay.dll",
       "notes": "ChromaDelay v3.2.0: Expands from 5 to 8 echo engines (adding Dual-Grain Reverse Mirror, 4-Stage Diffuse Halo, and Resonant Dub Echo), adds instant Infinite Freeze Hold, L/R Stereo Offset, Allpass Diffusion, Drift Modulation, upgraded Echo Orbit telemetry, and 128 studio presets in the non-modal 2-pane DELAY VAULT."
     },
     "ChromaFhaser": {
       "version": "3.2.0",
-      "build": 20261224,
+      "build": 20261227,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaFhaser.dll",
       "notes": "ChromaFhaser v3.2.0: Expands from 108 to 160 studio presets across 10 Vault categories (adding 26 Vocal & Formant and 26 Mix & Bass Glue presets), plus Vowel Formant Morph, Quadrature Prism 3D stereo shimmer, 140 Hz mono Sub Safe bass locking, and BS.1770 loudness matching."
     },
     "ChromaSlice": {
       "version": "3.0.0",
-      "build": 20261124,
+      "build": 20261227,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaSlice.dll",
       "notes": "ChromaSlice v3.0.0 (2026.11.21): Full 2027 Astral Slate & Glacier Mist (P3) overhaul; clean header with 24-preset dropdown & inertial THROW toggle, Gain Reduction LED bar with dB scale ticks (0..-36 dB), non-truncating 16-step Performer labels & drag-cable routing, rebalanced Hero RHYTHM RATE + 2x5 knob grid, zero static GDI+ objects, SEH HostShield, Click-to-Type, CrashVault [RECOVER], FeedbackShield, and safe SW_HIDE close."
     },
     "ChromaTransientShaper": {
       "version": "3.0.0",
-      "build": 20261121,
+      "build": 20261227,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaTransientShaper.dll",
       "notes": "ChromaTransientShaper v3.0.0 (2026.11.21): Full 2027 Astral Slate & Glacier Mist (P3) overhaul; strictly clipped Eclipse Monolith Sweet/Bitter dial, balanced 2x2 knob deck + Hero Sustain + live Surge/Gain delta well, dual-trace transient scope, eliminated all 34 static GDI+ objects, SEH HostShield, Click-to-Type, CrashVault [RECOVER], FeedbackShield, and safe SW_HIDE close."
     },
     "ChromaVoice": {
       "version": "4.3.1",
-      "build": 20261128,
+      "build": 20261227,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaVoice.dll",
       "notes": "ChromaVoice v4.3.1: Zero-Crackle Live DSP & 1-Click LIVE 5ms Low-Latency Engine (2026.11.24): Upgraded live YIN pitch detector with pre-allocated memory, power-of-2 bitmasking, fast local-neighborhood tracking + coarse-to-fine stride-2 search (~5-7x faster, cuts 32/64-sample DAW buffer spikes); eliminated live-mic crackle from Auto Level Match (ALM) boosting room noise via smooth -44..-34 dBFS floor attenuation, 80 ms RMS stabilization, -60/-66 dBFS vocal gate, and sample-rate-invariant pitch/rate slew; added 1-click LIVE: 5ms vs STUDIO HQ toggle (~5.5 ms internal delay vs ~28-33 ms) with full DAW PDC latency reporting (VST2 audioMasterIOChanged + VST3 kLatencyChanged) and CHROMAVOICE_V4 chunk persistence."
     },
     "ChromaWidener": {
       "version": "3.1.0",
-      "build": 20261216,
+      "build": 20261227,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaWidener.dll",
       "notes": "ChromaWidener v3.1.0 (2026.12.16: COMB-FREE HOLOGRAPHIC 3D STAGE): Upgrades all delay reads to 4-point Cubic Hermite interpolation, rebuilds Mono Spread into a comb-free 4-stage prime modulated allpass diffuser + dual-voice opposite micro-pitch shifter (+29x wider mono vocals/guitars w/ +/-0.23 dB mono-sum flatness across 6 octaves), adds true binaural front-to-back Depth early reflections w/ head-shadow filtering, Side-only 1st-order ADAA Air Silk exciter (-139 dB mono rejection), 48 dB/oct phase-coherent Sub-Bass Mono Anchor (-31.8 dB <100 Hz side collapse), Pearson-covariance Phase Recovery, Rule-16 zero-leak presets, and 32 studio presets (4.98% worst-case CPU)."
     },
     "ChromaDesigner": {
       "version": "3.1.0",
-      "build": 20261216,
+      "build": 20261227,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaDesigner.dll",
       "notes": "ChromaDesigner v3.1.0: Surgical dual-band transient & sustain shaper with acoustic de-rooming, crisp transient clarity, warm stereo sustain bloom, transparent peak ceiling, sidechain focus filter & solo audition, external sidechain support, dual-mono mode, A/B/C/D comparison banks, and 30 studio presets."
     },
     "ChromaScramble": {
       "version": "3.1.0",
-      "build": 20261218,
+      "build": 20261227,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaScramble.dll",
       "notes": "ChromaScramble v3.1.0: Expanded to 96 rhythmic presets across 8 categories, 8 new MSEG curves (Half-Speed, Triplets, Vinyl Spinback, Syncopated Chop, Swell, Offbeat Pump, Bounce, Stair), and a non-modal 2-pane SCRAMBLE VAULT browser."
     },
     "ChromaMaster": {
       "version": "1.3.1",
-      "build": 20261220,
+      "build": 20261227,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaMaster.dll",
       "notes": "ChromaMaster v1.3.1: Smooth 4-band mastering limiter and true-peak guard for cleaner, distortion-free loud masters, focused sub punch without mid-range bleed, natural multiband bus glue, and recalibrated loudness presets with healthier headroom."
     },
     "ChromaDarkHeart": {
       "version": "1.2.2",
-      "build": 20261223,
+      "build": 20261227,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaDarkHeart.dll",
       "notes": "ChromaDarkHeart v1.2.2: Maintenance release with shared DSP engine architecture updates, licensing compatibility, and updater improvements."
     },
     "ChromaDrive": {
       "version": "1.2.1",
-      "build": 20261223,
+      "build": 20261227,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaDrive.dll",
       "notes": "ChromaDrive v1.2.1: UI polish, reliable DAW preset/chunk recall, and updated licensing/updater compatibility."
     },
     "ChromaCrush": {
       "version": "1.0.0",
-      "build": 20261125,
+      "build": 20261227,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaCrush.dll",
       "notes": "ChromaCrush v1.0.0 (2026.11.25): Dual-stage spectral & analog bitcrusher + ADAA waveshaper with 30 studio presets, group-delay matched Dry/Wet, Click-to-Type numeric entry, CrashVault [RECOVER], SEH HostShield, FeedbackShield, and safe SW_HIDE close."
     },
     "ChromaEQ": {
       "version": "1.1.1",
-      "build": 20261227,
+      "build": 20261228,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaEQ.dll",
       "notes": "ChromaEQ v1.1.1: Bead-blasted anodized aluminum hardware skin with knurled metal dials and sunken readouts, plus smoother clicking (one-swipe click-drag band creation, 24px node hit targets, vertical Q drag on filters/notches, rapid click response, and live button hover)."
     },
     "ChromaMirror": {
       "version": "1.1.0",
-      "build": 20261229,
+      "build": 20261230,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaMirror.dll",
       "notes": "ChromaMirror v1.1.0 ($0 FREE FOREVER EDITION): Now 100% free forever with zero signup and zero license key required! Real-time polyphonic Negative Harmony and modal audio mirror with transient protection, formant lock, live Circle-of-Fifths reflection axis, auto-key detection, M/S counterpoint routing, and 96 studio presets in MIRROR VAULT."
     },
     "ChromaPolygonal": {
       "version": "1.1.1",
-      "build": 20261227,
+      "build": 20261228,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPolygonal.dll",
       "notes": "ChromaPolygonal v1.1.1: Unified bead-blasted aluminum hardware chassis, tactile LED switches, 24-flute knurled metal knobs, and disciplined brushed silver & Signal Amber studio colorways alongside playable live MIDI pitch tracking."
     },
     "ChromaShave": {
       "version": "0.2.0",
-      "build": 20261229,
+      "build": 20261230,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaShave.dll",
       "notes": "ChromaShave v0.2.0 ($0 FREE FOREVER EDITION): Now 100% free forever with zero signup and zero license key required! Clip-residue tuned air and adaptive sub-bass processor that turns shaved peak energy into pitched noise bursts for punchy drums, 808s, and found sounds, featuring 24 presets in SHAVE VAULT and BS.1770 loudness matching."
     },
     "ChromaVeyra": {
       "version": "0.2.0",
-      "build": 20261224,
+      "build": 20261227,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaVeyra.vst3",
       "notes": "ChromaVeyra v0.2.0: Monolith hardware UI upgrade with machined counterbore dials, live stereo output metering in the header ribbon, updated chop slot indicators, and full VST3 integration alongside 128 rhythm patterns in VEYRA VAULT."
     },
     "ChromaLattice": {
       "version": "1.1.1",
-      "build": 20261227,
+      "build": 20261228,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaLattice.dll",
       "notes": "ChromaLattice v1.1.1: Now properly categorized as a VST Instrument/MIDI Generator (so DAWs load it cleanly on MIDI/Instrument tracks for MIDI Out routing) with an authentic dark anodized aluminum chassis, knurled knobs, and Signal Amber accents."
     },
     "Chroma27": {
       "version": "1.0.0",
-      "build": 20261229,
+      "build": 20261230,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/Chroma27.dll",
       "notes": "Chroma27 v1.0.0 ($0 FREE FOREVER: THE SOUND OF 2027): Signature 1-orb futuristic multi-processor combining real-time Mirror Counterpoint pitch reflections, Clip-Residue Tuned Air (Shave), Prime-Ratio Modulated Glass Halo, and 48 dB/oct Mono Sub Anchor with 2x ADAA punch, BS.1770 Auto-Gain Match, and 32 curated presets in the in-canvas 27 VAULT browser."
     }

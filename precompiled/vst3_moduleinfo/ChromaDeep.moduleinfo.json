@@ -1,10 +1,10 @@
 {
   "Name": "",
-  "Version": "4.3.0",
+  "Version": "5.1.1",
   "Factory Info": {
     "Vendor": "Chroma Audio",
     "URL": "https://haidood.github.io/chroma-release/",
-    "E-Mail": "mailto:support@chromaaudio.com",
+    "E-Mail": "mailto:chromaaudiosuite@gmail.com",
     "Flags": {
       "Unicode": true,
       "Classes Discardable": false,
@@ -17,7 +17,7 @@
       "Category": "Audio Module Class",
       "Name": "ChromaDeep",
       "Vendor": "Chroma Audio",
-      "Version": "4.3.0",
+      "Version": "5.1.1",
       "SDKVersion": "VST 3.8.1",
       "Sub Categories": [
         "Instrument",
