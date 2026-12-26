@@ -1,4 +1,4 @@
-// Chroma Pocket v0.2.4 — 10 Scales, 20 Drum Kits, 80 Synth Patches, 96 Factory Presets
+// Chroma Pocket v0.2.4: 10 Scales, 20 Drum Kits, 80 Synth Patches, 96 Factory Presets
 
 export const CHROMA_TRACK_META = [
   { index: 0, name: 'KICK',    engineLabel: 'ChromaPulse', accent: '#EDF2F8', isDrum: true },

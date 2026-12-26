@@ -1,4 +1,4 @@
-// Chroma Pocket v0.2.0 — Web Audio 8-Track Monolith Engine (Zero-Dependency, iOS Safari + Android Safe)
+// Chroma Pocket v0.2.0: Web Audio 8-Track Monolith Engine (Zero-Dependency, iOS Safari + Android Safe)
 
 import {
   CHROMA_TRACK_META,
@@ -598,7 +598,7 @@ export class ChromaWebEngine {
     }
 
     if (tr.meta.isDrum) {
-      if (tIdx === 0) { // KICK (kits 0..19) — punch body + beater transient + warm saturation
+      if (tIdx === 0) { // KICK (kits 0..19): punch body + beater transient + warm saturation
         const baseHz = [43, 52, 62, 48, 56, 41, 46, 58, 50, 54, 44, 45, 57, 52, 54, 43, 50, 62, 49, 55][kit] || 46;
         const startHz = baseHz * Math.pow(2, (note - 36) / 24) * splitMul * this._atonalFreqMul(note, 0, true, tr.atonality);
         const tail = ([0.30, 0.20, 0.14, 0.22, 0.18, 0.34, 0.30, 0.16, 0.20, 0.17, 0.26, 0.32, 0.22, 0.16, 0.17, 0.28, 0.34, 0.14, 0.21, 0.22][kit] || 0.24) * decScale;
@@ -632,7 +632,7 @@ export class ChromaWebEngine {
         cg.connect(voiceDest);
         clk.start(when);
         clk.stop(when + 0.02);
-      } else if (tIdx === 1) { // SNARE — punch body + crisp mid-crack + bright wire snap
+      } else if (tIdx === 1) { // SNARE: punch body + crisp mid-crack + bright wire snap
         const tail = (0.15 + (kit === 4 || kit === 10 || kit === 12 ? 0.05 : 0)) * decScale;
         const baseF = (178 + (kit % 6) * 19) * splitMul * (1 + hash * atCurve * 0.18);
         const osc = c.createOscillator();
@@ -660,7 +660,7 @@ export class ChromaWebEngine {
         ng.gain.exponentialRampToValueAtTime(0.001, when + tail);
         nz.connect(hp); hp.connect(crack); crack.connect(ng); ng.connect(voiceDest);
         nz.start(when); nz.stop(when + tail + 0.02);
-      } else if (tIdx === 2) { // HIHAT — metallic 808/909 harmonic shimmer + crisp air noise
+      } else if (tIdx === 2) { // HIHAT: metallic 808/909 harmonic shimmer + crisp air noise
         const tail = (0.042 + tr.decay * 0.075) * (kit === 1 || kit === 8 || kit === 14 ? 1.35 : 1.0);
         const nz = c.createBufferSource();
         nz.buffer = this.noiseBuffer;
@@ -1097,7 +1097,7 @@ export class ChromaWebEngine {
       flt.Q.setValueAtTime(1.1 + tr.resonance * 9.5, when);
 
       if (kit === 0) {
-        // WESTCOAST FOLD — real West-Coast sin() wavefolder with animated drive envelope
+        // WESTCOAST FOLD: real West-Coast sin() wavefolder with animated drive envelope
         const pre = c.createGain();
         pre.gain.setValueAtTime(0.65 + tone * 1.45, when);
         pre.gain.exponentialRampToValueAtTime(0.35 + tone * 0.35, when + dur * 0.75);
@@ -1155,7 +1155,7 @@ export class ChromaWebEngine {
         addL('square', f0, freq, kit === 4 ? 0.055 : 0, 0.46, 0, -0.18);
         addL('square', f0 * 2, freq * 2, kit === 4 ? 0.055 : 0, 0.22, kit === 9 ? 24 : 4, 0.18);
       } else if (kit === 15) {
-        // PORTA G-FUNK WHINE — smooth 105ms monophonic portamento glide + vibrato
+        // PORTA G-FUNK WHINE: smooth 105ms monophonic portamento glide + vibrato
         atk = 0.012; dur = 0.32 + tr.decay * 0.90;
         const { o: gf1 } = addL('sine', prevF, freq, 0.105, 0.72, 0, -0.1);
         const { o: gf2 } = addL('triangle', prevF, freq, 0.105, 0.36, 5, 0.1);

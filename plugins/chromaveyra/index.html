@@ -22,13 +22,13 @@
 <link rel="me" href="https://soundcloud.com/chromaaudiosuite">
 <meta property="og:type" content="product">
 <meta property="og:site_name" content="Chroma Audio">
-<meta property="og:title" content="ChromaVeyra (v0.2.0): Included in Complete Suite ($15.00 flat w/ FLASH15) VST3 / VST2">
+<meta property="og:title" content="ChromaVeyra (v0.2.0): Included in $15 Complete Suite | VST3 / VST2">
 <meta property="og:description" content="Turn vocals, foley, or built-in vowel and wire kits into musical rhythms and harmonies. Import up to 100 WAV files straight from a folder, choose from.">
 <meta property="og:url" content="https://haidood.github.io/chroma-release/plugins/chromaveyra/">
 <meta property="og:image" content="https://haidood.github.io/chroma-release/docs/assets/ChromaVeyra_Screen.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Vocal &amp; Sample-Chop Sequencer Instrument VST3: ChromaVeyra">
-<meta name="twitter:description" content="ChromaVeyra for Windows VST3 and VST2. Included in Complete Suite ($15.00 flat w/ FLASH15).">
+<meta name="twitter:description" content="ChromaVeyra for Windows VST3 and VST2. Included in the $15 lifetime Complete Suite (38 Win64 + macOS plugins + Holiday WAV/MIDI Pack).">
 <meta name="twitter:image" content="https://haidood.github.io/chroma-release/docs/assets/ChromaVeyra_Screen.png">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -37,7 +37,7 @@
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Windows 10, Windows 11 (64-bit VST3 & VST2)",
   "softwareVersion": "0.2.0",
-  "dateModified": "2026-12-22",
+  "dateModified": "2026-12-26",
   "url": "https://haidood.github.io/chroma-release/plugins/chromaveyra/",
   "image": "https://haidood.github.io/chroma-release/docs/assets/ChromaVeyra_Screen.png",
   "description": "Turn vocals, foley, or built-in vowel and wire kits into musical rhythms and harmonies. Import up to 100 WAV files straight from a folder, choose from 128 patterns in VEYRA VAULT, and sculpt chop smoothness, shuffle, pitch, warmth, and echo live.",
@@ -58,6 +58,13 @@
       "https://haidood.github.io/chroma-release/server.json",
       "https://soundcloud.com/chromaaudiosuite"
     ]
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "15.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "https://chroma-cdn.chromaaudio.workers.dev/buy"
   }
 }</script>
 <script type="application/ld+json">{
@@ -95,313 +102,103 @@
       "name": "Which DAWs support ChromaVeyra and how does licensing work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "ChromaVeyra is available for Windows in VST3 and VST2 formats. No standalone store listing is available."
+        "text": "ChromaVeyra runs natively in 64-bit Windows VST 3.8.1 and VST2 hosts (Ableton Live, FL Studio, REAPER, Cubase, Studio One, and Bitwig Studio). It is included in the $15 lifetime Complete Suite (all 38 Win64 and macOS plugins plus the Holiday WAV/MIDI Pack). Every license activates offline on 3 machines with zero iLok, a built-in 14-day trial, and a Free Holiday Pass through Jan 5."
       }
     }
   ]
 }</script>
 
 <style>
-      :root { --bg:#040507; --panel:#0e1118; --hdr:#080a0f; --border:#28303d; --text:#eaeff5; --muted:#b4c0ce; --cyan:#6ec3e4; --green:#2db987; --gold:#f6d379; }
+      :root { --bg:#040507; --panel:#0e1118; --hdr:#080a0f; --border:#28303d; --text:#eaeff5; --muted:#b4c0ce; --cyan:#6ec3e4; --green:#2db987; --gold:#e2b659; }
       * { box-sizing:border-box; margin:0; padding:0; }
-      body { background:var(--bg); color:var(--text); font-family:'Segoe UI',-apple-system,sans-serif; line-height:1.6; }
+      body { background:var(--bg); color:var(--text); font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,sans-serif; line-height:1.6; }
       a { color:var(--cyan); text-decoration:none; }
       .nav { background:var(--hdr); border-bottom:1px solid var(--border); padding:14px 20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
       .brand { font-weight:700; letter-spacing:0.8px; color:var(--text); }
       .nav-links { display:flex; flex-wrap:wrap; gap:8px; }
       .wrap { max-width:980px; margin:0 auto; padding:28px 18px 60px; }
       .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:22px; margin-bottom:20px; }
-      .btn { display:inline-block; padding:10px 16px; border-radius:6px; border:1px solid var(--border); background:#181e28; color:var(--text); font-weight:600; font-size:13.5px; }
-      .btn-green { background:linear-gradient(180deg,#24a879,#197856); border-color:#3ce0a8; color:#fff; }
-      .btn-blue { background:linear-gradient(180deg,#2679a6,#195476); border-color:#5bb5dc; color:#fff; }
-      .btn-gold { background:linear-gradient(180deg,#d9a338,#9c6f19); border-color:#f6d379; color:#0b0d12; }
+      .btn { display:inline-flex; align-items:center; justify-content:center; padding:9px 15px; border-radius:6px; border:1px solid var(--border); background:#141923; color:var(--text); font-weight:600; font-size:13.5px; transition:border-color 0.15s ease, background 0.15s ease; }
+      .btn:hover { border-color:var(--cyan); background:#1b2230; }
+      .btn-green { background:#184f3d; border-color:#2db987; color:#effcf7; }
+      .btn-green:hover { background:#1e624c; border-color:#49d9a7; }
+      .btn-blue { background:#15364a; border-color:#56a8ce; color:#eef8fd; }
+      .btn-blue:hover { background:#1b455f; border-color:#7bc7ea; }
+      .btn-gold { background:linear-gradient(180deg,#dfb353,#c29232); border-color:#f0cb78; color:#0b0d12; font-weight:700; }
+      .btn-gold:hover { background:linear-gradient(180deg,#e7be62,#cc9c3c); border-color:#f6d990; }
       .pill { display:inline-block; font-family:Consolas,monospace; font-size:11.5px; padding:3px 9px; border-radius:4px; border:1px solid var(--border); background:#0b0e14; color:var(--muted); margin:0 6px 6px 0; }
+      .pill:hover { border-color:var(--cyan); color:var(--text); }
       .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
       h1 { font-size:28px; line-height:1.25; margin:6px 0 10px; }
       h2 { font-size:19px; margin:22px 0 10px; border-bottom:1px solid var(--border); padding-bottom:6px; }
       img.hero { width:100%; max-height:480px; object-fit:contain; background:#06080c; border-radius:8px; border:1px solid var(--border); margin:14px 0; }
-      .studio-pulse { display:flex; align-items:center; gap:9px; min-height:34px; padding:6px 13px; margin:10px 0 14px; border-radius:999px; border:1px solid rgba(110,195,228,0.28); background:linear-gradient(90deg,rgba(13,20,30,0.92),rgba(11,16,24,0.92)); font-family:Consolas,monospace; font-size:12px; line-height:1.35; color:#d2e6f5; max-width:100%; overflow:hidden; }
-      .studio-pulse-dot { width:7px; height:7px; border-radius:50%; background:#3ce0a8; box-shadow:0 0 8px rgba(60,224,168,0.85); flex-shrink:0; }
-      .studio-pulse-text { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-      .portal-live-card { display:none; background:linear-gradient(180deg,#0f1c1f,#0a1018); border:1px solid #3ce0a8; border-radius:10px; padding:22px; margin-bottom:20px; box-shadow:0 0 28px rgba(45,185,135,0.22); }
-      .portal-field-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:6px; }
-      .portal-code-box { flex:1; min-width:220px; padding:9px 12px; border-radius:6px; border:1px solid #284049; background:#070b11; color:#a8f7da; font-family:Consolas,monospace; font-size:13px; }
-      .founder-strip { background:linear-gradient(135deg,#18150e,#0d1119 55%,#0e151f); border:1px solid rgba(246,211,121,0.48); border-left:4px solid var(--gold); border-radius:10px; padding:20px 22px; margin-bottom:20px; }
-      .founder-eyebrow { font-family:Consolas,monospace; font-size:12px; color:var(--gold); letter-spacing:0.4px; margin-bottom:6px; }
-      .founder-cols { display:grid; grid-template-columns:1.25fr 1fr; gap:16px; margin-top:14px; }
-      .impulse-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:10px; }
-      .impulse-card { display:flex; flex-direction:column; gap:4px; padding:11px 12px; border-radius:7px; border:1px solid var(--border); background:#0a0d14; color:var(--text); transition:border-color 0.15s ease; }
-      .impulse-card:hover { border-color:var(--cyan); }
-      .impulse-top { display:flex; justify-content:space-between; align-items:center; gap:6px; font-weight:700; font-size:13.5px; }
-      .impulse-price { font-family:Consolas,monospace; font-size:12px; color:var(--cyan); white-space:nowrap; }
-      .impulse-sub { font-size:12px; color:var(--muted); line-height:1.4; }
-      .founder-suite-box { display:flex; flex-direction:column; justify-content:space-between; gap:10px; padding:16px; border-radius:8px; border:1px solid rgba(246,211,121,0.45); background:linear-gradient(180deg,rgba(42,33,17,0.75),rgba(11,13,18,0.95)); }
-      .code-copy-btn { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:5px; border:1px dashed rgba(246,211,121,0.7); background:rgba(246,211,121,0.12); color:var(--gold); font-family:Consolas,monospace; font-size:12px; font-weight:700; cursor:pointer; }
-      .pocket-arena-card { background:linear-gradient(135deg,#0d1924,#0d1118 60%,#0f1c19); border:1px solid rgba(110,195,228,0.45); border-left:4px solid var(--cyan); border-radius:10px; padding:20px 22px; margin-bottom:20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; }
-      .unit-math-badge { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:rgba(246,211,121,0.14); border:1px solid rgba(246,211,121,0.58); color:#f6d379; font-family:Consolas,monospace; font-size:12px; font-weight:700; }
-      .founding50-list { list-style:none; margin:8px 0 0; padding:0; display:flex; flex-direction:column; gap:4px; font-size:12.5px; color:var(--muted); line-height:1.45; }
-      .founding50-list li::before { content:"+ "; color:#3ce0a8; font-family:Consolas,monospace; font-weight:700; }
-      .lead-capture-bar { background:linear-gradient(135deg,#0d1624,#090d15 62%,#0b141a); border:1px solid rgba(110,195,228,0.42); border-left:4px solid var(--cyan); border-radius:10px; padding:16px 20px; margin-bottom:20px; display:flex; flex-direction:column; gap:10px; }
-      .lead-capture-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
-      .lead-capture-copy { flex:1 1 300px; }
-      .lead-capture-eyebrow { font-family:Consolas,monospace; font-size:11.5px; color:var(--cyan); letter-spacing:0.45px; font-weight:700; margin-bottom:4px; }
-      .lead-capture-title { font-size:15px; font-weight:700; color:var(--text); line-height:1.35; }
-      .lead-capture-controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; flex:1 1 320px; justify-content:flex-end; }
-      .lead-capture-input { flex:1 1 200px; min-width:200px; padding:10px 12px; border-radius:6px; border:1px solid var(--border); background:#070a10; color:var(--text); font-size:14px; outline:none; }
-      .lead-capture-input:focus { border-color:var(--cyan); box-shadow:0 0 0 2px rgba(110,195,228,0.18); }
-      .lead-capture-status { font-size:13px; color:var(--muted); line-height:1.45; }
-      .lead-capture-status:empty { display:none; }
-      .video-gallery-card { background:linear-gradient(180deg,#0f141e,#090c12); border:1px solid rgba(110,195,228,0.38); border-left:4px solid var(--cyan); border-radius:10px; padding:22px; margin-bottom:22px; }
-      .video-feature-box { background:#06090f; border:1px solid var(--border); border-radius:8px; padding:14px; margin:12px 0 16px; }
-      .video-feature-el { width:100%; max-height:480px; border-radius:6px; background:#030508; display:block; border:1px solid rgba(110,195,228,0.28); object-fit:contain; }
-      .video-reels-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; }
-      .video-reel-card { background:#06090f; border:1px solid var(--border); border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:8px; }
-      .video-reel-el { width:100%; aspect-ratio:9 / 16; max-height:380px; border-radius:6px; background:#030508; display:block; border:1px solid rgba(110,195,228,0.24); object-fit:contain; }
-      .flash15-primary-cta { display:flex; align-items:center; justify-content:center; width:100%; margin-top:12px; padding:13px 18px; border-radius:8px; border:1.5px solid #ffe08a; background:linear-gradient(180deg,#f0be4a,#b77e14); color:#0b0d12 !important; font-weight:800; font-size:13.5px; letter-spacing:0.25px; line-height:1.35; text-align:center; text-decoration:none !important; box-shadow:0 6px 22px rgba(240,190,74,0.28); transition:transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease; }
-      .flash15-primary-cta:hover { filter:brightness(1.07); transform:translateY(-1px); box-shadow:0 8px 26px rgba(240,190,74,0.42); }
-      .buy-steps-strip { margin-top:10px; padding:11px 14px; border-radius:7px; border:1px solid rgba(60,224,168,0.34); border-left:3px solid #3ce0a8; background:linear-gradient(90deg,rgba(11,24,23,0.92),rgba(10,14,21,0.96)); display:flex; flex-direction:column; gap:6px; }
-      .buy-steps-hdr { font-family:Consolas,monospace; font-size:11px; font-weight:700; letter-spacing:0.55px; color:#6cf0be; text-transform:uppercase; }
-      .buy-steps-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
-      .buy-step-cell { display:flex; align-items:flex-start; gap:6px; font-size:12.5px; color:var(--muted); line-height:1.4; }
-      .buy-step-cell strong { color:var(--text); }
-      .buy-step-num { font-family:Consolas,monospace; font-weight:700; color:var(--gold); flex-shrink:0; }
-      @media (max-width:740px) { .founder-cols { grid-template-columns:1fr; } .lead-capture-controls { justify-content:flex-start; } .buy-steps-grid { grid-template-columns:1fr; gap:6px; } }
-      @media (max-width:640px) { .studio-pulse { border-radius:8px; min-height:42px; } .studio-pulse-text { white-space:normal; } .impulse-grid { grid-template-columns:1fr; } }
-    
-  .chroma-dl-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 99990;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 18px;
-    background: rgba(4, 5, 7, 0.84);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-  }
-  .chroma-dl-backdrop.is-open {
-    display: flex;
-  }
-  .chroma-dl-dialog {
-    position: relative;
-    width: 100%;
-    max-width: 560px;
-    max-height: 92vh;
-    overflow-y: auto;
-    background: linear-gradient(180deg, #121724 0%, #080b12 100%);
-    border: 1px solid #2b384a;
-    border-top: 3px solid #3ce0a8;
-    border-radius: 12px;
-    padding: 22px 24px 20px;
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(110, 195, 228, 0.14);
-    color: #eaeff5;
-    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
-    line-height: 1.5;
-  }
-  .chroma-dl-top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 12px;
-  }
-  .chroma-dl-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 3px 10px;
-    border-radius: 999px;
-    background: rgba(60, 224, 168, 0.14);
-    border: 1px solid rgba(60, 224, 168, 0.45);
-    color: #6cf0be;
-    font-family: Consolas, monospace;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.6px;
-  }
-  .chroma-dl-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #3ce0a8;
-    box-shadow: 0 0 8px rgba(60, 224, 168, 0.9);
-  }
-  .chroma-dl-close {
-    flex-shrink: 0;
-    width: 32px;
-    height: 32px;
-    border-radius: 7px;
-    border: 1px solid #303d50;
-    background: #141a26;
-    color: #c8d4e3;
-    font-size: 18px;
-    line-height: 1;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .chroma-dl-close:hover {
-    border-color: #6ec3e4;
-    color: #ffffff;
-    background: #1c2638;
-  }
-  .chroma-dl-title {
-    margin: 6px 0 4px;
-    font-size: 20px;
-    font-weight: 800;
-    color: #f3f7fc;
-    letter-spacing: 0.1px;
-  }
-  .chroma-dl-sub {
-    margin: 0 0 14px;
-    font-size: 13px;
-    color: #b4c0ce;
-  }
-  .chroma-dl-paths {
-    background: #060910;
-    border: 1px solid #243040;
-    border-left: 3px solid #6ec3e4;
-    border-radius: 8px;
-    padding: 12px 14px;
-    margin-bottom: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .chroma-dl-paths-hdr {
-    font-family: Consolas, monospace;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.55px;
-    color: #6ec3e4;
-    text-transform: uppercase;
-  }
-  .chroma-dl-path-row {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    font-size: 12.5px;
-    color: #c7d3e1;
-  }
-  .chroma-dl-path-row code {
-    display: inline-block;
-    padding: 3px 7px;
-    border-radius: 4px;
-    background: #0d131f;
-    border: 1px solid #233042;
-    color: #a8e6ff;
-    font-family: Consolas, monospace;
-    font-size: 11.5px;
-    word-break: break-all;
-  }
-  .chroma-dl-offer {
-    background: linear-gradient(135deg, #1b160c 0%, #0e121b 60%, #101724 100%);
-    border: 1px solid rgba(240, 190, 74, 0.55);
-    border-left: 4px solid #f0be4a;
-    border-radius: 9px;
-    padding: 14px 16px;
-    margin-bottom: 12px;
-  }
-  .chroma-dl-offer-eyebrow {
-    font-family: Consolas, monospace;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    color: #f6d379;
-    margin-bottom: 5px;
-  }
-  .chroma-dl-offer-copy {
-    font-size: 13px;
-    color: #d6dfeb;
-    margin: 0 0 11px;
-  }
-  .chroma-dl-btn-gold {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    padding: 11px 16px;
-    border-radius: 7px;
-    border: 1.5px solid #ffe08a;
-    background: linear-gradient(180deg, #f0be4a, #b77e14);
-    color: #0b0d12 !important;
-    font-weight: 800;
-    font-size: 13.5px;
-    text-align: center;
-    text-decoration: none !important;
-    box-shadow: 0 6px 20px rgba(240, 190, 74, 0.25);
-  }
-  .chroma-dl-btn-gold:hover {
-    filter: brightness(1.06);
-  }
-  .chroma-dl-discord {
-    background: linear-gradient(135deg, #111528 0%, #0b0f18 100%);
-    border: 1px solid rgba(114, 137, 218, 0.48);
-    border-left: 4px solid #7289da;
-    border-radius: 9px;
-    padding: 13px 16px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .chroma-dl-discord-copy {
-    flex: 1 1 250px;
-    font-size: 12.5px;
-    color: #cbd5e8;
-  }
-  .chroma-dl-discord-copy strong {
-    color: #eef2ff;
-  }
-  .chroma-dl-btn-discord {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 9px 14px;
-    border-radius: 7px;
-    border: 1px solid #8b96ff;
-    background: linear-gradient(180deg, #5865f2, #3f4bc4);
-    color: #ffffff !important;
-    font-weight: 700;
-    font-size: 12.5px;
-    text-decoration: none !important;
-    white-space: nowrap;
-  }
-  .chroma-dl-btn-discord:hover {
-    filter: brightness(1.08);
-  }
-  .chroma-dl-foot {
-    margin-top: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-    font-size: 11.5px;
-    color: #8f9db0;
-  }
-  .chroma-dl-dismiss {
-    background: transparent;
-    border: 1px solid #2d394b;
-    color: #c2cedc;
-    border-radius: 6px;
-    padding: 5px 12px;
-    font-size: 12px;
-    cursor: pointer;
-  }
-  .chroma-dl-dismiss:hover {
-    border-color: #6ec3e4;
-    color: #ffffff;
-  }
-  @media (max-width: 540px) {
-    .chroma-dl-dialog { padding: 18px 16px 16px; }
-    .chroma-dl-title { font-size: 18px; }
-    .chroma-dl-btn-discord { width: 100%; }
-  }
-</style>
+      .cta-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:4px; }
+      .studio-tier-box { margin-top:14px; padding:14px 16px; border-radius:8px; border:1px solid #242e3d; background:#090c12; display:flex; flex-direction:column; gap:10px; }
+      .studio-tier-hdr { font-family:Consolas,monospace; font-size:11px; font-weight:700; letter-spacing:0.6px; color:var(--muted); text-transform:uppercase; }
+      .studio-tier-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+      .studio-tier-item { padding:11px 12px; border-radius:7px; border:1px solid #1e2634; background:#0d1119; display:flex; flex-direction:column; justify-content:space-between; gap:8px; }
+      .studio-tier-title { font-size:13.5px; font-weight:700; color:var(--text); }
+      .studio-tier-price { font-family:Consolas,monospace; font-size:12px; color:var(--gold); margin-top:2px; }
+      .studio-tier-desc { font-size:12.5px; color:var(--muted); line-height:1.45; }
+      .studio-tier-note { font-size:12px; color:#96a5b8; line-height:1.45; }
+      @media (max-width:740px) { .studio-tier-grid { grid-template-columns:1fr; } }
+
+      .chroma-dl-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 99990;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+        background: rgba(4, 5, 7, 0.84);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+      .chroma-dl-backdrop.is-open { display: flex; }
+      .chroma-dl-dialog {
+        position: relative;
+        width: 100%;
+        max-width: 560px;
+        max-height: 92vh;
+        overflow-y: auto;
+        background: linear-gradient(180deg, #121724 0%, #080b12 100%);
+        border: 1px solid #2b384a;
+        border-top: 3px solid #2db987;
+        border-radius: 12px;
+        padding: 22px 24px 20px;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(110, 195, 228, 0.14);
+        color: #eaeff5;
+        font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+        line-height: 1.5;
+      }
+      .chroma-dl-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+      .chroma-dl-badge { display: inline-flex; align-items: center; gap: 7px; padding: 3px 10px; border-radius: 999px; background: rgba(45, 185, 135, 0.14); border: 1px solid rgba(45, 185, 135, 0.45); color: #7ce8c0; font-family: Consolas, monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.6px; }
+      .chroma-dl-dot { width: 7px; height: 7px; border-radius: 50%; background: #2db987; }
+      .chroma-dl-close { flex-shrink: 0; width: 32px; height: 32px; border-radius: 7px; border: 1px solid #303d50; background: #141a26; color: #c8d4e3; font-size: 18px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+      .chroma-dl-close:hover { border-color: #6ec3e4; color: #ffffff; background: #1c2638; }
+      .chroma-dl-title { margin: 6px 0 4px; font-size: 20px; font-weight: 700; color: #f3f7fc; }
+      .chroma-dl-sub { margin: 0 0 14px; font-size: 13px; color: #b4c0ce; }
+      .chroma-dl-paths { background: #060910; border: 1px solid #243040; border-left: 3px solid #6ec3e4; border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 8px; }
+      .chroma-dl-paths-hdr { font-family: Consolas, monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.55px; color: #6ec3e4; text-transform: uppercase; }
+      .chroma-dl-path-row { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; color: #c7d3e1; }
+      .chroma-dl-path-row code { display: inline-block; padding: 3px 7px; border-radius: 4px; background: #0d131f; border: 1px solid #233042; color: #a8e6ff; font-family: Consolas, monospace; font-size: 11.5px; word-break: break-all; }
+      .chroma-dl-offer { background: #0d121c; border: 1px solid rgba(226, 182, 89, 0.38); border-left: 3px solid #e2b659; border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 10px; }
+      .chroma-dl-offer-eyebrow { font-family: Consolas, monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; color: #e2b659; text-transform: uppercase; }
+      .chroma-dl-offer-copy { font-size: 13px; color: #d6dfeb; margin: 0; line-height: 1.5; }
+      .chroma-dl-offer-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .chroma-dl-btn-gold { display: inline-flex; align-items: center; justify-content: center; padding: 8px 14px; border-radius: 6px; border: 1px solid #f0cb78; background: linear-gradient(180deg, #dfb353, #c29232); color: #0b0d12 !important; font-weight: 700; font-size: 12.5px; text-decoration: none !important; }
+      .chroma-dl-btn-gold:hover { filter: brightness(1.06); }
+      .chroma-dl-btn-secondary { display: inline-flex; align-items: center; justify-content: center; padding: 8px 13px; border-radius: 6px; border: 1px solid #303d50; background: #141a26; color: #eaeff5 !important; font-weight: 600; font-size: 12.5px; text-decoration: none !important; }
+      .chroma-dl-btn-secondary:hover { border-color: #6ec3e4; background: #1c2638; }
+      .chroma-dl-discord { background: #0b0f18; border: 1px solid #283246; border-radius: 8px; padding: 12px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+      .chroma-dl-discord-copy { flex: 1 1 250px; font-size: 12.5px; color: #c4cfde; }
+      .chroma-dl-discord-copy strong { color: #eef2ff; }
+      .chroma-dl-foot { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 11.5px; color: #8f9db0; }
+      .chroma-dl-dismiss { background: transparent; border: 1px solid #2d394b; color: #c2cedc; border-radius: 6px; padding: 5px 12px; font-size: 12px; cursor: pointer; }
+      .chroma-dl-dismiss:hover { border-color: #6ec3e4; color: #ffffff; }
+      @media (max-width: 540px) { .chroma-dl-dialog { padding: 18px 16px 16px; } .chroma-dl-title { font-size: 18px; } }
+    </style>
 </head>
 <body>
   <nav class="nav">
@@ -412,14 +209,14 @@
       <a class="btn" href="../../compare/">Compare</a>
       <a class="btn" href="../../audio-demos/">Audio Demos</a>
       <a class="btn" href="../../pocket/">Pocket App</a>
-      <a class="btn btn-gold" href="../../#store">Store ($15.00 Suite)</a>
+      <a class="btn btn-gold" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Complete Suite ($15)</a>
     </div>
   </nav>
   <main class="wrap">
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <span style="font-family:Consolas,monospace;font-size:12px;color:var(--cyan);">SYNTHESIZERS // v0.2.0 // STEINBERG VST 3.8.1 + VST2</span>
-        <span class="pill" style="margin:0;"><time datetime="2026-12-22">Updated 2026-12-22</time></span>
+        <span class="pill" style="margin:0;"><time datetime="2026-12-26">Updated 2026-12-26</time></span>
       </div>
       <h1>ChromaVeyra: Vocal &amp; Sample-Chop Sequencer Instrument (128 Rhythm Patterns, VST3)</h1>
       <p style="color:var(--muted);margin-bottom:12px;">Turn vocals, foley, or built-in vowel and wire kits into musical rhythms and harmonies. Import up to 100 WAV files straight from a folder, choose from 128 patterns in VEYRA VAULT, and sculpt chop smoothness, shuffle, pitch, warmth, and echo live.</p>
@@ -428,25 +225,45 @@
         <tbody>
           <tr><th style="text-align:left;padding:7px 10px;border:1px solid var(--border);color:var(--muted);">Category</th><td style="padding:7px 10px;border:1px solid var(--border);">Synthesizers</td><th style="text-align:left;padding:7px 10px;border:1px solid var(--border);color:var(--muted);">Latest Release</th><td style="padding:7px 10px;border:1px solid var(--border);">v0.2.0</td></tr>
           <tr><th style="text-align:left;padding:7px 10px;border:1px solid var(--border);color:var(--muted);">Formats</th><td style="padding:7px 10px;border:1px solid var(--border);">64-bit VST3 (3.8.1) &amp; VST2</td><th style="text-align:left;padding:7px 10px;border:1px solid var(--border);color:var(--muted);">OS</th><td style="padding:7px 10px;border:1px solid var(--border);">Windows 10 / 11 (x64)</td></tr>
-          <tr><th style="text-align:left;padding:7px 10px;border:1px solid var(--border);color:var(--muted);">Price</th><td style="padding:7px 10px;border:1px solid var(--border);">Included in Complete Suite ($15.00 flat w/ FLASH15)</td><th style="text-align:left;padding:7px 10px;border:1px solid var(--border);color:var(--muted);">Free Trial</th><td style="padding:7px 10px;border:1px solid var(--border);">14-Day Unrestricted Built-In Trial</td></tr>
+          <tr><th style="text-align:left;padding:7px 10px;border:1px solid var(--border);color:var(--muted);">Price</th><td style="padding:7px 10px;border:1px solid var(--border);">$15 Complete Suite (Lifetime &middot; 38 Plugins)</td><th style="text-align:left;padding:7px 10px;border:1px solid var(--border);color:var(--muted);">Free Trial</th><td style="padding:7px 10px;border:1px solid var(--border);">14-Day Built-In Trial &middot; Free Holiday Pass through Jan 5</td></tr>
           <tr><th style="text-align:left;padding:7px 10px;border:1px solid var(--border);color:var(--muted);">License</th><td style="padding:7px 10px;border:1px solid var(--border);">Perpetual · 3 Workstations · Offline Forever · Zero iLok</td><th style="text-align:left;padding:7px 10px;border:1px solid var(--border);color:var(--muted);">Compatible DAWs</th><td style="padding:7px 10px;border:1px solid var(--border);">Ableton Live, FL Studio, Reaper, Cubase, Studio One, Bitwig</td></tr>
         </tbody>
       </table>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;">
-        <a class="btn btn-blue" href="https://buy.stripe.com/5kQ3cv4M43h4e3u5zVbwk0l" target="_blank" rel="noopener">Unlock in Complete Suite: $15.00 Flat (FLASH15) &rarr;</a>
-        
-        <a class="btn btn-green" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe">Win Suite Installer (Free + 14-Day Trial)</a>
-        <a class="btn" href="../../#chromaveyra">Open Interactive Docs &amp; Demos &rarr;</a>
-        <a class="btn btn-gold" href="https://buy.stripe.com/5kQ3cv4M43h4e3u5zVbwk0l" target="_blank" rel="noopener">48H Flash Complete Suite: $15.00 Flat (FLASH15) &rarr;</a>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Complete Suite ($15 Lifetime)</a>
+        <a class="btn btn-blue" href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">Indie Mix Pack ($5 Lifetime)</a>
+        <a class="btn btn-green" href="https://chroma-cdn.chromaaudio.workers.dev/xmas" target="_blank" rel="noopener">Free Holiday Pass (Through Jan 5)</a>
+        <a class="btn" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe">Win Installer (14-Day Trial)</a>
+        <a class="btn" href="../../#chromaveyra">Interactive Docs &amp; Demos</a>
       </div>
-      
-      <a class="flash15-primary-cta" href="https://buy.stripe.com/5kQ3cv4M43h4e3u5zVbwk0l" target="_blank" rel="noopener"><span>48H LAUNCH FLASH: $15.00 FLAT (AUTOMATIC, NO CODE NEEDED, 50 SEATS) | ALL 26 WIN64 + 12 UNIVERSAL macOS PLUGINS FOREVER &rarr;</span></a><div class="buy-steps-strip" role="note" aria-label="What happens when you click Buy"><div class="buy-steps-hdr">WHAT HAPPENS WHEN YOU CLICK BUY</div><div class="buy-steps-grid"><div class="buy-step-cell"><span class="buy-step-num">1.</span><span><strong>Pay via Stripe</strong> (Card, Apple Pay, Google Pay, Klarna, Cash App, Crypto) &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">2.</span><span><strong>Instant CHRM-V2 perpetual key</strong> appears on screen in 1 second &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">3.</span><span><strong>Activate offline</strong> on up to 3 Windows/Mac machines (14-day money-back guarantee, zero iLok).</span></div></div></div>
+      <div class="studio-tier-box" role="note" aria-label="Licensing Details">
+        <div class="studio-tier-hdr">Simple Studio Licensing &middot; No Subscriptions or iLok</div>
+        <div class="studio-tier-grid">
+          <div class="studio-tier-item">
+            <div>
+              <div class="studio-tier-title">Complete Suite ($15 Lifetime)</div>
+              <div class="studio-tier-desc">38 Win64 + macOS plugins plus the Holiday WAV/MIDI Pack.</div>
+            </div>
+          </div>
+          <div class="studio-tier-item">
+            <div>
+              <div class="studio-tier-title">Indie Mix Pack ($5 Lifetime)</div>
+              <div class="studio-tier-desc">ChromaComp + ChromaDelay + ChromaVerb plus the Holiday WAV/MIDI Pack.</div>
+            </div>
+          </div>
+          <div class="studio-tier-item">
+            <div>
+              <div class="studio-tier-title">Free Holiday Pass</div>
+              <div class="studio-tier-desc">Full desktop suite access through Jan 5 with zero signup required.</div>
+            </div>
+          </div>
+        </div>
+        <div class="studio-tier-note">Stripe Checkout delivers your offline CHRM-V2 key immediately &middot; 3 Windows or macOS machines &middot; Zero iLok &middot; 14-day refund.</div>
+      </div>
       <img class="hero" src="../../docs/assets/ChromaVeyra_Screen.png" alt="ChromaVeyra VST3 Interface">
     </div>
     
-    <div class="card"><h2>What is ChromaVeyra and what makes it stand out?</h2><p style="color:var(--muted);font-size:14.5px;">ChromaVeyra is a vocal &amp; sample-chop sequencer instrument (128 rhythm patterns, vst3) for Windows DAWs. Turn vocals, foley, or built-in vowel and wire kits into musical rhythms and harmonies. Import up to 100 WAV files straight from a folder, choose from 128 patterns in VEYRA VAULT, and sculpt chop smoothness, shuffle, pitch, warmth, and echo live.</p></div><div class="card"><h2>Which DAWs support ChromaVeyra and how does licensing work?</h2><p style="color:var(--muted);font-size:14.5px;">ChromaVeyra is available for Windows in VST3 and VST2 formats. No standalone store listing is available.</p></div>
-    <h2>Musical Highlights &amp; Plain-English Architecture</h2>
-    
+    <div class="card"><h2>What is ChromaVeyra and what makes it stand out?</h2><p style="color:var(--muted);font-size:14.5px;">ChromaVeyra is a vocal &amp; sample-chop sequencer instrument (128 rhythm patterns, vst3) for Windows DAWs. Turn vocals, foley, or built-in vowel and wire kits into musical rhythms and harmonies. Import up to 100 WAV files straight from a folder, choose from 128 patterns in VEYRA VAULT, and sculpt chop smoothness, shuffle, pitch, warmth, and echo live.</p></div><div class="card"><h2>Which DAWs support ChromaVeyra and how does licensing work?</h2><p style="color:var(--muted);font-size:14.5px;">ChromaVeyra runs natively in 64-bit Windows VST 3.8.1 and VST2 hosts (Ableton Live, FL Studio, REAPER, Cubase, Studio One, and Bitwig Studio). It is included in the $15 lifetime Complete Suite (all 38 Win64 and macOS plugins plus the Holiday WAV/MIDI Pack). Every license activates offline on 3 machines with zero iLok, a built-in 14-day trial, and a Free Holiday Pass through Jan 5.</p></div>
     <div class="card">
       <h2>Related Chroma Audio Plugins &amp; Free Companion</h2>
       <div style="margin-top:8px;">
@@ -462,7 +279,7 @@
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
         <span>Chroma Audio LLC &middot; Native 64-bit Windows VST3 &amp; VST2 &middot; Perpetual Offline Licensing</span>
         <div style="display:flex;flex-wrap:wrap;gap:6px;" aria-label="Official Chroma Audio Channels">
-          <a class="pill" style="border-color:rgba(114,137,218,0.68);color:#e2e8ff;" href="https://discord.gg/PkSZBJ6uTU" target="_blank" rel="noopener">Private Engineer Room</a>
+          <a class="pill" style="border-color:rgba(114,137,218,0.68);color:#e2e8ff;" href="https://discord.gg/PkSZBJ6uTU" target="_blank" rel="noopener">Studio Discord</a>
           <a class="pill" style="border-color:rgba(110,195,228,0.58);color:#eaf4ff;" href="https://x.com/ChromaAudio" target="_blank" rel="noopener">X @ChromaAudio</a>
           <a class="pill" style="border-color:rgba(110,195,228,0.42);color:#d8e9fa;" href="https://github.com/haidood/chroma-release" target="_blank" rel="noopener">GitHub Releases</a>
           <a class="pill" href="https://github.com/haidood/scoop-chroma-audio" target="_blank" rel="noopener">Scoop Bucket</a>
@@ -478,7 +295,7 @@
         <a class="pill" href="../../no-ilok-vst-plugins/">No-iLok VSTs</a>
         <a class="pill" href="../../cheap-vst-plugin-bundle/">Bundle Under $50</a>
         <a class="pill" href="../../why/">Why Chroma</a>
-        <a class="pill" href="../../creators/">62% Creators</a>
+        <a class="pill" href="../../creators/">Creators</a>
         <a class="pill" href="../../obs-vst-plugins/">OBS VST Plugins</a>
         <a class="pill" href="../../podcast-vst-plugins/">Podcast VSTs</a>
         <a class="pill" href="../../audacity-free-vst-plugins/">Audacity Free VSTs</a>
@@ -491,7 +308,7 @@
         <a class="pill" href="../../low-cpu-vst3-synths-fl-studio/">Low-CPU Synths</a>
         <a class="pill" href="../../neurofunk-dnb-bass-vst-plugins/">Neurofunk &amp; DnB Bass</a>
         <a class="pill" href="../../free-browser-beat-maker-tiktok/">Browser Beat Maker</a>
-        <a class="pill" href="../../budget-mixing-mastering-vst-bundle/">Complete Suite ($15.00 FLASH15)</a>
+        <a class="pill" href="../../budget-mixing-mastering-vst-bundle/">Complete Suite ($15)</a>
         <a class="pill" href="../../dynamic-mid-side-eq-vst3/">Dynamic M/S EQ</a>
         <a class="pill" href="../../low-latency-live-vocal-pitch-vst/">5ms Vocal Pitch VST</a>
         <a class="pill" href="../../multiband-distortion-saturation-vst/">Multiband Distortion</a>
@@ -508,12 +325,13 @@
     </footer>
   </main>
 <script>
-
 (function() {
   if (window.__chromaPostDownloadModalInit) return;
   window.__chromaPostDownloadModalInit = true;
 
-  var SUITE_URL = "https://buy.stripe.com/5kQ3cv4M43h4e3u5zVbwk0l";
+  var SUITE_URL = "https://chroma-cdn.chromaaudio.workers.dev/buy";
+  var MIX_URL = "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5";
+  var XMAS_URL = "https://chroma-cdn.chromaaudio.workers.dev/xmas";
   var DISCORD_URL = "https://discord.gg/PkSZBJ6uTU";
   var modalEl = null;
 
@@ -576,13 +394,17 @@
           '</div>' +
         '</div>' +
         '<div class="chroma-dl-offer">' +
-          '<div class="chroma-dl-offer-eyebrow">48H LAUNCH FLASH: $15.00 FLAT AUTOMATICALLY (NO CODE NEEDED, 50 SEATS)</div>' +
-          '<p class="chroma-dl-offer-copy">Unlock all <strong>26 Win64 + 12 Universal macOS AU/VST3</strong> plugins in one lifetime offline key (3 machines, zero iLok, 14-day money-back guarantee, zero coupon code required).</p>' +
-          '<a class="chroma-dl-btn-gold" href="' + SUITE_URL + '" target="_blank" rel="noopener">Claim Complete Suite: $15.00 Flat (No Code Needed)</a>' +
+          '<div class="chroma-dl-offer-eyebrow">Perpetual Offline Licensing</div>' +
+          '<p class="chroma-dl-offer-copy">Own all <strong>38 Win64 + macOS</strong> plugins plus the Holiday WAV/MIDI Pack permanently for <strong>$15</strong>, pick up the <strong>$5 Indie Mix Pack</strong> (ChromaComp, ChromaDelay, ChromaVerb + Holiday Pack), or try the desktop suite free through Jan 5 with the Holiday Pass. 3 machines offline, zero iLok, 14-day refund.</p>' +
+          '<div class="chroma-dl-offer-actions">' +
+            '<a class="chroma-dl-btn-gold" href="' + SUITE_URL + '" target="_blank" rel="noopener">Complete Suite ($15)</a>' +
+            '<a class="chroma-dl-btn-secondary" href="' + MIX_URL + '" target="_blank" rel="noopener">Indie Mix Pack ($5)</a>' +
+            '<a class="chroma-dl-btn-secondary" href="' + XMAS_URL + '" target="_blank" rel="noopener">Free Holiday Pass (Jan 5)</a>' +
+          '</div>' +
         '</div>' +
         '<div class="chroma-dl-discord">' +
-          '<div class="chroma-dl-discord-copy"><strong>Private Engineer Access (No Scrubs):</strong> Secret backroom studio room straight with Tim for real, proven mix engineers and working producers. Live screen-shares, mix roasts, and raw C++ builds.</div>' +
-          '<a class="chroma-dl-btn-discord" href="' + DISCORD_URL + '" target="_blank" rel="noopener">Enter Private Room</a>' +
+          '<div class="chroma-dl-discord-copy"><strong>Chroma Audio Studio Discord:</strong> Direct support with Tim, DAW setup help, mix feedback, and desktop plugin update notes.</div>' +
+          '<a class="chroma-dl-btn-secondary" href="' + DISCORD_URL + '" target="_blank" rel="noopener">Join Studio Discord</a>' +
         '</div>' +
         '<div class="chroma-dl-foot">' +
           '<span>Press Esc or click outside to close.</span>' +
@@ -610,7 +432,7 @@
       titleEl.textContent = itemName ? ("Download started: " + itemName) : "Download started";
     }
     if (subEl) {
-      subEl.textContent = "Your browser is downloading your file now with zero delay. Copy it into your DAW plugin folder below and rescan.";
+      subEl.textContent = "Your browser is downloading your file now. Copy it into your DAW plugin folder below and rescan.";
     }
     wrap.classList.add("is-open");
   }
@@ -644,7 +466,6 @@
     close: closeModal
   };
 })();
-
 </script>
 </body>
 </html>

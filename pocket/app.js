@@ -1,4 +1,4 @@
-// Chroma Pocket v0.2.0 — Web & iOS Installable PWA UI Controller
+// Chroma Pocket v0.2.0: Web & iOS Installable PWA UI Controller
 
 import {
   CHROMA_TRACK_META,
@@ -15,6 +15,9 @@ const POCKET_BUILD = 11;
 const CLOUD_API_BASE = 'https://chroma-pocket-beats.chromaaudio.workers.dev';
 const CLIENT_PLATFORM = /iPad|iPhone|iPod/i.test(navigator.userAgent) ? 'IOS' : 'WEB';
 const SUITE_URL = 'https://haidood.github.io/chroma-release/';
+const FREE_PLUGINS_URL = 'https://haidood.github.io/chroma-release/download/';
+const MIX_PACK_URL = 'https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5';
+const FULL_SUITE_URL = 'https://chroma-cdn.chromaaudio.workers.dev/buy';
 const POCKET_WEB_URL = 'https://haidood.github.io/chroma-release/pocket/';
 const APK_URL = 'https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.3.0_Android.apk';
 const IPA_URL = 'https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.6/ChromaPocket_v0.2.6_iOS_unsigned.ipa';
@@ -513,7 +516,7 @@ function buildTrackStrip() {
   trackStrip.innerHTML = '';
   const mBtn = document.createElement('button');
   mBtn.className = `pill-btn track-btn ${masterKnobMode ? 'active' : ''}`;
-  mBtn.textContent = '★ MASTER';
+  mBtn.textContent = 'MASTER';
   mBtn.onclick = () => { masterKnobMode = true; buildTrackStrip(); syncKnobs(); refreshUi(); if (activeTab === 4) buildFxPane(); };
   trackStrip.appendChild(mBtn);
 
@@ -774,7 +777,7 @@ function buildFxPane() {
   const mPill = document.createElement('button');
   mPill.className = `pill-btn ${masterKnobMode ? 'active' : ''}`;
   mPill.style.height = '24px';
-  mPill.textContent = '★ MASTER';
+  mPill.textContent = 'MASTER';
   mPill.onclick = () => { masterKnobMode = true; buildTrackStrip(); syncKnobs(); refreshUi(); buildFxPane(); };
   scopeRow.appendChild(mPill);
   CHROMA_TRACK_META.forEach((m) => {
@@ -848,42 +851,46 @@ function buildFxPane() {
     ]));
   }
 
-  // Zero-Fee Friend Distribution Card
+  // Mobile Install & Share Card
   const distCard = document.createElement('div');
   distCard.className = 'card';
   distCard.innerHTML = `
-    <div class="card-hdr"><span>INSTALL & SHARE WITH FRIENDS (ZERO APP STORE FEE)</span></div>
+    <div class="card-hdr"><span>INSTALL &amp; SHARE CHROMA POCKET</span></div>
     <div class="muted-copy" style="margin-bottom:8px;">
       ${isIOS
         ? (isStandalone
-          ? '✅ Running as an offline iPhone Home-Screen app! Tap <b>SHARE</b> in the header anytime to invite friends.'
-          : '<b>iPhone / iPad Install:</b> In Safari tap <b>Share ⎙</b> → <b>Add to Home Screen</b> for a full-screen offline Chroma Pocket icon.')
-        : '<b>Android & iPhone Free Beta:</b> Send friends this URL for instant iPhone/browser play, or grab the native signed Android APK directly.'}
+          ? 'Running as an offline Home-Screen app. Tap <b>SHARE</b> in the header anytime to share a link.'
+          : '<b>iPhone / iPad Install:</b> In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b> for a full-screen offline icon.')
+        : '<b>Mobile &amp; Browser:</b> Send friends this URL for instant browser play, or install the signed Android APK directly.'}
     </div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;">
-      <a class="suite-link" style="flex:1;min-width:140px;color:#EDF2F8;border-color:#566073;" href="${APK_URL}">⬇ Android APK v${POCKET_VERSION}</a>
-      <a class="suite-link" style="flex:1;min-width:140px;color:#D6E8FF;border-color:#566073;" href="${IPA_URL}">⬇ iOS .ipa v0.2.6</a>
-      <a class="suite-link" style="flex:1;min-width:160px;color:#D6E8FF;" href="${ALTSTORE_URL}">★ Add AltStore Source</a>
-      <button class="pill-btn" id="copyPocketUrlBtn" style="flex:1;min-width:120px;height:34px;">📋 Copy App Link</button>
-      <button class="pill-btn" id="checkWebUpdBtn" style="flex:1;min-width:120px;height:34px;">↻ Check Updates</button>
+      <a class="suite-link" style="flex:1;min-width:140px;color:#EDF2F8;border-color:#566073;" href="${APK_URL}">Android APK v${POCKET_VERSION}</a>
+      <a class="suite-link" style="flex:1;min-width:140px;color:#D6E8FF;border-color:#566073;" href="${IPA_URL}">iOS .ipa v0.2.6</a>
+      <a class="suite-link" style="flex:1;min-width:160px;color:#D6E8FF;" href="${ALTSTORE_URL}">Add AltStore Source</a>
+      <button class="pill-btn" id="copyPocketUrlBtn" style="flex:1;min-width:120px;height:34px;">Copy App Link</button>
+      <button class="pill-btn" id="checkWebUpdBtn" style="flex:1;min-width:120px;height:34px;">Check Updates</button>
     </div>
   `;
   fxPane.appendChild(distCard);
-  distCard.querySelector('#copyPocketUrlBtn').onclick = () => copyShareLink(POCKET_WEB_URL, 'Copied Chroma Pocket link!');
+  distCard.querySelector('#copyPocketUrlBtn').onclick = () => copyShareLink(POCKET_WEB_URL, 'Copied Chroma Pocket link.');
   distCard.querySelector('#checkWebUpdBtn').onclick = () => checkForPocketUpdates(true);
 
-  // Subtle non-ad Desktop VST Lineage + 1-Tap DAW MIDI Handoff
+  // Desktop VST Lineage + 1-Tap DAW MIDI Handoff
   const suiteCard = document.createElement('div');
   suiteCard.className = 'card';
   suiteCard.innerHTML = `
-    <div class="card-hdr"><span>FINISH THIS BEAT IN YOUR DAW // 1-TAP .MID + 38 FREE PLUGINS (01/05)</span></div>
+    <div class="card-hdr"><span>FINISH THIS BEAT IN YOUR DAW</span></div>
     <div class="muted-copy" style="margin-bottom:8px;">
-      Export all 8 tracks as a multi-track <code>.mid</code> file and unlock all 38 native Win64 + Universal macOS C++ plugins free through <b>01/05/2027</b> (zero card, zero iLok).
+      Export all 8 tracks as a multi-track <code>.mid</code> file and load the desktop VST3 plugins in Ableton, FL Studio, Reaper, or Logic.
     </div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
       <button class="pill-btn active" id="fxExportMidBtn" style="flex:1;min-width:140px;height:34px;">EXPORT .MID TO DAW</button>
-      <a class="suite-link" style="flex:1;min-width:165px;border-color:#3ce0a8;color:#6cf0be;" href="https://chroma-cdn.chromaaudio.workers.dev/xmas" target="_blank" rel="noopener">Free 38-Plugin Pass (01/05)</a>
       <button class="pill-btn" id="fxEnginesBtn" style="flex:1;min-width:125px;height:34px;">Desktop Engines</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      <a class="suite-link" style="border-color:#3ce0a8;color:#6cf0be;" href="${FREE_PLUGINS_URL}" target="_blank" rel="noopener">Free Desktop Plugins ($0)</a>
+      <a class="suite-link" style="color:#D6E8FF;border-color:#566073;" href="${MIX_PACK_URL}" target="_blank" rel="noopener">Desktop Mix Pack ($5)</a>
+      <a class="suite-link" style="color:#EDF2F8;border-color:#566073;" href="${FULL_SUITE_URL}" target="_blank" rel="noopener">Full 38-Plugin Desktop Suite ($15)</a>
     </div>
   `;
   fxPane.appendChild(suiteCard);
@@ -1029,7 +1036,7 @@ function applyDethroneChallenge(king) {
   challengingAuthor = king?.author || '#1 KING';
   modalBack.classList.remove('open');
   switchToTab(0);
-  showArenaToast(`⚔️ DETHRONE MODE: Out-produce ${challengingAuthor} & submit!`, 'gold');
+  showArenaToast(`Challenge active against ${challengingAuthor}. Submit your beat when ready.`, 'gold');
 }
 
 function startDailySeedBrawl() {
@@ -1044,7 +1051,7 @@ function startDailySeedBrawl() {
     engine.setPlaying(true);
     refreshUi();
   }
-  showArenaToast(`🎲 DAILY BRAWL · SEED #${seed} LIVE — 30s on the clock!`, 'green');
+  showArenaToast(`Daily Seed #${seed} loaded. 30s on the clock.`, 'green');
 }
 
 function renderCrownCard() {
@@ -1053,7 +1060,7 @@ function renderCrownCard() {
   const king = d?.king || hubBeatsCache[0] || null;
   const dailySeed = d?.dailySeed || 404;
   const remMs = d ? Math.max(0, (d.resetsInMs || 0) - (Date.now() - arenaDailyFetchedAt)) : 0;
-  const countdownTxt = d ? formatArenaCountdown(remMs) : '--:--:--';
+  const countdownTxt = d ? formatArenaCountdown(remMs) : '00:00:00';
   const kTitle = king ? king.title : 'Awaiting Challenger';
   const kAuthor = king ? (king.author || 'ANON') : 'NONE';
   const kPlat = king ? (king.platform || 'WEB').toUpperCase() : 'WEB';
@@ -1065,28 +1072,28 @@ function renderCrownCard() {
   arenaCrownCard.innerHTML = `
     <div class="arena-crown-top">
       <div style="display:flex;align-items:center;gap:5px;min-width:0;">
-        <span style="color:#F6D887;font-weight:800;">👑 #1 MYTHIC CROWN</span>
+        <span style="color:#F6D887;font-weight:800;">#1 TOP RANKED</span>
         <span class="tier-pill tier-MYTHIC">MYTHIC</span>
       </div>
       <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
         <span style="color:#EDF2F8;font-weight:800;">${kElo} ELO</span>
-        <span style="color:var(--text-titanium);">${kWins}W-${kLosses}L${kStreak > 0 ? ` 🔥${kStreak}` : ''}</span>
+        <span style="color:var(--text-titanium);">${kWins}W-${kLosses}L${kStreak > 0 ? ` (${kStreak}W)` : ''}</span>
       </div>
     </div>
     <div style="display:flex;align-items:center;gap:6px;">
       <div style="flex:1;min-width:0;">
         <div style="font-family:var(--mono);font-size:11.5px;font-weight:800;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(kTitle)}</div>
-        <div style="font-family:var(--mono);font-size:9px;color:var(--text-titanium);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">by <b style="color:#D6E8FF;">${escHtml(kAuthor)}</b> [${escHtml(kPlat)}]${king?.bpm ? ` • ${Math.round(king.bpm)} BPM` : ''}${king?.scale ? ` • ${escHtml(king.scale)}` : ''}</div>
+        <div style="font-family:var(--mono);font-size:9px;color:var(--text-titanium);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">by <b style="color:#D6E8FF;">${escHtml(kAuthor)}</b> [${escHtml(kPlat)}]${king?.bpm ? ` / ${Math.round(king.bpm)} BPM` : ''}${king?.scale ? ` / ${escHtml(king.scale)}` : ''}</div>
       </div>
-      ${king?.beatData ? `<button class="pill-btn" id="arenaKingPlayBtn" style="height:26px;padding:0 8px;border-color:#F0CA6E;color:#F6D887;">▶ KING</button>` : ''}
+      ${king?.beatData ? `<button class="pill-btn" id="arenaKingPlayBtn" style="height:26px;padding:0 8px;border-color:#F0CA6E;color:#F6D887;">PLAY #1</button>` : ''}
     </div>
     <div class="arena-prize-banner">
-      <span>🏆 Weekly #1 ELO wins FREE All-24 Chroma Audio Suite ($99)</span>
-      <span style="color:#3CE0A8;font-weight:800;">SEED #${dailySeed} · <span id="arenaSeedCountdown">${countdownTxt}</span></span>
+      <span>Weekly #1 ELO wins the Full 38-Plugin Desktop Suite</span>
+      <span style="color:#3CE0A8;font-weight:800;">SEED #${dailySeed} / <span id="arenaSeedCountdown">${countdownTxt}</span></span>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-      <button class="pill-btn" id="arenaDethroneBtn" style="height:29px;background:linear-gradient(180deg,rgba(240,202,110,0.22),rgba(140,94,20,0.24));border-color:#F0CA6E;color:#F6D887;font-size:10px;">⚔️ DETHRONE #1</button>
-      <button class="pill-btn" id="arenaDailyBrawlBtn" style="height:29px;background:linear-gradient(180deg,rgba(60,224,168,0.18),rgba(20,90,70,0.22));border-color:#3CE0A8;color:#3CE0A8;font-size:10px;">🎲 DAILY BRAWL</button>
+      <button class="pill-btn" id="arenaDethroneBtn" style="height:29px;background:linear-gradient(180deg,rgba(240,202,110,0.22),rgba(140,94,20,0.24));border-color:#F0CA6E;color:#F6D887;font-size:10px;">CHALLENGE #1</button>
+      <button class="pill-btn" id="arenaDailyBrawlBtn" style="height:29px;background:linear-gradient(180deg,rgba(60,224,168,0.18),rgba(20,90,70,0.22));border-color:#3CE0A8;color:#3CE0A8;font-size:10px;">DAILY SEED</button>
     </div>
   `;
 
@@ -1097,7 +1104,7 @@ function renderCrownCard() {
       engine.setPlaying(true);
       grooveBtn.textContent = String(king.title || 'KING').toUpperCase().slice(0, 16);
       syncKnobs(); buildSeq(); buildPads(); refreshUi();
-      showArenaToast(`👑 Playing #1 Reigning King: ${king.title} (${kElo} ELO)`, 'gold');
+      showArenaToast(`Playing #1 beat: ${king.title} (${kElo} ELO)`, 'gold');
     };
   }
   const dethroneBtn = document.getElementById('arenaDethroneBtn');
@@ -1139,7 +1146,7 @@ function playDuelSide(side) {
   engine.setPlaying(true);
   grooveBtn.textContent = currentDuel.result
     ? String((side === 'A' ? currentDuel.revealA?.title : currentDuel.revealB?.title) || `BEAT ${side}`).toUpperCase().slice(0, 16)
-    : `⚔️ BLIND BEAT ${side}`;
+    : `BLIND BEAT ${side}`;
   currentDuel.playingSide = side;
   syncKnobs(); buildSeq(); buildPads(); refreshUi();
   renderDuelView();
@@ -1175,14 +1182,14 @@ async function submitDuelVote(winnerSide) {
       renderDuelView();
       loadArenaDaily();
       if (!prevBoost && data.boostActive) {
-        showArenaToast('⚡ HYPE BOOST UNLOCKED! Your beat gets 24h priority in 1v1 duels!', 'green');
+        showArenaToast('Priority queue unlocked for 24h on your beat.', 'green');
       } else {
-        showArenaToast(`⚔️ ${data.winner.author} +${data.deltaWin} ELO ↑ · ${data.loser.author} ${data.deltaLose} ELO ↓`, 'cyan');
+        showArenaToast(`${data.winner.author} +${data.deltaWin} ELO / ${data.loser.author} ${data.deltaLose} ELO`, 'cyan');
       }
       return;
     }
     if (r.status === 429) {
-      showArenaToast('Already judged this pair this hour — loading fresh duel!', 'cyan');
+      showArenaToast('Already judged this pair this hour. Loading a new match.', 'cyan');
       await loadArenaDuel();
       return;
     }
@@ -1191,7 +1198,7 @@ async function submitDuelVote(winnerSide) {
     renderDuelView();
   } catch (_) {
     currentDuel.voting = false;
-    showArenaToast('Offline — reconnect to judge live ELO duels.', 'gold');
+    showArenaToast('Offline. Reconnect to judge live ELO matches.', 'gold');
     renderDuelView();
   }
 }
@@ -1201,7 +1208,7 @@ function renderDuelView() {
   beatHubList.innerHTML = '';
 
   if (!currentDuel) {
-    beatHubList.innerHTML = `<div class="card" style="text-align:center;font-family:var(--mono);font-size:10.5px;color:var(--text-titanium);padding:18px;">⚔️ MATCHING TWO BLIND BEATS FOR EAR-TEST DUEL...</div>`;
+    beatHubList.innerHTML = `<div class="card" style="text-align:center;font-family:var(--mono);font-size:10.5px;color:var(--text-titanium);padding:18px;">MATCHING TWO BLIND BEATS FOR LISTENING TEST...</div>`;
     return;
   }
 
@@ -1214,7 +1221,7 @@ function renderDuelView() {
   hypeBar.className = `duel-hype-bar${boostOn ? ' boosted' : ''}`;
   hypeBar.innerHTML = `
     <div style="color:${boostOn ? '#3CE0A8' : '#D6E8FF'};font-weight:700;">
-      ${boostOn ? `⚡ HYPE BOOST ACTIVE (${judged}/${thresh}) — 24h Priority Queue!` : `⚡ HYPE BOOST (${judged}/${thresh} Duels) · Judge ${Math.max(0, thresh - judged)} more to boost your beat`}
+      ${boostOn ? `PRIORITY QUEUE ACTIVE (${judged}/${thresh}): 24h queue active` : `PRIORITY QUEUE (${judged}/${thresh} matches): judge ${Math.max(0, thresh - judged)} more to boost your beat`}
     </div>
     <div class="duel-pips">${pipsHtml}</div>
   `;
@@ -1242,20 +1249,20 @@ function renderDuelView() {
           <span style="color:var(--text-titanium);font-size:8.5px;">BLIND EAR-TEST</span>
         </div>
         <div style="font-family:var(--mono);font-size:12px;font-weight:800;color:#EDF2F8;">MYSTERY PRODUCER ${side}</div>
-        <div style="font-family:var(--mono);font-size:9.5px;color:var(--text-titanium);">${Math.round(beat.bpm || 124)} BPM • ${escHtml(beat.scale || 'C Minor')}<br>${escHtml(beat.kit || '808 CLUB')}</div>
-        <button class="pill-btn duel-play-btn" style="height:32px;border-color:${accent};color:${isPlayingSide ? '#040507' : accent};background:${isPlayingSide ? accent : 'var(--bg-well)'};">${isPlayingSide ? `🔊 PLAYING ${side}` : `▶ LISTEN ${side}`}</button>
-        <button class="pill-btn duel-win-btn" ${currentDuel.voting ? 'disabled' : ''} style="height:34px;background:${side === 'A' ? 'linear-gradient(180deg,rgba(124,232,255,0.22),rgba(32,96,128,0.28))' : 'linear-gradient(180deg,rgba(240,202,110,0.24),rgba(138,94,20,0.30))'};border-color:${accent};color:#FFFFFF;font-size:11px;">${currentDuel.voting ? 'SCORING...' : `${side} WINS 🔥`}</button>
+        <div style="font-family:var(--mono);font-size:9.5px;color:var(--text-titanium);">${Math.round(beat.bpm || 124)} BPM / ${escHtml(beat.scale || 'C Minor')}<br>${escHtml(beat.kit || '808 CLUB')}</div>
+        <button class="pill-btn duel-play-btn" style="height:32px;border-color:${accent};color:${isPlayingSide ? '#040507' : accent};background:${isPlayingSide ? accent : 'var(--bg-well)'};">${isPlayingSide ? `PLAYING ${side}` : `LISTEN ${side}`}</button>
+        <button class="pill-btn duel-win-btn" ${currentDuel.voting ? 'disabled' : ''} style="height:34px;background:${side === 'A' ? 'linear-gradient(180deg,rgba(124,232,255,0.22),rgba(32,96,128,0.28))' : 'linear-gradient(180deg,rgba(240,202,110,0.24),rgba(138,94,20,0.30))'};border-color:${accent};color:#FFFFFF;font-size:11px;">${currentDuel.voting ? 'SCORING...' : `VOTE ${side}`}</button>
       `;
       card.querySelector('.duel-play-btn').onclick = () => playDuelSide(side);
       card.querySelector('.duel-win-btn').onclick = () => submitDuelVote(side);
     } else {
       const delta = isWinner ? res.deltaWin : res.deltaLose;
       const deltaHtml = isWinner
-        ? `<span class="elo-delta-up">+${Math.abs(delta)} ELO ↑</span>`
-        : `<span class="elo-delta-dn">-${Math.abs(delta)} ELO ↓</span>`;
+        ? `<span class="elo-delta-up">+${Math.abs(delta)} ELO</span>`
+        : `<span class="elo-delta-dn">-${Math.abs(delta)} ELO</span>`;
       card.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:9.5px;">
-          <span style="color:${isWinner ? '#3CE0A8' : '#FF7B8A'};font-weight:800;">${isWinner ? '🏆 WINNER' : '✕ DEFEATED'}</span>
+          <span style="color:${isWinner ? '#3CE0A8' : '#FF7B8A'};font-weight:800;">${isWinner ? 'WINNER' : 'RUNNER-UP'}</span>
           <span class="tier-pill tier-${escHtml(reveal.tier || 'BRONZE')}">${escHtml(reveal.tier || 'BRONZE')}</span>
         </div>
         <div style="font-family:var(--mono);font-size:11.5px;font-weight:800;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(reveal.title)}</div>
@@ -1264,8 +1271,8 @@ function renderDuelView() {
           <span style="font-weight:800;color:#EDF2F8;">${reveal.elo} ELO</span>
           ${deltaHtml}
         </div>
-        <div style="font-family:var(--mono);font-size:9px;color:var(--text-titanium);">${reveal.wins}W-${reveal.losses}L${reveal.streak > 0 ? ` • 🔥 ${reveal.streak} STREAK` : ''} • #${reveal.rank || '?'}</div>
-        <button class="pill-btn duel-play-btn" style="height:26px;font-size:9.5px;">${isPlayingSide ? '🔊 PLAYING' : `▶ REPLAY ${side}`}</button>
+        <div style="font-family:var(--mono);font-size:9px;color:var(--text-titanium);">${reveal.wins}W-${reveal.losses}L${reveal.streak > 0 ? ` / ${reveal.streak} STREAK` : ''} / #${reveal.rank || '?'}</div>
+        <button class="pill-btn duel-play-btn" style="height:26px;font-size:9.5px;">${isPlayingSide ? 'PLAYING' : `REPLAY ${side}`}</button>
       `;
       card.querySelector('.duel-play-btn').onclick = () => playDuelSide(side);
     }
@@ -1277,13 +1284,13 @@ function renderDuelView() {
     const nextBtn = document.createElement('button');
     nextBtn.className = 'pill-btn';
     nextBtn.style.cssText = 'height:36px;width:100%;background:linear-gradient(180deg,#F4D27B,#C89328);border-color:#FFF0BE;color:#06080C;font-size:12px;font-weight:800;';
-    nextBtn.textContent = 'NEXT DUEL ⚔️';
+    nextBtn.textContent = 'NEXT MATCH';
     nextBtn.onclick = () => loadArenaDuel();
     beatHubList.appendChild(nextBtn);
   } else {
     const skipRow = document.createElement('div');
     skipRow.style.cssText = 'display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:9px;color:var(--text-titanium);padding:0 2px;';
-    skipRow.innerHTML = `<span>Listen to both beats blind, then slam the winner.</span><button class="pill-btn" id="skipDuelBtn" style="height:24px;font-size:9px;">SKIP PAIR ↻</button>`;
+    skipRow.innerHTML = `<span>Listen to both beats blind, then pick the stronger track.</span><button class="pill-btn" id="skipDuelBtn" style="height:24px;font-size:9px;">SKIP PAIR</button>`;
     skipRow.querySelector('#skipDuelBtn').onclick = () => loadArenaDuel();
     beatHubList.appendChild(skipRow);
   }
@@ -1300,15 +1307,15 @@ async function loadArenaDuel() {
       const d = await r.json();
       if (d.ok && d.beatA && d.beatB) {
         currentDuel = { ...d, playingSide: null, result: null, voting: false };
-        const duelsTotal = arenaDailyData?.totalDuels ? ` • ${arenaDailyData.totalDuels} DUELS` : '';
-        if (beatHubStatus) beatHubStatus.textContent = `1v1 BLIND DUEL // EAR-TEST LIVE${duelsTotal}`;
+        const duelsTotal = arenaDailyData?.totalDuels ? ` / ${arenaDailyData.totalDuels} MATCHES` : '';
+        if (beatHubStatus) beatHubStatus.textContent = `1v1 BLIND DUEL // LIVE${duelsTotal}`;
         renderDuelView();
         return;
       }
     }
   } catch (_) {}
   if (beatHubStatus) beatHubStatus.textContent = '1v1 DUEL // OFFLINE (SWITCH TO ELO RANKS)';
-  beatHubList.innerHTML = `<div class="card" style="text-align:center;font-family:var(--mono);font-size:10px;color:var(--text-titanium);padding:14px;">Could not reach live duel server. Tap ↻ to retry or browse cached beats.</div>`;
+  beatHubList.innerHTML = `<div class="card" style="text-align:center;font-family:var(--mono);font-size:10px;color:var(--text-titanium);padding:14px;">Could not reach live duel server. Tap SYNC to retry or browse cached beats.</div>`;
 }
 
 function renderBeatCards(list) {
@@ -1325,7 +1332,7 @@ function renderBeatCards(list) {
     const tier = b.tier || computeClientTier(eloNum, rankNum);
     const payload = b.beatData || b.beatJson;
     const rankColor = rankNum === 1 ? '#F6D887' : rankNum === 2 ? '#C5D1E0' : rankNum === 3 ? '#D4976C' : 'var(--text-titanium)';
-    const rankLabel = rankNum === 1 ? '👑#1' : `#${rankNum}`;
+    const rankLabel = `#${rankNum}`;
 
     const card = document.createElement('div');
     card.className = `rank-card${rankNum === 1 ? ' top-1' : ''}`;
@@ -1336,18 +1343,18 @@ function renderBeatCards(list) {
           <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
             <span style="font-family:var(--mono);font-size:11px;font-weight:700;color:#EDF2F8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px;">${escHtml(b.title)}</span>
             <span class="tier-pill tier-${escHtml(tier)}">${escHtml(tier)}</span>
-            ${b.hypeActive ? `<span class="hype-pill">⚡ BOOSTED</span>` : ''}
-            ${b.seed ? `<span class="hype-pill" style="color:#D6E8FF;border-color:#566073;background:rgba(214,232,255,0.08);">🎲 #${b.seed}</span>` : ''}
+            ${b.hypeActive ? `<span class="hype-pill">PRIORITY</span>` : ''}
+            ${b.seed ? `<span class="hype-pill" style="color:#D6E8FF;border-color:#566073;background:rgba(214,232,255,0.08);">SEED #${b.seed}</span>` : ''}
           </div>
           <div style="font-family:var(--mono);font-size:9px;color:var(--text-titanium);margin-top:2px;">
-            <b style="color:#F6D887;">${eloNum} ELO</b> (${winsNum}W-${lossesNum}L${streakNum > 0 ? ` 🔥${streakNum}` : ''}) • by ${escHtml(b.author || 'ANON')} [${escHtml(platLbl)}] • ${Math.round(b.bpm || 124)} BPM • ${escHtml(scaleLbl)} • ▶ ${playsNum}
+            <b style="color:#F6D887;">${eloNum} ELO</b> (${winsNum}W-${lossesNum}L${streakNum > 0 ? ` / ${streakNum}W` : ''}) / by ${escHtml(b.author || 'ANON')} [${escHtml(platLbl)}] / ${Math.round(b.bpm || 124)} BPM / ${escHtml(scaleLbl)} / ${playsNum} plays
           </div>
         </div>
       </div>
       <div style="display:flex;gap:5px;align-items:center;">
-        <button class="pill-btn play-b" style="flex:1;height:26px;font-size:9.5px;border-color:#566073;color:#D6E8FF;">▶ PLAY</button>
-        <button class="pill-btn vote-b ${b.upvoted ? 'active' : ''}" style="height:26px;font-size:9.5px;min-width:52px;">♥ ${Number(b.votes) || 0}</button>
-        <button class="pill-btn callout-b" style="height:26px;font-size:9.5px;border-color:rgba(240,202,110,0.45);color:#F6D887;">🔥 CALL OUT</button>
+        <button class="pill-btn play-b" style="flex:1;height:26px;font-size:9.5px;border-color:#566073;color:#D6E8FF;">PLAY</button>
+        <button class="pill-btn vote-b ${b.upvoted ? 'active' : ''}" style="height:26px;font-size:9.5px;min-width:52px;">+${Number(b.votes) || 0}</button>
+        <button class="pill-btn callout-b" style="height:26px;font-size:9.5px;border-color:rgba(240,202,110,0.45);color:#F6D887;">CHALLENGE</button>
       </div>
     `;
     card.querySelector('.play-b').onclick = () => {
@@ -1386,13 +1393,13 @@ function renderBeatCards(list) {
     };
     card.querySelector('.callout-b').onclick = () => {
       const seedVal = b.seed || arenaDailyData?.dailySeed || 404;
-      const calloutText = `Just hit ${eloNum} ELO (#${rankNum}) on Chroma Pocket Arena — think you can dethrone me? https://chroma-cdn.chromaaudio.workers.dev/challenge/${seedVal}`;
+      const calloutText = `Hit ${eloNum} ELO (#${rankNum}) on Chroma Pocket Arena. Try this seed: https://chroma-cdn.chromaaudio.workers.dev/challenge/${seedVal}`;
       if (navigator.clipboard?.writeText) {
         navigator.clipboard.writeText(calloutText)
-          .then(() => showArenaToast('🔥 Call-out copied! Paste it to challenge rivals.', 'gold'))
-          .catch(() => copyShareLink(calloutText, 'Copied Arena call-out!'));
+          .then(() => showArenaToast('Challenge link copied.', 'gold'))
+          .catch(() => copyShareLink(calloutText, 'Copied Arena challenge link.'));
       } else {
-        copyShareLink(calloutText, 'Copied Arena call-out!');
+        copyShareLink(calloutText, 'Copied Arena challenge link.');
       }
     };
     beatHubList.appendChild(card);
@@ -1430,7 +1437,7 @@ async function renderBeatHub(fromServer = true) {
         if (d.ok && Array.isArray(d.beats)) {
           hubBeatsCache = d.beats;
           localStorage.setItem(HUB_KEY, JSON.stringify(hubBeatsCache.slice(0, 50)));
-          if (beatHubStatus) beatHubStatus.textContent = `ARENA LIVE // ${hubBeatsCache.length} BEATS • ${hubSort.toUpperCase()} (iOS • AND • WEB)`;
+          if (beatHubStatus) beatHubStatus.textContent = `ARENA LIVE // ${hubBeatsCache.length} BEATS / ${hubSort.toUpperCase()} (iOS / AND / WEB)`;
           renderBeatCards(hubBeatsCache);
           return;
         }
@@ -1462,22 +1469,22 @@ function openUploadBeatModal() {
   const scaleLbl = `${rootLbl} ${MUSICAL_SCALES[engine.scaleIdx].label}`;
   const kitLbl = DRUM_KIT_NAMES[engine.tracks[0].soundVariant];
   const challengeBadge = challengingBeatId
-    ? `<div style="font-family:var(--mono);font-size:10px;color:#F6D887;background:rgba(240,202,110,0.14);border:1px solid rgba(240,202,110,0.45);border-radius:5px;padding:5px 8px;">⚔️ DETHRONE CHALLENGE VS <b>${escHtml(challengingAuthor || '#1 KING')}</b></div>`
+    ? `<div style="font-family:var(--mono);font-size:10px;color:#F6D887;background:rgba(240,202,110,0.14);border:1px solid rgba(240,202,110,0.45);border-radius:5px;padding:5px 8px;">CHALLENGE VS <b>${escHtml(challengingAuthor || '#1 RANK')}</b></div>`
     : '';
   const seedBadge = activeDailySeed
-    ? `<div style="font-family:var(--mono);font-size:10px;color:#3CE0A8;background:rgba(60,224,168,0.12);border:1px solid rgba(60,224,168,0.45);border-radius:5px;padding:5px 8px;">🎲 TAGGED FOR DAILY BRAWL · <b>SEED #${activeDailySeed}</b></div>`
+    ? `<div style="font-family:var(--mono);font-size:10px;color:#3CE0A8;background:rgba(60,224,168,0.12);border:1px solid rgba(60,224,168,0.45);border-radius:5px;padding:5px 8px;">TAGGED FOR DAILY SEED / <b>SEED #${activeDailySeed}</b></div>`
     : '';
 
   modalBody.innerHTML = `
     <div class="card" style="display:flex;flex-direction:column;gap:8px;">
-      <div class="muted-copy">Enter your 8-track beat into <b>1v1 Blind Duels &amp; the Global ELO Ladder</b>. Weekly #1 ELO wins the <b>FREE All-24 Chroma Audio Suite ($99)</b>.</div>
+      <div class="muted-copy">Enter your 8-track beat into <b>1v1 Blind Duels &amp; the Global ELO Ladder</b>. Weekly #1 ELO wins the <b>Full 38-Plugin Desktop Suite</b>.</div>
       ${challengeBadge}
       ${seedBadge}
-      <div style="font-family:var(--mono);font-size:10px;color:var(--ice-cyan);">${Math.round(engine.bpm)} BPM • ${escHtml(scaleLbl)} • ${escHtml(kitLbl)} [${CLIENT_PLATFORM}]</div>
+      <div style="font-family:var(--mono);font-size:10px;color:var(--ice-cyan);">${Math.round(engine.bpm)} BPM / ${escHtml(scaleLbl)} / ${escHtml(kitLbl)} [${CLIENT_PLATFORM}]</div>
       <input id="upBeatTitle" maxlength="36" placeholder="Beat Title (e.g. Obsidian Pulse)" style="background:var(--bg-well);border:1px solid var(--border-steel);border-radius:6px;padding:9px;color:#EDF2F8;font-family:var(--mono);font-size:12px;" />
       <input id="upBeatAuthor" maxlength="24" value="${escHtml(getSavedHandle())}" placeholder="Producer Handle (blank = ANON)" style="background:var(--bg-well);border:1px solid var(--border-steel);border-radius:6px;padding:9px;color:#EDF2F8;font-family:var(--mono);font-size:12px;" />
       <div id="upBeatMsg" style="font-family:var(--mono);font-size:10px;color:var(--text-titanium);min-height:14px;"></div>
-      <button class="pill-btn active" id="upSubmitBtn" style="height:36px;">⚔️ ENTER ARENA (1200 ELO)</button>
+      <button class="pill-btn active" id="upSubmitBtn" style="height:36px;">ENTER ARENA (1200 ELO)</button>
       <button class="pill-btn" id="upAnonBtn" style="height:32px;">POST AS ANON</button>
     </div>
   `;
@@ -1516,8 +1523,8 @@ function openUploadBeatModal() {
         await renderBeatHub(true);
         showArenaToast(
           data.beat?.hypeActive
-            ? '⚡ Beat entered Arena WITH 24h HYPE BOOST!'
-            : '⚔️ Beat live in Chroma Beat Arena! Judge 3 duels to boost it.',
+            ? 'Beat entered Arena with 24h priority queue.'
+            : 'Beat live in Chroma Beat Arena. Judge 3 matches for 24h priority.',
           data.beat?.hypeActive ? 'green' : 'cyan'
         );
         return;
@@ -1576,13 +1583,13 @@ function openPresetVault() {
       const btn = document.createElement('button');
       const cur = p.index === grooveIdx;
       btn.className = `preset-item ${cur ? 'cur' : ''}`;
-      const atTag = p.atonality > 0.02 ? ` • ATONAL ${Math.round(p.atonality * 100)}%` : '';
+      const atTag = p.atonality > 0.02 ? ` / ATONAL ${Math.round(p.atonality * 100)}%` : '';
       btn.innerHTML = `
         <div>
           <div style="font-family:var(--mono);font-size:11px;font-weight:700;color:${cur ? '#D6E8FF' : '#EDF2F8'};">${p.name}</div>
-          <div style="font-family:var(--mono);font-size:9px;color:#8993A4;">${p.category} • ${p.bpm} BPM • ${MUSICAL_SCALES[p.scale].label}${atTag}</div>
+          <div style="font-family:var(--mono);font-size:9px;color:#8993A4;">${p.category} / ${p.bpm} BPM / ${MUSICAL_SCALES[p.scale].label}${atTag}</div>
         </div>
-        <span style="font-family:var(--mono);font-size:10px;color:${cur ? '#D6E8FF' : '#4C5463'};">${cur ? 'LIVE' : '▶'}</span>
+        <span style="font-family:var(--mono);font-size:10px;color:${cur ? '#D6E8FF' : '#4C5463'};">${cur ? 'LIVE' : 'LOAD'}</span>
       `;
       btn.onclick = () => {
         grooveIdx = p.index;
@@ -1627,8 +1634,8 @@ function openBpmModal() {
       <div id="bpmReadout" style="font-family:var(--mono);font-size:28px;font-weight:700;text-align:center;color:var(--ice-cyan);">${Math.round(engine.bpm)} BPM</div>
       <input id="bpmRange" type="range" min="60" max="185" value="${Math.round(engine.bpm)}" style="width:100%;accent-color:var(--ice-cyan);height:28px;" />
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
-        <button class="pill-btn bpm-d" data-d="-5" style="height:38px;">−5</button>
-        <button class="pill-btn bpm-d" data-d="-1" style="height:38px;">−1</button>
+        <button class="pill-btn bpm-d" data-d="-5" style="height:38px;">-5</button>
+        <button class="pill-btn bpm-d" data-d="-1" style="height:38px;">-1</button>
         <button class="pill-btn bpm-d" data-d="1" style="height:38px;">+1</button>
         <button class="pill-btn bpm-d" data-d="5" style="height:38px;">+5</button>
       </div>
@@ -1692,7 +1699,7 @@ function exportBeatToMidiBytes() {
   const chunks = [];
   // Track 0: Tempo Meta
   const usPerQuarter = Math.max(200000, Math.min(1500000, Math.round(60000000 / Math.max(60, engine.bpm))));
-  const copyStr = 'Chroma Audio | 38 Plugins Free Until 01/05: https://chroma-cdn.chromaaudio.workers.dev/xmas';
+  const copyStr = 'Chroma Audio | Free Desktop Plugins: https://haidood.github.io/chroma-release/download/';
   const copyBytes = Array.from(copyStr).map((c) => c.charCodeAt(0) & 0x7f);
   chunks.push(makeTrackChunk([
     {
@@ -1766,21 +1773,22 @@ function openDawHandoffModal(exportedFilename) {
   const hasFold = engine.patternNotes[6].some((n) => n > 0);
   modalBody.innerHTML = `
     <div class="card">
-      ${exportedFilename ? `<div style="font-family:var(--mono);font-size:11px;color:#3ce0a8;margin-bottom:8px;">✓ Saved <b>${escHtml(exportedFilename)}</b> (8 tracks, ${Math.round(engine.bpm)} BPM)</div>` : ''}
+      ${exportedFilename ? `<div style="font-family:var(--mono);font-size:11px;color:#3ce0a8;margin-bottom:8px;">Saved <b>${escHtml(exportedFilename)}</b> (8 tracks, ${Math.round(engine.bpm)} BPM)</div>` : ''}
       <div class="muted-copy" style="margin-bottom:10px;">
-        Drop the MIDI into Ableton, FL Studio, Reaper, or Studio One and load the exact full desktop VST3 engines behind this Pocket groove:
+        Drop the MIDI into Ableton, FL Studio, Reaper, or Logic and load the matching desktop VST3 plugins behind this Pocket beat:
       </div>
       <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px;">
-        ${hasDrums ? `<div class="preset-item" style="cursor:default;"><span><b>ChromaPulse</b> · Tracks 1–4 Drums</span><span style="color:#8993A4;font-family:var(--mono);font-size:10px;">14-Day Trial</span></div>` : ''}
-        ${hasSub ? `<div class="preset-item" style="cursor:default;"><span><b>ChromaDeep</b> · Track 5 Deep Sub</span><span style="color:#8993A4;font-family:var(--mono);font-size:10px;">14-Day Trial</span></div>` : ''}
-        ${hasChords ? `<div class="preset-item" style="cursor:default;"><span><b>ChromaCore</b> · Track 6 Chords</span><span style="color:#8993A4;font-family:var(--mono);font-size:10px;">14-Day Trial</span></div>` : ''}
-        ${hasFold ? `<div class="preset-item" style="cursor:default;"><span><b>ChromaX</b> · Track 7 Fold X</span><span style="color:#8993A4;font-family:var(--mono);font-size:10px;">14-Day Trial</span></div>` : ''}
-        <div class="preset-item" style="cursor:default;"><span><b>ChromaWidener &amp; TransientShaper</b></span><span style="color:#3ce0a8;font-family:var(--mono);font-size:10px;">FREE ($0)</span></div>
-        <div class="preset-item" style="cursor:default;"><span><b>ChromaEQ · Verb · Delay · Master</b></span><span style="color:#8993A4;font-family:var(--mono);font-size:10px;">Mix &amp; Master</span></div>
+        ${hasDrums ? `<div class="preset-item" style="cursor:default;"><span><b>ChromaPulse</b> / Tracks 1-4 Drums</span><span style="color:#8993A4;font-family:var(--mono);font-size:10px;">Desktop Suite</span></div>` : ''}
+        ${hasSub ? `<div class="preset-item" style="cursor:default;"><span><b>ChromaDeep</b> / Track 5 Deep Sub</span><span style="color:#8993A4;font-family:var(--mono);font-size:10px;">Desktop Suite</span></div>` : ''}
+        ${hasChords ? `<div class="preset-item" style="cursor:default;"><span><b>ChromaCore</b> / Track 6 Chords</span><span style="color:#8993A4;font-family:var(--mono);font-size:10px;">Desktop Suite</span></div>` : ''}
+        ${hasFold ? `<div class="preset-item" style="cursor:default;"><span><b>ChromaX</b> / Track 7 Fold X</span><span style="color:#8993A4;font-family:var(--mono);font-size:10px;">Desktop Suite</span></div>` : ''}
+        <div class="preset-item" style="cursor:default;"><span><b>ChromaWidener &amp; TransientShaper</b></span><span style="color:#3ce0a8;font-family:var(--mono);font-size:10px;">Free ($0)</span></div>
+        <div class="preset-item" style="cursor:default;"><span><b>ChromaEQ, Verb, Delay, Master</b></span><span style="color:#8993A4;font-family:var(--mono);font-size:10px;">Mix &amp; Master</span></div>
       </div>
       <div style="display:flex;flex-direction:column;gap:7px;">
-        <a class="suite-link" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe">⬇ Download Suite (2 Free + 14-Day Trials)</a>
-        <a class="suite-link" style="color:#D6E8FF;border-color:#566073;" href="${SUITE_URL}#store?from=pocket" target="_blank" rel="noopener">★ Open Chroma Store &amp; Bundles ($9.99 – $99) ↗</a>
+        <a class="suite-link" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;" href="${FREE_PLUGINS_URL}" target="_blank" rel="noopener">Free Desktop Plugins ($0)</a>
+        <a class="suite-link" style="color:#D6E8FF;border-color:#566073;" href="${MIX_PACK_URL}" target="_blank" rel="noopener">Desktop Mix Pack ($5)</a>
+        <a class="suite-link" style="color:#EDF2F8;border-color:#566073;" href="${FULL_SUITE_URL}" target="_blank" rel="noopener">Full 38-Plugin Desktop Suite ($15)</a>
         <button class="pill-btn" id="mKeepJammingBtn" style="height:34px;">Keep Jamming in Pocket</button>
       </div>
     </div>
@@ -1790,28 +1798,29 @@ function openDawHandoffModal(exportedFilename) {
 }
 
 function openShareSheet() {
-  modalTitle.textContent = 'CHROMA POCKET // FRIENDS & INSTALL';
+  modalTitle.textContent = 'CHROMA POCKET // EXPORT & INSTALL';
   modalChips.innerHTML = '';
   modalBody.innerHTML = `
     <div class="card">
       <div class="muted-copy" style="margin-bottom:10px;">
-        <b>1. iPhone / iPad (Zero App Store Fee):</b><br>
-        Open <code>${POCKET_WEB_URL}</code> in Safari → Tap <b>Share ⎙</b> → <b>Add to Home Screen</b>.<br><br>
+        <b>1. iPhone / iPad:</b><br>
+        Open <code>${POCKET_WEB_URL}</code> in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.<br><br>
         <b>2. Android Phone (Direct APK):</b><br>
-        Download and install the signed native APK v${POCKET_VERSION} with 20 kits, 80 synth patches &amp; 96 presets.<br><br>
+        Download and install the signed native APK v${POCKET_VERSION} with 20 kits, 80 synth patches, and 96 presets.<br><br>
         <b>3. Sideload Native iOS (.ipa):</b><br>
-        Unsigned iOS builds are compiled automatically via AltStore / SideStore / GitHub Actions.
+        Unsigned iOS builds install via AltStore or SideStore.
       </div>
       <div style="display:flex;flex-direction:column;gap:7px;">
-        <button class="pill-btn active" id="mTikTokRecBtn" style="height:36px;border-color:#ff7b8a;color:#040507;background:#ff7b8a;">🎬 EXPORT 15s TIKTOK / REELS MP4 (9:16)</button>
-        <a class="suite-link" style="color:#FFC857;border-color:rgba(255,200,87,0.55);" href="${SUITE_URL}creators/" target="_blank" rel="noopener">💰 Earn $61.38/sale — Mint 62% Creator Link (1s) ↗</a>
-        <button class="pill-btn active" id="mShareBtn" style="height:36px;">SHARE LINK WITH FRIENDS ↗</button>
-        <button class="pill-btn" id="mExportMidBtn" style="height:34px;border-color:#3ce0a8;color:#3ce0a8;">⬇ EXPORT .MID BEAT TO DAW</button>
-        <a class="suite-link" href="${APK_URL}">⬇ Download Android APK v${POCKET_VERSION}</a>
-        <a class="suite-link" href="${IPA_URL}">⬇ Download iOS Unsigned .ipa v0.2.6</a>
-        <a class="suite-link" href="${ALTSTORE_URL}">★ Add AltStore Auto-Update Source</a>
-        <button class="pill-btn" id="mCheckUpdBtn" style="height:34px;">↻ Check for Updates (v${POCKET_VERSION})</button>
-        <a class="suite-link" style="color:#D6E8FF;" href="${SUITE_URL}#store?from=pocket" target="_blank" rel="noopener">Explore Desktop VST3 Suite (2 Free + Trials) ↗</a>
+        <button class="pill-btn" id="mExportMidBtn" style="height:36px;border-color:#3ce0a8;color:#3ce0a8;">EXPORT .MID BEAT TO DAW</button>
+        <button class="pill-btn active" id="mTikTokRecBtn" style="height:36px;border-color:#ff7b8a;color:#040507;background:#ff7b8a;">EXPORT 15s 9:16 VIDEO CLIP</button>
+        <button class="pill-btn active" id="mShareBtn" style="height:36px;">SHARE LINK WITH FRIENDS</button>
+        <a class="suite-link" style="border-color:#3ce0a8;color:#6cf0be;" href="${FREE_PLUGINS_URL}" target="_blank" rel="noopener">Free Desktop Plugins ($0)</a>
+        <a class="suite-link" style="color:#D6E8FF;border-color:#566073;" href="${MIX_PACK_URL}" target="_blank" rel="noopener">Desktop Mix Pack ($5)</a>
+        <a class="suite-link" style="color:#EDF2F8;border-color:#566073;" href="${FULL_SUITE_URL}" target="_blank" rel="noopener">Full 38-Plugin Desktop Suite ($15)</a>
+        <a class="suite-link" href="${APK_URL}">Download Android APK v${POCKET_VERSION}</a>
+        <a class="suite-link" href="${IPA_URL}">Download iOS Unsigned .ipa v0.2.6</a>
+        <a class="suite-link" href="${ALTSTORE_URL}">Add AltStore Auto-Update Source</a>
+        <button class="pill-btn" id="mCheckUpdBtn" style="height:34px;">Check for Updates (v${POCKET_VERSION})</button>
       </div>
     </div>
   `;
@@ -1819,7 +1828,7 @@ function openShareSheet() {
     modalBack.classList.remove('open');
     if (typeof window.__chromaRecordTikTokClip === 'function') window.__chromaRecordTikTokClip();
   };
-  modalBody.querySelector('#mShareBtn').onclick = () => copyShareLink(POCKET_WEB_URL, 'Copied Chroma Pocket URL!');
+  modalBody.querySelector('#mShareBtn').onclick = () => copyShareLink(POCKET_WEB_URL, 'Copied Chroma Pocket URL.');
   modalBody.querySelector('#mExportMidBtn').onclick = () => downloadBeatMidi();
   modalBody.querySelector('#mCheckUpdBtn').onclick = () => checkForPocketUpdates(true);
   modalBack.classList.add('open');
@@ -1845,7 +1854,7 @@ async function checkForPocketUpdates(manual = false) {
             window.location.reload();
           }
         } else {
-          alert(`Chroma Pocket is up to date (v${POCKET_VERSION} · build ${POCKET_BUILD}).`);
+          alert(`Chroma Pocket is up to date (v${POCKET_VERSION}, build ${POCKET_BUILD}).`);
         }
       }
       return;
@@ -1857,9 +1866,9 @@ if (updBtn) updBtn.onclick = () => checkForPocketUpdates(true);
 
 // ==================== TRANSPORT + TABS ====================
 function refreshUi() {
-  playBtn.textContent = engine.isPlaying ? '■ STOP' : '▶ PLAY';
+  playBtn.textContent = engine.isPlaying ? 'STOP' : 'PLAY';
   playBtn.classList.toggle('active', engine.isPlaying);
-  bpmVal.textContent = `${Math.round(engine.bpm)} BPM ▾`;
+  bpmVal.textContent = `${Math.round(engine.bpm)} BPM`;
   grooveBtn.textContent = loadedFromHash ? 'SHARED BEAT' : FACTORY_PRESETS[grooveIdx].name;
   soundBtn.textContent = engine.currentPatchLabel(masterKnobMode);
   const rootLbl = NOTE_NAMES[((engine.rootMidi % 12) + 12) % 12];
@@ -2086,6 +2095,7 @@ window.__chromaPocket = {
   buildSeq,
   buildPads,
   refreshUi,
+  showToast: showArenaToast,
   grooveBtn,
   FACTORY_PRESETS,
   MUSICAL_SCALES,
@@ -2105,35 +2115,3 @@ window.__chromaPocket = {
 };
 checkForPocketUpdates(false);
 requestAnimationFrame(drawCrystalAndScope);
-
-// 20-minute non-forced Coffee / Store one-time prompt
-let coffeeShown = localStorage.getItem('chroma_pocket_coffee_shown') === '1';
-setInterval(() => {
-  if (coffeeShown || document.hidden) return;
-  if (!engine.isPlaying && engine.peakL <= 0.01) return;
-  const prev = parseInt(localStorage.getItem('chroma_pocket_play_sec') || '0', 10) || 0;
-  const next = prev + 10;
-  localStorage.setItem('chroma_pocket_play_sec', String(next));
-  if (next >= 1200) {
-    coffeeShown = true;
-    localStorage.setItem('chroma_pocket_coffee_shown', '1');
-    modalTitle.textContent = 'Enjoying Chroma Pocket? ☕';
-    modalChips.innerHTML = '';
-    modalBody.innerHTML = `
-      <div class="card">
-        <div class="muted-copy" style="margin-bottom:12px;">
-          You've been jamming for 20 minutes — thanks for making beats with Chroma Pocket!<br><br>
-          Chroma Pocket stays free forever. If you want to finish beats in your DAW, unlock <b>2 free desktop VST3 plugins forever</b>, or check out the <b>$99 All-24 Suite</b>, swing by the store anytime.
-        </div>
-        <div style="display:flex;flex-direction:column;gap:7px;">
-          <a class="suite-link" style="background:linear-gradient(180deg,#d9a338,#9c6f19);border-color:#f6d379;color:#0b0d12;" href="${SUITE_URL}#store?from=pocket" target="_blank" rel="noopener">Check Out the Store (Free Plugins &amp; Bundles) ↗</a>
-          <button class="pill-btn" id="mExportMid20" style="height:34px;border-color:#3ce0a8;color:#3ce0a8;">⬇ Export Current Beat (.mid) First</button>
-          <button class="pill-btn" id="mDismissCoffee" style="height:34px;">Keep Jamming</button>
-        </div>
-      </div>
-    `;
-    modalBody.querySelector('#mExportMid20').onclick = () => downloadBeatMidi();
-    modalBody.querySelector('#mDismissCoffee').onclick = () => modalBack.classList.remove('open');
-    modalBack.classList.add('open');
-  }
-}, 10000);
