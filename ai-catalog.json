@@ -417,14 +417,15 @@
       "sku": "CHRM-BUNDLE-ALL",
       "name": "Chroma Complete All-Access Suite (26 Win64 + 12 Universal macOS Plugins)",
       "description": "Lifetime perpetual unlock for all 24 Windows VST3/VST2 plugins (Synths, MIDI Arp, EQ, Effects, Distortion, Vocals, and Mastering) on up to 3 workstations.",
-      "price_usd": 99.0,
+      "price_usd": 15.0,
+      "standard_price_usd": 99.0,
       "promo_code": "FLASH15",
       "active_price_usd": 15.0,
       "flash15_price_usd": 15.0,
       "first20_price_usd": 39.6,
       "msrp_usd": 169.0,
       "count": 26,
-      "checkout_url": "https://buy.stripe.com/5kQ3cv4M43h4e3u5zVbwk0l"
+      "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/buy"
     }
   ],
   "plugins": [
