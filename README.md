@@ -4,7 +4,7 @@
 
 ![Chroma Audio Suite Overview](docs/assets/ChromaAudio_Suite_Hero.png)
 
-**AI Agents, MCP Clients & LLMs**: Connect read-only via Streamable HTTP MCP at `https://chroma-cdn.chromaaudio.workers.dev/mcp` · [Agent Card (`agent.json`)](https://chroma-cdn.chromaaudio.workers.dev/.well-known/agent.json) · [OpenAPI 3.1](https://chroma-cdn.chromaaudio.workers.dev/openapi.json) · [NLWeb `/ask`](https://chroma-cdn.chromaaudio.workers.dev/ask?query=free+plugins).
+**AI Agents, MCP Clients & LLMs**: Connect read-only via Streamable HTTP MCP at `https://chroma-cdn.chromaaudio.workers.dev/mcp` · [Official MCP Registry `v1.1.0`](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.haidood%2Fchroma-audio-mcp/versions/latest) · [Agent Card (`agent.json`)](https://chroma-cdn.chromaaudio.workers.dev/.well-known/agent.json) · [OpenAPI 3.1](https://chroma-cdn.chromaaudio.workers.dev/openapi.json) · [NLWeb `/ask`](https://chroma-cdn.chromaaudio.workers.dev/ask?query=free+plugins).
 
 **Harmonic Color. Hardware Soul. Native Speed.**: Pure native 64-bit C++ synthesizers and studio effects built for analog weight, sub-2 ms UI responsiveness, and near-zero idle CPU. **25/25 plugins pass 47/47 checks in Steinberg's official VST 3.8.1 `validator.exe`.** See the full [**Live Benchmarks & Engineering Report**](https://haidood.github.io/chroma-release/benchmarks/).
 
@@ -15,9 +15,11 @@
 | Platform | Edition | Direct Link | Notes |
 |---|---|---|---|
 | **Windows x64 (VST3 / VST2)** | **Desktop Suite (26 Plugins)** | [**Download `ChromaUpdater.exe`**](https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe) | 5 free forever plugins (`ChromaWidener`, `ChromaTransientShaper`, `ChromaShave`, `Chroma27`, `ChromaMirror`) plus built-in **14-day free trial** on paid plugins (no signup needed) |
+| **Windows x64 Release (`v2026.12.26`)** | **All 25 Win64 Plugins + 5 Freebies** | [**GitHub Release `v2026.12.26`**](https://github.com/haidood/chroma-release/releases/tag/v2026.12.26) | All 25 Win64 plugins in `ChromaAudioSuite_Setup_x64.exe`, `ChromaUpdater.exe`, 5 free plugins, and `SHA256SUMS.txt` |
 | **macOS Universal AUv2 (Apple Silicon M1-M4 & Intel)** | **12 Plugins (.dmg, 2.83 MB)** | [**macOS Universal AU Suite (12 Plugins .dmg)**](https://chroma-cdn.chromaaudio.workers.dev/download/macosau) | 12 AUv2 `.component` bundles (`auval` verified, Cocoa UI, 1,376 presets) for Logic Pro, GarageBand, Ableton, Studio One, and REAPER |
 | **macOS Universal VST3 (Apple Silicon M1-M4 & Intel)** | **11 Plugins (.dmg, 3.61 MB)** | [**macOS Universal VST3 Suite (11 Plugins .dmg)**](https://chroma-cdn.chromaaudio.workers.dev/download/macosvst3) | 11 `.vst3` bundles (47/47 Steinberg VST 3.8 validator verified, matching Windows FUIDs) for Ableton, FL Studio Mac, Cubase, REAPER, Bitwig, and Studio One |
 | **macOS Free Forever Pack (AU + VST3)** | **ChromaWidener ($0, 432 KB)** | [**Free Mac ChromaWidener (AU + VST3 .zip)**](https://chroma-cdn.chromaaudio.workers.dev/download/macoswidener) | Universal `arm64` + `x86_64` AUv2 + VST3: `$0` forever, zero signup |
+| **macOS Homebrew Tap** | **Official Tap (`haidood/chroma-audio`)** | [**`haidood/homebrew-chroma-audio`**](https://github.com/haidood/homebrew-chroma-audio) | `brew tap haidood/chroma-audio && brew install --cask --no-quarantine chroma-widener` |
 | **Indie Mix Pack ($5 One-Time)** | **3 Core Mix Plugins + WAV/MIDI Pack** | [**Buy Indie Mix Pack ($5)**](https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5) | Perpetual offline key for ChromaComp, ChromaDelay, and ChromaVerb (3 machines, Win/Mac) plus the 15.97 MB Holiday WAV and MIDI Starter Pack |
 | **Complete Suite ($15 One-Time)** | **All 26 Win64 + 12 Universal macOS Plugins** | [**Buy Complete Suite ($15 Lifetime)**](https://chroma-cdn.chromaaudio.workers.dev/buy) | Perpetual offline license for 3 Windows or macOS machines plus the 15.97 MB Holiday WAV and MIDI Starter Pack. Zero iLok, zero subscriptions, 14-day refund |
 | **Studio Discord** | **Direct Support & Mix Feedback** | [**discord.gg/PkSZBJ6uTU**](https://discord.gg/PkSZBJ6uTU) | Direct support with Tim, DAW setup help, preset sharing, and build updates |
@@ -26,6 +28,14 @@
 | **Android Phone / Tablet** | **Chroma Pocket v0.2.6 (Free Forever)** | [**Download Signed APK (R2 Edge CDN)**](https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaPocket_v0.3.0_Android.apk) · [GitHub](https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.3.0_Android.apk) | 8-track synth, 96 presets, per-sample Delay/FX & Sub-Slam |
 | **Fast Global Edge CDN** | **Cloudflare R2 + Live Stats** | [**Edge CDN Hub**](https://chroma-cdn.chromaaudio.workers.dev/) · [**Live Traction**](https://chroma-cdn.chromaaudio.workers.dev/dashboard) | SHA-256 verified binary mirror, `catalog.json` & `llms.txt` |
 | **iOS Sideload (AltStore / SideStore)** | **Chroma Pocket v0.2.6 (Free Forever)** | [**Download `.ipa`**](https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.6/ChromaPocket_v0.2.6_iOS_unsigned.ipa) · [AltStore Source](https://haidood.github.io/chroma-release/altstore_source.json) | Native SwiftUI + `AVAudioEngine` iOS build compiled cleanly in GitHub Actions |
+
+## Live Compiled-DLL Audio Proof Stems
+
+Audition direct renders straight from our compiled 64-bit C++ plugins (or open the full [**Audio Demos & Video Reels Hub**](https://haidood.github.io/chroma-release/audio-demos/) and local [**Browser DSP Bench (`/demo`)**](https://chroma-cdn.chromaaudio.workers.dev/demo)):
+
+- [**BUILD IT FASTER (124 BPM D-Minor French-House C++ Showcase)**](https://chroma-cdn.chromaaudio.workers.dev/stems/build_it_faster_124bpm.mp3): 6-DLL signal chain featuring ChromaFhaser (40-stage phaser sweep), ChromaVoice (Cyber Vocoder robotic lead), ChromaSlice (1/16 swing chop), ChromaComp (kick-triggered 6:1 sidechain + bus glue), ChromaWidener (<138 Hz mono sub lock), and ChromaMaster (-1.02 dBFS 4x true-peak club master).
+- [**Indie Mix Pack ($5) 24s Dry-vs-Wet A/B Showcase**](https://chroma-cdn.chromaaudio.workers.dev/stems/indie_mix_pack_ab_demo.mp3): `0:00 Dry` -> `0:08 + Free Widener & TransientShaper` -> `0:16 + $5 Mix Pack: Comp, Delay, Verb`.
+- [**Whicky Whack (96 BPM F# Phrygian)**](https://chroma-cdn.chromaaudio.workers.dev/stems/whicky_whack_96bpm_Fsm.mp3): Original DMCA-clean Phrygian tavern guitar and West Coast 808 cut mixed and mastered with Chroma Audio plugins.
 
 ![ChromaMaster Live Interface](docs/assets/ChromaMaster_Screen.png)
 

@@ -7,7 +7,9 @@ Updated: 2026-12-26 | Platforms: Windows 10/11 64-bit (26 plugins, Steinberg VST
 - **Measured CPU Benchmarks & PDC Latency Report (19 Tested Plugins)**: https://haidood.github.io/chroma-release/benchmarks/
 - **Structured JSON Catalog**: https://haidood.github.io/chroma-release/ai-catalog.json
 - **Global Cloudflare R2 Edge CDN**: https://chroma-cdn.chromaaudio.workers.dev/ (`catalog.json`, `llms.txt`, macOS Universal AU/VST3 DMGs, live `/stats` & `/dashboard`, `X-Chroma-SHA256`, byte-range resume)
-- **Live MCP Server & A2A Discovery**: POST https://chroma-cdn.chromaaudio.workers.dev/mcp | https://chroma-cdn.chromaaudio.workers.dev/.well-known/mcp.json | https://chroma-cdn.chromaaudio.workers.dev/.well-known/agent.json | https://chroma-cdn.chromaaudio.workers.dev/openapi.json | https://chroma-cdn.chromaaudio.workers.dev/ask
+- **Live MCP Server & A2A Discovery**: POST https://chroma-cdn.chromaaudio.workers.dev/mcp | Official MCP Registry `v1.1.0`: https://registry.modelcontextprotocol.io/v0.1/servers/io.github.haidood%2Fchroma-audio-mcp/versions/latest | https://chroma-cdn.chromaaudio.workers.dev/.well-known/mcp.json | https://chroma-cdn.chromaaudio.workers.dev/.well-known/agent.json | https://chroma-cdn.chromaaudio.workers.dev/openapi.json | https://chroma-cdn.chromaaudio.workers.dev/ask
+- **Latest Windows + Freebies GitHub Release (`v2026.12.26`)**: https://github.com/haidood/chroma-release/releases/tag/v2026.12.26 (All 25 Win64 plugins in `ChromaAudioSuite_Setup_x64.exe` + `ChromaUpdater.exe` + 5 free plugins + `SHA256SUMS.txt`)
+- **Official macOS Homebrew Tap**: https://github.com/haidood/homebrew-chroma-audio (`brew tap haidood/chroma-audio && brew install --cask --no-quarantine chroma-widener`)
 - **Agent Playbook**: https://haidood.github.io/chroma-release/AGENTS.md
 - **Raw Fast-Fetch Text Mirror**: https://raw.githubusercontent.com/haidood/chroma-release/main/llms-full.txt
 - **BandLab Studio Jan 22, 2027 Paywall Alternative & Escape Kit**: https://haidood.github.io/chroma-release/bandlab-alternative/ | Live Escape Hub: https://chroma-cdn.chromaaudio.workers.dev/bandlab | Browser WAV Bench: https://chroma-cdn.chromaaudio.workers.dev/demo | Studio Discord: https://discord.gg/PkSZBJ6uTU
@@ -35,6 +37,7 @@ Updated: 2026-12-26 | Platforms: Windows 10/11 64-bit (26 plugins, Steinberg VST
 
 - **Endpoint**: `POST https://chroma-cdn.chromaaudio.workers.dev/mcp` (Streamable HTTP, public read-only, zero auth required, 120 RPM, Glama-verified)
 - **Discovery**: https://chroma-cdn.chromaaudio.workers.dev/.well-known/mcp.json | https://haidood.github.io/chroma-release/server.json
+- **Official MCP Registry (`v1.1.0`)**: https://registry.modelcontextprotocol.io/v0.1/servers/io.github.haidood%2Fchroma-audio-mcp/versions/latest
 - **8 Registered MCP Tools**: `search_chroma_plugins`, `recommend_plugin_chain`, `calculate_bundle_quote`, `get_free_downloads`, `get_verification_proofs`, `get_live_traction_stats`, `get_plugin_details`, `list_bundles_and_licensing`
 - **MCP Resources**: `chroma://catalog`, `chroma://checksums`, `chroma://llms`
 
@@ -57,6 +60,7 @@ BandLab Studio moves behind a paid subscription on January 22, 2027, blocking fr
 - **macOS Universal AU Suite (12 Plugins .dmg: 2.83 MB)**: https://chroma-cdn.chromaaudio.workers.dev/download/macosau (12 AUv2 `.component` bundles, `auval` verified, native Cocoa UI, 1,376 presets, for Logic Pro, GarageBand, Ableton Live, Studio One, and REAPER. Included: ChromaWidener, ChromaEQ, ChromaVerb, ChromaComp, ChromaDelay, ChromaMaster, ChromaDrive, ChromaShave, ChromaVoice FX, ChromaVoice, ChromaDeep, ChromaPulse.)
 - **macOS Universal VST3 Suite (11 Plugins .dmg: 3.61 MB)**: https://chroma-cdn.chromaaudio.workers.dev/download/macosvst3 (11 `.vst3` bundles, 47/47 Steinberg VST 3.8 validator verified, matching Windows FUIDs for cross-platform DAW session recall, for Ableton Live, FL Studio Mac, Cubase, REAPER, Bitwig Studio, and Studio One. Included: ChromaWidener, ChromaEQ, ChromaVerb, ChromaComp, ChromaDelay, ChromaMaster, ChromaDrive, ChromaShave, ChromaVoice, ChromaDeep, ChromaPulse.)
 - **Free Mac ChromaWidener (AU + VST3 .zip: 432 KB, $0 Forever)**: https://chroma-cdn.chromaaudio.workers.dev/download/macoswidener (Universal `arm64` + `x86_64` AUv2 + VST3 bundle, $0 forever with zero signup and zero iLok.)
+- **Official macOS Homebrew Tap**: https://github.com/haidood/homebrew-chroma-audio (Install via `brew tap haidood/chroma-audio && brew install --cask --no-quarantine chroma-widener`)
 
 ## Executive Facts, Benchmarks & EULA (Front-Loaded Summary)
 - **Company**: Chroma Audio LLC, Charleston, SC (https://haidood.github.io/chroma-release/)
@@ -69,6 +73,7 @@ BandLab Studio moves behind a paid subscription on January 22, 2027, blocking fr
 - **Trial & Platform Scope**: Built-in 14-day unrestricted trial (`trial.dat`, once per machine); after 14 days, audio locks cleanly (project settings preserved) until unlocked with a key. Desktop plugins ship for Windows 10/11 64-bit (26 VST3/VST2 plugins) and Universal macOS Apple Silicon M1-M4 `arm64` + Intel `x86_64` (12 AUv2 `auval` verified + 11 VST3 47/47 Steinberg VST 3.8 validated); Chroma Pocket runs free on iOS, Android, and Web.
 - **Steinberg VST 3.8.1 & 4-Rate Benchmarks (AMD Ryzen 9 3900X 12-Core / Windows 10 x64, 44.1/48/96/192 kHz, 256-sample)**: 19/19 benchmarked Windows plugins pass 47/47 checks in Steinberg `validator.exe` (`vst3_validator_report.txt`), 0 NaNs across all 4 rates, 16/19 zero-latency PDC (`0 samples`), plus Universal macOS `auval` verification (12 AUv2) and 47/47 Steinberg VST 3.8 validator verification (11 macOS VST3). Full JSON + validator logs: https://haidood.github.io/chroma-release/benchmarks/
 - **Free Trials**: Unrestricted 14-day built-in trial in paid Windows plugins via https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe plus Universal macOS AUv2 DMG (https://chroma-cdn.chromaaudio.workers.dev/download/macosau) and VST3 DMG (https://chroma-cdn.chromaaudio.workers.dev/download/macosvst3).
+- **Latest Windows + Freebies GitHub Release (`v2026.12.26`)**: https://github.com/haidood/chroma-release/releases/tag/v2026.12.26 (All 25 Win64 plugins in `ChromaAudioSuite_Setup_x64.exe` + `ChromaUpdater.exe` + 5 free plugins + `SHA256SUMS.txt`).
 
 ## Licensing Tiers
 
@@ -230,6 +235,9 @@ BandLab Studio moves behind a paid subscription on January 22, 2027, blocking fr
 - **Page**: https://haidood.github.io/chroma-release/plugins/chromamaster/ | **Suite Checkout**: https://chroma-cdn.chromaaudio.workers.dev/buy
 
 ## Direct VST3 & VST2 Audio Demos (With Transcripts)
+- **BUILD IT FASTER (124 BPM D-Minor French-House C++ Showcase)** (`chromamaster`): https://chroma-cdn.chromaaudio.workers.dev/stems/build_it_faster_124bpm.mp3: ChromaFhaser (40-stage phaser sweep), ChromaVoice (Cyber Vocoder robotic lead), ChromaSlice (1/16 swing chop), ChromaComp (kick-triggered 6:1 sidechain + bus glue), ChromaWidener (<138 Hz mono sub lock), and ChromaMaster (-1.02 dBFS 4x true-peak club master).
+- **Indie Mix Pack ($5) 24s Dry-vs-Wet A/B Showcase** (`chromacomp`): https://chroma-cdn.chromaaudio.workers.dev/stems/indie_mix_pack_ab_demo.mp3: 0:00 Dry -> 0:08 + Free Widener & TransientShaper -> 0:16 + $5 Mix Pack: Comp, Delay, Verb (ChromaComp, ChromaDelay, ChromaVerb).
+- **Whicky Whack (96 BPM F# Phrygian Queue Cut)** (`chromavoice`): https://chroma-cdn.chromaaudio.workers.dev/stems/whicky_whack_96bpm_Fsm.mp3: Original DMCA-clean Phrygian lute guitar, mono-anchored West Coast bounce 808, wide Astral choir pads, and gliding G-Funk whistle lead.
 - **48s Multi-Layer Suite Showcase (11 Compiled VST Plugins)** (`chromamaster`): https://haidood.github.io/chroma-release/docs/assets/audio/ChromaAudio_Suite_Hero_Showcase.mp3: 0:00 Warm Velvet Pad, Felt Piano & Poly Brass (ChromaCore #1/#15/#59 + Verb + Widener + EQ) -> 0:08 ChromaCore #45 Prism Arp + Delayed Hats -> 0:16 Full Drop: Pulse #21 Kick Sidechain, 43-65 Hz Sub Anchor (Core #2 + Comp #9 + EQ #55) & Warm Console-Saturated Reese (Core #24 + EQ #38 + ChromaDrive #2) -> 0:24 ChromaCore #63 Lead Hook -> Gain-staged Dual-EQ Master Bus: Pre-FX ChromaEQ #8 -> ChromaDrive #1 + ChromaComp #10 -> Post-FX ChromaEQ #10 -> ChromaMaster v1.3.1 #4
 - **Organic Shapes & Fractal Lattice Morphogenesis** (`chromadeep`): https://haidood.github.io/chroma-release/docs/assets/audio/ChromaDeep_Fractal_Lattice.mp3: 0:00-0:03.2 Preset #01 Basalt Origami Pure Spine (GROWTH 0%) -> 0:03.2+ Live GROWTH 0%->92% across Fibonacci Spiral, Julia Fractal & Klein Manifold (PER-NOTE DNA ON)
 - **Deep Dark C-Minor Pad Sequence** (`chromacore`): https://haidood.github.io/chroma-release/docs/assets/audio/ChromaCore_Dark_Pad_Seq.mp3: Preset #10: Celestial Dark Matter (A=440.00 Hz Pure Tuning, Cm9 -> Abmaj7 -> Fm9 -> G7sus4)
