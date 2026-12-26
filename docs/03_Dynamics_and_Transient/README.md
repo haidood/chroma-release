@@ -1,4 +1,4 @@
-# Dynamics & Saturation — Chroma Audio Suite
+# Dynamics & Saturation: Chroma Audio Suite
 
 | Plugin | Latest Version | Type | Documentation & Release History |
 |---|---|---|---|

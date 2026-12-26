@@ -1,4 +1,4 @@
-# Mastering — Chroma Audio Suite
+# Mastering: Chroma Audio Suite
 
 | Plugin | Latest Version | Type | Documentation & Release History |
 |---|---|---|---|

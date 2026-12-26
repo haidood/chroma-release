@@ -1,7 +1,7 @@
 {
   "name": "Chroma Audio Mobile Beta",
   "identifier": "com.chromaaudio.source",
-  "subtitle": "Chroma Pocket — Free 8-Track Mobile Monolith",
+  "subtitle": "Chroma Pocket: Free 8-Track Mobile Monolith",
   "description": "Official zero-fee iOS AltStore / SideStore source for Chroma Pocket by Chroma Audio.",
   "iconURL": "https://haidood.github.io/chroma-release/pocket/icons/icon-512.png",
   "website": "https://haidood.github.io/chroma-release/",

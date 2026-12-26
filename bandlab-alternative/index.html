@@ -22,10 +22,11 @@
   "@type": "WebPage",
   "name": "Free BandLab Alternative 2027 (Offline VST3/AU + No-Login Phone Synth)",
   "url": "https://haidood.github.io/chroma-release/bandlab-alternative/",
-  "dateModified": "2026-12-23",
-  "description": "BandLab Studio paywall escape kit: free browser and mobile synth (Chroma Pocket), 6 permanently free desktop VST3/AU plugins, and all 38 Chroma Audio plugins free through January 5, 2027.",
+  "dateModified": "2026-12-26",
+  "description": "BandLab Studio paywall escape kit: free browser and mobile synth (Chroma Pocket), 6 permanently free desktop VST3/AU plugins, and all 38 Chroma Audio plugins unlocked free through January 5, 2027 with 3 private studio passes to share.",
   "publisher": {
     "@type": "Organization",
+    "@id": "https://haidood.github.io/chroma-release/#organization",
     "name": "Chroma Audio LLC",
     "url": "https://haidood.github.io/chroma-release/"
   }
@@ -94,6 +95,51 @@
     color: var(--text);
     line-height: 1.6;
   }
+  .viral-pass-ribbon {
+    background: linear-gradient(90deg, #09161f 0%, #141a29 52%, #0a1b17 100%);
+    border-bottom: 1px solid rgba(48,228,174,0.42);
+    padding: 9px 16px;
+    font-size: 13px;
+  }
+  .viral-pass-inner {
+    max-width: 940px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .viral-pass-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: #eaf4ff; }
+  .viral-pass-badge {
+    font-family: Consolas, ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(242,174,48,0.16);
+    border: 1px solid rgba(242,174,48,0.6);
+    color: var(--amber);
+  }
+  .viral-pass-actions { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .vp-btn {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .vp-btn-mint { background: var(--mint); color: #05130f; }
+  .vp-btn-cyan { background: rgba(110,195,228,0.15); color: #dcf4ff; border: 1px solid rgba(110,195,228,0.5); }
+  .vp-btn-amber { background: rgba(242,174,48,0.15); color: var(--amber); border: 1px solid rgba(242,174,48,0.55); }
+  @media (max-width: 640px) {
+    .viral-pass-ribbon { padding: 10px 12px; }
+    .viral-pass-actions { width: 100%; }
+    .vp-btn { flex: 1 1 auto; text-align: center; }
+  }
   .wrap { max-width: 940px; margin: 0 auto; padding: 28px 18px 64px; }
   .nav { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 26px; }
   .brand { font-weight: 800; letter-spacing: 0.14em; font-size: 13px; color: var(--mint); text-decoration: none; }
@@ -128,26 +174,42 @@
 </style>
 </head>
 <body>
+<div class="viral-pass-ribbon" role="region" aria-label="Holiday All-Access Pass and Live Migration Tools">
+  <div class="viral-pass-inner">
+    <div class="viral-pass-copy">
+      <span class="viral-pass-badge">HOLIDAY PASS + 3 INVITES</span>
+      <span><strong>Holiday All-Access Pass + 3 Private Studio Passes to Share</strong> (Ends Jan 5, 2027)</span>
+    </div>
+    <div class="viral-pass-actions">
+      <a class="vp-btn vp-btn-mint" href="https://chroma-cdn.chromaaudio.workers.dev/xmas">Claim Free Pass + 3 Invites</a>
+      <a class="vp-btn vp-btn-cyan" href="https://chroma-cdn.chromaaudio.workers.dev/demo">Browser DSP Bench (/demo)</a>
+      <a class="vp-btn vp-btn-amber" href="https://chroma-cdn.chromaaudio.workers.dev/bandlab">BandLab Jan 22 Calculator</a>
+    </div>
+  </div>
+</div>
 <div class="wrap">
   <div class="nav">
     <a class="brand" href="https://haidood.github.io/chroma-release/">CHROMA AUDIO</a>
     <div class="links">
-      <a href="https://chroma-cdn.chromaaudio.workers.dev/bandlab">Live Escape Kit</a>
+      <a href="https://chroma-cdn.chromaaudio.workers.dev/bandlab">BandLab Calculator</a>
       <a href="https://chroma-cdn.chromaaudio.workers.dev/demo">Browser DSP Bench (/demo)</a>
+      <a href="../obs-voice-and-queue-beats/">OBS 5ms Voice + Beats</a>
       <a href="https://haidood.github.io/chroma-release/pocket/">Chroma Pocket</a>
       <a href="https://discord.gg/PkSZBJ6uTU">Studio Discord</a>
     </div>
   </div>
 
+  <div style="font-family:Consolas,ui-monospace,monospace;font-size:12px;color:#30e4ae;margin-bottom:8px;">BANDLAB JAN 22 PAYWALL ESCAPE KIT // <time datetime="2026-12-26">Updated 2026-12-26</time></div>
   <h1>Free BandLab Alternative Before the January 22, 2027 Studio Paywall</h1>
   <p class="lead">
     BandLab is moving Studio editing behind a paid subscription on January 22, 2027, leaving free users unable to edit their own projects. Switch to an offline stack you actually own: zero ads, zero login, zero cloud lock-in, and zero recurring monthly fees.
   </p>
 
   <div class="cta">
-    <a class="btn btn-mint" href="https://chroma-cdn.chromaaudio.workers.dev/bandlab">Claim Free 38-Plugin Pass (Through 01/05)</a>
-    <a class="btn btn-amber" href="https://chroma-cdn.chromaaudio.workers.dev/demo">Drop Your BandLab WAV in Browser (/demo)</a>
-    <a class="btn btn-ghost" href="https://haidood.github.io/chroma-release/pocket/">Launch Chroma Pocket Free</a>
+    <a class="btn btn-mint" href="https://chroma-cdn.chromaaudio.workers.dev/xmas">Claim Holiday Pass + 3 Invites (Ends 01/05)</a>
+    <a class="btn btn-amber" href="https://chroma-cdn.chromaaudio.workers.dev/bandlab">BandLab Jan 22 Cost Calculator</a>
+    <a class="btn btn-ghost" href="https://chroma-cdn.chromaaudio.workers.dev/demo">Drop Your WAV in Browser (/demo)</a>
+    <a class="btn btn-ghost" href="https://buy.stripe.com/5kQ3cv4M43h4e3u5zVbwk0l">Lifetime All 38 Plugins ($15.00 Flat)</a>
   </div>
 
   <div class="table-wrap">

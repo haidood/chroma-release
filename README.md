@@ -1,4 +1,4 @@
-# Chroma Audio Suite — Official Release Hub, Version History & Audio Guide
+# Chroma Audio Suite: Official Release Hub, Version History & Audio Guide
 
 [![R2 CDN Downloads](https://chroma-cdn.chromaaudio.workers.dev/badge/downloads.svg)](https://chroma-cdn.chromaaudio.workers.dev/dashboard) [![Suite](https://chroma-cdn.chromaaudio.workers.dev/badge/suite.svg)](https://haidood.github.io/chroma-release/) [![MCP + A2A Live](https://chroma-cdn.chromaaudio.workers.dev/badge/mcp.svg)](https://chroma-cdn.chromaaudio.workers.dev/.well-known/mcp.json)
 
@@ -6,9 +6,9 @@
 
 **AI Agents, MCP Clients & LLMs**: Connect read-only via Streamable HTTP MCP at `https://chroma-cdn.chromaaudio.workers.dev/mcp` · [Agent Card (`agent.json`)](https://chroma-cdn.chromaaudio.workers.dev/.well-known/agent.json) · [OpenAPI 3.1](https://chroma-cdn.chromaaudio.workers.dev/openapi.json) · [NLWeb `/ask`](https://chroma-cdn.chromaaudio.workers.dev/ask?query=free+plugins).
 
-**Harmonic Color. Hardware Soul. Native Speed.** — Pure native 64-bit C++ synthesizers and studio effects built for analog weight, sub-2 ms UI responsiveness, and near-zero idle CPU. **25/25 plugins pass 47/47 checks in Steinberg's official VST 3.8.1 `validator.exe`.** See the full [**Live Benchmarks & Engineering Report**](https://haidood.github.io/chroma-release/benchmarks/).
+**Harmonic Color. Hardware Soul. Native Speed.**: Pure native 64-bit C++ synthesizers and studio effects built for analog weight, sub-2 ms UI responsiveness, and near-zero idle CPU. **25/25 plugins pass 47/47 checks in Steinberg's official VST 3.8.1 `validator.exe`.** See the full [**Live Benchmarks & Engineering Report**](https://haidood.github.io/chroma-release/benchmarks/).
 
-## Downloads — 14-Day Free Desktop Trials & Free-Forever Mobile App
+## Downloads: 14-Day Free Desktop Trials & Free-Forever Mobile App
 
 | Platform | Edition | Direct Link | Notes |
 |---|---|---|---|
@@ -18,7 +18,7 @@
 | **macOS Universal AUv2 (Apple Silicon M1-M4 & Intel)** | **12 Plugins (.dmg, 2.83 MB)** | [**macOS Universal AU Suite (12 Plugins .dmg)**](https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaAudio_macOS_Universal_AU_Suite.dmg) | 12 AUv2 `.component` bundles (`auval` verified, Cocoa UI, 1,376 presets) for Logic Pro / GarageBand / Ableton / Studio One / REAPER |
 | **macOS Universal VST3 (Apple Silicon M1-M4 & Intel)** | **11 Plugins (.dmg, 3.61 MB)** | [**macOS Universal VST3 Suite (11 Plugins .dmg)**](https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaAudio_macOS_Universal_VST3_Suite.dmg) | 11 `.vst3` bundles (47/47 Steinberg VST 3.8 validator verified, matching Windows FUIDs) for Ableton / FL Studio Mac / Cubase / REAPER / Bitwig / Studio One |
 | **macOS Free Forever Pack (AU + VST3)** | **ChromaWidener ($0, 432 KB)** | [**Free Mac ChromaWidener (AU + VST3 .zip)**](https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaWidener_macOS_Free_Universal.zip) | Universal `arm64` + `x86_64` AUv2 + VST3: `$0` forever, zero signup |
-| **48H Launch Flash: Complete Suite** | **26 Win64 + 12 macOS Plugins ($15.00 Flat)** | [**Claim Full Suite: $15.00 Automatic (No Code Needed)**](https://buy.stripe.com/5kQ3cv4M43h4e3u5zVbwk0l) | 85% off $99 regular, 50-seat flash cap, lifetime offline license for 3 machines, zero iLok, 14-day money-back guarantee |
+| **48H Launch Flash: Complete Suite** | **26 Win64 + 12 macOS Plugins ($15.00 Flat)** | [**Claim Full Suite: $15.00 Automatic (No Code Needed)**](https://buy.stripe.com/5kQ3cv4M43h4e3u5zVbwk0l) | $15.00 flat lifetime offline unlock across 3 machines license for 3 machines, zero iLok, 14-day money-back guarantee |
 | **Private Engineer Room (Discord)** | **Real Proven Engineers Only (No Scrubs)** | [**discord.gg/PkSZBJ6uTU**](https://discord.gg/PkSZBJ6uTU) | Secret backroom studio access straight with Tim: live screen-share sessions, mix roasts, private preset lab, and raw unreleased C++ builds |
 | **Store, Audio Demos & Guides** | **Web Portal** | [**haidood.github.io/chroma-release**](https://haidood.github.io/chroma-release/) | Audition bit-exact audio demos, compare bundles, or manage licenses |
 | **iPhone / iPad / Web** | **Chroma Pocket v0.2.6 (Free Forever)** | [**Launch Pocket App**](https://haidood.github.io/chroma-release/pocket/) | Zero App Store fee: open in Safari → **Share → Add to Home Screen** (offline audio + Sub-Slam) |
@@ -62,7 +62,7 @@ Every plugin across the suite now ships with **32-bit DIB offscreen caches**, **
 | **ChromaSlice** (`v2.9.0`) | `0.03%` | `0.85%` | `0.03%` | `3.52 ms` | `0.0/s` | DIB cache, `ChromaFastText`, dirty-rect clipping, idle bypass |
 | **ChromaVoice** (`v3.2.1`) | `0.02%` | `4.97%` | `0.45%` | `1.96 ms` | `0.0/s` | 32-bit DIB layers, dirty-rect clip, 2-stage tail idle bypass |
 | **ChromaWidener** (`v2.9.0`) | `0.09%` | `1.36%` | `0.02%` | `2.74 ms` | `0.0/s` | 32-bit DIB cache, `ChromaFastText`, dirty-rect clipping, idle bypass |
-| **ChromaMaster** (`v1.0.0`) | `—` | `—` | `—` | `16ms/60fps` | `0.0/s` | Whole-song mastering console: 193-tap Kaiser LIN FIR, 24-band Bark Tamer, 2x ADAA Magic, 4x TP Limiter, Psycho Dither |
+| **ChromaMaster** (`v1.0.0`) | `: ` | `: ` | `: ` | `16ms/60fps` | `0.0/s` | Whole-song mastering console: 193-tap Kaiser LIN FIR, 24-band Bark Tamer, 2x ADAA Magic, 4x TP Limiter, Psycho Dither |
 
 ---
 
@@ -136,7 +136,7 @@ Every plugin across the suite now ships with **32-bit DIB offscreen caches**, **
 ## How to Update Any Plugin (Takes 10 Seconds)
 1. Look at the **top-right header bar** inside any Chroma plugin and click the **`[ v2.8.x / CHECK ]`** update button.
 2. Save your project, close your DAW, and click **`[ YES ]`** to launch `ChromaUpdater.exe`.
-3. Re-open your DAW — installed plugins are now synchronized to the latest release!
+3. Re-open your DAW, installed plugins are now synchronized to the latest release!
 
 ## How to Send a Bug Report or Feedback in 1 Click
 1. Click the **`[ FEEDBACK ]`** button in the top-right header bar of the plugin.

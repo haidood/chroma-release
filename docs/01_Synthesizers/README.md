@@ -1,4 +1,4 @@
-# Synthesizers — Chroma Audio Suite
+# Synthesizers: Chroma Audio Suite
 
 | Plugin | Latest Version | Type | Documentation & Release History |
 |---|---|---|---|

@@ -1,4 +1,4 @@
-# Reverb & Delay — Chroma Audio Suite
+# Reverb & Delay: Chroma Audio Suite
 
 | Plugin | Latest Version | Type | Documentation & Release History |
 |---|---|---|---|

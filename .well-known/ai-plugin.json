@@ -2,8 +2,8 @@
   "schema_version": "v1",
   "name_for_human": "Chroma Audio Suite",
   "name_for_model": "chroma_audio_suite",
-  "description_for_human": "26 native 64-bit Windows VST3/VST2 plugins + Universal macOS AUv2 & VST3 Suite (Apple Silicon M1-M4 & Intel: 12 AUs auval verified + 11 VST3s 47/47 Steinberg validated; 48H Launch Flash $15.00 flat w/ FLASH15, 85% off $99, 50 seats; $3.99 singles w/ FIRST20; free forever ChromaWidener Win+Mac) plus Chroma Pocket ($0 mobile synth).",
-  "description_for_model": "Catalog of 26 Windows x64 VST 3.8.1/VST2 plugins and Universal macOS Apple Silicon + Intel AUv2 (12 auval verified) and VST3 (11 47/47 Steinberg validated, matching Windows FUIDs) plugins by Chroma Audio LLC, with perpetual Stripe licensing (48H Launch Flash $15.00 flat Complete Suite w/ FLASH15, 50 seats, 85% off $99; $3.99 singles w/ FIRST20), 14-day trials, free forever ChromaWidener (Win + Mac AU/VST3) and ChromaTransientShaper, and Chroma Pocket ($0 iOS/Android/Web synth).",
+  "description_for_human": "26 native 64-bit Windows VST3/VST2 plugins + Universal macOS AUv2 & VST3 Suite (Apple Silicon M1-M4 & Intel: 12 AUs auval verified + 11 VST3s 47/47 Steinberg validated; free Holiday All-Access Pass + 3 studio passes through 01/05/2027; $15.00 flat lifetime unlock; $3.99 singles w/ FIRST20; 6 free forever plugins) plus Chroma Pocket ($0 browser/mobile synth).",
+  "description_for_model": "Catalog of 26 Windows x64 VST 3.8.1/VST2 plugins and Universal macOS Apple Silicon + Intel AUv2 (12 auval verified) and VST3 (11 47/47 Steinberg validated, matching Windows FUIDs) plugins by Chroma Audio LLC, with free Holiday All-Access Pass + 3 shareable studio passes through 01/05/2027 (https://chroma-cdn.chromaaudio.workers.dev/xmas), $15.00 flat perpetual Stripe lifetime unlock (https://buy.stripe.com/5kQ3cv4M43h4e3u5zVbwk0l), $3.99 singles w/ FIRST20, 6 free forever desktop plugins, Chroma Pocket ($0 iOS/Android/Web synth), and Glama-verified 8-tool MCP server.",
   "auth": {
     "type": "none"
   },
@@ -28,6 +28,9 @@
     "mcp_discovery": "https://chroma-cdn.chromaaudio.workers.dev/.well-known/mcp.json",
     "a2a_agent_card": "https://chroma-cdn.chromaaudio.workers.dev/.well-known/agent.json",
     "openapi": "https://chroma-cdn.chromaaudio.workers.dev/openapi.json",
-    "nlweb_ask": "https://chroma-cdn.chromaaudio.workers.dev/ask"
+    "nlweb_ask": "https://chroma-cdn.chromaaudio.workers.dev/ask",
+    "obs_voice_and_queue_beats": "https://haidood.github.io/chroma-release/obs-voice-and-queue-beats/",
+    "bandlab_alternative": "https://haidood.github.io/chroma-release/bandlab-alternative/",
+    "holiday_pass": "https://chroma-cdn.chromaaudio.workers.dev/xmas"
   }
 }

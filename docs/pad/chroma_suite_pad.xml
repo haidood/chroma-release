@@ -38,9 +38,9 @@
     <Program_Release_Month>12</Program_Release_Month>
     <Program_Release_Day>27</Program_Release_Day>
     <Program_Release_Year>2026</Program_Release_Year>
-    <Program_Cost_Dollars>99.00</Program_Cost_Dollars>
+    <Program_Cost_Dollars>15.00</Program_Cost_Dollars>
     <Program_Cost_Other_Code>USD</Program_Cost_Other_Code>
-    <Program_Cost_Other>2 plugins free forever; singles from $9.99 ($4.99 w/ FOUNDER50); All-24 Suite $99 ($49.50 w/ FOUNDER50)</Program_Cost_Other>
+    <Program_Cost_Other>6 desktop plugins and Chroma Pocket free forever; Complete 38-Plugin Win64 + Universal macOS Suite $15.00 flat lifetime unlock (free Holiday All-Access Pass through 01/05/2027)</Program_Cost_Other>
     <Program_Type>Shareware</Program_Type>
     <Program_Release_Status>Major Update</Program_Release_Status>
     <Program_Install_Support>Install and Uninstall</Program_Install_Support>
@@ -83,7 +83,7 @@ Included with Unrestricted 14-Day Built-In Trials (22 Plugins):
 - Space and Modulation: ChromaVerb v3.6.1 (16-channel FDN reverb, 112 presets), ChromaDelay v3.2.0 (8-engine echo, 128 presets), ChromaFhaser v3.2.0 (BBD chorus and formant phaser, 160 presets), ChromaSlice v3.0.0, ChromaScramble v3.1.0, ChromaVeyra v0.2.0, ChromaMirror v1.0.0 (negative harmony).
 - EQ, Dynamics, Drive, Vocals and Mastering: ChromaEQ v1.1.1 (8-band M/S dynamic EQ), ChromaComp v3.1.0 (96-preset compressor), ChromaMaster v1.3.1 (4-band limiter and spectrum), ChromaDrive v1.2.1 (16 drive engines), ChromaDarkHeart v1.2.2, ChromaCrush v1.0.0, ChromaDesigner v3.0.0, ChromaShave v0.1.1, and ChromaVoice v4.3.1 (5 ms live pitch and formant processor).
 
-Licensing: Perpetual one-time purchase for up to 3 PCs ($9.99-$39.99 singles, $99 All-24 Suite; launch code FOUNDER50 takes 50% off at checkout).</Char_Desc_2000>
+Licensing: Perpetual one-time purchase for up to 3 Windows/Mac machines ($15.00 flat lifetime unlock for the Complete 38-Plugin Win64 + Universal macOS Suite via https://buy.stripe.com/5kQ3cv4M43h4e3u5zVbwk0l, singles from $3.99 with FIRST20, plus free Holiday All-Access Pass through 01/05/2027 at https://chroma-cdn.chromaaudio.workers.dev/xmas).</Char_Desc_2000>
     </English>
   </Program_Descriptions>
   <Web_Info>

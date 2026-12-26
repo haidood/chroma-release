@@ -21,7 +21,7 @@ Anti-Derivative Anti-Aliasing smooths harsh digital foldback harmonics during he
 
 ## Version & Patch History
 
-- **[`v1.0.0` (2026-11-25) — Dual-Stage Spectral/Analog Bitcrusher, 30 Studio Presets & Steinberg VST 3.8.1](./v1.0.0_2026-11-25.md)**
+- **[`v1.0.0` (2026-11-25): Dual-Stage Spectral/Analog Bitcrusher, 30 Studio Presets & Steinberg VST 3.8.1](./v1.0.0_2026-11-25.md)**
   - **Dual-Stage Bit/SRR + ADAA Drive Core**: Sculpt vintage 12-bit sampler warmth, asymmetric crunch, or razor-sharp digital decimation with anti-aliasing filter shaping.
   - **30 Factory Presets & Astral Slate P3 UI**: Zero static GDI+ allocations, Click-to-Type numeric entry, CrashVault `[RECOVER]`, SEH HostShield, and `47/47` Steinberg VST 3.8.1 validation.
 

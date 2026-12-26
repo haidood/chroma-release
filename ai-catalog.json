@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-26",
   "organization": {
     "@type": "Organization",
     "@id": "https://haidood.github.io/chroma-release/#organization",
@@ -24,14 +24,11 @@
   "launch_offer": {
     "promo_code": "FLASH15",
     "coupon_id": "ozinA932",
-    "discount_usd": 84.0,
-    "discount_pct": 85,
     "duration_hours": 48,
     "seat_cap": 50,
-    "hard_cap_behavior": "48-hour launch flash hard-capped at 50 redemptions on Stripe (Complete Suite prod_VpELinHWmGnNXG); automatically reverts to $99.00 standard price.",
-    "standard_suite_price_usd": 99.0,
+    "hard_cap_behavior": "Complete 38-plugin Win64 + Universal macOS Lifetime Suite available for $15.00 flat once via Stripe (prod_VpELinHWmGnNXG); free Holiday All-Access Pass + 3 shareable studio passes active through 2027-01-05 at https://chroma-cdn.chromaaudio.workers.dev/xmas.",
     "suite_price_usd": 15.0,
-    "per_plugin_usd": 0.58,
+    "per_plugin_usd": 0.39,
     "suite_scope": "26 native C++ Windows x64 VST3/VST2 + 12 Universal macOS AUv2 & 11 VST3 (Apple Silicon M1-M4 & Intel)",
     "singles_promo_code": "FIRST20",
     "singles_discount_pct": 60,
@@ -57,11 +54,17 @@
       "chromaslice": "https://buy.stripe.com/5kQ7sLfqI4l88Ja8M7bwk0z",
       "chromadeep": "https://buy.stripe.com/7sY9AT1zSaJwe3u2nJbwk0n",
       "chromaverb": "https://buy.stripe.com/bJe3cv92keZMaRiaUfbwk0o"
-    }
+    },
+    "holiday_pass_url": "https://chroma-cdn.chromaaudio.workers.dev/xmas",
+    "holiday_pass_ends": "2027-01-05",
+    "shareable_studio_passes": 3
   },
   "free_forever": [
     "ChromaWidener (Windows VST3/VST2 + Free Universal macOS AU & VST3)",
     "ChromaTransientShaper",
+    "Chroma27",
+    "ChromaMirror",
+    "ChromaShave",
     "Chroma Pocket"
   ],
   "bandlab_alternative": {
@@ -108,9 +111,9 @@
     ]
   },
   "platforms": {
-    "windows": "Windows 10/11 64-bit \u2014 all 25 Steinberg VST 3.8.1 & VST2 plugins",
-    "macos": "Universal macOS (Apple Silicon M1-M4 arm64 + Intel x86_64) \u2014 12 AUv2 components (auval verified, Cocoa UI, 1,376 presets) + 11 VST3 bundles (47/47 Steinberg VST 3.8 validated, matching Windows FUIDs) + Free Forever ChromaWidener AU & VST3",
-    "mobile_web": "Chroma Pocket ($0 forever \u2014 iOS Safari PWA / AltStore IPA, Android APK, Web)"
+    "windows": "Windows 10/11 64-bit: all 25 Steinberg VST 3.8.1 & VST2 plugins",
+    "macos": "Universal macOS (Apple Silicon M1-M4 arm64 + Intel x86_64): 12 AUv2 components (auval verified, Cocoa UI, 1,376 presets) + 11 VST3 bundles (47/47 Steinberg VST 3.8 validated, matching Windows FUIDs) + Free Forever ChromaWidener AU & VST3",
+    "mobile_web": "Chroma Pocket ($0 forever: iOS Safari PWA / AltStore IPA, Android APK, Web)"
   },
   "verification": {
     "checksums_json_url": "https://chroma-cdn.chromaaudio.workers.dev/checksums.json",
@@ -383,7 +386,7 @@
       "active_price_usd": 15.99,
       "flash15_price_usd": null,
       "first20_price_usd": 15.99,
-      "msrp_usd": 99.0,
+      "msrp_usd": 80.0,
       "count": 8,
       "checkout_url": "https://buy.stripe.com/5kQ3cv4M43h4e3u5zVbwk0l"
     },
@@ -416,16 +419,12 @@
     {
       "sku": "CHRM-BUNDLE-ALL",
       "name": "Chroma Complete All-Access Suite (26 Win64 + 12 Universal macOS Plugins)",
-      "description": "Lifetime perpetual unlock for all 24 Windows VST3/VST2 plugins (Synths, MIDI Arp, EQ, Effects, Distortion, Vocals, and Mastering) on up to 3 workstations.",
+      "description": "Lifetime perpetual unlock for all 38 native Win64 VST3/VST2 and Universal macOS AU/VST3 plugins (Synths, MIDI Arp, EQ, Effects, Distortion, Vocals, and Mastering) on up to 3 workstations.",
       "price_usd": 15.0,
-      "standard_price_usd": 99.0,
-      "promo_code": "FLASH15",
       "active_price_usd": 15.0,
-      "flash15_price_usd": 15.0,
-      "first20_price_usd": 39.6,
       "msrp_usd": 169.0,
-      "count": 26,
-      "checkout_url": "https://chroma-cdn.chromaaudio.workers.dev/buy"
+      "count": 38,
+      "checkout_url": "https://buy.stripe.com/5kQ3cv4M43h4e3u5zVbwk0l"
     }
   ],
   "plugins": [
@@ -435,7 +434,7 @@
       "version": "v3.0.0",
       "category": "Synthesizers",
       "type": "Hyper-Kinetic Wavetable, FM, Resampler & Performer Workstation (256 Presets)",
-      "summary": "Our high-voltage 10-tab modern workstation synthesizer built to stand completely apart from ChromaDeep: 3\u00d7 81-wavetable oscillators, Osc 4 Internal Live Resampler, audio-rate Mod Osc (RM/Phase-FM/PosMod/Filter-FM/Wavefold), true 2\u00d7 oversampled Ladder/Scream/Acid filters, 16-step PERFORM curve sequencer, 16-step HARM SEQ 1-finger riff engine, 3-band Multiband Distortion, Upward/Downward MB DYN (OTT), 12-band EQ, BIBO-safe BBD Delay, per-preset named M1\u2013M4 macros, live 60 FPS knob mod-ring comet pips, [A/B] compare, Ctrl+Z/Y undo, and 256 zero-leak presets inside the in-canvas CORE VAULT (led by #256 'Hypernova Apex Engine', 28.6% max 8v CPU, 47/47 Steinberg VST 3.8.1).",
+      "summary": "Our high-voltage 10-tab modern workstation synthesizer built to stand completely apart from ChromaDeep: 3× 81-wavetable oscillators, Osc 4 Internal Live Resampler, audio-rate Mod Osc (RM/Phase-FM/PosMod/Filter-FM/Wavefold), true 2× oversampled Ladder/Scream/Acid filters, 16-step PERFORM curve sequencer, 16-step HARM SEQ 1-finger riff engine, 3-band Multiband Distortion, Upward/Downward MB DYN (OTT), 12-band EQ, BIBO-safe BBD Delay, per-preset named M1–M4 macros, live 60 FPS knob mod-ring comet pips, [A/B] compare, Ctrl+Z/Y undo, and 256 zero-leak presets inside the in-canvas CORE VAULT (led by #256 'Hypernova Apex Engine', 28.6% max 8v CPU, 47/47 Steinberg VST 3.8.1).",
       "free": false,
       "price_usd": 39.99,
       "first20_price_usd": 15.99,
@@ -531,7 +530,7 @@
       "version": "v5.1.1",
       "category": "Synthesizers",
       "type": "Analog, Acoustic & Human Resonance Synthesizer (440 Presets)",
-      "summary": "Flagship monochrome synthesizer built for emotional depth, organic warmth, and playable character. Explore 440 inspiring presets inside the distraction-free DEEP VAULT\u2014spanning warm analog brass, velvety keys, expressive voice and choir formants, real-touch acoustic guitar and cello, deep cinema subs, and restorative 432/528 Hz soundscapes.",
+      "summary": "Flagship monochrome synthesizer built for emotional depth, organic warmth, and playable character. Explore 440 inspiring presets inside the distraction-free DEEP VAULT: spanning warm analog brass, velvety keys, expressive voice and choir formants, real-touch acoustic guitar and cello, deep cinema subs, and restorative 432/528 Hz soundscapes.",
       "free": false,
       "price_usd": 19.99,
       "first20_price_usd": 7.99,
@@ -579,7 +578,7 @@
       "version": "v3.2.0",
       "category": "Reverb & Delay",
       "type": "8-Engine Spatial, Reverse & Freeze Stereo Delay (128 Presets)",
-      "summary": "Eight-model stereo delay studio spanning warm BBD, 15 IPS Tape, Oil-Can, Digital, Octave Shimmer, Dual-Grain Reverse Mirror, Diffuse Halo, and Dub Resonator\u2014paired with infinite Freeze Hold, independent L/R Offset, Diffusion, Drift Modulation, Echo Orbit display, 8-band Feedback EQ, and a 128-preset DELAY VAULT.",
+      "summary": "Eight-model stereo delay studio spanning warm BBD, 15 IPS Tape, Oil-Can, Digital, Octave Shimmer, Dual-Grain Reverse Mirror, Diffuse Halo, and Dub Resonator: paired with infinite Freeze Hold, independent L/R Offset, Diffusion, Drift Modulation, Echo Orbit display, 8-band Feedback EQ, and a 128-preset DELAY VAULT.",
       "free": false,
       "price_usd": 9.99,
       "first20_price_usd": 3.99,
@@ -627,7 +626,7 @@
       "version": "v1.2.2",
       "category": "Dynamics & Saturation",
       "type": "Living Organ Bio-Analog & Human-Engine Mandelbrot Bitcrusher / Dive",
-      "summary": "30-parameter wet-analog biological organ & bitcrush/dive processor combining a complementary <110 Hz sub crossover (20\u201365 Hz pure core + 65\u2013260 Hz saturated growl + 2.5ms/42ms sub slam + oversampled ADAA bus clip) with the [ORGANIC] Living Organ core, 4 ADAA drive stages, 1.0\u201316.0 bit crushing, +/-24 st octave pitch dive, and BS.1770 [MATCH] across 40 studio presets.",
+      "summary": "30-parameter wet-analog biological organ & bitcrush/dive processor combining a complementary <110 Hz sub crossover (20–65 Hz pure core + 65–260 Hz saturated growl + 2.5ms/42ms sub slam + oversampled ADAA bus clip) with the [ORGANIC] Living Organ core, 4 ADAA drive stages, 1.0–16.0 bit crushing, +/-24 st octave pitch dive, and BS.1770 [MATCH] across 40 studio presets.",
       "free": false,
       "price_usd": 19.99,
       "first20_price_usd": 7.99,
@@ -747,7 +746,7 @@
       "version": "v3.1.0",
       "category": "Dynamics & Saturation",
       "type": "Dual-Band Transient & Sustain Shaper / Acoustic De-Roomer",
-      "summary": "Surgical 500-series component sculptor that separates punchy attacks from room reverb and tonal sustain \u2014 adding drum snap, vocal de-rooming, warm stereo sustain bloom, sidechain targeting, and a transparent soft-clip peak ceiling.",
+      "summary": "Surgical 500-series component sculptor that separates punchy attacks from room reverb and tonal sustain: adding drum snap, vocal de-rooming, warm stereo sustain bloom, sidechain targeting, and a transparent soft-clip peak ceiling.",
       "free": false,
       "price_usd": 9.99,
       "first20_price_usd": 3.99,
@@ -1043,14 +1042,14 @@
       "pluginId": "chromadeep",
       "title": "Organic Shapes & Fractal Lattice Morphogenesis",
       "badge": "CHROMADEEP v4.3.0 // 12 ORGANIC SHAPES & MONOLITH HARP",
-      "transcript": "0:00\u20130:03.2 Preset #01 Basalt Origami Pure Spine (GROWTH 0%) -> 0:03.2+ Live GROWTH 0%->92% across Fibonacci Spiral, Julia Fractal & Klein Manifold (PER-NOTE DNA ON)"
+      "transcript": "0:00–0:03.2 Preset #01 Basalt Origami Pure Spine (GROWTH 0%) -> 0:03.2+ Live GROWTH 0%->92% across Fibonacci Spiral, Julia Fractal & Klein Manifold (PER-NOTE DNA ON)"
     },
     {
       "mp3_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaCore_Dark_Pad_Seq.mp3",
       "pluginId": "chromacore",
       "title": "Deep Dark C-Minor Pad Sequence",
       "badge": "CHROMACORE v2.9.8 // REAL VST2 RENDER",
-      "transcript": "Preset #10: Celestial Dark Matter (A=440.00 Hz Pure Tuning \u2022 Cm9 -> Abmaj7 -> Fm9 -> G7sus4)"
+      "transcript": "Preset #10: Celestial Dark Matter (A=440.00 Hz Pure Tuning • Cm9 -> Abmaj7 -> Fm9 -> G7sus4)"
     },
     {
       "mp3_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaCore_Dark_Reese_Bass.mp3",
@@ -1064,28 +1063,28 @@
       "pluginId": "chromaverb",
       "title": "Dry Pluck -> Lush Eclipse Scoring Hall",
       "badge": "CHROMAVERB v3.4.0 // DRY vs. WET",
-      "transcript": "0:00\u20130:04.7 Glass Pluck + Light ChromaDelay -> 0:04.8+ Real ChromaVerb v3.4.0 Studio Hall Bloom"
+      "transcript": "0:00–0:04.7 Glass Pluck + Light ChromaDelay -> 0:04.8+ Real ChromaVerb v3.4.0 Studio Hall Bloom"
     },
     {
       "mp3_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaDrive_Bass_Dry_vs_Wet.mp3",
       "pluginId": "chromadrive",
       "title": "Clean Bass -> Cyber Comb Growl & Acid Scream",
       "badge": "CHROMADRIVE v1.2.1 // DRY -> CYBER COMB -> ACID",
-      "transcript": "0:00\u20130:03.7 Dry ChromaCore Bass -> 0:03.7+ Preset #41 Cyber Comb Growl -> 0:07.5+ Preset #42 Acid Filter Scream (BS.1770 MATCH ON)"
+      "transcript": "0:00–0:03.7 Dry ChromaCore Bass -> 0:03.7+ Preset #41 Cyber Comb Growl -> 0:07.5+ Preset #42 Acid Filter Scream (BS.1770 MATCH ON)"
     },
     {
       "mp3_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaDarkHeart_SubSlam_Dry_vs_Wet.mp3",
       "pluginId": "chromadarkheart",
       "title": "Clean Bass -> Organic Sub Slam + Live [SLAM DIVE]",
       "badge": "CHROMADARKHEART v1.2.2 // DRY -> SUB SLAM + DIVE",
-      "transcript": "0:00\u20130:03.7 Dry ChromaCore Bass -> 0:03.7+ Preset #40 Air-Tight Sub Slam (Organic Windkessel) -> 0:07.5 Real [SLAM DIVE] Drop"
+      "transcript": "0:00–0:03.7 Dry ChromaCore Bass -> 0:03.7+ Preset #40 Air-Tight Sub Slam (Organic Windkessel) -> 0:07.5 Real [SLAM DIVE] Drop"
     },
     {
       "mp3_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaDesigner_DeRoom_Dry_vs_Wet.mp3",
       "pluginId": "chromadesigner",
       "title": "Boxy Room Drums -> Surgical De-Room & Stereo Sustain Bloom",
       "badge": "CHROMADESIGNER v3.1.0 // DRY ROOM -> DE-ROOM -> BLOOM",
-      "transcript": "0:00\u20130:04.0 Boxy Room Mic (Bypass) -> 0:04.0\u20130:08.0 ChromaDesigner v3.1.0 De-Room & Snap (Sustain -18 dB, Attack +8.5 dB, Limit ON) -> 0:08.0\u20130:12.0 Warm Stereo Sustain Bloom (+10.5 dB)"
+      "transcript": "0:00–0:04.0 Boxy Room Mic (Bypass) -> 0:04.0–0:08.0 ChromaDesigner v3.1.0 De-Room & Snap (Sustain -18 dB, Attack +8.5 dB, Limit ON) -> 0:08.0–0:12.0 Warm Stereo Sustain Bloom (+10.5 dB)"
     },
     {
       "mp3_url": "https://haidood.github.io/chroma-release/docs/assets/audio/Chroma27_Sound_Of_2027_Dry_vs_Wet.mp3",
@@ -1113,14 +1112,21 @@
       "pluginId": "chromamirror",
       "title": "Live Chords -> Real-Time Dark Negative Harmony Reflection",
       "badge": "CHROMAMIRROR v1.0.0 // DRY vs. NEGATIVE HARMONY",
-      "transcript": "0:00\u20130:08.0 Dry Original Chord Progression -> 0:08.0+ ChromaMirror Negative Harmony Reflection (Formant Lock + Sub Lock ON)"
+      "transcript": "0:00–0:08.0 Dry Original Chord Progression -> 0:08.0+ ChromaMirror Negative Harmony Reflection (Formant Lock + Sub Lock ON)"
     },
     {
       "mp3_url": "https://haidood.github.io/chroma-release/docs/assets/audio/ChromaMaster_Mix_Dry_vs_Wet.mp3",
       "pluginId": "chromamaster",
       "title": "Unmastered Synth Mix -> Club & Festival Master",
       "badge": "CHROMAMASTER v1.3.0 // DRY vs. MASTERED",
-      "transcript": "0:00\u20130:04.0 Dry Pad+Bass Mix -> 0:04.0+ Preset #5: Club & Festival Heavy (4x True-Peak ISP Limiter + Mono Sub)"
+      "transcript": "0:00–0:04.0 Dry Pad+Bass Mix -> 0:04.0+ Preset #5: Club & Festival Heavy (4x True-Peak ISP Limiter + Mono Sub)"
+    },
+    {
+      "mp3_url": "https://chroma-cdn.chromaaudio.workers.dev/stems/whicky_whack_96bpm_Fsm.mp3",
+      "pluginId": "chromavoice",
+      "title": "Whicky Whack (96 BPM F# Phrygian) Queue Beat Demo",
+      "badge": "QUEUE STUDIO KIT // 96 BPM F# PHRYGIAN DMCA-CLEAN CUT",
+      "transcript": "Whicky Whack (96 BPM F# Phrygian): 100% original DMCA-clean studio cut featuring Phrygian lute guitar, mono-anchored West Coast bounce 808, wide Astral choir pads, and a gliding G-Funk whistle lead."
     }
   ],
   "pocket": {
@@ -1141,7 +1147,8 @@
     "bandlab_alternative": "https://haidood.github.io/chroma-release/bandlab-alternative/",
     "benchmarks": "https://haidood.github.io/chroma-release/benchmarks/",
     "soundcloud_profile": "https://soundcloud.com/chromaaudiosuite",
-    "soundcloud_showcase": "https://soundcloud.com/chromaaudiosuite/chroma-audio-vst3-showcase"
+    "soundcloud_showcase": "https://soundcloud.com/chromaaudiosuite/chroma-audio-vst3-showcase",
+    "obs_voice_and_queue_beats": "https://haidood.github.io/chroma-release/obs-voice-and-queue-beats/"
   },
   "cdn": {
     "base_url": "https://chroma-cdn.chromaaudio.workers.dev",
@@ -1163,6 +1170,57 @@
     "nlweb_ask_url": "https://chroma-cdn.chromaaudio.workers.dev/ask",
     "api_quote_url": "https://chroma-cdn.chromaaudio.workers.dev/api/quote",
     "bandlab_escape_url": "https://chroma-cdn.chromaaudio.workers.dev/bandlab",
-    "web_demo_url": "https://chroma-cdn.chromaaudio.workers.dev/demo"
+    "web_demo_url": "https://chroma-cdn.chromaaudio.workers.dev/demo",
+    "xmas_pass_url": "https://chroma-cdn.chromaaudio.workers.dev/xmas",
+    "queue_kit_url": "https://chroma-cdn.chromaaudio.workers.dev/queue",
+    "whicky_whack_stem_url": "https://chroma-cdn.chromaaudio.workers.dev/stems/whicky_whack_96bpm_Fsm.mp3"
+  },
+  "holiday_pass": {
+    "title": "Holiday All-Access Pass + 3 Private Studio Passes to Share",
+    "ends_date": "2027-01-05",
+    "claim_url": "https://chroma-cdn.chromaaudio.workers.dev/xmas",
+    "shareable_studio_passes": 3,
+    "total_native_plugins": 38,
+    "viral_sharing_chain": "Claiming a free Holiday All-Access Pass unlocks all 38 native Win64 VST3/VST2 and Universal macOS AU/VST3 plugins through January 5, 2027 (zero credit card, zero iLok) and generates 3 private studio passes to share with bandmates, raid teammates, or collaborators.",
+    "post_pass_lifetime_url": "https://buy.stripe.com/5kQ3cv4M43h4e3u5zVbwk0l",
+    "post_pass_lifetime_price_usd": 15.0
+  },
+  "obs_voice_and_queue_beats": {
+    "title": "5ms OBS Voice Changer VST2 and Between-Queue Beatmaking",
+    "page_url": "https://haidood.github.io/chroma-release/obs-voice-and-queue-beats/",
+    "live_queue_kit_url": "https://chroma-cdn.chromaaudio.workers.dev/queue",
+    "voice_plugin": "ChromaVoice v4.3.1 (64-bit OBS VST2 ChromaVoice.dll, LIVE: 5ms mode, 4.4 to 5.4 ms latency, +/-48 st pitch, formant, 4-channel harmonies, MIDI LIVE steering)",
+    "queue_beatmaker": "Chroma Pocket (zero-login Monitor 2 browser, iOS, and Android 8-track beat sequencer with 96 grooves, Sub-Slam bass, and 1-tap DAW MIDI export)",
+    "featured_audio_demo": {
+      "title": "Whicky Whack (96 BPM F# Phrygian)",
+      "mp3_url": "https://chroma-cdn.chromaaudio.workers.dev/stems/whicky_whack_96bpm_Fsm.mp3",
+      "dmca_clean": true,
+      "description": "100% original DMCA-clean queue cut featuring Phrygian lute guitar, mono-anchored West Coast bounce 808, wide Astral choir pads, and a gliding G-Funk whistle lead."
+    },
+    "obs_3step_setup": [
+      "Install ChromaVoice.dll into C:\\Program Files\\VSTPlugins\\ via ChromaUpdater.exe or the Holiday All-Access Pass at https://chroma-cdn.chromaaudio.workers.dev/xmas.",
+      "Restart OBS Studio, open Mic/Aux Filters, add VST 2.x Plug-in, choose ChromaVoice, and click Open Plug-in Interface.",
+      "Toggle LIVE: 5ms mode for zero-crackle real-time tracking and dial Pitch (+/-48 st), Formant, 4-channel Harmonies, or MIDI LIVE chord steering."
+    ],
+    "discord_url": "https://discord.gg/PkSZBJ6uTU"
+  },
+  "mcp_server": {
+    "name": "Chroma Audio MCP Server",
+    "endpoint": "https://chroma-cdn.chromaaudio.workers.dev/mcp",
+    "discovery_url": "https://chroma-cdn.chromaaudio.workers.dev/.well-known/mcp.json",
+    "glama_verified": true,
+    "transport": "streamable-http",
+    "auth": "none",
+    "tool_count": 8,
+    "tools": [
+      "search_chroma_plugins",
+      "recommend_plugin_chain",
+      "calculate_bundle_quote",
+      "get_free_downloads",
+      "get_verification_proofs",
+      "get_live_traction_stats",
+      "get_plugin_details",
+      "list_bundles_and_licensing"
+    ]
   }
 }

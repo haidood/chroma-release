@@ -26,7 +26,7 @@ Run warm Tape on lows, sinusoidal Wavefold or Diode grit on mids, and crispy Air
 
 ## Version & Patch History
 
-- **[`v1.2.0` (2026-12-02) — Scarlet & Crimson Ride Chassis Wear, 2-Pane Preset Browser, DSP Recon & 72 Presets](./v1.2.0_2026-12-02.md)**
+- **[`v1.2.0` (2026-12-02): Scarlet & Crimson Ride Chassis Wear, 2-Pane Preset Browser, DSP Recon & 72 Presets](./v1.2.0_2026-12-02.md)**
   - **Scarlet & Crimson Ride Weathered UI (`SCARLET RIDE`)**: Cooler brushed carbon-graphite cards and bezels accented in luminous scarlet, crimson, and ember with static-baked edge scuffs, corner heat patina, and recessed rack screws at zero 60 FPS overhead.
   - **Categorized 2-Pane Preset Browser (`9 Categories x 8 Presets`) & 72 Studio Presets**: Floating preset drawer with left-pane category switching, right-pane 4-band short engine badges (`SLAM · GRND · ACID · CHEB`), live hover Engineer's Notes, and 20 new `Extreme FX`, `Winding Grind`, and `Scarlet Studio` patches (`52 -> 72`).
   - **DSP Recon Upgrades**: Instant resonator state reset on live mode switches, 8 ms `BIAS` slewing to eliminate filter/comb zippering, and `DYN`-modulated `Sub Slam` glue vs. transient punch verified across all 16 topologies (`< -110 dBFS` silence floor).
@@ -41,9 +41,9 @@ Run warm Tape on lows, sinusoidal Wavefold or Diode grit on mids, and crispy Air
   | `Click Knob -> Type Value + Enter` | **Exact Numeric Value Entry** | Type exact `Hz`, `dB`, or `%` directly on any dial or crossover handle (`Esc` cancels, `Spacebar` stays free for DAW transport). |
 
 
-- **[`v1.1.0` (2026-12-02) — Dark Blood-Red Reactor UI, 16 Distortion/Filter-Drive Engines & 52 Presets](./v1.1.0_2026-12-02.md)**
+- **[`v1.1.0` (2026-12-02): Dark Blood-Red Reactor UI, 16 Distortion/Filter-Drive Engines & 52 Presets](./v1.1.0_2026-12-02.md)**
   - **Dark Blood-Red Reactor UI (`BLOOD REACTOR`)**: Redesigned blood-obsidian chassis, glowing crimson-to-ember transfer curve and stereo peak meters, and a grouped 16-engine band shaper selector with zero static GDI+ allocations.
-  - **8 New Non-Redundant Distortion & Filter-Drive Engines (`16` Total)**: Added Liquid TPT `Creamy Filter`, Envelope `Acid Scream`, hysteresis `Iron Transformer`, reactive `Reso Grind`, self-FM `Phase Warp`, `Chebyshev` odd/even harmonic multiplier, Class-B `Crossover` pinch, and 256-sample `Cyber Comb` — all verified `< -110 dBFS` idle silence.
+  - **8 New Non-Redundant Distortion & Filter-Drive Engines (`16` Total)**: Added Liquid TPT `Creamy Filter`, Envelope `Acid Scream`, hysteresis `Iron Transformer`, reactive `Reso Grind`, self-FM `Phase Warp`, `Chebyshev` odd/even harmonic multiplier, Class-B `Crossover` pinch, and 256-sample `Cyber Comb`, all verified `< -110 dBFS` idle silence.
   - **16 New 2027 Club Bass & Winding Grinding Presets (`52` Total) + `V1`/`V2` Chunks**: Includes presets `#37`–`#52` (`2027 Winding Bass`, `Club Grinder Sub`, `Blood Reactor Bass`, `Hydraulic Neuro Wnd`, `Cyber Comb Growl`, `UK Bassline Grind`) with seamless `CHROMADRIVE_V1` 8-mode session recall.
 
   **Hotkeys & Gestures Quick Reference:**
@@ -56,7 +56,7 @@ Run warm Tape on lows, sinusoidal Wavefold or Diode grit on mids, and crispy Air
   | `Click Knob -> Type Value + Enter` | **Exact Numeric Value Entry** | Type exact `Hz`, `dB`, or `%` directly on any dial or crossover handle (`Esc` cancels, `Spacebar` stays free for DAW transport). |
 
 
-- **[`v1.0.0` (2026-12-02) — Launch Release: 4-Band Phase-Coherent LR4 Core, 8 ADAA Topologies & 36 Presets](./v1.0.0_2026-12-02.md)**
+- **[`v1.0.0` (2026-12-02): Launch Release: 4-Band Phase-Coherent LR4 Core, 8 ADAA Topologies & 36 Presets](./v1.0.0_2026-12-02.md)**
   - **Symmetric 4-Band LR4 Crossovers (`0.0000 dB` Clean Sum)**: Drag `X1` (`40–500 Hz`), `X2` (`250–4000 Hz`), and `X3` (`1.5–14 kHz`) directly over the live 48-bin log spectrum or type exact Hz values into Master Console crossover pills.
   - **8 Per-Band Distortion Engines + `2x HQ` Oversampling**: Independently choose `WARM TAPE`, `TRIODE TUBE`, `HARD CLIP`, `DIODE FUZZ`, `WAVEFOLD`, `RECTIFY`, `BIT CRUSH`, or `SUB SLAM` (`2.5 ms / 42 ms` FET sub glue) per band, with Bias, Dynamics, Mix, Level, M/S Width, `[S]` Solo, and `[M]` Mute.
   - **Modern 6-Pillar Suite Parity**: Phase-aligned parallel `DRY / WET`, ITU-R BS.1770 K-weighted `[MATCH]`, soft-knee ADAA `-0.3 dBFS` `[CLIP]`, lock-free `47`-parameter engine, `36` presets, Click-to-Type, CrashVault `[RECOVER]`, `12h` `[FEEDBACK]`, and Steinberg VST 3.8.1 (`47/47` PASS).

@@ -1,13 +1,13 @@
 {
   "schema_version": "2025-03-26",
   "name": "Chroma Audio MCP Server",
-  "description": "Read-only Model Context Protocol server for searching 26 Chroma Audio Windows VST3/VST2 plugins + Universal macOS AUv2 (12 auval verified) & VST3 (11 47/47 Steinberg validated) Suite, recommending chains, calculating FLASH15 ($15.00 flat 48H Launch Flash Suite, 50 seats) and FIRST20 ($3.99 singles) savings, fetching free Win + Mac downloads, verifying SHA-256 & validator evidence, and inspecting live CDN telemetry.",
+  "description": "Glama-verified 8-tool public read-only Model Context Protocol server for searching 38 Chroma Audio Win64/macOS plugins, building signal chains, comparing $15.00 Lifetime All-Access and free Holiday All-Access Pass (+ 3 shareable studio passes through 01/05/2027), fetching free R2 downloads, verifying SHA-256 and Steinberg validator evidence, and reading live traction stats.",
   "endpoint": "https://chroma-cdn.chromaaudio.workers.dev/mcp",
   "transport": "streamable-http",
   "auth": {
     "type": "none"
   },
-  "lastUpdated": "2026-12-22",
+  "lastUpdated": "2026-12-26",
   "rateLimits": {
     "unauthenticated_rpm": 120,
     "policy": "Public read-only discovery for AI agents; zero auth required"
@@ -172,5 +172,6 @@
     "chroma://catalog",
     "chroma://checksums",
     "chroma://llms"
-  ]
+  ],
+  "glama_verified": true
 }

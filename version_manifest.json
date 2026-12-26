@@ -6,13 +6,13 @@
     "VST3 (Steinberg VST 3.8.1 Official Validator Verified)",
     "VST2 (64-bit Windows)"
   ],
-  "notes": "Chroma Audio Suite 2026.12.29 — THE SOUND OF 2027 DROP: Introduces Chroma27 v1.0.0 ($0 Free Forever signature Negative-Mirror + Clip-Residue Air + Glass Halo + Sub-Anchor FX), unlocks ChromaMirror v1.1.0 (Real-Time Negative Harmony) and ChromaShave v0.2.0 (Clip-Residue Tuned Air) as permanent $0 Free Forever downloads alongside ChromaWidener and ChromaTransientShaper (5 Free Forever zero-iLok Windows VST3/VST2 plugins), and launches the free Chroma 2027 Starter Pack.",
+  "notes": "Chroma Audio Suite 2026.12.29: THE SOUND OF 2027 DROP: Introduces Chroma27 v1.0.0 ($0 Free Forever signature Negative-Mirror + Clip-Residue Air + Glass Halo + Sub-Anchor FX), unlocks ChromaMirror v1.1.0 (Real-Time Negative Harmony) and ChromaShave v0.2.0 (Clip-Residue Tuned Air) as permanent $0 Free Forever downloads alongside ChromaWidener and ChromaTransientShaper (5 Free Forever zero-iLok Windows VST3/VST2 plugins), and launches the free Chroma 2027 Starter Pack.",
   "plugins": {
     "ChromaCore": {
       "version": "3.0.0",
       "build": 20261214,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaCoreVST.dll",
-      "notes": "ChromaCoreVST v3.0.0 (2026.12.14 — HYPER-KINETIC WORKSTATION EDITION): 256 presets (0-91 DAW-compatible + 164 new Kinetic Flagships led by #256 Hypernova Apex Engine), true 2x oversampled Ladder/Scream/Acid filters w/ anti-whistle damping, Rule-20 BIBO delay unity & mono/legato retrigger fix, zero-leak preset isolation, live PERFORM 16-step curves, HARM SEQ 1-finger riffs, MB DYN upward/downward OTT, per-preset named M1-M4 macros, multi-destination Mod Wheel, theme-matched in-canvas CORE VAULT 256-preset browser, live 60 FPS mod-ring comet pips, [A/B] compare, and 24-step Ctrl+Z/Y undo."
+      "notes": "ChromaCoreVST v3.0.0 (2026.12.14: HYPER-KINETIC WORKSTATION EDITION): 256 presets (0-91 DAW-compatible + 164 new Kinetic Flagships led by #256 Hypernova Apex Engine), true 2x oversampled Ladder/Scream/Acid filters w/ anti-whistle damping, Rule-20 BIBO delay unity & mono/legato retrigger fix, zero-leak preset isolation, live PERFORM 16-step curves, HARM SEQ 1-finger riffs, MB DYN upward/downward OTT, per-preset named M1-M4 macros, multi-destination Mod Wheel, theme-matched in-canvas CORE VAULT 256-preset browser, live 60 FPS mod-ring comet pips, [A/B] compare, and 24-step Ctrl+Z/Y undo."
     },
     "ChromaCorePro": {
       "version": "3.0.0",
@@ -36,7 +36,7 @@
       "version": "3.1.0",
       "build": 20261216,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaX.dll",
-      "notes": "ChromaX v3.1.0 (2026.12.16 — WEST-COAST WAVEFOLD & VECTOR SYNTH REBIRTH): Full DSP rebirth into a 3rd flagship synth: 2x oversampled nonlinear ZDF/TPT ModularFilter w/ Vactrol LPG optocoupler transient bloom across all 6 modes, 4x cubic-oversampled ADAA 2-stage West-Coast Wavefolder (+14.7 dB cleaner anti-aliasing), true 3-voice 120-degree quadrature cubic BBD Stereo Ensemble Chorus, cubic-interpolated Studio Tape Echo w/ wow/flutter & BIBO ADAA feedback, 4-channel Hadamard FDN Space Reverb, per-voice analog thermal drift, wired warp/TZPM/FilterFM/unison controls, Rule-16 zero-leak preset reset, Rule-20 release-tail retrigger safety, and 64 handcrafted flagship presets (21.6% mean 8v CPU)."
+      "notes": "ChromaX v3.1.0 (2026.12.16: WEST-COAST WAVEFOLD & VECTOR SYNTH REBIRTH): Full DSP rebirth into a 3rd flagship synth: 2x oversampled nonlinear ZDF/TPT ModularFilter w/ Vactrol LPG optocoupler transient bloom across all 6 modes, 4x cubic-oversampled ADAA 2-stage West-Coast Wavefolder (+14.7 dB cleaner anti-aliasing), true 3-voice 120-degree quadrature cubic BBD Stereo Ensemble Chorus, cubic-interpolated Studio Tape Echo w/ wow/flutter & BIBO ADAA feedback, 4-channel Hadamard FDN Space Reverb, per-voice analog thermal drift, wired warp/TZPM/FilterFM/unison controls, Rule-16 zero-leak preset reset, Rule-20 release-tail retrigger safety, and 64 handcrafted flagship presets (21.6% mean 8v CPU)."
     },
     "ChromaComp": {
       "version": "3.1.0",
@@ -78,13 +78,13 @@
       "version": "4.3.1",
       "build": 20261128,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaVoice.dll",
-      "notes": "ChromaVoice v4.3.1 — Zero-Crackle Live DSP & 1-Click LIVE 5ms Low-Latency Engine (2026.11.24): Upgraded live YIN pitch detector with pre-allocated memory, power-of-2 bitmasking, fast local-neighborhood tracking + coarse-to-fine stride-2 search (~5-7x faster, cuts 32/64-sample DAW buffer spikes); eliminated live-mic crackle from Auto Level Match (ALM) boosting room noise via smooth -44..-34 dBFS floor attenuation, 80 ms RMS stabilization, -60/-66 dBFS vocal gate, and sample-rate-invariant pitch/rate slew; added 1-click LIVE: 5ms vs STUDIO HQ toggle (~5.5 ms internal delay vs ~28-33 ms) with full DAW PDC latency reporting (VST2 audioMasterIOChanged + VST3 kLatencyChanged) and CHROMAVOICE_V4 chunk persistence."
+      "notes": "ChromaVoice v4.3.1: Zero-Crackle Live DSP & 1-Click LIVE 5ms Low-Latency Engine (2026.11.24): Upgraded live YIN pitch detector with pre-allocated memory, power-of-2 bitmasking, fast local-neighborhood tracking + coarse-to-fine stride-2 search (~5-7x faster, cuts 32/64-sample DAW buffer spikes); eliminated live-mic crackle from Auto Level Match (ALM) boosting room noise via smooth -44..-34 dBFS floor attenuation, 80 ms RMS stabilization, -60/-66 dBFS vocal gate, and sample-rate-invariant pitch/rate slew; added 1-click LIVE: 5ms vs STUDIO HQ toggle (~5.5 ms internal delay vs ~28-33 ms) with full DAW PDC latency reporting (VST2 audioMasterIOChanged + VST3 kLatencyChanged) and CHROMAVOICE_V4 chunk persistence."
     },
     "ChromaWidener": {
       "version": "3.1.0",
       "build": 20261216,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaWidener.dll",
-      "notes": "ChromaWidener v3.1.0 (2026.12.16 — COMB-FREE HOLOGRAPHIC 3D STAGE): Upgrades all delay reads to 4-point Cubic Hermite interpolation, rebuilds Mono Spread into a comb-free 4-stage prime modulated allpass diffuser + dual-voice opposite micro-pitch shifter (+29x wider mono vocals/guitars w/ +/-0.23 dB mono-sum flatness across 6 octaves), adds true binaural front-to-back Depth early reflections w/ head-shadow filtering, Side-only 1st-order ADAA Air Silk exciter (-139 dB mono rejection), 48 dB/oct phase-coherent Sub-Bass Mono Anchor (-31.8 dB <100 Hz side collapse), Pearson-covariance Phase Recovery, Rule-16 zero-leak presets, and 32 studio presets (4.98% worst-case CPU)."
+      "notes": "ChromaWidener v3.1.0 (2026.12.16: COMB-FREE HOLOGRAPHIC 3D STAGE): Upgrades all delay reads to 4-point Cubic Hermite interpolation, rebuilds Mono Spread into a comb-free 4-stage prime modulated allpass diffuser + dual-voice opposite micro-pitch shifter (+29x wider mono vocals/guitars w/ +/-0.23 dB mono-sum flatness across 6 octaves), adds true binaural front-to-back Depth early reflections w/ head-shadow filtering, Side-only 1st-order ADAA Air Silk exciter (-139 dB mono rejection), 48 dB/oct phase-coherent Sub-Bass Mono Anchor (-31.8 dB <100 Hz side collapse), Pearson-covariance Phase Recovery, Rule-16 zero-leak presets, and 32 studio presets (4.98% worst-case CPU)."
     },
     "ChromaDesigner": {
       "version": "3.1.0",
@@ -162,7 +162,7 @@
       "version": "1.0.0",
       "build": 20261229,
       "url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/Chroma27.dll",
-      "notes": "Chroma27 v1.0.0 ($0 FREE FOREVER — THE SOUND OF 2027): Signature 1-orb futuristic multi-processor combining real-time Mirror Counterpoint pitch reflections, Clip-Residue Tuned Air (Shave), Prime-Ratio Modulated Glass Halo, and 48 dB/oct Mono Sub Anchor with 2x ADAA punch, BS.1770 Auto-Gain Match, and 32 curated presets in the in-canvas 27 VAULT browser."
+      "notes": "Chroma27 v1.0.0 ($0 FREE FOREVER: THE SOUND OF 2027): Signature 1-orb futuristic multi-processor combining real-time Mirror Counterpoint pitch reflections, Clip-Residue Tuned Air (Shave), Prime-Ratio Modulated Glass Halo, and 48 dB/oct Mono Sub Anchor with 2x ADAA punch, BS.1770 Auto-Gain Match, and 32 curated presets in the in-canvas 27 VAULT browser."
     }
   }
 }

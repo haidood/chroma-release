@@ -1,4 +1,4 @@
-# Modulation & Rhythm — Chroma Audio Suite
+# Modulation & Rhythm: Chroma Audio Suite
 
 | Plugin | Latest Version | Type | Documentation & Release History |
 |---|---|---|---|

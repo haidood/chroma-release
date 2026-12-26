@@ -17,15 +17,15 @@
 
 ## Version & Patch History
 
-- **[`v1.1.1` (2026-12-27) — Bead-Blasted Anodized Aluminum Hardware Skin & Knurled Controls](./v1.1.1_2026-12-27.md)**
+- **[`v1.1.1` (2026-12-27): Bead-Blasted Anodized Aluminum Hardware Skin & Knurled Controls](./v1.1.1_2026-12-27.md)**
   - **Physical Rack Hardware Aesthetic**: Upgraded chassis, faceplates, and tactile switches to neutral bead-blasted aluminum with Signal Amber & Brushed Titanium accents and 24-flute knurled metal knobs.
   - **Studio Colorways**: Calibrated all 4 waveguide geometry modes with muted titanium, warm brass, steel, and burnished copper palettes.
 
-- **[`v1.1.0` (2026-12-26) — Playable MIDI Pitch Tracking & Smooth Tune Slew](./v1.1.0_2026-12-26.md)**
+- **[`v1.1.0` (2026-12-26): Playable MIDI Pitch Tracking & Smooth Tune Slew](./v1.1.0_2026-12-26.md)**
   - **Play Your Chamber Like a Synth**: Send MIDI notes directly into ChromaPolygonal to retune the geometric resonator chamber in real time from chord progressions or a MIDI keyboard.
   - **Smooth Pitch Transitions**: Clean 12 ms pitch glide keeps rapid melody changes musical without clicks or zipper artifacts.
 
-- **[`v1.0.0` (2026-12-11) — Launch Release: Polygon Morphing Resonator + 96-Preset POLYGON VAULT](./v1.0.0_2026-12-11.md)**
+- **[`v1.0.0` (2026-12-11): Launch Release: Polygon Morphing Resonator + 96-Preset POLYGON VAULT](./v1.0.0_2026-12-11.md)**
   - **Shape-Shifting Resonance**: Morph between 3 and 12 sided shapes for metallic, glassy, or tuned tonal color.
   - **Plays Along With You**: The chamber reacts to your dynamics, with a live polar visualizer showing every hit.
   - **Sub Lock + Auto-Gain + 96 Presets**: Big character without losing your low end or your levels.

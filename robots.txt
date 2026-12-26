@@ -1,4 +1,4 @@
-# Chroma Audio Suite — Search & AI Retrieval Policy
+# Chroma Audio Suite: Search & AI Retrieval Policy
 # GEO Feeds: https://haidood.github.io/chroma-release/llms.txt
 # Full Spec: https://haidood.github.io/chroma-release/llms-full.txt
 # Agent Playbook: https://haidood.github.io/chroma-release/AGENTS.md

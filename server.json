@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.haidood/chroma-audio-mcp",
   "title": "Chroma Audio Suite MCP Server",
-  "description": "Public read-only MCP server for searching 26 native Windows VST3/VST2 studio plugins + Universal macOS Apple Silicon/Intel AUv2 (12 auval verified) & VST3 (11 47/47 Steinberg validated) Suite ($0 free ChromaWidener Win+Mac, $15.00 flat FLASH15 48H Launch Flash perpetual suite, $3.99 singles w/ FIRST20), Chroma Pocket free mobile synth, bundle pricing optimization, and SHA-256 verification proofs.",
-  "version": "2026.12.22",
+  "description": "Glama-verified 8-tool public read-only MCP server for searching 26 native Windows VST3/VST2 plugins plus Universal macOS AUv2 (12 auval verified) and VST3 (11 47/47 Steinberg validated) Suite ($0 free forever plugins, free Holiday All-Access Pass + 3 studio passes through 01/05/2027, $15.00 flat lifetime unlock, $3.99 singles w/ FIRST20), Chroma Pocket free browser/mobile synth, and SHA-256 proofs.",
+  "version": "2026.12.26",
   "websiteUrl": "https://haidood.github.io/chroma-release/",
   "repository": {
     "url": "https://github.com/haidood/chroma-release",

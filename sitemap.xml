@@ -4,77 +4,77 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://haidood.github.io/chroma-release/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png</image:loc>
-      <image:title>Chroma Audio Suite — 25 Windows VST3 &amp; VST2 Plugins</image:title>
+      <image:title>Chroma Audio Suite: 25 Windows VST3 &amp; VST2 Plugins</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/download/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png</image:loc>
-      <image:title>Download Chroma Audio Suite — 1-Click Windows x64 VST3 &amp; VST2 Installer &amp; Post-Purchase Guide</image:title>
+      <image:title>Download Chroma Audio Suite: 1-Click Windows x64 VST3 &amp; VST2 Installer &amp; Post-Purchase Guide</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/pocket/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaPocket_Screen.png</image:loc>
-      <image:title>Chroma Pocket — Free 8-Track Mobile Synth &amp; Groovebox</image:title>
+      <image:title>Chroma Pocket: Free 8-Track Mobile Synth &amp; Groovebox</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/free-vst-plugins/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaWidener_Screen.png</image:loc>
-      <image:title>Free VST3 Plugins for Windows — ChromaWidener &amp; ChromaTransientShaper</image:title>
+      <image:title>Free VST3 Plugins for Windows: ChromaWidener &amp; ChromaTransientShaper</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/compare/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png</image:loc>
-      <image:title>No-Subscription Windows VST3 Suite Comparison — Chroma Audio Perpetual vs Subscription &amp; Dongle</image:title>
+      <image:title>No-Subscription Windows VST3 Suite Comparison: Chroma Audio Perpetual vs Subscription &amp; Dongle</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/audio-demos/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaDeep_Screen.png</image:loc>
-      <image:title>Bit-Exact VST3 Audio Demos — ChromaDeep, ChromaCore, ChromaVerb, ChromaDrive, ChromaDarkHeart &amp; ChromaMaster</image:title>
+      <image:title>Bit-Exact VST3 Audio Demos: ChromaDeep, ChromaCore, ChromaVerb, ChromaDrive, ChromaDarkHeart &amp; ChromaMaster</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/ai-index/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png</image:loc>
-      <image:title>Chroma Audio AI &amp; Crawler Reference Hub — All 25 VST3 Plugins</image:title>
+      <image:title>Chroma Audio AI &amp; Crawler Reference Hub: All 25 VST3 Plugins</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/benchmarks/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -84,297 +84,297 @@
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/creators/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png</image:loc>
-      <image:title>Chroma Audio Creator Partner Program — Free All-24 Suite NFR &amp; 62% Rev-Share</image:title>
+      <image:title>Chroma Audio Creator Partner Program: Free All-24 Suite NFR &amp; 62% Rev-Share</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/2027/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/Chroma27_Screen.png</image:loc>
-      <image:title>THE SOUND OF 2027 — Free Chroma27, ChromaMirror &amp; ChromaShave VST3 + 2027 Starter Pack</image:title>
+      <image:title>THE SOUND OF 2027: Free Chroma27, ChromaMirror &amp; ChromaShave VST3 + 2027 Starter Pack</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/press/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaDesigner_Screen.png</image:loc>
-      <image:title>Chroma Audio Official Press &amp; Reviewer Media Kit (EPK) — 24 Native C++ Windows VST3/VST2 Plugins</image:title>
+      <image:title>Chroma Audio Official Press &amp; Reviewer Media Kit (EPK): 24 Native C++ Windows VST3/VST2 Plugins</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/why/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png</image:loc>
-      <image:title>Why Chroma Audio — Zero-DRM Native C++ VST3s &amp; 62% Creator Split</image:title>
+      <image:title>Why Chroma Audio: Zero-DRM Native C++ VST3s &amp; 62% Creator Split</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/esports-music/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png</image:loc>
-      <image:title>CURSED BELL — Free DMCA-Free Esports Broadcast Music Pack by Chroma Audio</image:title>
+      <image:title>CURSED BELL: Free DMCA-Free Esports Broadcast Music Pack by Chroma Audio</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/obs-vst-plugins/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaVoice_Screen.png</image:loc>
-      <image:title>Free OBS Studio VST2 (.dll) Plugins for Streaming, Podcasts &amp; Broadcast Voice — Chroma Audio</image:title>
+      <image:title>Free OBS Studio VST2 (.dll) Plugins for Streaming, Podcasts &amp; Broadcast Voice: Chroma Audio</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/game-audio-vst/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaX_Screen.png</image:loc>
-      <image:title>Game Audio VST3 &amp; VST2 Synths and Royalty-Free SFX Tools for Indie Game Developers — Chroma Audio</image:title>
+      <image:title>Game Audio VST3 &amp; VST2 Synths and Royalty-Free SFX Tools for Indie Game Developers: Chroma Audio</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/best-free-stereo-widener-vst/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaWidener_Screen.png</image:loc>
-      <image:title>Best Free Stereo Widener VST3 Plugin ($0 Forever) — ChromaWidener by Chroma Audio</image:title>
+      <image:title>Best Free Stereo Widener VST3 Plugin ($0 Forever): ChromaWidener by Chroma Audio</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/best-free-transient-shaper-vst/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaTransientShaper_Screen.png</image:loc>
-      <image:title>Best Free Transient Shaper VST3 Plugin ($0 Forever) — ChromaTransientShaper by Chroma Audio</image:title>
+      <image:title>Best Free Transient Shaper VST3 Plugin ($0 Forever): ChromaTransientShaper by Chroma Audio</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/fl-studio-free-vst-plugins/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaCore_Screen.png</image:loc>
-      <image:title>Free VST3 Plugins for FL Studio (No iLok, $0 Forever) — Chroma Audio</image:title>
+      <image:title>Free VST3 Plugins for FL Studio (No iLok, $0 Forever): Chroma Audio</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/ableton-free-vst-plugins/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaWidener_Screen.png</image:loc>
-      <image:title>Free VST3 Plugins for Ableton Live on Windows ($0 Forever) — Chroma Audio</image:title>
+      <image:title>Free VST3 Plugins for Ableton Live on Windows ($0 Forever): Chroma Audio</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/no-ilok-vst-plugins/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png</image:loc>
-      <image:title>Best VST Plugins Without iLok or Subscription — Perpetual 24-Plugin Suite by Chroma Audio</image:title>
+      <image:title>Best VST Plugins Without iLok or Subscription: Perpetual 24-Plugin Suite by Chroma Audio</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/cheap-vst-plugin-bundle/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png</image:loc>
-      <image:title>Best VST Plugin Bundle Under $50 -- Complete Win64 + macOS Perpetual Suite ($15.00 Flat w/ FLASH15) -- Chroma Audio</image:title>
+      <image:title>Best VST Plugin Bundle Under $50: Complete Win64 + macOS Perpetual Suite ($15.00 Flat w/ FLASH15): Chroma Audio</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/podcast-vst-plugins/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaComp_Screen.png</image:loc>
-      <image:title>Podcast &amp; Voiceover Windows VST3/VST2 Chain — Clean Dialogue Mixing by Chroma Audio</image:title>
+      <image:title>Podcast &amp; Voiceover Windows VST3/VST2 Chain: Clean Dialogue Mixing by Chroma Audio</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/audacity-free-vst-plugins/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaTransientShaper_Screen.png</image:loc>
-      <image:title>Free 64-Bit Windows VST3 Plugins for Audacity (Zero Signup, $0 Forever) — Chroma Audio</image:title>
+      <image:title>Free 64-Bit Windows VST3 Plugins for Audacity (Zero Signup, $0 Forever): Chroma Audio</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/vtuber-voice-changer-vst/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaVoice_Screen.png</image:loc>
-      <image:title>5ms Live OBS Studio Voice FX, Pitch &amp; Formant Plugin (ChromaVoice) — Chroma Audio</image:title>
+      <image:title>5ms Live OBS Studio Voice FX, Pitch &amp; Formant Plugin (ChromaVoice): Chroma Audio</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/metal-rock-mixing-vst/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaDrive_Screen.png</image:loc>
-      <image:title>Zero-iLok Rock &amp; Metal Mixing VST3 Suite — Punchy Drums &amp; Multiband Drive by Chroma Audio</image:title>
+      <image:title>Zero-iLok Rock &amp; Metal Mixing VST3 Suite: Punchy Drums &amp; Multiband Drive by Chroma Audio</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/best-free-stereo-widener-vst3/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaWidener_Screen.png</image:loc>
-      <image:title>Best Free Stereo Widener VST3 for Windows (Mono-Safe 48 dB/oct Sub Anchor) — Chroma Audio</image:title>
+      <image:title>Best Free Stereo Widener VST3 for Windows (Mono-Safe 48 dB/oct Sub Anchor): Chroma Audio</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/best-free-transient-shaper-vst3/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaTransientShaper_Screen.png</image:loc>
-      <image:title>Best Free Transient Shaper VST3 for Drums &amp; Percussion (Zero Signup) — Chroma Audio</image:title>
+      <image:title>Best Free Transient Shaper VST3 for Drums &amp; Percussion (Zero Signup): Chroma Audio</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/zero-ilok-vst3-plugins-windows/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png</image:loc>
-      <image:title>Zero-iLok, Zero-Subscription Native Windows VST3 Plugins (24-Plugin Suite) — Chroma Audio</image:title>
+      <image:title>Zero-iLok, Zero-Subscription Native Windows VST3 Plugins (24-Plugin Suite): Chroma Audio</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/low-cpu-vst3-synths-fl-studio/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaCore_Screen.png</image:loc>
-      <image:title>Low-CPU Native C++ VST3 Synths for FL Studio &amp; Ableton (Windows 64-Bit) — Chroma Audio</image:title>
+      <image:title>Low-CPU Native C++ VST3 Synths for FL Studio &amp; Ableton (Windows 64-Bit): Chroma Audio</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/neurofunk-dnb-bass-vst-plugins/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaX_Screen.png</image:loc>
-      <image:title>Neurofunk &amp; DnB Bass Design VST3 Plugins: Wavetable, Wavefolder &amp; Sub-Mono — Chroma Audio</image:title>
+      <image:title>Neurofunk &amp; DnB Bass Design VST3 Plugins: Wavetable, Wavefolder &amp; Sub-Mono: Chroma Audio</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/free-browser-beat-maker-tiktok/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaPocket_Screen.png</image:loc>
-      <image:title>Free Browser Beat Maker &amp; 9:16 Vertical Video Exporter (No Login, Beat Arena) — Chroma Audio</image:title>
+      <image:title>Free Browser Beat Maker &amp; 9:16 Vertical Video Exporter (No Login, Beat Arena): Chroma Audio</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/budget-mixing-mastering-vst-bundle/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaMaster_Screen.png</image:loc>
-      <image:title>Affordable Perpetual Mixing &amp; Mastering VST3 Bundle ($15.00 Flat FLASH15 Suite) -- Chroma Audio</image:title>
+      <image:title>Affordable Perpetual Mixing &amp; Mastering VST3 Bundle ($15.00 Flat FLASH15 Suite): Chroma Audio</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/dynamic-mid-side-eq-vst3/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaEQ_Screen.png</image:loc>
-      <image:title>8-Band Dynamic Mid/Side Mastering EQ VST3 for Windows (ChromaEQ) — Chroma Audio</image:title>
+      <image:title>8-Band Dynamic Mid/Side Mastering EQ VST3 for Windows (ChromaEQ): Chroma Audio</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/low-latency-live-vocal-pitch-vst/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaVoice_Screen.png</image:loc>
-      <image:title>5ms Low-Latency Live Vocal Pitch &amp; Harmony VST3/VST2 Plugin (ChromaVoice) — Chroma Audio</image:title>
+      <image:title>5ms Low-Latency Live Vocal Pitch &amp; Harmony VST3/VST2 Plugin (ChromaVoice): Chroma Audio</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/multiband-distortion-saturation-vst/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaDrive_Screen.png</image:loc>
-      <image:title>16-Engine Multiband Distortion &amp; Analog Saturation VST3 (ChromaDrive) — Chroma Audio</image:title>
+      <image:title>16-Engine Multiband Distortion &amp; Analog Saturation VST3 (ChromaDrive): Chroma Audio</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/algorithmic-fdn-reverb-vst3/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaVerb_Screen.png</image:loc>
-      <image:title>16x16 Prime FDN Architectural Reverb VST3 with 112 Presets (ChromaVerb) — Chroma Audio</image:title>
+      <image:title>16x16 Prime FDN Architectural Reverb VST3 with 112 Presets (ChromaVerb): Chroma Audio</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/reaper-free-vst3-plugins/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaComp_Screen.png</image:loc>
-      <image:title>Lightweight Native Windows VST3/VST2 Plugins Built for REAPER — Chroma Audio</image:title>
+      <image:title>Lightweight Native Windows VST3/VST2 Plugins Built for REAPER: Chroma Audio</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/feed.xml</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -384,262 +384,272 @@
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromacore/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaCore_Screen.png</image:loc>
-      <image:title>ChromaCore (v3.0.0) — Hyper-Kinetic Wavetable, FM, Resampler &amp; Performer Workstation (256 Presets)</image:title>
+      <image:title>ChromaCore (v3.0.0): Hyper-Kinetic Wavetable, FM, Resampler &amp; Performer Workstation (256 Presets)</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromax/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaX_Screen.png</image:loc>
-      <image:title>ChromaX (v3.1.0) — Flagship Synthesizer with 3D Keycaps &amp; LED Jewels</image:title>
+      <image:title>ChromaX (v3.1.0): Flagship Synthesizer with 3D Keycaps &amp; LED Jewels</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromapulse/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaPulse_Screen.png</image:loc>
-      <image:title>ChromaPulse (v3.6.1) — 16-Pad Drum &amp; Step-Sequenced Ratchet Rhythm Workstation</image:title>
+      <image:title>ChromaPulse (v3.6.1): 16-Pad Drum &amp; Step-Sequenced Ratchet Rhythm Workstation</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromaveyra/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaVeyra_Screen.png</image:loc>
-      <image:title>ChromaVeyra (v0.2.0) — Vocal &amp; Sample-Chop Sequencer Instrument (128 Rhythm Patterns, VST3)</image:title>
+      <image:title>ChromaVeyra (v0.2.0): Vocal &amp; Sample-Chop Sequencer Instrument (128 Rhythm Patterns, VST3)</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromadeep/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaDeep_Screen.png</image:loc>
-      <image:title>ChromaDeep (v5.1.1) — Analog, Acoustic &amp; Human Resonance Synthesizer (440 Presets)</image:title>
+      <image:title>ChromaDeep (v5.1.1): Analog, Acoustic &amp; Human Resonance Synthesizer (440 Presets)</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromaverb/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaVerb_Screen.png</image:loc>
-      <image:title>ChromaVerb (v3.6.1) — Architectural Multi-Room FDN Reverb, Grand Halls, Cathedrals &amp; Shimmer</image:title>
+      <image:title>ChromaVerb (v3.6.1): Architectural Multi-Room FDN Reverb, Grand Halls, Cathedrals &amp; Shimmer</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromadelay/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaDelay_Screen.png</image:loc>
-      <image:title>ChromaDelay (v3.2.0) — 8-Engine Spatial, Reverse &amp; Freeze Stereo Delay (128 Presets)</image:title>
+      <image:title>ChromaDelay (v3.2.0): 8-Engine Spatial, Reverse &amp; Freeze Stereo Delay (128 Presets)</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromadrive/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaDrive_Screen.png</image:loc>
-      <image:title>ChromaDrive (v1.2.1) — Phase-Coherent 4-Band Multiband Distortion &amp; Filter-Drive Reactor</image:title>
+      <image:title>ChromaDrive (v1.2.1): Phase-Coherent 4-Band Multiband Distortion &amp; Filter-Drive Reactor</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromadarkheart/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaDarkHeart_Screen.png</image:loc>
-      <image:title>ChromaDarkHeart (v1.2.2) — Living Organ Bio-Analog &amp; Human-Engine Mandelbrot Bitcrusher / Dive</image:title>
+      <image:title>ChromaDarkHeart (v1.2.2): Living Organ Bio-Analog &amp; Human-Engine Mandelbrot Bitcrusher / Dive</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromacrush/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaCrush_Screen.png</image:loc>
-      <image:title>ChromaCrush (v1.0.0) — Dual-Stage Spectral &amp; Analog Bitcrusher + ADAA Waveshaper</image:title>
+      <image:title>ChromaCrush (v1.0.0): Dual-Stage Spectral &amp; Analog Bitcrusher + ADAA Waveshaper</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromashave/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaShave_Screen.png</image:loc>
-      <image:title>ChromaShave (v0.2.0) — $0 Free Forever Clip-Residue Tuned Air &amp; Adaptive Sub Shaper (24 Presets)</image:title>
+      <image:title>ChromaShave (v0.2.0): $0 Free Forever Clip-Residue Tuned Air &amp; Adaptive Sub Shaper (24 Presets)</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromacomp/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaComp_Screen.png</image:loc>
-      <image:title>ChromaComp (v3.1.0) — Analog VCA / Opto Bus &amp; Mastering Compressor with 24-Band EQ</image:title>
+      <image:title>ChromaComp (v3.1.0): Analog VCA / Opto Bus &amp; Mastering Compressor with 24-Band EQ</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromatransientshaper/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaTransientShaper_Screen.png</image:loc>
-      <image:title>ChromaTransientShaper (v3.0.0) — Differential Envelope Transient Designer</image:title>
+      <image:title>ChromaTransientShaper (v3.0.0): Differential Envelope Transient Designer</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromadesigner/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaDesigner_Screen.png</image:loc>
-      <image:title>ChromaDesigner (v3.1.0) — Dual-Band Transient &amp; Sustain Shaper / Acoustic De-Roomer</image:title>
+      <image:title>ChromaDesigner (v3.1.0): Dual-Band Transient &amp; Sustain Shaper / Acoustic De-Roomer</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chroma27/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/Chroma27_Screen.png</image:loc>
-      <image:title>Chroma27 (v1.0.0) — $0 Free Forever Signature 2027 Multi-Processor (Liquid-Prism Quantum Orb, 32 Presets)</image:title>
+      <image:title>Chroma27 (v1.0.0): $0 Free Forever Signature 2027 Multi-Processor (Liquid-Prism Quantum Orb, 32 Presets)</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromamirror/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaMirror_Screen.png</image:loc>
-      <image:title>ChromaMirror (v1.1.0) — $0 Free Forever Real-Time Negative Harmony &amp; Modal Audio Mirror (96 Presets)</image:title>
+      <image:title>ChromaMirror (v1.1.0): $0 Free Forever Real-Time Negative Harmony &amp; Modal Audio Mirror (96 Presets)</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromapolygonal/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaPolygonal_Screen.png</image:loc>
-      <image:title>ChromaPolygonal (v1.1.1) — Playable Polygon Morphing Resonator &amp; Waveguide Chamber (96 Presets)</image:title>
+      <image:title>ChromaPolygonal (v1.1.1): Playable Polygon Morphing Resonator &amp; Waveguide Chamber (96 Presets)</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromafhaser/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaFhaser_Screen.png</image:loc>
-      <image:title>ChromaFhaser (v3.2.0) — 40-Stage Phaser, BBD Chorus, Tri-Ensemble &amp; Formant Processor (160 Presets)</image:title>
+      <image:title>ChromaFhaser (v3.2.0): 40-Stage Phaser, BBD Chorus, Tri-Ensemble &amp; Formant Processor (160 Presets)</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromascramble/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaScramble_Screen.png</image:loc>
-      <image:title>ChromaScramble (v3.1.0) — 10-Module MSEG Rhythmic Glitch &amp; Multi-FX Sequencer</image:title>
+      <image:title>ChromaScramble (v3.1.0): 10-Module MSEG Rhythmic Glitch &amp; Multi-FX Sequencer</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromaslice/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaSlice_Screen.png</image:loc>
-      <image:title>ChromaSlice (v3.0.0) — Rhythmic Chopper, Transient Gate &amp; Noise Suppressor</image:title>
+      <image:title>ChromaSlice (v3.0.0): Rhythmic Chopper, Transient Gate &amp; Noise Suppressor</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromalattice/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaLattice_Screen.png</image:loc>
-      <image:title>ChromaLattice (v1.1.1) — Generative Mathematical MIDI Sequencer &amp; Instrument FX (8 Formulas, 96 Presets)</image:title>
+      <image:title>ChromaLattice (v1.1.1): Generative Mathematical MIDI Sequencer &amp; Instrument FX (8 Formulas, 96 Presets)</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromavoice/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaVoice_Screen.png</image:loc>
-      <image:title>ChromaVoice (v4.3.1) — Astral Slate Zero-Crackle Live DSP, 5ms Live Tracking, Zero-Lag Hard-Tune &amp; Harmonies</image:title>
+      <image:title>ChromaVoice (v4.3.1): Astral Slate Zero-Crackle Live DSP, 5ms Live Tracking, Zero-Lag Hard-Tune &amp; Harmonies</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromawidener/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaWidener_Screen.png</image:loc>
-      <image:title>ChromaWidener (v3.1.0) — Phase-Safe Multiband Spatializer &amp; Stereo Widener</image:title>
+      <image:title>ChromaWidener (v3.1.0): Phase-Safe Multiband Spatializer &amp; Stereo Widener</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromaeq/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaEQ_Screen.png</image:loc>
-      <image:title>ChromaEQ (v1.1.1) — 8-Band Surgical &amp; Natural-Phase M/S Dynamic Studio Equalizer</image:title>
+      <image:title>ChromaEQ (v1.1.1): 8-Band Surgical &amp; Natural-Phase M/S Dynamic Studio Equalizer</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/plugins/chromamaster/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaMaster_Screen.png</image:loc>
-      <image:title>ChromaMaster (v1.3.0) — Whole-Song Mastering Workstation (64 Categorized Presets, Reorderable 6-Slot Chain, Custom Ref Match, Lin-Phase EQ, Bark Tamer &amp; 4x TP)</image:title>
+      <image:title>ChromaMaster (v1.3.0): Whole-Song Mastering Workstation (64 Categorized Presets, Reorderable 6-Slot Chain, Custom Ref Match, Lin-Phase EQ, Bark Tamer &amp; 4x TP)</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/bandlab-alternative/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png</image:loc>
       <image:title>Free BandLab Alternative 2027 (Offline VST3/AU + Chroma Pocket) | Chroma Audio</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://haidood.github.io/chroma-release/obs-voice-and-queue-beats/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaVoice_Screen.png</image:loc>
+      <image:title>5ms OBS Voice Changer VST2 and Queue Beats (ChromaVoice + Chroma Pocket) | Chroma Audio</image:title>
     </image:image>
   </url>
 </urlset>

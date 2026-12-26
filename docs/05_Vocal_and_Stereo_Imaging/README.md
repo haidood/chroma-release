@@ -1,4 +1,4 @@
-# Vocal & Stereo Field — Chroma Audio Suite
+# Vocal & Stereo Field: Chroma Audio Suite
 
 | Plugin | Latest Version | Type | Documentation & Release History |
 |---|---|---|---|
