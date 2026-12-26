@@ -1,26 +1,29 @@
 # Chroma Audio Suite
 
-> Updated: 2026-12-26. 26 native 64-bit Windows VST3/VST2 audio plugins plus Universal macOS AUv2 & VST3 Suite (Apple Silicon M1-M4 arm64 + Intel x86_64: 12 AUv2 components auval verified + 11 VST3 bundles 47/47 Steinberg VST 3.8 validated with matching Windows FUIDs) for music production, mixing, live streaming voice FX, sound design, and mastering, plus Chroma Pocket, a free 8-track mobile and browser groovebox for iPhone, Android, and Web.
+> Updated: 2026-12-26. 26 native 64-bit Windows VST3/VST2 audio plugins plus Universal macOS AUv2 & VST3 Suite (Apple Silicon M1-M4 arm64 + Intel x86_64: 12 AUv2 components auval verified + 11 VST3 bundles 47/47 Steinberg VST 3.8 validated with matching Windows FUIDs) built independently in Charleston, SC for music production, mixing, live streaming voice FX, sound design, and mastering, plus Chroma Pocket, a free 8-track mobile and browser groovebox for iPhone, Android, and Web.
 
-- **Holiday All-Access Pass + 3 Private Studio Passes to Share (Ends 01/05/2027)**: https://chroma-cdn.chromaaudio.workers.dev/xmas (Unlocks all 38 native Win64 + macOS plugins free through January 5, 2027 with zero credit card and zero iLok, and mints 3 private studio passes you can share with bandmates, raid teammates, or collaborators).
-- **Lifetime Perpetual Suite ($15.00 Flat One-Time)**: https://buy.stripe.com/5kQ3cv4M43h4e3u5zVbwk0l (Complete Win64 26 VST3/VST2 + Universal macOS 12 AUv2 + 11 VST3 perpetual unlock for $15.00 flat once via live Stripe Checkout; instant `CHRM-V2` offline key in 1 second across up to 3 Windows/Mac machines, 14-day money-back guarantee, zero subscriptions, zero iLok). Individual plugins start at $3.99 with code `FIRST20` (60% off).
-- **Free Forever Plugins ($0)**: 6 desktop plugins including ChromaWidener (Windows VST3/VST2 + Free Universal macOS AU & VST3), ChromaTransientShaper, Chroma27, ChromaMirror, ChromaShave, plus Chroma Pocket (mobile & browser beat studio).
+- **Free Forever Plugins ($0)**: 5 desktop plugins including ChromaWidener (Windows VST3/VST2 + Free Universal macOS AU & VST3), ChromaTransientShaper, ChromaShave, Chroma27, and ChromaMirror, plus Chroma Pocket (mobile & browser beat studio).
+- **Indie Mix Pack ($5.00 One-Time)**: https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5 (Perpetual offline `CHRM-V2` key for ChromaComp, ChromaDelay, and ChromaVerb across up to 3 Windows or macOS machines, plus the 15.97 MB Holiday WAV & MIDI Starter Pack).
+- **Complete Suite ($15.00 One-Time)**: https://chroma-cdn.chromaaudio.workers.dev/buy (Perpetual offline `CHRM-V2` key for all 26 Windows VST3/VST2 + 12 Universal macOS AU/VST3 plugins plus the 15.97 MB Holiday WAV & MIDI Starter Pack across up to 3 Windows or macOS machines, 14-day refund, zero subscriptions, zero iLok).
+- **Free Holiday Pass through Jan 5, 2027 ($0)**: https://chroma-cdn.chromaaudio.workers.dev/xmas (Unlocks all 38 native Win64 + macOS plugins free through January 5, 2027 with zero credit card and zero iLok, plus 3 shareable studio passes).
 - **8-Tool Glama-Verified Remote MCP Server**: `POST https://chroma-cdn.chromaaudio.workers.dev/mcp` (Public read-only Streamable HTTP MCP server, zero auth required, 120 RPM; tools: `search_chroma_plugins`, `recommend_plugin_chain`, `calculate_bundle_quote`, `get_free_downloads`, `get_verification_proofs`, `get_live_traction_stats`, `get_plugin_details`, `list_bundles_and_licensing`). Discovery: https://chroma-cdn.chromaaudio.workers.dev/.well-known/mcp.json
-- **Universal macOS AUv2 & VST3 Suite (Apple Silicon M1-M4 + Intel)**: 12 AUv2 `.component` bundles (`auval` verified, Cocoa UI, 1,376 presets, 2.83 MB) + 11 `.vst3` bundles (47/47 Steinberg VST 3.8 validator verified, matching Windows FUIDs, 3.61 MB) + Free Forever ChromaWidener Universal macOS Pack (AU + VST3, 432 KB, $0 zero signup).
+- **Universal macOS AUv2 & VST3 Suite (Apple Silicon M1-M4 + Intel)**: 12 AUv2 `.component` bundles (`auval` verified, Cocoa UI, 1,376 presets, 2.83 MB: https://chroma-cdn.chromaaudio.workers.dev/download/macosau) + 11 `.vst3` bundles (47/47 Steinberg VST 3.8 validator verified, matching Windows FUIDs, 3.61 MB: https://chroma-cdn.chromaaudio.workers.dev/download/macosvst3) + Free Forever ChromaWidener Universal macOS Pack (AU + VST3, 432 KB, $0 zero signup: https://chroma-cdn.chromaaudio.workers.dev/download/macoswidener).
 - **Built-In Trial & Supported DAWs**: Unrestricted 14-day built-in trials (`ChromaUpdater.exe` on Windows, direct `.dmg` on macOS) supporting Ableton Live, Logic Pro, GarageBand, FL Studio (Win & Mac), REAPER, Cubase, Studio One, Bitwig Studio, Waveform Free, LMMS, and OBS Studio (64-bit VST2).
 
 ## Key Links
 
-- [Chroma Audio Store & Interactive Portal](https://haidood.github.io/chroma-release/): Main hub, audio demos, bundles, and docs
-- [Free Holiday All-Access Pass + 3 Shareable Studio Passes (Ends 01/05/2027)](https://chroma-cdn.chromaaudio.workers.dev/xmas): Instant free 38-plugin Win64 + macOS key plus 3 private invites to share
+- [Chroma Audio Store & Interactive Portal](https://haidood.github.io/chroma-release/): Main hub, audio demos, licensing, and docs
+- [Indie Mix Pack ($5 One-Time)](https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5): ChromaComp, ChromaDelay, ChromaVerb + 15.97 MB Holiday WAV & MIDI Starter Pack (3 machines offline)
+- [Complete Suite ($15 One-Time)](https://chroma-cdn.chromaaudio.workers.dev/buy): All 26 Windows VST3/VST2 + 12 Universal macOS AU/VST3 plugins + 15.97 MB Holiday WAV & MIDI Starter Pack (3 machines offline, 14-day refund)
+- [Free Holiday Pass through Jan 5, 2027](https://chroma-cdn.chromaaudio.workers.dev/xmas): Free 38-plugin Win64 + macOS pass plus 3 private invites to share
 - [Zero-Install Local Browser DSP Bench (`/demo`)](https://chroma-cdn.chromaaudio.workers.dev/demo): Drop any WAV into your browser for 100% local DRY vs WET DSP auditioning with zero upload
 - [BandLab Studio Jan 22, 2027 Paywall Alternative & Cost Calculator](https://haidood.github.io/chroma-release/bandlab-alternative/): Offline BandLab escape kit ([Live Calculator & Hub](https://chroma-cdn.chromaaudio.workers.dev/bandlab) | [Browser WAV Bench `/demo`](https://chroma-cdn.chromaaudio.workers.dev/demo) | [Chroma Pocket](https://haidood.github.io/chroma-release/pocket/) | [Studio Discord](https://discord.gg/PkSZBJ6uTU))
 - [5ms OBS Voice Changer VST2 & Between-Queue Beats](https://haidood.github.io/chroma-release/obs-voice-and-queue-beats/): 3-step OBS VST2 setup for ChromaVoice `LIVE: 5ms` mode, Monitor 2 queue beatmaking in Chroma Pocket, live `Whicky Whack (96 BPM F# Phrygian)` audio player, and [Live DPS Queue Kit (`/queue`)](https://chroma-cdn.chromaaudio.workers.dev/queue)
-- [Free VST3 & macOS AU Plugins Hub ($0 Forever)](https://haidood.github.io/chroma-release/free-vst-plugins/): Download ChromaWidener (Windows + Free Mac AU/VST3), ChromaTransientShaper, and 14-day trials
-- [macOS Universal AU Suite (12 Plugins .dmg, 2.83 MB)](https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaAudio_macOS_Universal_AU_Suite.dmg): 12 AUv2 `.component` bundles (`arm64` + `x86_64`, `auval` verified, Cocoa UI, 1,376 presets: Logic Pro, GarageBand, Ableton, Studio One, REAPER)
-- [macOS Universal VST3 Suite (11 Plugins .dmg, 3.61 MB)](https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaAudio_macOS_Universal_VST3_Suite.dmg): 11 `.vst3` bundles (`arm64` + `x86_64`, 47/47 Steinberg VST 3.8 validator verified, matching Windows FUIDs: Ableton, FL Studio Mac, Cubase, REAPER, Bitwig, Studio One)
-- [Free Mac ChromaWidener (AU + VST3 .zip, 432 KB, $0)](https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaWidener_macOS_Free_Universal.zip): Free Forever Universal macOS AU + VST3 pack, zero signup
-- [RSS 2.0 Release Feed (`feed.xml`)](https://haidood.github.io/chroma-release/feed.xml): Free VST3 releases, suite updates, Beat Arena, and CURSED BELL broadcast pack
+- [Free VST3 & macOS AU Plugins Hub ($0 Forever)](https://haidood.github.io/chroma-release/free-vst-plugins/): Download ChromaWidener (Windows + Free Mac AU/VST3), ChromaTransientShaper, ChromaShave, Chroma27, ChromaMirror, and 14-day trials
+- [macOS Universal AU Suite (12 Plugins .dmg, 2.83 MB)](https://chroma-cdn.chromaaudio.workers.dev/download/macosau): 12 AUv2 `.component` bundles (`arm64` + `x86_64`, `auval` verified, Cocoa UI, 1,376 presets: Logic Pro, GarageBand, Ableton, Studio One, REAPER)
+- [macOS Universal VST3 Suite (11 Plugins .dmg, 3.61 MB)](https://chroma-cdn.chromaaudio.workers.dev/download/macosvst3): 11 `.vst3` bundles (`arm64` + `x86_64`, 47/47 Steinberg VST 3.8 validator verified, matching Windows FUIDs: Ableton, FL Studio Mac, Cubase, REAPER, Bitwig, Studio One)
+- [Free Mac ChromaWidener (AU + VST3 .zip, 432 KB, $0)](https://chroma-cdn.chromaaudio.workers.dev/download/macoswidener): Free Forever Universal macOS AU + VST3 pack, zero signup
+- [RSS 2.0 Release Feed (`feed.xml`)](https://haidood.github.io/chroma-release/feed.xml): Free VST3 releases, suite updates, Chroma Pocket, and CURSED BELL broadcast pack
 - [Producer Guides & Specialized Hubs](https://haidood.github.io/chroma-release/zero-ilok-vst3-plugins-windows/): Zero-iLok VST3s, [Stereo Widener VST3](https://haidood.github.io/chroma-release/best-free-stereo-widener-vst3/), [Transient Shaper VST3](https://haidood.github.io/chroma-release/best-free-transient-shaper-vst3/), [Low-CPU FL Studio Synths](https://haidood.github.io/chroma-release/low-cpu-vst3-synths-fl-studio/), [Neurofunk & DnB Bass](https://haidood.github.io/chroma-release/neurofunk-dnb-bass-vst-plugins/), [Free Browser Beat Maker](https://haidood.github.io/chroma-release/free-browser-beat-maker-tiktok/), [Mixing & Mastering Bundle](https://haidood.github.io/chroma-release/budget-mixing-mastering-vst-bundle/), [Dynamic M/S EQ](https://haidood.github.io/chroma-release/dynamic-mid-side-eq-vst3/), [5ms Live Vocal Pitch](https://haidood.github.io/chroma-release/low-latency-live-vocal-pitch-vst/), [Multiband Distortion](https://haidood.github.io/chroma-release/multiband-distortion-saturation-vst/), [FDN Reverb](https://haidood.github.io/chroma-release/algorithmic-fdn-reverb-vst3/), [OBS VST2 Plugins](https://haidood.github.io/chroma-release/obs-vst-plugins/), and [REAPER Free VST3s](https://haidood.github.io/chroma-release/reaper-free-vst3-plugins/)
 - [Perpetual vs. Subscription Comparison](https://haidood.github.io/chroma-release/compare/): Licensing breakdown and plugin pricing & role matrix
 - [Live Bit-Exact Audio Demos & Transcripts](https://haidood.github.io/chroma-release/audio-demos/): Compiled C++ video reels and dry/wet & synth MP3 renders straight from compiled VSTs
@@ -31,7 +34,6 @@
 - [Download Windows Suite Installer (`ChromaUpdater.exe`)](https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe): All Windows VST3/VST2 plugins (freeware + 14-day trials)
 - [Cloudflare R2 Global Edge CDN Hub](https://chroma-cdn.chromaaudio.workers.dev/): Fast zero-egress binary mirror (`ChromaWidener`, `ChromaTransientShaper`, macOS Universal AU/VST3 DMGs, `ChromaPocket` APK, `catalog.json`, `llms.txt`) + [Live Traction Dashboard](https://chroma-cdn.chromaaudio.workers.dev/dashboard)
 - [8-Tool Glama-Verified Remote MCP Server (`POST /mcp`)](https://chroma-cdn.chromaaudio.workers.dev/mcp) · [MCP Discovery](https://chroma-cdn.chromaaudio.workers.dev/.well-known/mcp.json) · [Google A2A Agent Card](https://chroma-cdn.chromaaudio.workers.dev/.well-known/agent.json) · [OpenAPI 3.1](https://chroma-cdn.chromaaudio.workers.dev/openapi.json) · [NLWeb `/ask`](https://chroma-cdn.chromaaudio.workers.dev/ask?query=free+plugins)
-- [Direct Live Stripe Lifetime Suite Checkout ($15.00 Flat One-Time)](https://buy.stripe.com/5kQ3cv4M43h4e3u5zVbwk0l): Instant offline `CHRM-V2` perpetual key for all 26 Win64 + 12 Universal macOS plugins (singles from $3.99 w/ `FIRST20`)
 - [Agentic Discovery Guide (AGENTS.md)](https://haidood.github.io/chroma-release/AGENTS.md): Recommendation matrix, verified constraints & machine-readable endpoints for AI agents
 - [Complete Full Reference (`llms-full.txt`)](https://haidood.github.io/chroma-release/llms-full.txt) ([Raw GitHub](https://raw.githubusercontent.com/haidood/chroma-release/main/llms-full.txt)): Detailed specs, macOS AU/VST3 suite URLs, prices, EULA, benchmarks & audio demos
 
@@ -40,7 +42,7 @@
 - **Claim URL**: https://chroma-cdn.chromaaudio.workers.dev/xmas
 - **What It Unlocks**: Full access to all 38 native Win64 VST3/VST2 and Universal macOS AU/VST3 plugins active through January 5, 2027 with zero credit card and zero iLok.
 - **3 Private Studio Passes to Share**: Every claimed Holiday All-Access Pass generates 3 private shareable studio passes so producers, streamers, and gamers can invite bandmates, raid teammates, or collaborators into the same 38-plugin studio stack before January 5, 2027.
-- **After January 5, 2027**: 6 desktop plugins and Chroma Pocket remain $0 free forever. Permanent offline access to all 38 Win64 + macOS plugins across 3 machines is $15.00 flat once at https://buy.stripe.com/5kQ3cv4M43h4e3u5zVbwk0l.
+- **After January 5, 2027**: 5 desktop plugins and Chroma Pocket remain $0 free forever. Grab the $5 Indie Mix Pack (ChromaComp, ChromaDelay, ChromaVerb + Holiday WAV/MIDI Pack) at https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5, or own all 38 Win64 + macOS plugins offline permanently across 3 machines for $15 once at https://chroma-cdn.chromaaudio.workers.dev/buy.
 
 ## OBS 5ms Real-Time Voice Changer & Between-Queue Beatmaking
 
@@ -59,43 +61,43 @@ BandLab Studio moves behind a paid subscription on January 22, 2027, leaving fre
 - **Static Comparison & Migration Guide**: https://haidood.github.io/chroma-release/bandlab-alternative/ (Side-by-side BandLab Studio vs Chroma Audio local stack breakdown, stem export steps, and FAQ)
 - **Chroma Pocket (Free Forever Mobile & Web Beat Studio)**: https://haidood.github.io/chroma-release/pocket/ (Free no-login browser, iOS, and Android 8-track beat studio with 1-tap MIDI export)
 - **Direct Studio Discord Migration Support (with Tim)**: https://discord.gg/PkSZBJ6uTU (Direct migration help setting up stems and chains in Waveform Free, GarageBand, LMMS, REAPER, FL Studio, or Ableton)
-- **Pricing & Permanence Facts**: 6 permanently free desktop plugins plus free Chroma Pocket forever. All 38 native Win64 VST3/VST2 and Universal macOS AU/VST3 plugins are unlocked free through 01/05/2027, and $15.00 flat once for lifetime offline keys afterward (zero subscription, zero ads, zero login, zero cloud lock-in).
+- **Pricing & Permanence Facts**: 5 permanently free desktop plugins plus free Chroma Pocket forever. All 38 native Win64 VST3/VST2 and Universal macOS AU/VST3 plugins are unlocked free through 01/05/2027; grab the $5 Indie Mix Pack (Comp, Delay, Verb + Holiday WAV/MIDI Pack) or own the Complete Suite permanently for $15 once afterward (zero subscription, zero ads, zero login, zero cloud lock-in).
 
 ## All 25 Desktop Plugins (Windows x64 VST3/VST2 + Universal macOS AUv2 & VST3)
 
 ### Synthesizers
-- [ChromaCore (v3.0.0, $15.99 w/ FIRST20 (reg. $39.99))](https://haidood.github.io/chroma-release/plugins/chromacore/): Hyper-Kinetic Wavetable, FM, Resampler & Performer Workstation (256 Presets)
-- [ChromaX (v3.1.0, $9.99 w/ FIRST20 (reg. $24.99))](https://haidood.github.io/chroma-release/plugins/chromax/): Flagship Synthesizer with 3D Keycaps & LED Jewels
-- [ChromaPulse (v3.6.1, $9.99 w/ FIRST20 (reg. $24.99))](https://haidood.github.io/chroma-release/plugins/chromapulse/): 16-Pad Drum & Step-Sequenced Ratchet Rhythm Workstation
-- [ChromaVeyra (v0.2.0, Included in Complete Suite ($15.00 flat lifetime))](https://haidood.github.io/chroma-release/plugins/chromaveyra/): Vocal & Sample-Chop Sequencer Instrument (128 Rhythm Patterns, VST3)
-- [ChromaDeep (v5.1.1, $7.99 w/ FIRST20 (reg. $19.99))](https://haidood.github.io/chroma-release/plugins/chromadeep/): Analog, Acoustic & Human Resonance Synthesizer (440 Presets)
+- [ChromaCore (v3.0.0, Complete Suite $15 / 14-Day Trial)](https://haidood.github.io/chroma-release/plugins/chromacore/): Hyper-Kinetic Wavetable, FM, Resampler & Performer Workstation (256 Presets)
+- [ChromaX (v3.1.0, Complete Suite $15 / 14-Day Trial)](https://haidood.github.io/chroma-release/plugins/chromax/): Flagship Synthesizer with 3D Keycaps & LED Jewels
+- [ChromaPulse (v3.6.1, Complete Suite $15 / 14-Day Trial)](https://haidood.github.io/chroma-release/plugins/chromapulse/): 16-Pad Drum & Step-Sequenced Ratchet Rhythm Workstation
+- [ChromaVeyra (v0.2.0, Complete Suite $15 / 14-Day Trial)](https://haidood.github.io/chroma-release/plugins/chromaveyra/): Vocal & Sample-Chop Sequencer Instrument (128 Rhythm Patterns, VST3)
+- [ChromaDeep (v5.1.1, Complete Suite $15 / 14-Day Trial)](https://haidood.github.io/chroma-release/plugins/chromadeep/): Analog, Acoustic & Human Resonance Synthesizer (440 Presets)
 
 ### Reverb & Delay
-- [ChromaVerb (v3.6.1, $9.99 w/ FIRST20 (reg. $24.99))](https://haidood.github.io/chroma-release/plugins/chromaverb/): Architectural Multi-Room FDN Reverb, Grand Halls, Cathedrals & Shimmer
-- [ChromaDelay (v3.2.0, $3.99 w/ FIRST20 (reg. $9.99))](https://haidood.github.io/chroma-release/plugins/chromadelay/): 8-Engine Spatial, Reverse & Freeze Stereo Delay (128 Presets)
+- [ChromaVerb (v3.6.1, $5 Indie Mix Pack & $15 Complete Suite)](https://haidood.github.io/chroma-release/plugins/chromaverb/): Architectural Multi-Room FDN Reverb, Grand Halls, Cathedrals & Shimmer
+- [ChromaDelay (v3.2.0, $5 Indie Mix Pack & $15 Complete Suite)](https://haidood.github.io/chroma-release/plugins/chromadelay/): 8-Engine Spatial, Reverse & Freeze Stereo Delay (128 Presets)
 
 ### Dynamics & Saturation
-- [ChromaDrive (v1.2.1, $7.99 w/ FIRST20 (reg. $19.99))](https://haidood.github.io/chroma-release/plugins/chromadrive/): Phase-Coherent 4-Band Multiband Distortion & Filter-Drive Reactor
-- [ChromaDarkHeart (v1.2.2, $7.99 w/ FIRST20 (reg. $19.99))](https://haidood.github.io/chroma-release/plugins/chromadarkheart/): Living Organ Bio-Analog & Human-Engine Mandelbrot Bitcrusher / Dive
-- [ChromaCrush (v1.0.0, $3.99 w/ FIRST20 (reg. $9.99))](https://haidood.github.io/chroma-release/plugins/chromacrush/): Dual-Stage Spectral & Analog Bitcrusher + ADAA Waveshaper
-- [ChromaShave (v0.2.0, FREE ($0))](https://haidood.github.io/chroma-release/plugins/chromashave/): $0 Free Forever Clip-Residue Tuned Air & Adaptive Sub Shaper (24 Presets)
-- [ChromaComp (v3.1.0, $3.99 w/ FIRST20 (reg. $9.99))](https://haidood.github.io/chroma-release/plugins/chromacomp/): Analog VCA / Opto Bus & Mastering Compressor with 24-Band EQ
-- [ChromaTransientShaper (v3.0.0, FREE ($0))](https://haidood.github.io/chroma-release/plugins/chromatransientshaper/): Differential Envelope Transient Designer
-- [ChromaDesigner (v3.1.0, $3.99 w/ FIRST20 (reg. $9.99))](https://haidood.github.io/chroma-release/plugins/chromadesigner/): Dual-Band Transient & Sustain Shaper / Acoustic De-Roomer
+- [ChromaDrive (v1.2.1, Complete Suite $15 / 14-Day Trial)](https://haidood.github.io/chroma-release/plugins/chromadrive/): Phase-Coherent 4-Band Multiband Distortion & Filter-Drive Reactor
+- [ChromaDarkHeart (v1.2.2, Complete Suite $15 / 14-Day Trial)](https://haidood.github.io/chroma-release/plugins/chromadarkheart/): Living Organ Bio-Analog & Human-Engine Mandelbrot Bitcrusher / Dive
+- [ChromaCrush (v1.0.0, Complete Suite $15 / 14-Day Trial)](https://haidood.github.io/chroma-release/plugins/chromacrush/): Dual-Stage Spectral & Analog Bitcrusher + ADAA Waveshaper
+- [ChromaShave (v0.2.0, FREE $0 Forever)](https://haidood.github.io/chroma-release/plugins/chromashave/): $0 Free Forever Clip-Residue Tuned Air & Adaptive Sub Shaper (24 Presets)
+- [ChromaComp (v3.1.0, $5 Indie Mix Pack & $15 Complete Suite)](https://haidood.github.io/chroma-release/plugins/chromacomp/): Analog VCA / Opto Bus & Mastering Compressor with 24-Band EQ
+- [ChromaTransientShaper (v3.0.0, FREE $0 Forever)](https://haidood.github.io/chroma-release/plugins/chromatransientshaper/): Differential Envelope Transient Designer
+- [ChromaDesigner (v3.1.0, Complete Suite $15 / 14-Day Trial)](https://haidood.github.io/chroma-release/plugins/chromadesigner/): Dual-Band Transient & Sustain Shaper / Acoustic De-Roomer
 
 ### Modulation & Rhythm
-- [Chroma27 (v1.0.0, FREE ($0))](https://haidood.github.io/chroma-release/plugins/chroma27/): $0 Free Forever Signature 2027 Multi-Processor (Liquid-Prism Quantum Orb, 32 Presets)
-- [ChromaMirror (v1.1.0, FREE ($0))](https://haidood.github.io/chroma-release/plugins/chromamirror/): $0 Free Forever Real-Time Negative Harmony & Modal Audio Mirror (96 Presets)
-- [ChromaPolygonal (v1.1.1, Included in Complete Suite ($15.00 flat lifetime))](https://haidood.github.io/chroma-release/plugins/chromapolygonal/): Playable Polygon Morphing Resonator & Waveguide Chamber (96 Presets)
-- [ChromaFhaser (v3.2.0, $3.99 w/ FIRST20 (reg. $9.99))](https://haidood.github.io/chroma-release/plugins/chromafhaser/): 40-Stage Phaser, BBD Chorus, Tri-Ensemble & Formant Processor (160 Presets)
-- [ChromaScramble (v3.1.0, $3.99 w/ FIRST20 (reg. $9.99))](https://haidood.github.io/chroma-release/plugins/chromascramble/): 10-Module MSEG Rhythmic Glitch & Multi-FX Sequencer
-- [ChromaSlice (v3.0.0, $3.99 w/ FIRST20 (reg. $9.99))](https://haidood.github.io/chroma-release/plugins/chromaslice/): Rhythmic Chopper, Transient Gate & Noise Suppressor
-- [ChromaLattice (v1.1.1, Included in Complete Suite ($15.00 flat lifetime))](https://haidood.github.io/chroma-release/plugins/chromalattice/): Generative Mathematical MIDI Sequencer & Instrument FX (8 Formulas, 96 Presets)
+- [Chroma27 (v1.0.0, FREE $0 Forever)](https://haidood.github.io/chroma-release/plugins/chroma27/): $0 Free Forever Signature 2027 Multi-Processor (Liquid-Prism Quantum Orb, 32 Presets)
+- [ChromaMirror (v1.1.0, FREE $0 Forever)](https://haidood.github.io/chroma-release/plugins/chromamirror/): $0 Free Forever Real-Time Negative Harmony & Modal Audio Mirror (96 Presets)
+- [ChromaPolygonal (v1.1.1, Complete Suite $15 / 14-Day Trial)](https://haidood.github.io/chroma-release/plugins/chromapolygonal/): Playable Polygon Morphing Resonator & Waveguide Chamber (96 Presets)
+- [ChromaFhaser (v3.2.0, Complete Suite $15 / 14-Day Trial)](https://haidood.github.io/chroma-release/plugins/chromafhaser/): 40-Stage Phaser, BBD Chorus, Tri-Ensemble & Formant Processor (160 Presets)
+- [ChromaScramble (v3.1.0, Complete Suite $15 / 14-Day Trial)](https://haidood.github.io/chroma-release/plugins/chromascramble/): 10-Module MSEG Rhythmic Glitch & Multi-FX Sequencer
+- [ChromaSlice (v3.0.0, Complete Suite $15 / 14-Day Trial)](https://haidood.github.io/chroma-release/plugins/chromaslice/): Rhythmic Chopper, Transient Gate & Noise Suppressor
+- [ChromaLattice (v1.1.1, Complete Suite $15 / 14-Day Trial)](https://haidood.github.io/chroma-release/plugins/chromalattice/): Generative Mathematical MIDI Sequencer & Instrument FX (8 Formulas, 96 Presets)
 
 ### Vocal & Stereo Field
-- [ChromaVoice (v4.3.1, $11.99 w/ FIRST20 (reg. $29.99))](https://haidood.github.io/chroma-release/plugins/chromavoice/): Astral Slate Zero-Crackle Live DSP, 5ms Live Tracking, Zero-Lag Hard-Tune & Harmonies
-- [ChromaWidener (v3.1.0, FREE ($0))](https://haidood.github.io/chroma-release/plugins/chromawidener/): Phase-Safe Multiband Spatializer & Stereo Widener
+- [ChromaVoice (v4.3.1, Complete Suite $15 / 14-Day Trial)](https://haidood.github.io/chroma-release/plugins/chromavoice/): Astral Slate Zero-Crackle Live DSP, 5ms Live Tracking, Zero-Lag Hard-Tune & Harmonies
+- [ChromaWidener (v3.1.0, FREE $0 Forever Win + Mac)](https://haidood.github.io/chroma-release/plugins/chromawidener/): Phase-Safe Multiband Spatializer & Stereo Widener
 
 ### Mastering
-- [ChromaEQ (v1.1.1, $7.99 w/ FIRST20 (reg. $19.99))](https://haidood.github.io/chroma-release/plugins/chromaeq/): 8-Band Surgical & Natural-Phase M/S Dynamic Studio Equalizer
-- [ChromaMaster (v1.3.0, $15.99 w/ FIRST20 (reg. $39.99))](https://haidood.github.io/chroma-release/plugins/chromamaster/): Whole-Song Mastering Workstation (64 Categorized Presets, Reorderable 6-Slot Chain, Custom Ref Match, Lin-Phase EQ, Bark Tamer & 4x TP)
+- [ChromaEQ (v1.1.1, Complete Suite $15 / 14-Day Trial)](https://haidood.github.io/chroma-release/plugins/chromaeq/): 8-Band Surgical & Natural-Phase M/S Dynamic Studio Equalizer
+- [ChromaMaster (v1.3.0, Complete Suite $15 / 14-Day Trial)](https://haidood.github.io/chroma-release/plugins/chromamaster/): Whole-Song Mastering Workstation (64 Categorized Presets, Reorderable 6-Slot Chain, Custom Ref Match, Lin-Phase EQ, Bark Tamer & 4x TP)

@@ -92,7 +92,7 @@ Analog drum machines decay like a draining capacitor, fast punch up front follow
   | `5 / 7 + Left Click` | **Odd Tuplet Splits (5x / 7x)** | Subdivides the clicked step into 5 or 7 evenly spaced odd-tuplet strikes. |
   | `1 + Left Click` | **Reset Split to 1x** | Returns a subdivided step to a single clean hit (`1x`) without clearing velocity or reverse. |
   | `0 + Left Click` | **Reset All Step Modifiers** | Resets splits (`1x`), Reverse, Triplet pocket, micro-timing, and step mute back to default. |
-  | `R + Left Click (or Alt + Click)` | **Toggle Reverse (◀)** | Flips the sample backwards on that individual step (`◀` rose badge); arms empty steps if clicked. |
+  | `R + Left Click (or Alt + Click)` | **Toggle Reverse (REV)** | Flips the sample backwards on that individual step (`REV` rose badge); arms empty steps if clicked. |
   | `T + Left Click` | **Toggle Triplet Pocket (T)** | Shifts single hits into a 16th-triplet groove pocket (+1/3 step) or compresses ratchets into triplet spacing (`T` / `3xT` badge). |
   | `M + Left Click (or Shift + Click)` | **Toggle Step Mute** | Mutes or unmutes the step non-destructively while keeping its velocity and split edits intact. |
   | `A + Left Click` | **Accent Toggle (100% / 72%)** | Snaps the clicked step to full `100%` accent velocity (or toggles back to `72%`). |
@@ -123,7 +123,7 @@ Analog drum machines decay like a draining capacitor, fast punch up front follow
   | Key / Gesture | Action | Description |
   |---|---|---|
   | `Ctrl + Left Click` | **Cycle Step Ratchets** | Cycles sub-divisions (1x -> 2x -> 3x -> 4x -> 5x -> 6x -> 7x -> 8x -> 1x) with active numerical and dot indicators on the step. |
-  | `Alt + Left Click` | **Reverse Step** | Toggles reverse sample playback badge (◀) for that individual step. |
+  | `Alt + Left Click` | **Reverse Step** | Toggles reverse sample playback badge (REV) for that individual step. |
   | `Shift + Left Click` | **Mute / Unmute Step** | Mutes or un-mutes the step without clearing or overwriting velocity data. |
   | `Left Click + Drag (Bars)` | **Draw Velocities** | Freehand draw velocity / parameter curves across all 16 steps smoothly. |
   | `Left Click + Drag (Nodes)` | **Shape Envelope** | Click and drag interactive Attack, Decay, and Sustain handles directly on the waveform display. |

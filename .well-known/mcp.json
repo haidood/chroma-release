@@ -1,7 +1,7 @@
 {
   "schema_version": "2025-03-26",
   "name": "Chroma Audio MCP Server",
-  "description": "Glama-verified 8-tool public read-only Model Context Protocol server for searching 38 Chroma Audio Win64/macOS plugins, building signal chains, comparing $15.00 Lifetime All-Access and free Holiday All-Access Pass (+ 3 shareable studio passes through 01/05/2027), fetching free R2 downloads, verifying SHA-256 and Steinberg validator evidence, and reading live traction stats.",
+  "description": "Glama-verified 8-tool public read-only Model Context Protocol server for searching 38 Chroma Audio Win64 and Universal macOS AU/VST3 plugins, building signal chains, comparing $0 free forever tools, the $5 Indie Mix Pack (/buy?sku=CHRM-SUPPORTER-5), the $15 Lifetime Complete Suite (/buy), and the Free Holiday Pass through Jan 5 (/xmas), fetching direct Windows and macOS (/download/macosau, /download/macosvst3, /download/macoswidener) downloads, verifying SHA-256 and Steinberg validator evidence, and reading live traction stats.",
   "endpoint": "https://chroma-cdn.chromaaudio.workers.dev/mcp",
   "transport": "streamable-http",
   "auth": {

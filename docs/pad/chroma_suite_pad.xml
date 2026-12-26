@@ -40,7 +40,7 @@
     <Program_Release_Year>2026</Program_Release_Year>
     <Program_Cost_Dollars>15.00</Program_Cost_Dollars>
     <Program_Cost_Other_Code>USD</Program_Cost_Other_Code>
-    <Program_Cost_Other>6 desktop plugins and Chroma Pocket free forever; Complete 38-Plugin Win64 + Universal macOS Suite $15.00 flat lifetime unlock (free Holiday All-Access Pass through 01/05/2027)</Program_Cost_Other>
+    <Program_Cost_Other>5 desktop plugins and Chroma Pocket free forever ($0); $5 Indie Mix Pack (ChromaComp, ChromaDelay, ChromaVerb + Holiday WAV/MIDI Pack); $15 Complete Suite lifetime unlock for all 26 Win64 + 12 Universal macOS plugins; Free Holiday Pass through Jan 5, 2027</Program_Cost_Other>
     <Program_Type>Shareware</Program_Type>
     <Program_Release_Status>Major Update</Program_Release_Status>
     <Program_Install_Support>Install and Uninstall</Program_Install_Support>
@@ -83,7 +83,7 @@ Included with Unrestricted 14-Day Built-In Trials (22 Plugins):
 - Space and Modulation: ChromaVerb v3.6.1 (16-channel FDN reverb, 112 presets), ChromaDelay v3.2.0 (8-engine echo, 128 presets), ChromaFhaser v3.2.0 (BBD chorus and formant phaser, 160 presets), ChromaSlice v3.0.0, ChromaScramble v3.1.0, ChromaVeyra v0.2.0, ChromaMirror v1.0.0 (negative harmony).
 - EQ, Dynamics, Drive, Vocals and Mastering: ChromaEQ v1.1.1 (8-band M/S dynamic EQ), ChromaComp v3.1.0 (96-preset compressor), ChromaMaster v1.3.1 (4-band limiter and spectrum), ChromaDrive v1.2.1 (16 drive engines), ChromaDarkHeart v1.2.2, ChromaCrush v1.0.0, ChromaDesigner v3.0.0, ChromaShave v0.1.1, and ChromaVoice v4.3.1 (5 ms live pitch and formant processor).
 
-Licensing: Perpetual one-time purchase for up to 3 Windows/Mac machines ($15.00 flat lifetime unlock for the Complete 38-Plugin Win64 + Universal macOS Suite via https://buy.stripe.com/5kQ3cv4M43h4e3u5zVbwk0l, singles from $3.99 with FIRST20, plus free Holiday All-Access Pass through 01/05/2027 at https://chroma-cdn.chromaaudio.workers.dev/xmas).</Char_Desc_2000>
+Licensing: Perpetual one-time purchase for up to 3 Windows or macOS machines with zero iLok and a 14-day refund. Choose the $5 Indie Mix Pack (ChromaComp, ChromaDelay, ChromaVerb plus the 15.97 MB Holiday WAV and MIDI Starter Pack) at https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5, or the $15 Complete Suite (all 26 Windows VST3/VST2 + 12 Universal macOS AU/VST3 plugins plus the Holiday WAV/MIDI Pack) at https://chroma-cdn.chromaaudio.workers.dev/buy. Free Holiday All-Access Pass through Jan 5, 2027: https://chroma-cdn.chromaaudio.workers.dev/xmas. macOS Universal AU Suite: https://chroma-cdn.chromaaudio.workers.dev/download/macosau | macOS Universal VST3 Suite: https://chroma-cdn.chromaaudio.workers.dev/download/macosvst3 | Free Mac ChromaWidener: https://chroma-cdn.chromaaudio.workers.dev/download/macoswidener.</Char_Desc_2000>
     </English>
   </Program_Descriptions>
   <Web_Info>

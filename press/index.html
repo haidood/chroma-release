@@ -35,7 +35,7 @@
   "@type": "CollectionPage",
   "name": "Chroma Audio Press & Media Kit (EPK): 24 Native Windows VST3 Plugins & ChromaDesigner v3.1.0",
   "url": "https://haidood.github.io/chroma-release/press/",
-  "dateModified": "2026-12-22",
+  "dateModified": "2026-12-26",
   "description": "Official press kit, reviewer NFR desk, cleared UI screenshots, Dry-vs-Wet audio demos, 9:16 vertical clips, and Steinberg VST 3.8.1 specs for Chroma Audio Suite (2026.12.28).",
   "publisher": {
     "@type": "Organization",
@@ -61,7 +61,7 @@
   "@type": "SoftwareApplication",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Windows 10, Windows 11 (64-bit VST3 & VST2)",
-  "dateModified": "2026-12-22",
+  "dateModified": "2026-12-26",
   "url": "https://haidood.github.io/chroma-release/press/",
   "image": "https://haidood.github.io/chroma-release/docs/assets/ChromaDesigner_Screen.png",
   "description": "Official press kit, reviewer NFR desk, cleared UI screenshots, Dry-vs-Wet audio demos, 9:16 vertical clips, and Steinberg VST 3.8.1 specs for Chroma Audio Suite (2026.12.28).",
@@ -206,8 +206,11 @@
       .video-reels-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; }
       .video-reel-card { background:#06090f; border:1px solid var(--border); border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:8px; }
       .video-reel-el { width:100%; aspect-ratio:9 / 16; max-height:380px; border-radius:6px; background:#030508; display:block; border:1px solid rgba(110,195,228,0.24); object-fit:contain; }
-      .flash15-primary-cta { display:flex; align-items:center; justify-content:center; width:100%; margin-top:12px; padding:13px 18px; border-radius:8px; border:1.5px solid #ffe08a; background:linear-gradient(180deg,#f0be4a,#b77e14); color:#0b0d12 !important; font-weight:800; font-size:13.5px; letter-spacing:0.25px; line-height:1.35; text-align:center; text-decoration:none !important; box-shadow:0 6px 22px rgba(240,190,74,0.28); transition:transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease; }
-      .flash15-primary-cta:hover { filter:brightness(1.07); transform:translateY(-1px); box-shadow:0 8px 26px rgba(240,190,74,0.42); }
+      .studio-offer-box { margin-top:12px; padding:14px 16px; border-radius:8px; border:1px solid rgba(246,211,121,0.34); border-left:3px solid var(--gold); background:#0a0e16; display:flex; flex-direction:column; gap:10px; }
+      .studio-offer-hdr { font-family:Consolas,monospace; font-size:11px; font-weight:700; letter-spacing:0.55px; color:var(--gold); text-transform:uppercase; }
+      .studio-offer-btns { display:flex; flex-wrap:wrap; gap:10px; }
+      .studio-offer-note { font-size:12.5px; color:var(--muted); line-height:1.45; }
+      .studio-offer-note strong { color:var(--text); }
       .buy-steps-strip { margin-top:10px; padding:11px 14px; border-radius:7px; border:1px solid rgba(60,224,168,0.34); border-left:3px solid #3ce0a8; background:linear-gradient(90deg,rgba(11,24,23,0.92),rgba(10,14,21,0.96)); display:flex; flex-direction:column; gap:6px; }
       .buy-steps-hdr { font-family:Consolas,monospace; font-size:11px; font-weight:700; letter-spacing:0.55px; color:#6cf0be; text-transform:uppercase; }
       .buy-steps-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
@@ -463,35 +466,44 @@
       <a class="btn" href="../reaper-free-vst3-plugins/">REAPER</a>
       <a class="btn" href="../zero-ilok-vst3-plugins-windows/">No iLok</a>
       <a class="btn" href="../feed.xml">RSS</a>
-      <a class="btn btn-gold" href="https://buy.stripe.com/5kQ3cv4M43h4e3u5zVbwk0l" target="_blank" rel="noopener">48H Flash Suite $15.00</a>
+      <a class="btn btn-gold" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Complete Suite ($15)</a>
     </div>
   </nav>
   <main class="wrap">
     <div class="card" style="border-left:4px solid var(--cyan);">
-      <div style="font-family:Consolas,monospace;font-size:12px;color:var(--cyan);">OFFICIAL ELECTRONIC PRESS KIT (EPK) // CLEARED FOR EDITORIAL USE &middot; <time datetime="2026-12-22">Updated 2026-12-22</time></div>
+      <div style="font-family:Consolas,monospace;font-size:12px;color:var(--cyan);">OFFICIAL ELECTRONIC PRESS KIT (EPK) // CLEARED FOR EDITORIAL USE &middot; <time datetime="2026-12-26">Updated 2026-12-26</time></div>
       <h1>Chroma Audio Suite: Press, Review &amp; Media Kit</h1>
-      <p style="color:var(--muted);margin-bottom:10px;">Everything journalists, bloggers, YouTubers, and plugin reviewers need in one zero-login page: two <strong>$0 forever Windows VST3/VST2 downloads</strong>, cleared high-res UI screenshots, real Dry-vs-Wet audio demos, ready-to-embed 9:16 vertical video clips, full <strong>Steinberg VST 3.8.1 (47/47)</strong> specs, and instant All-25 perpetual NFR access.</p>
-      <div class="studio-pulse" id="chroma-studio-pulse" aria-live="polite"><span class="studio-pulse-dot" aria-hidden="true"></span><span class="studio-pulse-text" id="chroma-studio-pulse-text">Free Native VST3/VST2 · Zero iLok · 47/47 Steinberg Validated</span></div>
+      <p style="color:var(--muted);margin-bottom:10px;">Everything journalists, bloggers, YouTubers, and plugin reviewers need in one zero-login page: <strong>5 permanent $0 Windows &amp; macOS downloads</strong>, cleared high-res UI screenshots, real Dry-vs-Wet audio demos, ready-to-embed vertical video clips, full <strong>Steinberg VST 3.8.1 (47/47)</strong> and Apple <code>auval</code> specs, and instant All-Suite perpetual NFR access.</p>
+      <div class="studio-pulse" id="chroma-studio-pulse" aria-live="polite"><span class="studio-pulse-dot" aria-hidden="true"></span><span class="studio-pulse-text" id="chroma-studio-pulse-text">Free Native VST3/VST2 &amp; macOS AU/VST3 · Zero iLok · 47/47 Steinberg Validated</span></div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;">
-        <a class="btn btn-green" href="mailto:chromaaudiosuite@gmail.com?subject=Chroma%20Audio%20Review%20NFR%20Request&body=send%20NFR">Request Free All-25 Review NFR &rarr;</a><a class="btn" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaWidener" target="_blank" rel="noopener">Free ChromaWidener VST3 ($0)</a><a class="btn" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaTransientShaper" target="_blank" rel="noopener">Free TransientShaper VST3 ($0)</a><a class="btn btn-gold" href="https://buy.stripe.com/5kQ3cv4M43h4e3u5zVbwk0l" target="_blank" rel="noopener">48H Launch Flash: $15.00 Suite (FLASH15)</a>
+        <a class="btn btn-green" href="mailto:chromaaudiosuite@gmail.com?subject=Chroma%20Audio%20Review%20NFR%20Request&body=send%20NFR">Request Free Review NFR &rarr;</a><a class="btn" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaWidener" target="_blank" rel="noopener">Free ChromaWidener Win ($0)</a><a class="btn" href="https://chroma-cdn.chromaaudio.workers.dev/download/macoswidener" target="_blank" rel="noopener">Free ChromaWidener Mac ($0)</a><a class="btn" href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaTransientShaper" target="_blank" rel="noopener">Free TransientShaper ($0)</a>
       </div>
       
-      <a class="flash15-primary-cta" href="https://buy.stripe.com/5kQ3cv4M43h4e3u5zVbwk0l" target="_blank" rel="noopener"><span>48H LAUNCH FLASH: $15.00 FLAT (AUTOMATIC, NO CODE NEEDED, 50 SEATS) | ALL 26 WIN64 + 12 UNIVERSAL macOS PLUGINS FOREVER &rarr;</span></a><div class="buy-steps-strip" role="note" aria-label="What happens when you click Buy"><div class="buy-steps-hdr">WHAT HAPPENS WHEN YOU CLICK BUY</div><div class="buy-steps-grid"><div class="buy-step-cell"><span class="buy-step-num">1.</span><span><strong>Pay via Stripe</strong> (Card, Apple Pay, Google Pay, Klarna, Cash App, Crypto) &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">2.</span><span><strong>Instant CHRM-V2 perpetual key</strong> appears on screen in 1 second &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">3.</span><span><strong>Activate offline</strong> on up to 3 Windows/Mac machines (14-day money-back guarantee, zero iLok).</span></div></div></div>
+      <div class="studio-offer-box" role="region" aria-label="Studio Licensing Options">
+        <div class="studio-offer-hdr">PERPETUAL STUDIO LICENSING</div>
+        <div class="studio-offer-btns">
+          <a class="btn btn-gold" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Complete Suite ($15 Lifetime)</a>
+          <a class="btn btn-blue" href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">Indie Mix Pack ($5 Lifetime)</a>
+          <a class="btn btn-green" href="https://chroma-cdn.chromaaudio.workers.dev/xmas" target="_blank" rel="noopener">Free Holiday Pass through Jan 5</a>
+        </div>
+        <div class="studio-offer-note"><strong>Complete Suite ($15):</strong> All 26 Windows VST3/VST2 + 12 Universal macOS AU/VST3 plugins + 15.97 MB Holiday WAV/MIDI Pack. &middot; <strong>Indie Mix Pack ($5):</strong> ChromaComp, ChromaDelay, ChromaVerb + Holiday WAV/MIDI Pack. Offline key for 3 machines, zero iLok, 14-day refund.</div>
+      </div>
+      <div class="buy-steps-strip" role="note" aria-label="How licensing works"><div class="buy-steps-hdr">HOW LICENSING WORKS</div><div class="buy-steps-grid"><div class="buy-step-cell"><span class="buy-step-num">1.</span><span><strong>Checkout via Stripe</strong> (Card, Apple Pay, Google Pay, Link) &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">2.</span><span><strong>Instant offline CHRM-V2 key</strong> shown immediately on screen &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">3.</span><span><strong>Activate offline</strong> on up to 3 Windows/Mac machines (14-day refund, zero iLok).</span></div></div></div>
     </div>
 
     
     <h2>At-a-Glance Press Fact Sheet (Release 2026.12.28)</h2>
     <div class="card" style="margin-bottom:20px;">
       <table style="width:100%;border-collapse:collapse;font-size:13.5px;">
-        <tr style="border-bottom:1px solid rgba(148,163,184,0.18);"><td style="padding:8px 10px;color:var(--muted);width:220px;"><strong>Developer</strong></td><td style="padding:8px 10px;">Tim Hrichak: Independent Solo DSP Developer (Chroma Audio LLC)</td></tr>
-        <tr style="border-bottom:1px solid rgba(148,163,184,0.18);"><td style="padding:8px 10px;color:var(--muted);"><strong>Catalog Size</strong></td><td style="padding:8px 10px;">25 Native 64-bit C++ Windows Plugins (Synths, Mastering, Dynamic M/S EQ, FDN Reverb, 5-Model Delay, Vocal Pitch, Acoustic De-Roomer, Negative Harmony) + Free Chroma Pocket Web/Android Groovebox</td></tr>
+        <tr style="border-bottom:1px solid rgba(148,163,184,0.18);"><td style="padding:8px 10px;color:var(--muted);width:220px;"><strong>Developer</strong></td><td style="padding:8px 10px;">Tim Hrichak: Independent Solo DSP Developer (Chroma Audio LLC, Charleston, SC)</td></tr>
+        <tr style="border-bottom:1px solid rgba(148,163,184,0.18);"><td style="padding:8px 10px;color:var(--muted);"><strong>Catalog Size</strong></td><td style="padding:8px 10px;">26 Native 64-bit C++ Windows VST3/VST2 Plugins + 12 Universal macOS AU/VST3 Plugins (Apple Silicon M1-M4 &amp; Intel) + Free Chroma Pocket Web/iOS/Android Groovebox</td></tr>
         <tr style="border-bottom:1px solid rgba(148,163,184,0.18);"><td style="padding:8px 10px;color:var(--muted);"><strong>Headline Release</strong></td><td style="padding:8px 10px;"><strong>ChromaDesigner v3.1.0</strong>: Threshold-independent acoustic drum/vocal de-roomer &amp; dual-band transient sculptor (30 factory presets, 1.17% max CPU, 0 samples PDC)</td></tr>
-        <tr style="border-bottom:1px solid rgba(148,163,184,0.18);"><td style="padding:8px 10px;color:var(--muted);"><strong>Formats &amp; Validation</strong></td><td style="padding:8px 10px;">Windows 10/11 64-bit VST3 &amp; VST2: <strong>47/47 Steinberg Official VST 3.8.1 Validator Pass</strong> across all plugins</td></tr>
-        <tr style="border-bottom:1px solid rgba(148,163,184,0.18);"><td style="padding:8px 10px;color:var(--muted);"><strong>Copy Protection</strong></td><td style="padding:8px 10px;"><strong>Zero iLok, Zero Cloud Login, Zero Subscriptions</strong>: Offline perpetual license key valid on 3 PCs</td></tr>
-        <tr style="border-bottom:1px solid rgba(148,163,184,0.18);"><td style="padding:8px 10px;color:var(--muted);"><strong>Free Forever ($0)</strong></td><td style="padding:8px 10px;"><strong>ChromaWidener</strong> (comb-free stereo width + 48 dB/oct mono-sub anchor) &amp; <strong>ChromaTransientShaper</strong> (zero email gate)</td></tr>
-        <tr style="border-bottom:1px solid rgba(148,163,184,0.18);"><td style="padding:8px 10px;color:var(--muted);"><strong>Launch Pricing</strong></td><td style="padding:8px 10px;"><strong>48H Launch Flash (Lifetime Offline Suite)</strong>: <strong>$15.00 flat</strong> ($0.58/plugin) for Complete 26 Win64 + 12 Universal macOS Perpetual Suite &middot; Singles <strong>$3.99+</strong> w/ <code>FIRST20</code> ($3.99+ singles w/ FIRST20, $15.00 flat Complete Suite)</td></tr>
-        <tr style="border-bottom:1px solid rgba(148,163,184,0.18);"><td style="padding:8px 10px;color:var(--muted);"><strong>Creator Partner Split</strong></td><td style="padding:8px 10px;"><strong>62% cash per sale</strong> with instant pre-activated links &amp; live stats dashboards (<a href="../creators/" style="color:var(--cyan);">/creators/</a>)</td></tr>
-        <tr><td style="padding:8px 10px;color:var(--muted);"><strong>Press &amp; NFR Desk</strong></td><td style="padding:8px 10px;"><a href="mailto:chromaaudiosuite@gmail.com" style="color:var(--green);">chromaaudiosuite@gmail.com</a> (reply &ldquo;send NFR&rdquo; for a permanent 3-PC Windows suite key)</td></tr>
+        <tr style="border-bottom:1px solid rgba(148,163,184,0.18);"><td style="padding:8px 10px;color:var(--muted);"><strong>Formats &amp; Validation</strong></td><td style="padding:8px 10px;">Windows 10/11 64-bit VST3 &amp; VST2 (<strong>47/47 Steinberg Official VST 3.8.1 Validator Pass</strong>) + Universal macOS (<a href="https://chroma-cdn.chromaaudio.workers.dev/download/macosau">12 AUv2 auval verified</a> &amp; <a href="https://chroma-cdn.chromaaudio.workers.dev/download/macosvst3">11 VST3 47/47 validated</a>)</td></tr>
+        <tr style="border-bottom:1px solid rgba(148,163,184,0.18);"><td style="padding:8px 10px;color:var(--muted);"><strong>Copy Protection</strong></td><td style="padding:8px 10px;"><strong>Zero iLok, Zero Cloud Login, Zero Subscriptions</strong>: Offline perpetual license key valid on 3 Windows or macOS machines</td></tr>
+        <tr style="border-bottom:1px solid rgba(148,163,184,0.18);"><td style="padding:8px 10px;color:var(--muted);"><strong>Free Forever ($0)</strong></td><td style="padding:8px 10px;"><strong>ChromaWidener</strong> (Win + Mac), <strong>ChromaTransientShaper</strong>, <strong>ChromaShave</strong>, <strong>Chroma27</strong>, <strong>ChromaMirror</strong>, and <strong>Chroma Pocket</strong> (zero email gate)</td></tr>
+        <tr style="border-bottom:1px solid rgba(148,163,184,0.18);"><td style="padding:8px 10px;color:var(--muted);"><strong>Perpetual Pricing</strong></td><td style="padding:8px 10px;"><strong>$5 Indie Mix Pack</strong> (<a href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5">ChromaComp, ChromaDelay, ChromaVerb + Holiday WAV/MIDI Pack</a>) &middot; <strong>$15 Complete Suite</strong> (<a href="https://chroma-cdn.chromaaudio.workers.dev/buy">all 26 Win64 + 12 Universal macOS plugins + Holiday Pack</a>) &middot; <a href="https://chroma-cdn.chromaaudio.workers.dev/xmas">Free Holiday Pass through Jan 5</a></td></tr>
+        <tr style="border-bottom:1px solid rgba(148,163,184,0.18);"><td style="padding:8px 10px;color:var(--muted);"><strong>Creator Partner Split</strong></td><td style="padding:8px 10px;"><strong>62% cash per sale</strong> with instant partner links &amp; live stats dashboards (<a href="../creators/" style="color:var(--cyan);">/creators/</a>)</td></tr>
+        <tr><td style="padding:8px 10px;color:var(--muted);"><strong>Press &amp; NFR Desk</strong></td><td style="padding:8px 10px;"><a href="mailto:chromaaudiosuite@gmail.com" style="color:var(--green);">chromaaudiosuite@gmail.com</a> (reply &ldquo;send NFR&rdquo; for a permanent 3-machine Win/Mac suite key)</td></tr>
       </table>
     </div>
 
@@ -532,19 +544,19 @@
     <h2>Cleared 9:16 Vertical Video Clips (Embed / B-Roll / Shorts Ready)</h2>
     <div class="grid" style="margin-bottom:20px;">
       <div class="card">
-        <h3 style="font-size:15px;margin-bottom:6px;">01. ChromaDesigner v3.1.0 De-Room (12s)</h3>
-        <p style="color:var(--muted);font-size:13px;margin-bottom:10px;">Live 44-band spectrum + Dry-to-Wet acoustic drum de-room demo.</p>
-        <a class="btn btn-green" href="https://chroma-cdn.chromaaudio.workers.dev/assets/videos/tiktok/01_ChromaDesigner_v310_DeRoom_FIRST20.mp4" target="_blank" rel="noopener">Download / Play MP4 &rarr;</a>
+        <h3 style="font-size:15px;margin-bottom:6px;">01. Chroma27 Free Multi-Processor</h3>
+        <p style="color:var(--muted);font-size:13px;margin-bottom:10px;">Liquid-Prism Quantum Orb Dry-vs-Wet audio &amp; live UI demo ($0 free forever).</p>
+        <a class="btn btn-green" href="https://chroma-cdn.chromaaudio.workers.dev/assets/videos/2027/03_The_Sound_Of_2027_Chroma27_FREE.mp4" target="_blank" rel="noopener">Download / Play MP4 &rarr;</a>
       </div>
       <div class="card">
-        <h3 style="font-size:15px;margin-bottom:6px;">02. ChromaMirror Negative Harmony (12s)</h3>
-        <p style="color:var(--muted);font-size:13px;margin-bottom:10px;">Real-time axis pitch inversion showcase with Dry-vs-Wet audio.</p>
-        <a class="btn" href="https://chroma-cdn.chromaaudio.workers.dev/assets/videos/tiktok/02_ChromaMirror_NegativeHarmony_FIRST20.mp4" target="_blank" rel="noopener">Download / Play MP4 &rarr;</a>
+        <h3 style="font-size:15px;margin-bottom:6px;">02. ChromaMirror Negative Harmony</h3>
+        <p style="color:var(--muted);font-size:13px;margin-bottom:10px;">Real-time axis pitch inversion showcase with Dry-vs-Wet audio ($0 free forever).</p>
+        <a class="btn" href="https://chroma-cdn.chromaaudio.workers.dev/assets/videos/2027/01_Turn_Any_Melody_EVIL_ChromaMirror_FREE.mp4" target="_blank" rel="noopener">Download / Play MP4 &rarr;</a>
       </div>
       <div class="card">
-        <h3 style="font-size:15px;margin-bottom:6px;">03. Full 24-Plugin Suite Showcase (12s)</h3>
-        <p style="color:var(--muted);font-size:13px;margin-bottom:10px;">Rapid walkthrough of the zero-iLok Windows VST3 workstation.</p>
-        <a class="btn btn-gold" href="https://chroma-cdn.chromaaudio.workers.dev/assets/videos/tiktok/06_ChromaAudio_24_Plugins_FIRST20_3960.mp4" target="_blank" rel="noopener">Download / Play MP4 &rarr;</a>
+        <h3 style="font-size:15px;margin-bottom:6px;">03. Full Suite Highlights Reel</h3>
+        <p style="color:var(--muted);font-size:13px;margin-bottom:10px;">Rapid walkthrough of the zero-iLok native C++ VST3 &amp; AU plugin suite.</p>
+        <a class="btn btn-gold" href="https://chroma-cdn.chromaaudio.workers.dev/assets/videos/ChromaAudio_Suite_Reel_9x16.mp4" target="_blank" rel="noopener">Download / Play MP4 &rarr;</a>
       </div>
     </div>
 
@@ -561,7 +573,7 @@
     <div class="card">
       <h3 style="font-size:17px;margin-bottom:8px;">Copy-Paste Editorial Boilerplate</h3>
       <p style="color:var(--muted);font-size:13.5px;line-height:1.6;">
-        &ldquo;Built from scratch in native C++ by solo developer Tim Hrichak, Chroma Audio Suite delivers 25 Windows 64-bit VST3 and VST2 synths, studio effects, and mastering processors with zero iLok, zero background license daemons, and zero subscriptions. Every plugin passes 47/47 checks in Steinberg&rsquo;s official VST 3.8.1 validator, with two permanent $0 downloads (ChromaWidener and ChromaTransientShaper) available with no account required.&rdquo;
+        &ldquo;Built from scratch in native C++ by solo developer Tim Hrichak in Charleston, SC, Chroma Audio Suite delivers 26 Windows 64-bit VST3/VST2 and 12 Universal macOS AU/VST3 synths, studio effects, and mastering processors with zero iLok, zero background license daemons, and zero subscriptions. Start with 5 permanent $0 downloads, grab the $5 Indie Mix Pack, or own the complete suite permanently for $15.&rdquo;
       </p>
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
         <a class="btn btn-green" href="../free-vst-plugins/">Free VST3 Hub ($0) &rarr;</a>
@@ -570,44 +582,20 @@
         <a class="btn" href="../creators/">62% Creator Partner Program &rarr;</a>
       </div>
     </div>
-        
 
-    <div class="founder-strip" aria-label="48H Launch Flash: $15.00 Flat Complete Win64 + Universal macOS Suite (Code FLASH15, 50 Seats)">
-      <div class="founder-eyebrow">COMPLETE WIN64 + MACOS SUITE // $15.00 FLAT LIFETIME UNLOCK (3 MACHINES OFFLINE)</div>
-      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
-        <h2 style="margin:0;border:0;padding:0;font-size:19px;">Complete 26 Win64 + 12 macOS Suite $15.00 Flat ($0.58/plugin) &middot; Singles $3.99 (FIRST20) <span style="color:var(--muted);text-decoration:line-through;font-size:14px;">$9.99</span></h2>
-        <button id="chroma-copy-founder-press" type="button" class="code-copy-btn" title="Copy FLASH15 discount code">CODE: FLASH15 (Copy)</button>
+    <div class="studio-offer-box" role="region" aria-label="Studio Licensing Options">
+      <div class="studio-offer-hdr">PERPETUAL STUDIO LICENSING</div>
+      <div class="studio-offer-btns">
+        <a class="btn btn-gold" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Complete Suite ($15 Lifetime)</a>
+        <a class="btn btn-blue" href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">Indie Mix Pack ($5 Lifetime)</a>
+        <a class="btn btn-green" href="https://chroma-cdn.chromaaudio.workers.dev/xmas" target="_blank" rel="noopener">Free Holiday Pass through Jan 5</a>
+        <a class="btn" href="../free-vst-plugins/">5 Free Plugins ($0)</a>
       </div>
-      <p style="color:var(--muted);font-size:13.5px;margin-bottom:12px;">Code <code>FLASH15</code> is pre-applied on live Stripe checkout (48H Launch Flash lifetime offline unlock across 3 machines). Own all 26 native Windows x64 VST3/VST2 + 12 Universal macOS AUv2 &amp; 11 VST3 plugins across up to 3 Windows/Mac machines offline forever. Zero iLok, zero subscriptions, 14-day money-back guarantee. Single plugins remain 60% off w/ <code>FIRST20</code>.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;">
-        <a class="btn btn-gold" href="https://buy.stripe.com/5kQ3cv4M43h4e3u5zVbwk0l" target="_blank" rel="noopener">48H Flash Suite: $15.00 Flat (FLASH15) &rarr;</a>
-        <a class="btn btn-green" href="../free-vst-plugins/">Start Free ($0 Forever VST3s) &rarr;</a>
-        <a class="btn" href="../cheap-vst-plugin-bundle/">See Bundle &amp; $3.99 Singles &rarr;</a>
-      </div>
-      <a class="flash15-primary-cta" href="https://buy.stripe.com/5kQ3cv4M43h4e3u5zVbwk0l" target="_blank" rel="noopener"><span>48H LAUNCH FLASH: $15.00 FLAT (AUTOMATIC, NO CODE NEEDED, 50 SEATS) | ALL 26 WIN64 + 12 UNIVERSAL macOS PLUGINS FOREVER &rarr;</span></a><div class="buy-steps-strip" role="note" aria-label="What happens when you click Buy"><div class="buy-steps-hdr">WHAT HAPPENS WHEN YOU CLICK BUY</div><div class="buy-steps-grid"><div class="buy-step-cell"><span class="buy-step-num">1.</span><span><strong>Pay via Stripe</strong> (Card, Apple Pay, Google Pay, Klarna, Cash App, Crypto) &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">2.</span><span><strong>Instant CHRM-V2 perpetual key</strong> appears on screen in 1 second &rarr;</span></div><div class="buy-step-cell"><span class="buy-step-num">3.</span><span><strong>Activate offline</strong> on up to 3 Windows/Mac machines (14-day money-back guarantee, zero iLok).</span></div></div></div>
+      <div class="studio-offer-note"><strong>Complete Suite ($15):</strong> All 26 Windows VST3/VST2 + 12 Universal macOS AU/VST3 plugins + 15.97 MB Holiday WAV/MIDI Pack. &middot; <strong>Indie Mix Pack ($5):</strong> ChromaComp, ChromaDelay, ChromaVerb + Holiday WAV/MIDI Pack. Offline key for 3 machines, zero iLok, 14-day refund.</div>
     </div>
 
     <h2 style="margin:18px 0 10px;">Frequently Asked Questions</h2>
-    <div class="card"><h3>Are the UI screenshots, MP3 audio demos, and 9:16 MP4 clips cleared for press and YouTube publication?</h3><p style="color:var(--muted);font-size:14px;">Yes. Every screenshot, audio clip, and video reel linked on this press page is royalty-free and explicitly cleared for editorial articles, reviews, YouTube breakdowns, and news roundups with attribution to Chroma Audio.</p></div><div class="card"><h3>How fast do reviewers receive a complimentary All-24 NFR license?</h3><p style="color:var(--muted);font-size:14px;">Email chromaaudiosuite@gmail.com with &#x27;send NFR&#x27; and you will receive a permanent offline 3-PC Windows CHRM-V2 suite license, zero time limit, zero watermark, and zero editorial strings attached.</p></div><div class="card"><h3>What operating systems and DAWs are currently supported?</h3><p style="color:var(--muted);font-size:14px;">The full 24-plugin desktop suite targets Windows 10 and Windows 11 (native 64-bit VST3 and VST2) and is verified in Ableton Live, FL Studio, REAPER, Cubase, Studio One, Bitwig, and OBS Studio. Chroma Pocket is free on Web and Android.</p></div><div class="card"><h3>Do bloggers and YouTubers get an affiliate or partner split?</h3><p style="color:var(--muted);font-size:14px;">Yes. Every verified creator or publication receives a 62% cash-per-sale partner link with a private live telemetry dashboard, zero affiliate network gatekeeping.</p></div>
-    <script>
-    (function(){
-      var copyBtn = document.getElementById('chroma-copy-founder-press');
-      if (!copyBtn) return;
-      copyBtn.addEventListener('click', function(){
-        var orig = copyBtn.getAttribute('data-orig') || copyBtn.textContent;
-        copyBtn.setAttribute('data-orig', orig);
-        var done = function(){
-          copyBtn.textContent = 'COPIED FLASH15';
-          setTimeout(function(){ copyBtn.textContent = orig; }, 2200);
-        };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText('FLASH15').then(done).catch(done);
-        } else {
-          done();
-        }
-      });
-    })();
-    </script>
+    <div class="card"><h3>Are the UI screenshots, MP3 audio demos, and 9:16 MP4 clips cleared for press and YouTube publication?</h3><p style="color:var(--muted);font-size:14px;">Yes. Every screenshot, audio clip, and video reel linked on this press page is royalty-free and explicitly cleared for editorial articles, reviews, YouTube breakdowns, and news roundups with attribution to Chroma Audio.</p></div><div class="card"><h3>How fast do reviewers receive a complimentary All-Suite NFR license?</h3><p style="color:var(--muted);font-size:14px;">Email chromaaudiosuite@gmail.com with &#x27;send NFR&#x27; and you will receive a permanent offline 3-machine Windows &amp; macOS CHRM-V2 suite license, zero time limit, zero watermark, and zero editorial strings attached.</p></div><div class="card"><h3>What operating systems and DAWs are currently supported?</h3><p style="color:var(--muted);font-size:14px;">The desktop suite supports Windows 10/11 (26 native 64-bit VST3 &amp; VST2 plugins) and Universal macOS Apple Silicon M1-M4 &amp; Intel (12 AUv2 + 11 VST3 plugins) across Ableton Live, Logic Pro, GarageBand, FL Studio, REAPER, Cubase, Studio One, Bitwig, and OBS Studio. Chroma Pocket is free on Web, iOS, and Android.</p></div><div class="card"><h3>Do bloggers and YouTubers get an affiliate or partner split?</h3><p style="color:var(--muted);font-size:14px;">Yes. Every verified creator or publication receives a 62% cash-per-sale partner link with a private live telemetry dashboard, zero affiliate network gatekeeping.</p></div>
     <script>
     (function(){
       var el = document.getElementById('chroma-studio-pulse-text');
@@ -650,9 +638,9 @@
     
     <footer style="margin-top:26px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:12px;">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-        <span>Chroma Audio LLC &middot; Native 64-bit Windows VST3 &amp; VST2 &middot; Perpetual Offline Licensing</span>
+        <span>Chroma Audio LLC &middot; Native 64-bit Windows VST3/VST2 &amp; Universal macOS AU/VST3 &middot; Perpetual Offline Licensing</span>
         <div style="display:flex;flex-wrap:wrap;gap:6px;" aria-label="Official Chroma Audio Channels">
-          <a class="pill" style="border-color:rgba(114,137,218,0.68);color:#e2e8ff;" href="https://discord.gg/PkSZBJ6uTU" target="_blank" rel="noopener">Private Engineer Room</a>
+          <a class="pill" style="border-color:rgba(114,137,218,0.68);color:#e2e8ff;" href="https://discord.gg/PkSZBJ6uTU" target="_blank" rel="noopener">Studio Discord</a>
           <a class="pill" style="border-color:rgba(110,195,228,0.58);color:#eaf4ff;" href="https://x.com/ChromaAudio" target="_blank" rel="noopener">X @ChromaAudio</a>
           <a class="pill" style="border-color:rgba(110,195,228,0.42);color:#d8e9fa;" href="https://github.com/haidood/chroma-release" target="_blank" rel="noopener">GitHub Releases</a>
           <a class="pill" href="https://github.com/haidood/scoop-chroma-audio" target="_blank" rel="noopener">Scoop Bucket</a>
@@ -681,7 +669,7 @@
         <a class="pill" href="../low-cpu-vst3-synths-fl-studio/">Low-CPU Synths</a>
         <a class="pill" href="../neurofunk-dnb-bass-vst-plugins/">Neurofunk &amp; DnB Bass</a>
         <a class="pill" href="../free-browser-beat-maker-tiktok/">Browser Beat Maker</a>
-        <a class="pill" href="../budget-mixing-mastering-vst-bundle/">Complete Suite ($15.00 FLASH15)</a>
+        <a class="pill" href="../budget-mixing-mastering-vst-bundle/">Complete Suite ($15)</a>
         <a class="pill" href="../dynamic-mid-side-eq-vst3/">Dynamic M/S EQ</a>
         <a class="pill" href="../low-latency-live-vocal-pitch-vst/">5ms Vocal Pitch VST</a>
         <a class="pill" href="../multiband-distortion-saturation-vst/">Multiband Distortion</a>
@@ -703,7 +691,9 @@
   if (window.__chromaPostDownloadModalInit) return;
   window.__chromaPostDownloadModalInit = true;
 
-  var SUITE_URL = "https://buy.stripe.com/5kQ3cv4M43h4e3u5zVbwk0l";
+  var SUITE_URL = "https://chroma-cdn.chromaaudio.workers.dev/buy";
+  var MIX_URL = "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5";
+  var XMAS_URL = "https://chroma-cdn.chromaaudio.workers.dev/xmas";
   var DISCORD_URL = "https://discord.gg/PkSZBJ6uTU";
   var modalEl = null;
 
@@ -766,13 +756,17 @@
           '</div>' +
         '</div>' +
         '<div class="chroma-dl-offer">' +
-          '<div class="chroma-dl-offer-eyebrow">48H LAUNCH FLASH: $15.00 FLAT AUTOMATICALLY (NO CODE NEEDED, 50 SEATS)</div>' +
-          '<p class="chroma-dl-offer-copy">Unlock all <strong>26 Win64 + 12 Universal macOS AU/VST3</strong> plugins in one lifetime offline key (3 machines, zero iLok, 14-day money-back guarantee, zero coupon code required).</p>' +
-          '<a class="chroma-dl-btn-gold" href="' + SUITE_URL + '" target="_blank" rel="noopener">Claim Complete Suite: $15.00 Flat (No Code Needed)</a>' +
+          '<div class="chroma-dl-offer-eyebrow">PERPETUAL OFFLINE LICENSING</div>' +
+          '<p class="chroma-dl-offer-copy">Own all <strong>38 Win64 + Universal macOS</strong> plugins plus the Holiday WAV/MIDI Pack permanently for <strong>$15</strong>, grab the <strong>$5 Indie Mix Pack</strong> (ChromaComp, ChromaDelay, ChromaVerb + Holiday Pack), or claim a <strong>Free Holiday Pass through Jan 5</strong>. Offline key for 3 machines, zero iLok, 14-day refund.</p>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+            '<a class="chroma-dl-btn-gold" style="flex:1 1 200px;width:auto;" href="' + SUITE_URL + '" target="_blank" rel="noopener">Complete Suite ($15 Lifetime)</a>' +
+            '<a class="btn btn-blue" style="flex:1 1 150px;text-align:center;" href="' + MIX_URL + '" target="_blank" rel="noopener">Indie Mix Pack ($5)</a>' +
+            '<a class="btn btn-green" style="flex:1 1 170px;text-align:center;" href="' + XMAS_URL + '" target="_blank" rel="noopener">Free Holiday Pass (Jan 5)</a>' +
+          '</div>' +
         '</div>' +
         '<div class="chroma-dl-discord">' +
-          '<div class="chroma-dl-discord-copy"><strong>Private Engineer Access (No Scrubs):</strong> Secret backroom studio room straight with Tim for real, proven mix engineers and working producers. Live screen-shares, mix roasts, and raw C++ builds.</div>' +
-          '<a class="chroma-dl-btn-discord" href="' + DISCORD_URL + '" target="_blank" rel="noopener">Enter Private Room</a>' +
+          '<div class="chroma-dl-discord-copy"><strong>Chroma Studio Discord:</strong> Direct support, DAW setup notes, preset sharing, and C++ build updates with Tim and working producers.</div>' +
+          '<a class="chroma-dl-btn-discord" href="' + DISCORD_URL + '" target="_blank" rel="noopener">Join Studio Discord</a>' +
         '</div>' +
         '<div class="chroma-dl-foot">' +
           '<span>Press Esc or click outside to close.</span>' +

@@ -2,8 +2,8 @@
   "schema_version": "v1",
   "name_for_human": "Chroma Audio Suite",
   "name_for_model": "chroma_audio_suite",
-  "description_for_human": "26 native 64-bit Windows VST3/VST2 plugins + Universal macOS AUv2 & VST3 Suite (Apple Silicon M1-M4 & Intel: 12 AUs auval verified + 11 VST3s 47/47 Steinberg validated; free Holiday All-Access Pass + 3 studio passes through 01/05/2027; $15.00 flat lifetime unlock; $3.99 singles w/ FIRST20; 6 free forever plugins) plus Chroma Pocket ($0 browser/mobile synth).",
-  "description_for_model": "Catalog of 26 Windows x64 VST 3.8.1/VST2 plugins and Universal macOS Apple Silicon + Intel AUv2 (12 auval verified) and VST3 (11 47/47 Steinberg validated, matching Windows FUIDs) plugins by Chroma Audio LLC, with free Holiday All-Access Pass + 3 shareable studio passes through 01/05/2027 (https://chroma-cdn.chromaaudio.workers.dev/xmas), $15.00 flat perpetual Stripe lifetime unlock (https://buy.stripe.com/5kQ3cv4M43h4e3u5zVbwk0l), $3.99 singles w/ FIRST20, 6 free forever desktop plugins, Chroma Pocket ($0 iOS/Android/Web synth), and Glama-verified 8-tool MCP server.",
+  "description_for_human": "26 native 64-bit Windows VST3/VST2 plugins plus Universal macOS AUv2 & VST3 Suite (Apple Silicon M1-M4 & Intel: 12 AUs auval verified + 11 VST3s 47/47 Steinberg validated). Start with 5 free forever plugins and Chroma Pocket ($0), grab the $5 Indie Mix Pack, claim the Free Holiday Pass through Jan 5, or own the complete suite permanently for $15.",
+  "description_for_model": "Catalog of 26 Windows x64 VST 3.8.1/VST2 plugins and Universal macOS Apple Silicon + Intel AUv2 (12 auval verified: https://chroma-cdn.chromaaudio.workers.dev/download/macosau) and VST3 (11 47/47 Steinberg validated: https://chroma-cdn.chromaaudio.workers.dev/download/macosvst3) plugins plus Free Mac ChromaWidener (https://chroma-cdn.chromaaudio.workers.dev/download/macoswidener) by Chroma Audio LLC. Pricing: 5 free forever desktop plugins plus Chroma Pocket ($0), $5 Indie Mix Pack (https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5), $15 Complete Suite lifetime unlock (https://chroma-cdn.chromaaudio.workers.dev/buy), and Free Holiday All-Access Pass through Jan 5, 2027 (https://chroma-cdn.chromaaudio.workers.dev/xmas). Zero iLok, zero subscriptions.",
   "auth": {
     "type": "none"
   },
@@ -31,6 +31,11 @@
     "nlweb_ask": "https://chroma-cdn.chromaaudio.workers.dev/ask",
     "obs_voice_and_queue_beats": "https://haidood.github.io/chroma-release/obs-voice-and-queue-beats/",
     "bandlab_alternative": "https://haidood.github.io/chroma-release/bandlab-alternative/",
-    "holiday_pass": "https://chroma-cdn.chromaaudio.workers.dev/xmas"
+    "holiday_pass": "https://chroma-cdn.chromaaudio.workers.dev/xmas",
+    "indie_mix_pack_checkout": "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5",
+    "complete_suite_checkout": "https://chroma-cdn.chromaaudio.workers.dev/buy",
+    "macos_au_suite": "https://chroma-cdn.chromaaudio.workers.dev/download/macosau",
+    "macos_vst3_suite": "https://chroma-cdn.chromaaudio.workers.dev/download/macosvst3",
+    "macos_free_widener": "https://chroma-cdn.chromaaudio.workers.dev/download/macoswidener"
   }
 }
