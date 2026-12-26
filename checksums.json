@@ -154,28 +154,28 @@
       "key": "precompiled/Chroma27.dll",
       "filename": "Chroma27.dll",
       "bytes": 555008,
-      "sha256": "ccb84ed07b73e56816ff328e55d39f38884450d619a9c1541c19e6ec2fcd4595",
+      "sha256": "3ac138f3279a2ca859a7954ca06d6941f7ba975172acb290db47d11399c0f033",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/Chroma27.dll"
     },
     {
       "key": "precompiled/Chroma27.vst3",
       "filename": "Chroma27.vst3",
-      "bytes": 691200,
-      "sha256": "cf336aea33014e8d892e720da57953d295b3ac18cef5eff1bd3138aa02f5ed80",
+      "bytes": 692224,
+      "sha256": "ecc0259210d68c8defa40658a4ebd6643132ff4bc6774ab3045957d6a9eea651",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/Chroma27.vst3"
     },
     {
       "key": "precompiled/ChromaComp.dll",
       "filename": "ChromaComp.dll",
-      "bytes": 738816,
-      "sha256": "c7628894f3d1001d17f338ec9a85ee51004200cdfbd4bf63e190efc8f5e0528e",
+      "bytes": 745472,
+      "sha256": "0708444c587ea076afa2c41121a35a4944a1b43960f8c4269865a356fe014dc7",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaComp.dll"
     },
     {
       "key": "precompiled/ChromaComp.vst3",
       "filename": "ChromaComp.vst3",
-      "bytes": 881152,
-      "sha256": "e9d03258ce50343231215ab5d780c4dcadbaabe0c6ca3976afd7c23644af022e",
+      "bytes": 888320,
+      "sha256": "84e29c74f36dfc58a4175d7ea116947f7d5e9b154361418f41687a587efe1807",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaComp.vst3"
     },
     {
@@ -195,169 +195,169 @@
     {
       "key": "precompiled/ChromaCoreVST.dll",
       "filename": "ChromaCoreVST.dll",
-      "bytes": 1507840,
-      "sha256": "ecb19fa599007ce6d5d9909be483bc0cf1fb20de632794cc093521faccc441f7",
+      "bytes": 1531392,
+      "sha256": "17937c9b0c5a720021538550a8f0acc5c45b289d667421539cb25fa224d5d344",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaCoreVST.dll"
     },
     {
       "key": "precompiled/ChromaCoreVST.vst3",
       "filename": "ChromaCoreVST.vst3",
-      "bytes": 1649152,
-      "sha256": "15936e85a24db40dcfb2d7a16f4e82d6637a6e34b7c3a00a6e1325212b95bbb0",
+      "bytes": 1675776,
+      "sha256": "f997873b08b1e54c3043a6a3893859732d13956d3f9c568964f606ee4e648ce9",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaCoreVST.vst3"
     },
     {
       "key": "precompiled/ChromaCrush.dll",
       "filename": "ChromaCrush.dll",
-      "bytes": 629248,
-      "sha256": "3650ca5859492d82ac40c127f0bbb63502c83772b44353152e8f8f8ab54e045e",
+      "bytes": 637440,
+      "sha256": "8d827536eb5f7afc5a13a8f29b4d4910735d79f75cb4bfde172aa26dad52cba2",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaCrush.dll"
     },
     {
       "key": "precompiled/ChromaCrush.vst3",
       "filename": "ChromaCrush.vst3",
-      "bytes": 769024,
-      "sha256": "317fdb05c7760a18ee79e73dbcbc3b1b623734d3bc32aa703811b425a4cc21e0",
+      "bytes": 778240,
+      "sha256": "8d6bb8665b9fc4449d13245851e140b75686791d83ef022416f7af9770830d39",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaCrush.vst3"
     },
     {
       "key": "precompiled/ChromaDarkHeart.dll",
       "filename": "ChromaDarkHeart.dll",
-      "bytes": 674304,
-      "sha256": "1dc4c2e9341d36feb334a6ce1434a5e03995c017ee81a8fbe810907dbe37f274",
+      "bytes": 680448,
+      "sha256": "f59527218797fc2de67fc732c75fbcb2457646d62f2cc92c12be189c483f252d",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDarkHeart.dll"
     },
     {
       "key": "precompiled/ChromaDarkHeart.vst3",
       "filename": "ChromaDarkHeart.vst3",
-      "bytes": 814592,
-      "sha256": "c8a3d5455e58598fe5edc4717026b4a2138d47982a5f902780f732ddf6d1f1aa",
+      "bytes": 820224,
+      "sha256": "caf0e227c4125218ffa9bb8bcf6eb7e9bebb265804f076c1c0e1fa452df4299e",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDarkHeart.vst3"
     },
     {
       "key": "precompiled/ChromaDeep.dll",
       "filename": "ChromaDeep.dll",
-      "bytes": 1169408,
-      "sha256": "bc1cd281083ab35b32c80051c3dd013c655e99870377e4e8e83bc91e0e8b48c9",
+      "bytes": 1172992,
+      "sha256": "7595df111a8ed2d8398ef7c68ccbdadc65cac598208b1089b99e26309ace5789",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDeep.dll"
     },
     {
       "key": "precompiled/ChromaDeep.vst3",
       "filename": "ChromaDeep.vst3",
-      "bytes": 1310720,
-      "sha256": "03c778f7c81a9e87e5d8da2eb6f5ec2f32d98fd44becb3f4842e681a29d2e50e",
+      "bytes": 1314816,
+      "sha256": "a5f7247b18e0a20a536611c26043259fa3ef5ddb90cd1b4346c47d52d07f572b",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDeep.vst3"
     },
     {
       "key": "precompiled/ChromaDelay.dll",
       "filename": "ChromaDelay.dll",
-      "bytes": 689152,
-      "sha256": "ba0ecca06ecb2cb20250ede088956f4cab327628169be0b4d7b284390212296e",
+      "bytes": 694784,
+      "sha256": "f88bfba41c7347b82c598a668e731295c83050fb09146ec6db630e30c0cb345e",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDelay.dll"
     },
     {
       "key": "precompiled/ChromaDelay.vst3",
       "filename": "ChromaDelay.vst3",
-      "bytes": 834048,
-      "sha256": "afd64b4d69bcd1ab0b5a66858915c78b113423b3ef856c753cf52ec2ef5782e1",
+      "bytes": 841216,
+      "sha256": "e165bbdd0bd9e07b5e26934da38e95d0db26834211aefbce5a1692694c87888b",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDelay.vst3"
     },
     {
       "key": "precompiled/ChromaDesigner.dll",
       "filename": "ChromaDesigner.dll",
-      "bytes": 622592,
-      "sha256": "e639bd3d1a69dc51b49fa59b155a1f6fdb45446fc596b4a6a7c12afd7a68ee66",
+      "bytes": 624640,
+      "sha256": "e1e130c73e7f86099f8c5294176270a02bc1d350655761dde7b91daf19d354e4",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDesigner.dll"
     },
     {
       "key": "precompiled/ChromaDesigner.vst3",
       "filename": "ChromaDesigner.vst3",
-      "bytes": 761344,
-      "sha256": "d1468785dba37678fd2fb3841e2af7b29120fa0ef3dabe6142fb27640ddfaa85",
+      "bytes": 764416,
+      "sha256": "93c9743bfb13b1b6cfa597c58996a1ca79da520c395fd69ccb2595abe219a2b4",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDesigner.vst3"
     },
     {
       "key": "precompiled/ChromaDrive.dll",
       "filename": "ChromaDrive.dll",
-      "bytes": 723456,
-      "sha256": "8470d55466c8e76c8d5c63e5cc2659775f31ddab8522229fdf7bb76701fe2e1a",
+      "bytes": 728064,
+      "sha256": "00a329cab0158859ee4c793ba56526c0688a64043fa6c8313b7ff0c590f8567f",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDrive.dll"
     },
     {
       "key": "precompiled/ChromaDrive.vst3",
       "filename": "ChromaDrive.vst3",
-      "bytes": 862208,
-      "sha256": "2960fb3fec6b149717f7e86e764e524daf8e96df123f1b1700d7fee15e325efa",
+      "bytes": 868352,
+      "sha256": "883aaa8247c81f37a501b13f8aeb5ed3e458b9d8935aa5c3523d94f9ac0c5462",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDrive.vst3"
     },
     {
       "key": "precompiled/ChromaEQ.dll",
       "filename": "ChromaEQ.dll",
-      "bytes": 697856,
-      "sha256": "35ce089cfbbfd015023b44e3338d37c3c3a2258abccfe69b7f3db3ce38520644",
+      "bytes": 699392,
+      "sha256": "5b2669c538968c8199e638fefa9ce0348cfacf27cb27f56bdb9716d06c964002",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaEQ.dll"
     },
     {
       "key": "precompiled/ChromaEQ.vst3",
       "filename": "ChromaEQ.vst3",
-      "bytes": 837120,
-      "sha256": "96c757639ab29893a669cecdbb11645f9ccf7e770a366ef2e6e99cd728130ccf",
+      "bytes": 839680,
+      "sha256": "69b8661426f04701083868bfec373cea99622dba0981078aaaf6e012be163623",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaEQ.vst3"
     },
     {
       "key": "precompiled/ChromaFhaser.dll",
       "filename": "ChromaFhaser.dll",
-      "bytes": 732672,
-      "sha256": "f982fae3286d641ae4cfaf15eab0b224060fcf6a2d7d19e039ba24ecceb1c7b6",
+      "bytes": 738816,
+      "sha256": "a55b46497f2c9d92d1a2f7aa8d3eac7460d4c7999d7d3c36d38cf3d42458d646",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaFhaser.dll"
     },
     {
       "key": "precompiled/ChromaFhaser.vst3",
       "filename": "ChromaFhaser.vst3",
-      "bytes": 870400,
-      "sha256": "2007be6aa1b1ed63b86a48de8103284bf8a2128960726bb72eea676be2b7a49f",
+      "bytes": 877056,
+      "sha256": "2aa93072782ad4d0a83e194be5f68224ea7294d1d1b02c1bd623a7960b579763",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaFhaser.vst3"
     },
     {
       "key": "precompiled/ChromaLattice.dll",
       "filename": "ChromaLattice.dll",
-      "bytes": 643072,
-      "sha256": "4abd7d3e9c9591e705856bf7b9b59f07a0099087eda943fa35cfc58cef0b6500",
+      "bytes": 645632,
+      "sha256": "f68e5b56585ff92881432209a86dad81add1464e84c57e22b549c2f326c8029e",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaLattice.dll"
     },
     {
       "key": "precompiled/ChromaLattice.vst3",
       "filename": "ChromaLattice.vst3",
-      "bytes": 786432,
-      "sha256": "877ff1e1e5e742bdae8e028f71aa2d72ddd02607019e665b398517a5db6b84f3",
+      "bytes": 788480,
+      "sha256": "872a4ae8ba1499f1e2701db9b1addbf09886712bb7d6db6cb352aea508a3664a",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaLattice.vst3"
     },
     {
       "key": "precompiled/ChromaMaster.dll",
       "filename": "ChromaMaster.dll",
-      "bytes": 793088,
-      "sha256": "bf61d59c5daef56e68974120cf88dcdb932a52599345d4360a7148d93be41040",
+      "bytes": 798208,
+      "sha256": "a23dbf08d695a5f4c3edfe32b5ff67ef3bfd9234deaa21a0017bb9b999e3fed4",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaMaster.dll"
     },
     {
       "key": "precompiled/ChromaMaster.vst3",
       "filename": "ChromaMaster.vst3",
-      "bytes": 927232,
-      "sha256": "02514eefa6b469f1ae15858b041275abfe9d3a66967b74ae70acad0430eb6b48",
+      "bytes": 932864,
+      "sha256": "5bb86a6fcb583dd6c5c5fb7fffbb3b21df8be4a60d5afecb4af84c727704eb19",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaMaster.vst3"
     },
     {
       "key": "precompiled/ChromaMirror.dll",
       "filename": "ChromaMirror.dll",
-      "bytes": 668672,
-      "sha256": "789b4f0d653711ef91256dcc0dbc940fd6f83b6b56301aa60dfdcf142b4385ce",
+      "bytes": 671744,
+      "sha256": "785d7977adaa53403bab9c12d4adf73631836ef91ad884251b2eac210cb940e5",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaMirror.dll"
     },
     {
       "key": "precompiled/ChromaMirror.vst3",
       "filename": "ChromaMirror.vst3",
-      "bytes": 809472,
-      "sha256": "9c297096fe5d3b38e0e5929ef96ffadf6a94f0e361197c78551b5b943b143c97",
+      "bytes": 812544,
+      "sha256": "14041d8fea958569c9c32daf26f40e38eafb3301026d117296c38e5bdd025d1e",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaMirror.vst3"
     },
     {
@@ -426,155 +426,155 @@
     {
       "key": "precompiled/ChromaPolygonal.dll",
       "filename": "ChromaPolygonal.dll",
-      "bytes": 597504,
-      "sha256": "531bd95b9d48e4380230779c308770a72a72a60dfb65ff203d524fd95a82b76e",
+      "bytes": 600064,
+      "sha256": "05d1d58cb9974a24ba4fa22a9fcdf6d920d61bf8cf44b1480e7d2e68c021bb2e",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaPolygonal.dll"
     },
     {
       "key": "precompiled/ChromaPolygonal.vst3",
       "filename": "ChromaPolygonal.vst3",
-      "bytes": 738304,
-      "sha256": "d5e96d9381fe0ae1cece230edfcc2e0559a3fcc9459928a00c8586d94ef2d65d",
+      "bytes": 741376,
+      "sha256": "6d94d7a5ab77e80d5d299d25d2d95f88306bd13b935269d7ae262c55669e285d",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaPolygonal.vst3"
     },
     {
       "key": "precompiled/ChromaPulse.dll",
       "filename": "ChromaPulse.dll",
-      "bytes": 940032,
-      "sha256": "c318b85da6f48fe047ed9852a6b15bbf1519d0baad18f32c330640003fa17a7c",
+      "bytes": 949760,
+      "sha256": "d3f6239241e2297216d17f352c93733643c40b9de952c953411516fceb49dcb2",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaPulse.dll"
     },
     {
       "key": "precompiled/ChromaPulse.vst3",
       "filename": "ChromaPulse.vst3",
-      "bytes": 1086464,
-      "sha256": "7e11f13bc25915168a54452b96b2ae25b1c1fef89a87a16509106651063313d9",
+      "bytes": 1097216,
+      "sha256": "23442e6c62da3d5b4b41c7c763fd074ebe0934af4351ed215c76cdc9a5166a5a",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaPulse.vst3"
     },
     {
       "key": "precompiled/ChromaScramble.dll",
       "filename": "ChromaScramble.dll",
-      "bytes": 720896,
-      "sha256": "6f9da8df93507d7bafa8fd5603e278950f6175cccb485af3af04d58439966993",
+      "bytes": 728576,
+      "sha256": "03e824850de78940305099d9174725b76da80ee3ba7f3be9f137a682c5d6e1f1",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaScramble.dll"
     },
     {
       "key": "precompiled/ChromaScramble.vst3",
       "filename": "ChromaScramble.vst3",
-      "bytes": 858112,
-      "sha256": "87682cc09d53b6fad298433d448c1acc6d49d7a3c7a991ac706e33669a70f4f0",
+      "bytes": 866304,
+      "sha256": "c6228db833bfec812d5b9180b34b985bdc011cf2220531ea16b6547c3db96588",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaScramble.vst3"
     },
     {
       "key": "precompiled/ChromaShave.dll",
       "filename": "ChromaShave.dll",
-      "bytes": 647680,
-      "sha256": "68c85b28a1543eb1cbb3fe544ba552815204fa1a56b0f7fd8f3d5eed94adfc34",
+      "bytes": 650240,
+      "sha256": "9ed0ec4e9316a63b490faac0bd1c1a3ba8c3df68ae3f81404df16791110537f0",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaShave.dll"
     },
     {
       "key": "precompiled/ChromaShave.vst3",
       "filename": "ChromaShave.vst3",
-      "bytes": 786432,
-      "sha256": "c26d07e38f4849716202cef1c6aa8847f31dfd05b1b015b622a70f7ea39ec8cc",
+      "bytes": 789504,
+      "sha256": "b5cb9679fe2fd4a6198848febbd893262a1461becc6ca5d98bdb2b01e26cd9b4",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaShave.vst3"
     },
     {
       "key": "precompiled/ChromaSlice.dll",
       "filename": "ChromaSlice.dll",
-      "bytes": 659456,
-      "sha256": "7ae9baa3257b5efabd3f36517d2d6b498c1fedf8ec16c8610bcbbd398e002fa1",
+      "bytes": 667136,
+      "sha256": "125effba24791caa2570fc20e745530fe8d56c6ae4b3b9ab92f4bc41ab623d22",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaSlice.dll"
     },
     {
       "key": "precompiled/ChromaSlice.vst3",
       "filename": "ChromaSlice.vst3",
-      "bytes": 800256,
-      "sha256": "0d15cff927af4cb439b56877957581e797292ca108164f8898c6bae222199504",
+      "bytes": 809984,
+      "sha256": "fd95d0d1884599ceab09fb0dd71d30f9e8efafe2dbdde8beb265fb1ad54f70eb",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaSlice.vst3"
     },
     {
       "key": "precompiled/ChromaTransientShaper.dll",
       "filename": "ChromaTransientShaper.dll",
-      "bytes": 606720,
-      "sha256": "7a4c1e94cb709b1c99a4f3a1d96806d600e587d0a84863a818ab0402461e789e",
+      "bytes": 616448,
+      "sha256": "34e01ed0345a9175e768e06fdffd13b0f55a44e0539ddfd2e70bc4d9c3696353",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaTransientShaper.dll"
     },
     {
       "key": "precompiled/ChromaTransientShaper.vst3",
       "filename": "ChromaTransientShaper.vst3",
-      "bytes": 747008,
-      "sha256": "d561b00aff065696b09358ee02d66ff663997367166577eae9a0da834bbbed50",
+      "bytes": 756224,
+      "sha256": "02674d56f84bc6c318bce986f712ccbd72d318ca53aed6f3a5d959f557f5524b",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaTransientShaper.vst3"
     },
     {
       "key": "precompiled/ChromaUpdater.exe",
       "filename": "ChromaUpdater.exe",
-      "bytes": 245248,
-      "sha256": "d12d7c8f23dd73fc9a40a9c6be0b4c51c915f0cc1f364d1c382a3f04c601dd3b",
+      "bytes": 246784,
+      "sha256": "53dcf94d0a9e0ad96cddeb7a9edb75f45c0fd817edfe54cd7577ba0ea0a7cca5",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaUpdater.exe"
     },
     {
       "key": "precompiled/ChromaVerb.dll",
       "filename": "ChromaVerb.dll",
-      "bytes": 842752,
-      "sha256": "7cda200c99474398c1cfedf8bb975db0db732706daf68f1d07266846fdcea393",
+      "bytes": 846848,
+      "sha256": "a85751b7e4b8b40daf0b92297f32dd13fb64a8d2bcf9a6f300208badc9dbcd40",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaVerb.dll"
     },
     {
       "key": "precompiled/ChromaVerb.vst3",
       "filename": "ChromaVerb.vst3",
-      "bytes": 984576,
-      "sha256": "08075c0fe0a0f4cdca61bdbac760d4e4100e4bc04868edf3bf81fc8fee098cb2",
+      "bytes": 990208,
+      "sha256": "e1da63c8ad5e80505030166a6d8f306f9091fd7c89a2030438ae670f2a290a1d",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaVerb.vst3"
     },
     {
       "key": "precompiled/ChromaVeyra.vst3",
       "filename": "ChromaVeyra.vst3",
-      "bytes": 783360,
-      "sha256": "76f4bfec365bbbf22f36be4490da8f2cc87fb6412233dc11c12618da569837cc",
+      "bytes": 786944,
+      "sha256": "463021a7b5be5d7fb64c5941e5d6f72b4ff94fc97192cbaa1d93b88331319deb",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaVeyra.vst3"
     },
     {
       "key": "precompiled/ChromaVoice.dll",
       "filename": "ChromaVoice.dll",
-      "bytes": 745472,
-      "sha256": "90e631029d50ea0e45c7da0d091e4b7a4bccad77e0d6c98b7254e0d3af7f1428",
+      "bytes": 750592,
+      "sha256": "6c729bb9b2e15a7ee02970688389b36e9443acc3aa9f7deed594e2e45610dc13",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaVoice.dll"
     },
     {
       "key": "precompiled/ChromaVoice.vst3",
       "filename": "ChromaVoice.vst3",
-      "bytes": 886784,
-      "sha256": "2ba2ae83bea8df1695e0fa7c23e2fc27e4f1c78f2bb31bd3441b80a0910a50da",
+      "bytes": 893440,
+      "sha256": "d0999c37b16f0937d017a03db0df477ecfa8e8de8ddfce9e111846736a753124",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaVoice.vst3"
     },
     {
       "key": "precompiled/ChromaWidener.dll",
       "filename": "ChromaWidener.dll",
-      "bytes": 631296,
-      "sha256": "9076f4f6abedc23e9c67924c4acb3cca78163a36bf1d244337784fc7843013ac",
+      "bytes": 640000,
+      "sha256": "2809b3ed76ec5081ceca9773bf8d4046bd8afac664412f03f936f3d059ae5fba",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaWidener.dll"
     },
     {
       "key": "precompiled/ChromaWidener.vst3",
       "filename": "ChromaWidener.vst3",
-      "bytes": 770560,
-      "sha256": "1c14e13f645d3bfc139043dd84bb960fdb10930d00da26eb9919faea2cde9c43",
+      "bytes": 779776,
+      "sha256": "47bdacbd23c35ece9ac5b7af1e74192988de5d6bc846c91e30672337ead7e410",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaWidener.vst3"
     },
     {
       "key": "precompiled/ChromaX.dll",
       "filename": "ChromaX.dll",
-      "bytes": 739840,
-      "sha256": "946943785a44406b99ad6b0c14623d19b3bcaa9c6cea7d2d425d8ef6766800cc",
+      "bytes": 747520,
+      "sha256": "1d0cd5913db9063b068ea7f3e3ee8e26ab3110e25658b0b1a3c9347aa129a6f4",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaX.dll"
     },
     {
       "key": "precompiled/ChromaX.vst3",
       "filename": "ChromaX.vst3",
-      "bytes": 881152,
-      "sha256": "8a8129bfc3946865f9397b941d592318fbb6f42528ab1c61cbca9fc0972b37ab",
+      "bytes": 891392,
+      "sha256": "0f6a833737c0150b36e53286e4d6c80a70a29375306d1e2618e375a592256fb6",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaX.vst3"
     },
     {
