@@ -148,7 +148,7 @@
       ]
     }
   },
-  "file_count": 65,
+  "file_count": 69,
   "files": [
     {
       "key": "precompiled/Chroma27.dll",
@@ -604,6 +604,34 @@
       "bytes": 919267,
       "sha256": "88c2dd43b05840855c3d481cd9e9a070f07a80acc2ee8a00b11d234253673d04",
       "cdn_url": "https://haidood.github.io/chroma-release/download/macos/Chroma-Logic-Voice-Deep.zip"
+    },
+    {
+      "key": "macos/ChromaAudio_macOS_Universal_AU_Suite.dmg",
+      "filename": "ChromaAudio_macOS_Universal_AU_Suite.dmg",
+      "bytes": 2848321,
+      "sha256": "580462ac3868a5abd9d5a4dc89591bbc6ef8866256366f4f0eee00d94f61013c",
+      "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaAudio_macOS_Universal_AU_Suite.dmg"
+    },
+    {
+      "key": "macos/ChromaAudio_macOS_Universal_VST3_Suite.dmg",
+      "filename": "ChromaAudio_macOS_Universal_VST3_Suite.dmg",
+      "bytes": 3615992,
+      "sha256": "c92b26f46a8d91a85a905d7ae0e70e5c14d191e23c6ad5605133881807b4d7c5",
+      "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaAudio_macOS_Universal_VST3_Suite.dmg"
+    },
+    {
+      "key": "macos/ChromaWidener_macOS_Free_Universal.zip",
+      "filename": "ChromaWidener_macOS_Free_Universal.zip",
+      "bytes": 433619,
+      "sha256": "87dfb4dc1d2b620583dacd99224fd6619a6b5071ff956ca748521e65309e0ad0",
+      "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaWidener_macOS_Free_Universal.zip"
+    },
+    {
+      "key": "precompiled/ChromaAudioSuite_Setup_x64.exe",
+      "filename": "ChromaAudioSuite_Setup_x64.exe",
+      "bytes": 19012722,
+      "sha256": "1f63277d1fd71ba49bd1160f039811def8c2c2be4cafa0975d0db2f0217ad5de",
+      "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaAudioSuite_Setup_x64.exe"
     }
   ]
 }
