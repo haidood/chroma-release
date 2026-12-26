@@ -1527,7 +1527,13 @@
               <div class="tier-name">Indie Mix Pack</div>
               <div class="tier-price-row"><span class="tier-price">$5</span><span class="tier-term">one-time</span></div>
               <p class="tier-desc">Perpetual offline key for ChromaComp, ChromaDelay, and ChromaVerb (3 machines, Win/Mac) plus the 15.97 MB Holiday WAV &amp; MIDI Starter Pack.</p>
-              <a class="tier-btn" href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">Buy Indie Mix Pack ($5)</a>
+              <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px;">
+                <div style="background:#080b10;border:1px solid #222b38;border-radius:6px;padding:8px 10px 2px;">
+                  <div style="font-size:11.5px;line-height:1.4;color:#9eb0c4;font-weight:500;">Hear the 24s A/B: Dry -&gt; + Free Widener &amp; Transient -&gt; + Comp, Delay &amp; Verb</div>
+                  <audio controls preload="none" style="width:100%;height:34px;margin:6px 0 10px;filter:invert(0.92) hue-rotate(180deg) contrast(0.95);border-radius:6px;" src="https://chroma-cdn.chromaaudio.workers.dev/stems/indie_mix_pack_ab_demo.mp3"></audio>
+                </div>
+                <a class="tier-btn" href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">Buy Indie Mix Pack ($5)</a>
+              </div>
             </div>
             <div class="tier-card tier-card-featured">
               <div class="tier-name">Complete Suite</div>
@@ -1543,6 +1549,7 @@
               <a class="hw-btn" href="https://chroma-cdn.chromaaudio.workers.dev/download/macosau">macOS Universal AU Suite (12 Plugins)</a>
               <a class="hw-btn" href="https://chroma-cdn.chromaaudio.workers.dev/download/macosvst3">macOS Universal VST3 Suite (11 Plugins)</a>
               <a class="hw-btn" href="https://chroma-cdn.chromaaudio.workers.dev/download/macoswidener">Free Mac ChromaWidener</a>
+              <a class="hw-btn" href="https://github.com/haidood/homebrew-chroma-audio" target="_blank" rel="noopener" title="brew tap haidood/chroma-audio">Homebrew Tap (macOS)</a>
             </div>
           </div>
         </section>
@@ -4866,6 +4873,8 @@ const DEMO_URL = "https://chroma-cdn.chromaaudio.workers.dev/demo";
 const MAC_AU_URL = "https://chroma-cdn.chromaaudio.workers.dev/download/macosau";
 const MAC_VST3_URL = "https://chroma-cdn.chromaaudio.workers.dev/download/macosvst3";
 const MAC_WIDENER_URL = "https://chroma-cdn.chromaaudio.workers.dev/download/macoswidener";
+const HOMEBREW_TAP_URL = "https://github.com/haidood/homebrew-chroma-audio";
+const INDIE_AB_DEMO_URL = "https://chroma-cdn.chromaaudio.workers.dev/stems/indie_mix_pack_ab_demo.mp3";
 const WIN_UPDATER_URL = "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe";
 const DISCORD_URL = "https://discord.gg/PkSZBJ6uTU";
 
@@ -5398,7 +5407,13 @@ function renderPricingAndInstallers(hubPrefix) {
           <div class="tier-name">Indie Mix Pack</div>
           <div class="tier-price-row"><span class="tier-price">$5</span><span class="tier-term">one-time</span></div>
           <p class="tier-desc">Perpetual offline key for ChromaComp, ChromaDelay, and ChromaVerb (3 machines, Win/Mac) plus the 15.97 MB Holiday WAV &amp; MIDI Starter Pack.</p>
-          <a class="tier-btn" href="${BUY_MIX_URL}" target="_blank" rel="noopener">Buy Indie Mix Pack ($5)</a>
+          <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px;">
+            <div style="background:#080b10;border:1px solid #222b38;border-radius:6px;padding:8px 10px 2px;">
+              <div style="font-size:11.5px;line-height:1.4;color:#9eb0c4;font-weight:500;">Hear the 24s A/B: Dry -&gt; + Free Widener &amp; Transient -&gt; + Comp, Delay &amp; Verb</div>
+              <audio controls preload="none" style="width:100%;height:34px;margin:6px 0 10px;filter:invert(0.92) hue-rotate(180deg) contrast(0.95);border-radius:6px;" src="${INDIE_AB_DEMO_URL}"></audio>
+            </div>
+            <a class="tier-btn" href="${BUY_MIX_URL}" target="_blank" rel="noopener">Buy Indie Mix Pack ($5)</a>
+          </div>
         </div>
         <div class="tier-card tier-card-featured">
           <div class="tier-name">Complete Suite</div>
@@ -5414,6 +5429,7 @@ function renderPricingAndInstallers(hubPrefix) {
           <a class="hw-btn" href="${MAC_AU_URL}">macOS Universal AU Suite (12 Plugins)</a>
           <a class="hw-btn" href="${MAC_VST3_URL}">macOS Universal VST3 Suite (11 Plugins)</a>
           <a class="hw-btn" href="${MAC_WIDENER_URL}">Free Mac ChromaWidener</a>
+          <a class="hw-btn" href="${HOMEBREW_TAP_URL}" target="_blank" rel="noopener" title="brew tap haidood/chroma-audio">Homebrew Tap (macOS)</a>
         </div>
       </div>
     </section>
