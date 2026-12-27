@@ -106,7 +106,7 @@
       "name": "Can I test the paid plugins before purchasing?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Every paid synth, EQ, saturation, reverb, vocal, and mastering plugin includes a 14-day unrestricted trial, plus a Free Holiday Pass through January 5 at https://chroma-cdn.chromaaudio.workers.dev/xmas. You can purchase the Indie Mix Pack ($5 lifetime for ChromaComp, ChromaDelay, ChromaVerb, and the 15.97 MB Holiday WAV/MIDI Pack) at https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5 or the Complete Suite ($15 lifetime for all 26 Win64 + 12 macOS plugins + Holiday WAV/MIDI Pack) at https://chroma-cdn.chromaaudio.workers.dev/buy."
+        "text": "Yes. Every paid synth, EQ, saturation, reverb, vocal, and mastering plugin includes a 14-day unrestricted trial, plus a Free Holiday Pass through January 5 at https://chroma-cdn.chromaaudio.workers.dev/xmas. You can purchase the Indie Mix Pack ($5 lifetime for ChromaComp, ChromaDelay, ChromaVerb, and the 15.97 MB Holiday WAV/MIDI Pack) at https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5 or the Complete Suite ($15 lifetime for all 25 Win64 + 12 Universal macOS builds + Holiday WAV/MIDI Pack) at https://chroma-cdn.chromaaudio.workers.dev/buy."
       }
     }
   ]
@@ -1018,6 +1018,11 @@
       grid-template-columns: 1fr;
     }
   }
+  html, * { scrollbar-color: #263042 #090b0f; scrollbar-width: thin; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #090b0f; }
+  ::-webkit-scrollbar-thumb { background: #263042; border-radius: 6px; border: 2px solid #090b0f; }
+  ::-webkit-scrollbar-thumb:hover { background: #384760; }
 </style>
 </head>
 <body>
@@ -1125,7 +1130,7 @@
           <div>
             <h3 style="font-size:15.5px;margin-bottom:4px;">Complete Suite</h3>
             <div class="tier-price">$15 lifetime (one-time)</div>
-            <p class="tier-copy">All 26 Win64 VST3/VST2 plugins, 12 Universal macOS AUv2/VST3 plugins, and the 15.97 MB Holiday WAV/MIDI Pack.</p>
+            <p class="tier-copy">All 25 Win64 VST3/VST2 plugins, 12 Universal macOS AUv2/VST3 builds, and the 15.97 MB Holiday WAV/MIDI Pack.</p>
           </div>
           <a class="btn btn-gold" style="text-align:center;" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Get Complete Suite ($15)</a>
         </div>
@@ -1138,7 +1143,7 @@
           <div style="display:flex;flex-direction:column;gap:8px;">
             <div style="background:#05070c;border:1px solid #222b38;border-radius:6px;padding:8px 10px 2px;">
               <div style="font-size:11.5px;line-height:1.4;color:#9eb0c4;font-weight:500;">Hear the 24s A/B: Dry -&gt; + Free Widener &amp; Transient -&gt; + Comp, Delay &amp; Verb</div>
-              <audio controls preload="none" style="width:100%;height:34px;margin:6px 0 10px;filter:invert(0.92) hue-rotate(180deg) contrast(0.95);border-radius:6px;" src="https://chroma-cdn.chromaaudio.workers.dev/stems/indie_mix_pack_ab_demo.mp3"></audio>
+              <audio controls preload="metadata" style="width:100%;height:34px;margin:6px 0 10px;filter:invert(0.92) hue-rotate(180deg) contrast(0.95);border-radius:6px;" src="https://chroma-cdn.chromaaudio.workers.dev/stems/indie_mix_pack_ab_demo.mp3"></audio>
             </div>
             <a class="btn btn-blue" style="text-align:center;" href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">Get Indie Mix Pack ($5)</a>
           </div>
@@ -1183,7 +1188,7 @@
     <div class="card"><h3>What is ChromaWidener and does it require an account?</h3><p style="color:var(--muted);font-size:14px;">ChromaWidener is a free phase-safe 3-band stereo widener with comb-free allpass diffusion, binaural depth early reflections, Side Air Silk, and a 48 dB/oct sub-bass mono anchor (20-300 Hz). Download <a href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaWidener">Windows x64 VST3/VST2</a> or <a href="https://chroma-cdn.chromaaudio.workers.dev/download/macoswidener">Universal macOS Apple Silicon and Intel AU/VST3</a> (432 KB) with no account required.</p></div>
     <div class="card"><h3>Is ChromaTransientShaper free without signup?</h3><p style="color:var(--muted);font-size:14px;">Yes. ChromaTransientShaper is free forever with an attack and sustain dial plus a dual-trace oscilloscope to refine kick punch, snare crack, and acoustic transients cleanly. Download it at <a href="https://chroma-cdn.chromaaudio.workers.dev/download/ChromaTransientShaper">chroma-cdn.chromaaudio.workers.dev/download/ChromaTransientShaper</a>.</p></div>
     <div class="card"><h3>How do I install Chroma Audio plugins on Windows x64 and macOS?</h3><p style="color:var(--muted);font-size:14px;">On Windows, copy <code>.vst3</code> files into <code>C:\Program Files\Common Files\VST3\</code> or run <code>ChromaUpdater.exe</code>. On macOS (Apple Silicon M1-M4 arm64 and Intel x86_64), download the <a href="https://chroma-cdn.chromaaudio.workers.dev/download/macosau">Universal AU Suite</a> (12 <code>auval</code>-verified <code>.component</code> bundles) or <a href="https://chroma-cdn.chromaaudio.workers.dev/download/macosvst3">Universal VST3 Suite</a> (11 Steinberg 47/47 validated <code>.vst3</code> bundles) and copy to <code>~/Library/Audio/Plug-Ins/Components/</code> or <code>~/Library/Audio/Plug-Ins/VST3/</code>. Zero iLok or background services.</p></div>
-    <div class="card"><h3>Can I test the paid plugins before purchasing?</h3><p style="color:var(--muted);font-size:14px;">Yes. Every paid synth, EQ, saturation, reverb, vocal, and mastering plugin includes a 14-day unrestricted trial, plus a <a href="https://chroma-cdn.chromaaudio.workers.dev/xmas">Free Holiday Pass through January 5</a>. You can purchase the <a href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">Indie Mix Pack ($5 lifetime)</a> for ChromaComp, ChromaDelay, ChromaVerb, and the 15.97 MB Holiday WAV/MIDI Pack, or the <a href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Complete Suite ($15 lifetime)</a> for all 26 Win64 + 12 macOS plugins + Holiday WAV/MIDI Pack.</p></div>
+    <div class="card"><h3>Can I test the paid plugins before purchasing?</h3><p style="color:var(--muted);font-size:14px;">Yes. Every paid synth, EQ, saturation, reverb, vocal, and mastering plugin includes a 14-day unrestricted trial, plus a <a href="https://chroma-cdn.chromaaudio.workers.dev/xmas">Free Holiday Pass through January 5</a>. You can purchase the <a href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">Indie Mix Pack ($5 lifetime)</a> for ChromaComp, ChromaDelay, ChromaVerb, and the 15.97 MB Holiday WAV/MIDI Pack, or the <a href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Complete Suite ($15 lifetime)</a> for all 25 Win64 + 12 Universal macOS builds + Holiday WAV/MIDI Pack.</p></div>
 
     <script>
     (function(){
@@ -2728,7 +2733,7 @@
         '</div>' +
         '<div class="chroma-dl-offer">' +
           '<div class="chroma-dl-offer-eyebrow">PERPETUAL OFFLINE LICENSING</div>' +
-          '<p class="chroma-dl-offer-copy">Complete Suite ($15 lifetime): all 26 Win64 + 12 macOS plugins + 15.97 MB Holiday WAV/MIDI Pack. Or start with the Indie Mix Pack ($5 lifetime: ChromaComp, ChromaDelay, ChromaVerb + Holiday Pack).</p>' +
+          '<p class="chroma-dl-offer-copy">Complete Suite ($15 lifetime): all 25 Win64 + 12 Universal macOS builds + 15.97 MB Holiday WAV/MIDI Pack. Or start with the Indie Mix Pack ($5 lifetime: ChromaComp, ChromaDelay, ChromaVerb + Holiday Pack).</p>' +
           '<div class="chroma-dl-actions">' +
             '<a class="btn btn-gold" href="' + SUITE_URL + '" target="_blank" rel="noopener">Complete Suite ($15)</a>' +
             '<a class="btn btn-blue" href="' + MIX_PACK_URL + '" target="_blank" rel="noopener">Indie Mix Pack ($5)</a>' +

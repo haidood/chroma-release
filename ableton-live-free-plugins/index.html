@@ -30,7 +30,7 @@
 <meta name="twitter:site" content="@ChromaAudio">
 <meta name="twitter:creator" content="@ChromaAudio">
 <meta name="twitter:title" content="Free VST3 &amp; AU Plugins for Ableton Live (Windows &amp; macOS) | Chroma Audio">
-<meta name="twitter:description" content="Ableton Live 11 and 12 VST3 &amp; macOS AUv2 scan guide, Homebrew 1-liner, 5 permanently free plugins, and full 38-plugin Win/Mac suite with zero iLok.">
+<meta name="twitter:description" content="Ableton Live 11 and 12 VST3 &amp; macOS AUv2 scan guide, Homebrew 1-liner, 5 permanently free plugins, and all 25 Win64 + 12 Universal macOS builds with zero iLok.">
 <meta name="twitter:image" content="https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -45,7 +45,7 @@
   "url": "https://haidood.github.io/chroma-release/ableton-live-free-plugins/",
   "downloadUrl": "https://haidood.github.io/chroma-release/download/",
   "image": "https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png",
-  "description": "Native 64-bit C++ audio plugins verified for Ableton Live 11 and 12 on Windows x64 and Universal macOS (Apple Silicon and Intel). Includes 5 permanently free plugins (ChromaWidener, ChromaTransientShaper, ChromaShave, Chroma27, and ChromaMirror) and a full 38-plugin Win/Mac suite (26 Windows VST3/VST2 and 12 Universal macOS AUv2/VST3) with zero iLok and offline licensing.",
+  "description": "Native 64-bit C++ audio plugins verified for Ableton Live 11 and 12 on Windows x64 and Universal macOS (Apple Silicon and Intel). Includes 5 permanently free plugins (ChromaWidener, ChromaTransientShaper, ChromaShave, Chroma27, and ChromaMirror) and the complete suite (25 Windows VST3/VST2 and 12 Universal macOS AUv2/VST3 builds) with zero iLok and offline licensing.",
   "featureList": [
     "47/47 Steinberg VST 3.8.1 validator pass and Apple auval verified macOS AUv2",
     "Native Apple Silicon (M1-M4 arm64), Intel macOS (x86_64), and Windows x64 support",
@@ -72,7 +72,7 @@
     },
     {
       "@type": "Offer",
-      "name": "Chroma Audio Complete Suite (26 Win64 + 12 Universal macOS Plugins)",
+      "name": "Chroma Audio Complete Suite (25 Win64 + 12 Universal macOS Builds)",
       "price": "15.00",
       "priceCurrency": "USD",
       "availability": "https://schema.org/InStock",
@@ -140,7 +140,7 @@
       "name": "Which Chroma Audio plugins are permanently free for Ableton Live?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Five desktop plugins are permanently free with no signup, no subscription, and no iLok: ChromaWidener (Windows VST3/VST2 and Universal macOS AU/VST3), ChromaTransientShaper, ChromaShave, Chroma27, and ChromaMirror. All other plugins in the 38-plugin Windows and macOS suite include an unrestricted 14-day trial."
+        "text": "Five desktop plugins are permanently free with no signup, no subscription, and no iLok: ChromaWidener (Windows VST3/VST2 and Universal macOS AU/VST3), ChromaTransientShaper, ChromaShave, Chroma27, and ChromaMirror. All other plugins across the 25 Windows and 12 Universal macOS builds include an unrestricted 14-day trial."
       }
     },
     {
@@ -156,7 +156,7 @@
       "name": "What is included in the $5 Indie Mix Pack and the $15 Complete Suite?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Both are one-time offline licenses valid on up to 3 Windows or macOS machines with zero iLok, zero subscriptions, and a 14-day refund. The $5 Indie Mix Pack unlocks ChromaComp, ChromaDelay, ChromaVerb, and the 15.97 MB Holiday WAV/MIDI Pack. The $15 Complete Suite unlocks all 26 Windows x64 VST3/VST2 plugins, all 12 Universal macOS AUv2/VST3 plugins (38 total builds), and the Holiday WAV/MIDI Pack."
+        "text": "Both are one-time offline licenses valid on up to 3 Windows or macOS machines with zero iLok, zero subscriptions, and a 14-day refund. The $5 Indie Mix Pack unlocks ChromaComp, ChromaDelay, ChromaVerb, and the 15.97 MB Holiday WAV/MIDI Pack. The $15 Complete Suite unlocks all 25 Windows x64 VST3/VST2 plugins, all 12 Universal macOS AUv2/VST3 builds, and the Holiday WAV/MIDI Pack."
       }
     }
   ]
@@ -505,6 +505,11 @@
     .card { padding: 18px; }
     .btn-row .btn { width: 100%; text-align: center; }
   }
+  html, * { scrollbar-color: #263042 #090b0f; scrollbar-width: thin; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #090b0f; }
+  ::-webkit-scrollbar-thumb { background: #263042; border-radius: 6px; border: 2px solid #090b0f; }
+  ::-webkit-scrollbar-thumb:hover { background: #384760; }
 </style>
 </head>
 <body>
@@ -527,7 +532,7 @@
       </div>
       <h1>Free VST3 &amp; AU Plugins for Ableton Live (Windows &amp; macOS)</h1>
       <p class="lead">
-        Native 64-bit C++ audio plugins built for clean scanning and low CPU overhead in Ableton Live 11 and Live 12 across Windows x64 and Apple Silicon (M1-M4) or Intel macOS. Five plugins are permanently free with no account, no subscription, and no iLok, backed by a full 38-plugin Windows and macOS studio suite.
+        Native 64-bit C++ audio plugins built for clean scanning and low CPU overhead in Ableton Live 11 and Live 12 across Windows x64 and Apple Silicon (M1-M4) or Intel macOS. Five plugins are permanently free with no account, no subscription, and no iLok, backed by 25 Windows and 12 Universal macOS studio builds.
       </p>
       <div class="btn-row">
         <a class="btn btn-green" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe" download="ChromaUpdater.exe">Windows Installer (ChromaUpdater.exe)</a>
@@ -746,10 +751,10 @@
     </section>
 
     <section class="card" id="full-suite" aria-labelledby="full-suite-heading">
-      <div class="eyebrow" style="margin-bottom:4px;">COMPLETE 38-PLUGIN CROSS-PLATFORM SUITE / 14-DAY UNRESTRICTED TRIALS</div>
-      <h2 id="full-suite-heading">Full 38-Plugin Win64 &amp; Universal macOS Suite</h2>
+      <div class="eyebrow" style="margin-bottom:4px;">COMPLETE 25 WIN64 + 12 MACOS SUITE / 14-DAY UNRESTRICTED TRIALS</div>
+      <h2 id="full-suite-heading">Complete 25 Win64 &amp; 12 Universal macOS Suite</h2>
       <p class="muted">
-        Beyond the 5 permanently free plugins, the complete suite spans <strong>26 Windows x64 VST3/VST2 plugins</strong> and <strong>12 Universal macOS AUv2/VST3 plugins</strong> (12 AUv2 components + 11 matching-FUID VST3 bundles, 1,376 macOS presets). Every paid plugin opens with a 14-day unrestricted trial so you can check CPU load and audio quality inside your own Ableton Live sets.
+        Beyond the 5 permanently free plugins, the complete suite spans <strong>25 Windows x64 VST3/VST2 plugins</strong> and <strong>12 Universal macOS AUv2/VST3 builds</strong> (12 AUv2 components + 11 matching-FUID VST3 bundles, 1,376 macOS presets). Every paid plugin opens with a 14-day unrestricted trial so you can check CPU load and audio quality inside your own Ableton Live sets.
       </p>
       <div class="table-wrap">
         <table class="suite-table">
@@ -795,7 +800,7 @@
         </table>
       </div>
       <div class="btn-row" style="margin-top:14px;">
-        <a class="btn" href="../download/">All 38 Builds &amp; Direct Links</a>
+        <a class="btn" href="../download/">All 25 Win64 + 12 macOS Builds</a>
         <a class="btn" href="../benchmarks/">Steinberg Validator Benchmarks</a>
         <a class="btn" href="../checksums.json" target="_blank" rel="noopener">SHA-256 Checksums</a>
       </div>
@@ -831,7 +836,7 @@
           <div>
             <h3>Complete Suite</h3>
             <div class="tier-price">$15 lifetime (one-time)</div>
-            <p class="tier-copy">All 26 Windows x64 VST3/VST2 plugins, all 12 Universal macOS AUv2/VST3 plugins (38 builds total), and the 15.97 MB Holiday WAV/MIDI Pack.</p>
+            <p class="tier-copy">All 25 Windows x64 VST3/VST2 plugins, all 12 Universal macOS AUv2/VST3 builds, and the 15.97 MB Holiday WAV/MIDI Pack.</p>
           </div>
           <a class="btn btn-gold" style="text-align:center;" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Get Complete Suite ($15)</a>
         </div>
@@ -851,7 +856,7 @@
         </article>
         <article class="faq-item">
           <h3>Which Chroma Audio plugins are permanently free for Ableton Live?</h3>
-          <p>Five desktop plugins are permanently free with no signup, no subscription, and no iLok: ChromaWidener (Windows VST3/VST2 and Universal macOS AU/VST3), ChromaTransientShaper, ChromaShave, Chroma27, and ChromaMirror. All other plugins in the 38-plugin Windows and macOS suite include an unrestricted 14-day trial.</p>
+          <p>Five desktop plugins are permanently free with no signup, no subscription, and no iLok: ChromaWidener (Windows VST3/VST2 and Universal macOS AU/VST3), ChromaTransientShaper, ChromaShave, Chroma27, and ChromaMirror. All other plugins across the 25 Windows and 12 Universal macOS builds include an unrestricted 14-day trial.</p>
         </article>
         <article class="faq-item">
           <h3>Can I open an Ableton Live project across both Windows and macOS without losing plugin settings?</h3>
@@ -859,7 +864,7 @@
         </article>
         <article class="faq-item">
           <h3>What is included in the $5 Indie Mix Pack and the $15 Complete Suite?</h3>
-          <p>Both are one-time offline licenses valid on up to 3 Windows or macOS machines with zero iLok, zero subscriptions, and a 14-day refund. The <a href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">$5 Indie Mix Pack</a> unlocks ChromaComp, ChromaDelay, ChromaVerb, and the 15.97 MB Holiday WAV/MIDI Pack. The <a href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">$15 Complete Suite</a> unlocks all 26 Windows x64 VST3/VST2 plugins, all 12 Universal macOS AUv2/VST3 plugins (38 total builds), and the Holiday WAV/MIDI Pack.</p>
+          <p>Both are one-time offline licenses valid on up to 3 Windows or macOS machines with zero iLok, zero subscriptions, and a 14-day refund. The <a href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">$5 Indie Mix Pack</a> unlocks ChromaComp, ChromaDelay, ChromaVerb, and the 15.97 MB Holiday WAV/MIDI Pack. The <a href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">$15 Complete Suite</a> unlocks all 25 Windows x64 VST3/VST2 plugins, all 12 Universal macOS AUv2/VST3 builds, and the Holiday WAV/MIDI Pack.</p>
         </article>
       </div>
     </section>

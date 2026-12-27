@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<XML_DIZ_INFO>
+  <MASTER_PAD_VERSION_INFO>
+    <MASTER_PAD_VERSION>4.0</MASTER_PAD_VERSION>
+    <MASTER_PAD_EDITOR>Chroma Audio PAD 4.0 Builder</MASTER_PAD_EDITOR>
+    <MASTER_PAD_EDITOR_URL>https://haidood.github.io/chroma-release/</MASTER_PAD_EDITOR_URL>
+    <MASTER_PAD_INFO>Portable Application Description, or PAD for short, is a data set that is used by shareware authors to disseminate information to anyone interested in their software products.</MASTER_PAD_INFO>
+  </MASTER_PAD_VERSION_INFO>
+  <Company_Info>
+    <Company_Name>Chroma Audio LLC</Company_Name>
+    <Address_1></Address_1>
+    <Address_2></Address_2>
+    <City_Town>Charleston</City_Town>
+    <State_Province>SC</State_Province>
+    <Zip_Postal_Code></Zip_Postal_Code>
+    <Country>United States</Country>
+    <Company_WebSite_URL>https://haidood.github.io/chroma-release/</Company_WebSite_URL>
+    <Contact_Info>
+      <Author_First_Name>Tim</Author_First_Name>
+      <Author_Last_Name>Chroma Audio</Author_Last_Name>
+      <Author_Email>chromaaudiosuite@gmail.com</Author_Email>
+      <Contact_First_Name>Tim</Contact_First_Name>
+      <Contact_Last_Name>Chroma Audio</Contact_Last_Name>
+      <Contact_Email>chromaaudiosuite@gmail.com</Contact_Email>
+    </Contact_Info>
+    <Support_Info>
+      <Sales_Email>chromaaudiosuite@gmail.com</Sales_Email>
+      <Support_Email>chromaaudiosuite@gmail.com</Support_Email>
+      <General_Email>chromaaudiosuite@gmail.com</General_Email>
+      <Sales_Phone></Sales_Phone>
+      <Support_Phone></Support_Phone>
+      <General_Phone></General_Phone>
+      <Fax_Phone></Fax_Phone>
+    </Support_Info>
+  </Company_Info>
+  <Program_Info>
+    <Program_Name>Chroma Audio Suite</Program_Name>
+    <Program_Version>2026.12.26</Program_Version>
+    <Program_Release_Month>12</Program_Release_Month>
+    <Program_Release_Day>26</Program_Release_Day>
+    <Program_Release_Year>2026</Program_Release_Year>
+    <Program_Cost_Dollars>15.00</Program_Cost_Dollars>
+    <Program_Cost_Other_Code>USD</Program_Cost_Other_Code>
+    <Program_Cost_Other>5 plugins permanently free ($0); $5 Indie Mix Pack (ChromaComp, ChromaDelay, ChromaVerb + WAV/MIDI Pack); $15 Complete Suite lifetime license for all 25 Win64 VST3/VST2 and 12 Universal macOS AUv2/VST3 builds.</Program_Cost_Other>
+    <Program_Type>Shareware</Program_Type>
+    <Program_Release_Status>Major Update</Program_Release_Status>
+    <Program_Install_Support>Install and Uninstall</Program_Install_Support>
+    <Program_OS_Support>Win64,Windows 10,Windows 11</Program_OS_Support>
+    <Program_Language>English</Program_Language>
+    <Program_Change_Info>v2026.12.26: All-in-one x64 installer shipping 25 native Windows VST3/VST2 plugins (Steinberg VST 3.8.1 validator verified), 5 permanently free plugins (ChromaWidener, ChromaTransientShaper, ChromaShave, ChromaMirror, Chroma27), silent /S install, standard Windows ARP uninstall, and 12 Universal macOS AUv2/VST3 companion builds. SHA-256: E1C64B93F3C08FB660005A538AF58FBEF04017FAE685DB6CF3743B19D5A33967.</Program_Change_Info>
+    <Program_Specific_Category>Audio</Program_Specific_Category>
+    <Program_Category_Class>Audio &amp; Multimedia::Audio Plug-ins</Program_Category_Class>
+    <Program_Categories>Audio &amp; Multimedia :: Audio Plug-ins, Audio &amp; Multimedia :: Music Composition</Program_Categories>
+    <Program_System_Requirements>Windows 10 or Windows 11 (64-bit) with any 64-bit VST3 or VST2 host DAW (Ableton Live, FL Studio, REAPER, Cubase, Studio One, Bitwig Studio). Companion macOS 11+ Universal AUv2/VST3 builds also available.</Program_System_Requirements>
+    <Includes_JAVA_VM>N</Includes_JAVA_VM>
+    <Includes_VB_Runtime>N</Includes_VB_Runtime>
+    <Includes_DirectX>N</Includes_DirectX>
+    <File_Info>
+      <File_Size_Bytes>23053822</File_Size_Bytes>
+      <File_Size_K>22514</File_Size_K>
+      <File_Size_MB>21.99</File_Size_MB>
+    </File_Info>
+    <Expire_Info>
+      <Has_Expire_Info>Y</Has_Expire_Info>
+      <Expire_Count>14</Expire_Count>
+      <Expire_Based_On>Days</Expire_Based_On>
+      <Expire_Other_Info>5 plugins (ChromaWidener, ChromaTransientShaper, ChromaShave, ChromaMirror, Chroma27) never expire and remain free forever with zero account required. All 20 paid plugins include an unrestricted 14-day trial with no signup or credit card.</Expire_Other_Info>
+      <Expire_Month></Expire_Month>
+      <Expire_Day></Expire_Day>
+      <Expire_Year></Expire_Year>
+    </Expire_Info>
+  </Program_Info>
+  <Program_Descriptions>
+    <English>
+      <Keywords>vst3 plugins, audio plugin suite, synthesizer vst, reverb vst, eq plugin, mastering limiter, free vst, music production, windows vst3, no ilok</Keywords>
+      <Char_Desc_45>25 native Win64 VST3/VST2 synths and FX.</Char_Desc_45>
+      <Char_Desc_80>25 Win64 VST3/VST2 + 12 macOS AU plugins: 5 free forever, zero iLok, 14d trial.</Char_Desc_80>
+      <Char_Desc_250>Chroma Audio Suite packs 25 native 64-bit Windows VST3/VST2 and 12 Universal macOS AUv2/VST3 synths, drum tools, EQs, reverbs, delays, and mastering FX. Includes 5 free forever plugins, 14-day trials, $5 Mix Pack, $15 Suite, and zero iLok.</Char_Desc_250>
+      <Char_Desc_450>Chroma Audio Suite delivers 25 native 64-bit C++ Windows VST3/VST2 plugins plus 12 Universal macOS AUv2/VST3 builds for Apple Silicon and Intel. Built for low CPU load and offline ownership with zero iLok or subscriptions. One x64 installer ships 5 free forever plugins (ChromaWidener, ChromaTransientShaper, ChromaShave, ChromaMirror, Chroma27) plus unrestricted 14-day trials for all synthesizers, mixing, vocal, and mastering units.</Char_Desc_450>
+      <Char_Desc_2000>Chroma Audio Suite (v2026.12.26) bundles 25 native 64-bit Windows VST3/VST2 audio plugins built in C++ by Chroma Audio LLC in Charleston, SC, plus 12 Universal macOS AUv2/VST3 builds for Apple Silicon and Intel. Every plugin passes 47/47 checks in the Steinberg VST 3.8.1 validator, runs 100% offline with zero iLok or subscriptions, and supports standard Windows Add/Remove Programs uninstall.
+
+5 Permanently Free Plugins ($0, Zero Account Required):
+- ChromaWidener v3.1.0: Phase-safe stereo widener with comb-free allpass diffusion and 48 dB/oct sub-bass mono anchor.
+- ChromaTransientShaper v3.0.0: Dual-trace attack and sustain shaper for drums and percussion.
+- ChromaShave v0.2.0: Clip-residue tuned air and adaptive sub-bass processor.
+- ChromaMirror v1.1.0: Real-time polyphonic negative harmony and modal audio mirror.
+- Chroma27 v1.0.0: Multi-processor combining mirror pitch, clip-residue air, glass halo, and mono sub anchor.
+
+20 Paid Suite Plugins (Unrestricted 14-Day Built-In Trials):
+- Synths and Instruments: ChromaCore (256 presets), ChromaDeep (440 presets), ChromaX (West-Coast wavefolder/vector synth), ChromaPulse (drum workstation), ChromaPolygonal, ChromaLattice (MIDI generator), ChromaVeyra (VST3 rhythm synth).
+- Mixing, Space, Vocals and Mastering: ChromaEQ (8-band M/S dynamic EQ), ChromaComp (96-preset compressor), ChromaVerb (16-channel FDN reverb), ChromaDelay (8-engine echo), ChromaFhaser (BBD chorus/formant phaser), ChromaMaster (4-band limiter), ChromaVoice (5 ms live pitch/formant), ChromaDrive, ChromaDarkHeart, ChromaCrush, ChromaDesigner, ChromaSlice, ChromaScramble.
+
+Perpetual Licensing (Zero iLok, Zero Subscriptions):
+- $5 Indie Mix Pack: https://buy.stripe.com/4gM9AT7YgeZM9Ne0fBbwk0D
+- $15 Complete Suite (25 Win64 + 12 macOS): https://buy.stripe.com/5kQ3cv4M43h4e3u5zVbwk0l
+- Free Browser Sub-Fixer (&lt;120 Hz): https://haidood.github.io/chroma-release/tools/sub-fixer/</Char_Desc_2000>
+    </English>
+  </Program_Descriptions>
+  <Web_Info>
+    <Application_URLs>
+      <Application_Info_URL>https://haidood.github.io/chroma-release/</Application_Info_URL>
+      <Application_Order_URL>https://buy.stripe.com/5kQ3cv4M43h4e3u5zVbwk0l</Application_Order_URL>
+      <Application_Screenshot_URL>https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png</Application_Screenshot_URL>
+      <Application_Icon_URL>https://haidood.github.io/chroma-release/docs/assets/chroma_icon.png</Application_Icon_URL>
+      <Application_XML_File_URL>https://haidood.github.io/chroma-release/docs/pad/pad_chroma_audio.xml</Application_XML_File_URL>
+    </Application_URLs>
+    <Download_URLs>
+      <Primary_Download_URL>https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaAudioSuite_Setup_x64.exe</Primary_Download_URL>
+      <Secondary_Download_URL>https://github.com/haidood/chroma-release/releases/download/v2026.12.26/ChromaAudioSuite_Setup_x64.exe</Secondary_Download_URL>
+      <Additional_Download_URL_1>https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaAudio_macOS_Universal_AU_Suite.dmg</Additional_Download_URL_1>
+      <Additional_Download_URL_2>https://haidood.github.io/chroma-release/free-vst-plugins/</Additional_Download_URL_2>
+    </Download_URLs>
+  </Web_Info>
+  <Permissions>
+    <Distribution_Permissions>ChromaAudioSuite_Setup_x64.exe and the 5 permanently free plugins may be mirrored in unmodified form with attribution to Chroma Audio LLC.</Distribution_Permissions>
+    <EULA>Perpetual offline licenses cover up to 3 Windows or macOS machines per user with a 14-day refund policy. Freeware plugins carry zero commercial release restrictions. Redistribution with adware or third-party wrappers is strictly prohibited.</EULA>
+  </Permissions>
+</XML_DIZ_INFO>
