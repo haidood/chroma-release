@@ -734,12 +734,12 @@
   </url>
   <url>
     <loc>https://haidood.github.io/chroma-release/tools/ab-matrix/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.98</priority>
     <image:image>
       <image:loc>https://haidood.github.io/chroma-release/docs/assets/ChromaVerb_Screen.png</image:loc>
-      <image:title>Interactive 7-Genre Compiled-DLL A/B Listening Matrix | Chroma Audio</image:title>
+      <image:title>Interactive 9-Genre Compiled-DLL A/B Listening Matrix | Chroma Audio</image:title>
     </image:image>
   </url>
   <url>
@@ -6156,4 +6156,5 @@
   </url>
   <url><loc>https://haidood.github.io/chroma-release/tools/vocal-fixer/</loc><lastmod>2026-12-27</lastmod><priority>0.9</priority></url>
   <url><loc>https://haidood.github.io/chroma-release/tools/drum-punch/</loc><lastmod>2026-12-27</lastmod><priority>0.9</priority></url>
+  <url><loc>https://haidood.github.io/chroma-release/tools/stereo-widener/</loc><lastmod>2026-12-27</lastmod><priority>0.9</priority></url>
 </urlset>
