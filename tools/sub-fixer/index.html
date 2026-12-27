@@ -189,7 +189,11 @@
     --gold: #f6d379;
     --red: #f06a78;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; scrollbar-color: #263042 #040507; scrollbar-width: thin; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #040507; }
+  ::-webkit-scrollbar-thumb { background: #263042; border-radius: 6px; border: 2px solid #040507; }
+  ::-webkit-scrollbar-thumb:hover { background: #384760; }
   body {
     background: var(--bg);
     color: var(--text);
@@ -1172,11 +1176,11 @@
 
         <div class="tier-card tier-card-featured">
           <div>
-            <h3>Complete Suite (38 Plugins)</h3>
+            <h3>Complete Suite (25 Win + 12 Mac Builds)</h3>
             <div class="tier-price">$15 one-time (Lifetime)</div>
             <div class="tier-fx">USD $15 / CAD $19 / EUR 14 / GBP 12</div>
             <p class="tier-copy">
-              Unlocks <strong>ChromaMaster</strong> (true-peak mastering limiter, 5-band EQ, GPU spectrum and 3D waterfall), <strong>ChromaEQ</strong> (8-band M/S and dynamic EQ), and all 26 Win64 plus 12 Universal macOS plugins.
+              Unlocks <strong>ChromaMaster</strong> (true-peak mastering limiter, 5-band EQ, GPU spectrum and 3D waterfall), <strong>ChromaEQ</strong> (8-band M/S and dynamic EQ), and all 25 Win64 plus 12 Universal macOS builds.
             </p>
           </div>
           <a class="btn btn-gold btn-sm" style="width:100%;" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Get Complete Suite ($15)</a>
