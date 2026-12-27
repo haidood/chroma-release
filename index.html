@@ -1640,9 +1640,10 @@
           <p class="listen-sub">25 Windows VST3/VST2 and 15 macOS Universal AU/VST3 instruments and mix tools. Zero subscriptions, zero iLok. Press play.</p>
           <div class="listen-deck" id="listenDeck">
             <div class="listen-tabs" role="tablist" aria-label="Direct plugin listening clips">
-              <button type="button" class="listen-tab is-active" data-listen-idx="0" onclick="selectListenClip(0, true)">01 / Flashpoint</button>
-              <button type="button" class="listen-tab" data-listen-idx="1" onclick="selectListenClip(1, true)">02 / Changes</button>
-              <button type="button" class="listen-tab" data-listen-idx="2" onclick="selectListenClip(2, true)">03 / Spectrum</button>
+              <button type="button" class="listen-tab is-active" data-listen-idx="0" onclick="selectListenClip(0, true)">01 / Changes (Rap Flip)</button>
+              <button type="button" class="listen-tab" data-listen-idx="1" onclick="selectListenClip(1, true)">02 / Flashpoint</button>
+              <button type="button" class="listen-tab" data-listen-idx="2" onclick="selectListenClip(2, true)">03 / Changes (Ambient)</button>
+              <button type="button" class="listen-tab" data-listen-idx="3" onclick="selectListenClip(3, true)">04 / Spectrum</button>
             </div>
             <div class="listen-controls">
               <button type="button" id="heroAudioPlayBtn" class="listen-play-circle" aria-label="Play or pause listening clip" onclick="toggleHeroDemoAudio()">
@@ -1650,20 +1651,20 @@
               </button>
               <div class="listen-track-col">
                 <div class="listen-meta-row">
-                  <span id="listenStageNow" class="listen-stage-now">0:00 dry</span>
+                  <span id="listenStageNow" class="listen-stage-now">0:00 sample -4 st</span>
                   <span id="listenTime" class="listen-time">0:00 / 0:24</span>
                 </div>
                 <div class="listen-scrub" id="listenScrub" onclick="seekListenAudio(event)" title="Click to seek">
                   <div class="listen-scrub-rail"><div id="listenScrubFill" class="listen-scrub-fill"></div></div>
                 </div>
                 <div class="listen-stage-ticks" id="listenStageTicks">
-                  <span class="listen-stage-tick is-live" data-tick="0">0:00 dry</span>
-                  <span class="listen-stage-tick" data-tick="1">0:08 + widener / transient</span>
-                  <span class="listen-stage-tick" data-tick="2">0:16 + shave / comp</span>
+                  <span class="listen-stage-tick is-live" data-tick="0">0:00 sample -4 st</span>
+                  <span class="listen-stage-tick" data-tick="1">0:07 + pulse kit / 808</span>
+                  <span class="listen-stage-tick" data-tick="2">0:15 + comp / shave</span>
                 </div>
               </div>
             </div>
-            <audio id="heroDemoAudio" preload="metadata" style="display:none;" src="docs/assets/audio/real_01_flashpoint_ab.mp3?v=1"></audio>
+            <audio id="heroDemoAudio" preload="metadata" style="display:none;" src="docs/assets/audio/real_00_changes_rap_drop.mp3?v=1"></audio>
           </div>
           <div class="listen-quiet-bar">
             <a class="listen-quiet-btn" href="download/">Download 5 Free Plugins</a>
@@ -5142,6 +5143,15 @@ function hubPrefixPath() {
 
 const LISTEN_CLIPS = [
   {
+    src: "__REAL_00__",
+    fallbackDur: 24,
+    stages: [
+      { at: 0, label: "0:00 sample -4 st" },
+      { at: 7, label: "0:07 + pulse kit / 808" },
+      { at: 15, label: "0:15 + comp / shave" }
+    ]
+  },
+  {
     src: "__REAL_01__",
     fallbackDur: 24,
     stages: [
@@ -5181,6 +5191,7 @@ function fmtListenTime(sec) {
 function resolveListenSrc(idx) {
   const clip = LISTEN_CLIPS[idx] || LISTEN_CLIPS[0];
   const base = assetPrefix() + "assets/audio/";
+  if (clip.src === "__REAL_00__") return base + "real_00_changes_rap_drop.mp3?v=1";
   if (clip.src === "__REAL_01__") return base + "real_01_flashpoint_ab.mp3?v=1";
   if (clip.src === "__REAL_02__") return base + "real_02_changes_ab.mp3?v=1";
   if (clip.src === "__REAL_03__") return base + "real_03_spectrum_ab.mp3?v=1";
@@ -5701,9 +5712,10 @@ function renderStudioHero(hubPrefix) {
       <p class="listen-sub">25 Windows VST3/VST2 and 15 macOS Universal AU/VST3 instruments and mix tools. Zero subscriptions, zero iLok. Press play.</p>
       <div class="listen-deck" id="listenDeck">
         <div class="listen-tabs" role="tablist" aria-label="Direct plugin listening clips">
-          <button type="button" class="listen-tab is-active" data-listen-idx="0" onclick="selectListenClip(0, true)">01 / Flashpoint</button>
-          <button type="button" class="listen-tab" data-listen-idx="1" onclick="selectListenClip(1, true)">02 / Changes</button>
-          <button type="button" class="listen-tab" data-listen-idx="2" onclick="selectListenClip(2, true)">03 / Spectrum</button>
+          <button type="button" class="listen-tab is-active" data-listen-idx="0" onclick="selectListenClip(0, true)">01 / Changes (Rap Flip)</button>
+          <button type="button" class="listen-tab" data-listen-idx="1" onclick="selectListenClip(1, true)">02 / Flashpoint</button>
+          <button type="button" class="listen-tab" data-listen-idx="2" onclick="selectListenClip(2, true)">03 / Changes (Ambient)</button>
+          <button type="button" class="listen-tab" data-listen-idx="3" onclick="selectListenClip(3, true)">04 / Spectrum</button>
         </div>
         <div class="listen-controls">
           <button type="button" id="heroAudioPlayBtn" class="listen-play-circle" aria-label="Play or pause listening clip" onclick="toggleHeroDemoAudio()">
@@ -5711,20 +5723,20 @@ function renderStudioHero(hubPrefix) {
           </button>
           <div class="listen-track-col">
             <div class="listen-meta-row">
-              <span id="listenStageNow" class="listen-stage-now">0:00 dry</span>
+              <span id="listenStageNow" class="listen-stage-now">0:00 sample -4 st</span>
               <span id="listenTime" class="listen-time">0:00 / 0:24</span>
             </div>
             <div class="listen-scrub" id="listenScrub" onclick="seekListenAudio(event)" title="Click to seek">
               <div class="listen-scrub-rail"><div id="listenScrubFill" class="listen-scrub-fill"></div></div>
             </div>
             <div class="listen-stage-ticks" id="listenStageTicks">
-              <span class="listen-stage-tick is-live" data-tick="0">0:00 dry</span>
-              <span class="listen-stage-tick" data-tick="1">0:08 + widener / transient</span>
-              <span class="listen-stage-tick" data-tick="2">0:16 + shave / comp</span>
+              <span class="listen-stage-tick is-live" data-tick="0">0:00 sample -4 st</span>
+              <span class="listen-stage-tick" data-tick="1">0:07 + pulse kit / 808</span>
+              <span class="listen-stage-tick" data-tick="2">0:15 + comp / shave</span>
             </div>
           </div>
         </div>
-        <audio id="heroDemoAudio" preload="metadata" style="display:none;" src="${assetPrefix()}assets/audio/real_01_flashpoint_ab.mp3?v=1"></audio>
+        <audio id="heroDemoAudio" preload="metadata" style="display:none;" src="${assetPrefix()}assets/audio/real_00_changes_rap_drop.mp3?v=1"></audio>
       </div>
       <div class="listen-quiet-bar">
         <a class="listen-quiet-btn" href="${hubPrefix}download/">Download 5 Free Plugins</a>
