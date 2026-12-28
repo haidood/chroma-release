@@ -168,56 +168,56 @@
       "key": "install.sh",
       "filename": "install.sh",
       "bytes": 4552,
-      "sha256": "63d25596c6a9aab349311b302fefad41bc7ae848fbde43767b93d2a8e6fb3ead",
+      "sha256": "fcc2aec4deed8f555136ad903f06d3269aaf56a8f9dbad26e6bab7f71f6a981e",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/install.sh"
     },
     {
       "key": "macos/Chroma27_macOS_Free_Universal.zip",
       "filename": "Chroma27_macOS_Free_Universal.zip",
       "bytes": 491578,
-      "sha256": "19f73fec87cf39e8756eacab33349ce30f3ece635bbd3a9ce52af79a7e058e8d",
+      "sha256": "2aa6a7653528c631c555467f57a0ccaf2d450a0ddf29d404b5cce99b365557e7",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/macos/Chroma27_macOS_Free_Universal.zip"
     },
     {
       "key": "macos/ChromaAudio_macOS_Universal_AU_Suite.dmg",
       "filename": "ChromaAudio_macOS_Universal_AU_Suite.dmg",
-      "bytes": 4795121,
-      "sha256": "b973b607554dded8a496d931569962a252dbf997e5021b42e8c28d3b10e6b78b",
+      "bytes": 5583862,
+      "sha256": "e02fff8fb0b83fb4c5a363d14777f28b45da6061a5b44e9d7d58fa46e9a8abc8",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaAudio_macOS_Universal_AU_Suite.dmg"
     },
     {
       "key": "macos/ChromaAudio_macOS_Universal_VST3_Suite.dmg",
       "filename": "ChromaAudio_macOS_Universal_VST3_Suite.dmg",
-      "bytes": 6780484,
-      "sha256": "a54f75b9499e62e936b0939ca02b0805d80ec3de28f3d98fdabe82f77788b678",
+      "bytes": 8053178,
+      "sha256": "5963c3f92acf8722954d8dbdf3ef74fad9597938d1dd67a23a9a397ffe627578",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaAudio_macOS_Universal_VST3_Suite.dmg"
     },
     {
       "key": "macos/ChromaMirror_macOS_Free_Universal.zip",
       "filename": "ChromaMirror_macOS_Free_Universal.zip",
       "bytes": 540060,
-      "sha256": "39568f8080c9c09cfe5e1dc9df6a10d7b6aba908ec4a80970da631aab1a5a85e",
+      "sha256": "79c4108e082c50efe76d3c0a4a192c4fa261a56f6fe3093524853d2ae45fc7dd",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaMirror_macOS_Free_Universal.zip"
     },
     {
       "key": "macos/ChromaShave_macOS_Free_Universal.zip",
       "filename": "ChromaShave_macOS_Free_Universal.zip",
       "bytes": 467564,
-      "sha256": "08f544273ab6960803b01e5b3d84174d2a4f45d9a2970fd296236231ba5e4709",
+      "sha256": "34bdb74d94ce5cd4d92a89f24bebfbbcea75baf4d98afa32cf96f395a2a0987a",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaShave_macOS_Free_Universal.zip"
     },
     {
       "key": "macos/ChromaTransientShaper_macOS_Free_Universal.zip",
       "filename": "ChromaTransientShaper_macOS_Free_Universal.zip",
       "bytes": 461473,
-      "sha256": "38279554cda231e54d191476118a9dc72c08f2b06f9c5bc60c2715a3274f7e45",
+      "sha256": "561d1789c69a3577fa39aa1c293bfbb4fdd54e3674ec845c1c95f4585a745d4f",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaTransientShaper_macOS_Free_Universal.zip"
     },
     {
       "key": "macos/ChromaWidener_macOS_Free_Universal.zip",
       "filename": "ChromaWidener_macOS_Free_Universal.zip",
       "bytes": 508576,
-      "sha256": "59a385951e6cb3ae07174d0a6b94267223583f5b348954902ddebeb40764461e",
+      "sha256": "4577ceb5dcbd2619a85d98a82e976d3178021dc15723ba77e62dec0e3530f308",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaWidener_macOS_Free_Universal.zip"
     },
     {

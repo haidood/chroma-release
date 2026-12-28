@@ -339,8 +339,8 @@
       ],
       "install_command": "brew tap haidood/chroma-audio && brew install --cask --no-quarantine chroma-widener"
     },
-    "au_count": 20,
-    "vst3_count": 19,
+    "au_count": 24,
+    "vst3_count": 23,
     "free_macos_count": 5,
     "terminal_install_sh": "curl -fsSL https://chroma-cdn.chromaaudio.workers.dev/install.sh | bash"
   },
@@ -781,8 +781,8 @@
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaCrush.dll",
       "sha256_vst2": "8d827536eb5f7afc5a13a8f29b4d4910735d79f75cb4bfde172aa26dad52cba2",
       "bytes_vst2": 637440,
-      "macos_au": false,
-      "macos_vst3": false,
+      "macos_au": true,
+      "macos_vst3": true,
       "platforms": [
         "win64_vst3",
         "win64_vst2"
@@ -927,8 +927,8 @@
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDesigner.dll",
       "sha256_vst2": "e1e130c73e7f86099f8c5294176270a02bc1d350655761dde7b91daf19d354e4",
       "bytes_vst2": 624640,
-      "macos_au": false,
-      "macos_vst3": false,
+      "macos_au": true,
+      "macos_vst3": true,
       "platforms": [
         "win64_vst3",
         "win64_vst2"
@@ -1102,8 +1102,8 @@
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaScramble.dll",
       "sha256_vst2": "03e824850de78940305099d9174725b76da80ee3ba7f3be9f137a682c5d6e1f1",
       "bytes_vst2": 728576,
-      "macos_au": false,
-      "macos_vst3": false,
+      "macos_au": true,
+      "macos_vst3": true,
       "platforms": [
         "win64_vst3",
         "win64_vst2"
@@ -1172,8 +1172,8 @@
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaLattice.dll",
       "sha256_vst2": "f68e5b56585ff92881432209a86dad81add1464e84c57e22b549c2f326c8029e",
       "bytes_vst2": 645632,
-      "macos_au": false,
-      "macos_vst3": false,
+      "macos_au": true,
+      "macos_vst3": true,
       "platforms": [
         "win64_vst3",
         "win64_vst2"
