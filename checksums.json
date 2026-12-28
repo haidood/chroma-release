@@ -148,7 +148,7 @@
       ]
     }
   },
-  "file_count": 75,
+  "file_count": 77,
   "files": [
     {
       "key": "download/macos/Chroma-Logic-Voice-Deep.zip",
@@ -156,6 +156,20 @@
       "bytes": 919267,
       "sha256": "88c2dd43b05840855c3d481cd9e9a070f07a80acc2ee8a00b11d234253673d04",
       "cdn_url": "https://haidood.github.io/chroma-release/download/macos/Chroma-Logic-Voice-Deep.zip"
+    },
+    {
+      "key": "install-suite.ps1",
+      "filename": "install-suite.ps1",
+      "bytes": 3858,
+      "sha256": "79166a8b8551555860c0bef827fcd142341c033714df8eff93aeb8fb97f771fc",
+      "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/install-suite.ps1"
+    },
+    {
+      "key": "install-suite.sh",
+      "filename": "install-suite.sh",
+      "bytes": 4742,
+      "sha256": "5403c9747bfca1432d3cb882f32450688439b82623411c68ded70347ee801e54",
+      "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/install-suite.sh"
     },
     {
       "key": "install.ps1",
@@ -237,7 +251,7 @@
     {
       "key": "precompiled/ChromaAudioSuite_Setup_x64.exe",
       "filename": "ChromaAudioSuite_Setup_x64.exe",
-      "bytes": 23019518,
+      "bytes": 23053822,
       "sha256": "e1c64b93f3c08fb660005a538af58fbef04017fae685db6cf3743b19d5a33967",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaAudioSuite_Setup_x64.exe",
       "size_bytes": 23053822
