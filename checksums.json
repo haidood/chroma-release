@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26",
+  "generated": "2026-12-28",
   "algorithm": "SHA-256",
   "cdn_base": "https://chroma-cdn.chromaaudio.workers.dev",
   "verification_evidence": {
@@ -148,21 +148,99 @@
       ]
     }
   },
-  "file_count": 69,
+  "file_count": 75,
   "files": [
+    {
+      "key": "download/macos/Chroma-Logic-Voice-Deep.zip",
+      "filename": "Chroma-Logic-Voice-Deep.zip",
+      "bytes": 919267,
+      "sha256": "88c2dd43b05840855c3d481cd9e9a070f07a80acc2ee8a00b11d234253673d04",
+      "cdn_url": "https://haidood.github.io/chroma-release/download/macos/Chroma-Logic-Voice-Deep.zip"
+    },
+    {
+      "key": "install.ps1",
+      "filename": "install.ps1",
+      "bytes": 5311,
+      "sha256": "02013f3d64ce1554be6b2605d7e8cea8234d542d27f809d0dac96fc787dd778b",
+      "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/install.ps1"
+    },
+    {
+      "key": "install.sh",
+      "filename": "install.sh",
+      "bytes": 4552,
+      "sha256": "63d25596c6a9aab349311b302fefad41bc7ae848fbde43767b93d2a8e6fb3ead",
+      "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/install.sh"
+    },
+    {
+      "key": "macos/Chroma27_macOS_Free_Universal.zip",
+      "filename": "Chroma27_macOS_Free_Universal.zip",
+      "bytes": 491578,
+      "sha256": "19f73fec87cf39e8756eacab33349ce30f3ece635bbd3a9ce52af79a7e058e8d",
+      "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/macos/Chroma27_macOS_Free_Universal.zip"
+    },
+    {
+      "key": "macos/ChromaAudio_macOS_Universal_AU_Suite.dmg",
+      "filename": "ChromaAudio_macOS_Universal_AU_Suite.dmg",
+      "bytes": 4795121,
+      "sha256": "b973b607554dded8a496d931569962a252dbf997e5021b42e8c28d3b10e6b78b",
+      "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaAudio_macOS_Universal_AU_Suite.dmg"
+    },
+    {
+      "key": "macos/ChromaAudio_macOS_Universal_VST3_Suite.dmg",
+      "filename": "ChromaAudio_macOS_Universal_VST3_Suite.dmg",
+      "bytes": 6780484,
+      "sha256": "a54f75b9499e62e936b0939ca02b0805d80ec3de28f3d98fdabe82f77788b678",
+      "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaAudio_macOS_Universal_VST3_Suite.dmg"
+    },
+    {
+      "key": "macos/ChromaMirror_macOS_Free_Universal.zip",
+      "filename": "ChromaMirror_macOS_Free_Universal.zip",
+      "bytes": 540060,
+      "sha256": "39568f8080c9c09cfe5e1dc9df6a10d7b6aba908ec4a80970da631aab1a5a85e",
+      "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaMirror_macOS_Free_Universal.zip"
+    },
+    {
+      "key": "macos/ChromaShave_macOS_Free_Universal.zip",
+      "filename": "ChromaShave_macOS_Free_Universal.zip",
+      "bytes": 467564,
+      "sha256": "08f544273ab6960803b01e5b3d84174d2a4f45d9a2970fd296236231ba5e4709",
+      "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaShave_macOS_Free_Universal.zip"
+    },
+    {
+      "key": "macos/ChromaTransientShaper_macOS_Free_Universal.zip",
+      "filename": "ChromaTransientShaper_macOS_Free_Universal.zip",
+      "bytes": 461473,
+      "sha256": "38279554cda231e54d191476118a9dc72c08f2b06f9c5bc60c2715a3274f7e45",
+      "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaTransientShaper_macOS_Free_Universal.zip"
+    },
+    {
+      "key": "macos/ChromaWidener_macOS_Free_Universal.zip",
+      "filename": "ChromaWidener_macOS_Free_Universal.zip",
+      "bytes": 508576,
+      "sha256": "59a385951e6cb3ae07174d0a6b94267223583f5b348954902ddebeb40764461e",
+      "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaWidener_macOS_Free_Universal.zip"
+    },
     {
       "key": "precompiled/Chroma27.dll",
       "filename": "Chroma27.dll",
-      "bytes": 555008,
-      "sha256": "3ac138f3279a2ca859a7954ca06d6941f7ba975172acb290db47d11399c0f033",
+      "bytes": 556032,
+      "sha256": "284125bda00f2f99fcb0ab0b84426a15790066e3d7bcd70bb2f249adad912f6e",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/Chroma27.dll"
     },
     {
       "key": "precompiled/Chroma27.vst3",
       "filename": "Chroma27.vst3",
-      "bytes": 692224,
-      "sha256": "ecc0259210d68c8defa40658a4ebd6643132ff4bc6774ab3045957d6a9eea651",
+      "bytes": 692736,
+      "sha256": "bc9da8b2564eed2ce58ed4a6c949460dd10fd3b41830ff9a729d1a6c41caaa41",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/Chroma27.vst3"
+    },
+    {
+      "key": "precompiled/ChromaAudioSuite_Setup_x64.exe",
+      "filename": "ChromaAudioSuite_Setup_x64.exe",
+      "bytes": 23019518,
+      "sha256": "e1c64b93f3c08fb660005a538af58fbef04017fae685db6cf3743b19d5a33967",
+      "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaAudioSuite_Setup_x64.exe",
+      "size_bytes": 23053822
     },
     {
       "key": "precompiled/ChromaComp.dll",
@@ -350,14 +428,14 @@
       "key": "precompiled/ChromaMirror.dll",
       "filename": "ChromaMirror.dll",
       "bytes": 671744,
-      "sha256": "785d7977adaa53403bab9c12d4adf73631836ef91ad884251b2eac210cb940e5",
+      "sha256": "8fe30b8964338eb29ac0597d9982d6d4c2a603a0b2f83211ec5f2dbb8ba64b0f",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaMirror.dll"
     },
     {
       "key": "precompiled/ChromaMirror.vst3",
       "filename": "ChromaMirror.vst3",
-      "bytes": 812544,
-      "sha256": "14041d8fea958569c9c32daf26f40e38eafb3301026d117296c38e5bdd025d1e",
+      "bytes": 813056,
+      "sha256": "5b6282333a8156d74cd3717bf695bdc257273dc97f52fcfe0cfda1505ccac0ec",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaMirror.vst3"
     },
     {
@@ -468,15 +546,15 @@
     {
       "key": "precompiled/ChromaShave.dll",
       "filename": "ChromaShave.dll",
-      "bytes": 650240,
-      "sha256": "9ed0ec4e9316a63b490faac0bd1c1a3ba8c3df68ae3f81404df16791110537f0",
+      "bytes": 650752,
+      "sha256": "958ccbac69aabd5c95a36702af585f6ce5fff2162cebec7da8b887ca9cc9b654",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaShave.dll"
     },
     {
       "key": "precompiled/ChromaShave.vst3",
       "filename": "ChromaShave.vst3",
       "bytes": 789504,
-      "sha256": "b5cb9679fe2fd4a6198848febbd893262a1461becc6ca5d98bdb2b01e26cd9b4",
+      "sha256": "a1c1d9fe36cd72751c38b1d7c3f022c91c7f341faceaa802c1a302df93323fa6",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaShave.vst3"
     },
     {
@@ -497,14 +575,14 @@
       "key": "precompiled/ChromaTransientShaper.dll",
       "filename": "ChromaTransientShaper.dll",
       "bytes": 616448,
-      "sha256": "34e01ed0345a9175e768e06fdffd13b0f55a44e0539ddfd2e70bc4d9c3696353",
+      "sha256": "0b4edce482f27de2c1ee75de8a64053dcf92028da258f84f9a80155f43a36053",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaTransientShaper.dll"
     },
     {
       "key": "precompiled/ChromaTransientShaper.vst3",
       "filename": "ChromaTransientShaper.vst3",
-      "bytes": 756224,
-      "sha256": "02674d56f84bc6c318bce986f712ccbd72d318ca53aed6f3a5d959f557f5524b",
+      "bytes": 756736,
+      "sha256": "f8296293d8586990ee6915c0337d8edc83f870fd4ae005b15b9a5ab0df713722",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaTransientShaper.vst3"
     },
     {
@@ -553,14 +631,14 @@
       "key": "precompiled/ChromaWidener.dll",
       "filename": "ChromaWidener.dll",
       "bytes": 640000,
-      "sha256": "2809b3ed76ec5081ceca9773bf8d4046bd8afac664412f03f936f3d059ae5fba",
+      "sha256": "23bcff0487c4556f7fc7ec482f549d75cf1799c710e83c6d58a4e760f1e85426",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaWidener.dll"
     },
     {
       "key": "precompiled/ChromaWidener.vst3",
       "filename": "ChromaWidener.vst3",
       "bytes": 779776,
-      "sha256": "47bdacbd23c35ece9ac5b7af1e74192988de5d6bc846c91e30672337ead7e410",
+      "sha256": "992a5696ce5795bb4fbec6786ab05491fd9acbbcb0c5369345d61b6b2bac2f47",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaWidener.vst3"
     },
     {
@@ -597,42 +675,6 @@
       "bytes": 22048,
       "sha256": "6adee08db23ba190fd1061ee99c32a5a802cac1e3576defaac820c157294c138",
       "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/onnxruntime_providers_shared.dll"
-    },
-    {
-      "key": "download/macos/Chroma-Logic-Voice-Deep.zip",
-      "filename": "Chroma-Logic-Voice-Deep.zip",
-      "bytes": 919267,
-      "sha256": "88c2dd43b05840855c3d481cd9e9a070f07a80acc2ee8a00b11d234253673d04",
-      "cdn_url": "https://haidood.github.io/chroma-release/download/macos/Chroma-Logic-Voice-Deep.zip"
-    },
-    {
-      "key": "macos/ChromaAudio_macOS_Universal_AU_Suite.dmg",
-      "filename": "ChromaAudio_macOS_Universal_AU_Suite.dmg",
-      "bytes": 2848321,
-      "sha256": "580462ac3868a5abd9d5a4dc89591bbc6ef8866256366f4f0eee00d94f61013c",
-      "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaAudio_macOS_Universal_AU_Suite.dmg"
-    },
-    {
-      "key": "macos/ChromaAudio_macOS_Universal_VST3_Suite.dmg",
-      "filename": "ChromaAudio_macOS_Universal_VST3_Suite.dmg",
-      "bytes": 3615992,
-      "sha256": "c92b26f46a8d91a85a905d7ae0e70e5c14d191e23c6ad5605133881807b4d7c5",
-      "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaAudio_macOS_Universal_VST3_Suite.dmg"
-    },
-    {
-      "key": "macos/ChromaWidener_macOS_Free_Universal.zip",
-      "filename": "ChromaWidener_macOS_Free_Universal.zip",
-      "bytes": 433619,
-      "sha256": "87dfb4dc1d2b620583dacd99224fd6619a6b5071ff956ca748521e65309e0ad0",
-      "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaWidener_macOS_Free_Universal.zip"
-    },
-    {
-      "key": "precompiled/ChromaAudioSuite_Setup_x64.exe",
-      "filename": "ChromaAudioSuite_Setup_x64.exe",
-      "bytes": 23019518,
-      "sha256": "e1c64b93f3c08fb660005a538af58fbef04017fae685db6cf3743b19d5a33967",
-      "cdn_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaAudioSuite_Setup_x64.exe",
-      "size_bytes": 23053822
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-28",
   "organization": {
     "@type": "Organization",
     "@id": "https://haidood.github.io/chroma-release/#organization",
@@ -338,7 +338,11 @@
         "chroma-audio-vst3-suite"
       ],
       "install_command": "brew tap haidood/chroma-audio && brew install --cask --no-quarantine chroma-widener"
-    }
+    },
+    "au_count": 20,
+    "vst3_count": 19,
+    "free_macos_count": 5,
+    "terminal_install_sh": "curl -fsSL https://chroma-cdn.chromaaudio.workers.dev/install.sh | bash"
   },
   "macos_beta": {
     "status": "live_universal_suite",
@@ -484,8 +488,8 @@
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaX.dll",
       "sha256_vst2": "1d0cd5913db9063b068ea7f3e3ee8e26ab3110e25658b0b1a3c9347aa129a6f4",
       "bytes_vst2": 747520,
-      "macos_au": false,
-      "macos_vst3": false,
+      "macos_au": true,
+      "macos_vst3": true,
       "platforms": [
         "win64_vst3",
         "win64_vst2"
@@ -742,8 +746,8 @@
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaDarkHeart.dll",
       "sha256_vst2": "f59527218797fc2de67fc732c75fbcb2457646d62f2cc92c12be189c483f252d",
       "bytes_vst2": 680448,
-      "macos_au": false,
-      "macos_vst3": false,
+      "macos_au": true,
+      "macos_vst3": true,
       "platforms": [
         "win64_vst3",
         "win64_vst2"
@@ -888,8 +892,8 @@
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaTransientShaper.dll",
       "sha256_vst2": "34e01ed0345a9175e768e06fdffd13b0f55a44e0539ddfd2e70bc4d9c3696353",
       "bytes_vst2": 616448,
-      "macos_au": false,
-      "macos_vst3": false,
+      "macos_au": true,
+      "macos_vst3": true,
       "platforms": [
         "win64_vst3",
         "win64_vst2"
@@ -958,8 +962,8 @@
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/Chroma27.dll",
       "sha256_vst2": "3ac138f3279a2ca859a7954ca06d6941f7ba975172acb290db47d11399c0f033",
       "bytes_vst2": 555008,
-      "macos_au": false,
-      "macos_vst3": false,
+      "macos_au": true,
+      "macos_vst3": true,
       "platforms": [
         "win64_vst3",
         "win64_vst2"
@@ -993,8 +997,8 @@
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaMirror.dll",
       "sha256_vst2": "785d7977adaa53403bab9c12d4adf73631836ef91ad884251b2eac210cb940e5",
       "bytes_vst2": 671744,
-      "macos_au": false,
-      "macos_vst3": false,
+      "macos_au": true,
+      "macos_vst3": true,
       "platforms": [
         "win64_vst3",
         "win64_vst2"
@@ -1028,8 +1032,8 @@
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaPolygonal.dll",
       "sha256_vst2": "05d1d58cb9974a24ba4fa22a9fcdf6d920d61bf8cf44b1480e7d2e68c021bb2e",
       "bytes_vst2": 600064,
-      "macos_au": false,
-      "macos_vst3": false,
+      "macos_au": true,
+      "macos_vst3": true,
       "platforms": [
         "win64_vst3",
         "win64_vst2"
@@ -1063,8 +1067,8 @@
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaFhaser.dll",
       "sha256_vst2": "a55b46497f2c9d92d1a2f7aa8d3eac7460d4c7999d7d3c36d38cf3d42458d646",
       "bytes_vst2": 738816,
-      "macos_au": false,
-      "macos_vst3": false,
+      "macos_au": true,
+      "macos_vst3": true,
       "platforms": [
         "win64_vst3",
         "win64_vst2"
@@ -1133,8 +1137,8 @@
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaSlice.dll",
       "sha256_vst2": "125effba24791caa2570fc20e745530fe8d56c6ae4b3b9ab92f4bc41ab623d22",
       "bytes_vst2": 667136,
-      "macos_au": false,
-      "macos_vst3": false,
+      "macos_au": true,
+      "macos_vst3": true,
       "platforms": [
         "win64_vst3",
         "win64_vst2"
@@ -1813,7 +1817,18 @@
         "install_updater": "scoop install chroma-audio-updater"
       }
     },
-    "latest_github_release": "https://github.com/haidood/chroma-release/releases/tag/v2026.12.26"
+    "latest_github_release": "https://github.com/haidood/chroma-release/releases/tag/v2026.12.26",
+    "macos_one_liner": "curl -fsSL https://chroma-cdn.chromaaudio.workers.dev/install.sh | bash",
+    "windows_one_liner": "irm https://chroma-cdn.chromaaudio.workers.dev/install.ps1 | iex",
+    "homebrew_casks": [
+      "chroma-audio-au-suite",
+      "chroma-audio-vst3-suite",
+      "chroma-widener",
+      "chroma-transient-shaper",
+      "chroma-shave",
+      "chroma-mirror",
+      "chroma-27"
+    ]
   },
   "free_studio_packs": [
     {
