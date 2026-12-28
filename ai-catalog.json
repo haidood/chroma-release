@@ -339,10 +339,11 @@
       ],
       "install_command": "brew tap haidood/chroma-audio && brew install --cask --no-quarantine chroma-widener"
     },
-    "au_count": 24,
-    "vst3_count": 23,
+    "au_count": 26,
+    "vst3_count": 25,
     "free_macos_count": 5,
-    "terminal_install_sh": "curl -fsSL https://chroma-cdn.chromaaudio.workers.dev/install.sh | bash"
+    "terminal_install_sh": "curl -fsSL https://chroma-cdn.chromaaudio.workers.dev/install.sh | bash",
+    "parity": "100% (25/25 Win + Mac)"
   },
   "macos_beta": {
     "status": "live_universal_suite",
@@ -453,8 +454,8 @@
       "cdn_vst2_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaCoreVST.dll",
       "sha256_vst2": "17937c9b0c5a720021538550a8f0acc5c45b289d667421539cb25fa224d5d344",
       "bytes_vst2": 1531392,
-      "macos_au": false,
-      "macos_vst3": false,
+      "macos_au": true,
+      "macos_vst3": true,
       "platforms": [
         "win64_vst3",
         "win64_vst2"
@@ -560,8 +561,8 @@
       "cdn_vst2_url": null,
       "sha256_vst2": null,
       "bytes_vst2": null,
-      "macos_au": false,
-      "macos_vst3": false,
+      "macos_au": true,
+      "macos_vst3": true,
       "platforms": [
         "win64_vst3"
       ],
