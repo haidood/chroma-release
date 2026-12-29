@@ -1119,7 +1119,127 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    margin-bottom: 10px;
+  }
+  .hero-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .hero-cta-row .tier-btn {
+    margin-top: 0;
+    width: auto;
+    padding: 11px 17px;
+    font-size: 13.5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tier-btn-cyan {
+    background: linear-gradient(180deg, #2478a4 0%, #185578 100%);
+    border-color: #5bb5de;
+    color: #f4f9fd;
+    font-weight: 700;
+  }
+  .tier-btn-cyan:hover {
+    background: linear-gradient(180deg, #2a87b8 0%, #1c618a 100%);
+    border-color: #7cd0f4;
+  }
+  .tier-btn-emerald {
+    background: linear-gradient(180deg, #1b362d 0%, #122620 100%);
+    border-color: #2db987;
+    color: #84f2cb;
+    font-weight: 600;
+  }
+  .tier-btn-emerald:hover {
+    background: linear-gradient(180deg, #224438 0%, #173028 100%);
+    border-color: #4be0aa;
+    color: #b2fae0;
+  }
+  .hero-os-alt {
+    font-size: 12.5px;
+    color: #90a4bb;
+    margin-left: 2px;
+  }
+  .listen-sub-meta {
+    margin-top: 12px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #8b9bb0;
+  }
+  .setup-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 0 0 18px 0;
+  }
+  .setup-step {
+    background: #0b0f16;
+    border: 1px solid #1f2836;
+    border-radius: 8px;
+    padding: 13px 15px;
+  }
+  .setup-step-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-platinum);
+    margin-bottom: 4px;
+  }
+  .setup-step-desc {
+    font-size: 12.5px;
+    line-height: 1.48;
+    color: var(--text-steel);
+  }
+  .advanced-installers {
+    background: #0a0d14;
+    border: 1px solid #1f2836;
+    border-radius: 8px;
     margin-bottom: 34px;
+    overflow: hidden;
+  }
+  .advanced-installers summary {
+    padding: 11px 16px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #9cb0c7;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  .advanced-installers summary::-webkit-details-marker { display: none; }
+  .advanced-installers summary:hover { color: var(--text-platinum); background: rgba(255, 255, 255, 0.02); }
+  .advanced-installers summary::after {
+    content: "+";
+    font-family: Consolas, ui-monospace, monospace;
+    font-size: 14px;
+    color: var(--ice-cyan);
+  }
+  .advanced-installers[open] summary::after { content: "-"; }
+  .advanced-installers-body {
+    padding: 12px 16px 16px;
+    border-top: 1px solid #1b2330;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .advanced-cmd-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .advanced-cmd-row code {
+    background: #06090e;
+    border: 1px solid #222b38;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 12px;
+    user-select: all;
+    word-break: break-all;
   }
   .installers-label {
     font-size: 13px;
@@ -1523,6 +1643,7 @@
   @media (max-width: 960px) {
     .hero-media-grid { grid-template-columns: 1fr; }
     .pricing-grid { grid-template-columns: 1fr; }
+    .setup-strip { grid-template-columns: 1fr; }
   }
   @media (max-width: 900px) {
     body { height: auto; min-height: 100dvh; overflow-y: auto; overflow-x: hidden; }
@@ -1637,7 +1758,7 @@
         <section class="studio-hero listen-hero" aria-label="Chroma Audio Listening Room">
           <div class="listen-eyebrow">Charleston, SC &middot; Native C++ &middot; Direct Plugin Output</div>
           <h1 class="listen-h1">Hear it first.</h1>
-          <p class="listen-sub">25 Windows VST3/VST2 and 26 macOS AU / 25 VST3 instruments and mix tools. Zero subscriptions, zero iLok. Press play.</p>
+          <p class="listen-sub">25 studio synths, effects, and mastering plugins for Windows &amp; Mac. Works in FL Studio, Ableton, Logic, Reaper, and Cubase. Zero subscriptions, zero iLok.</p>
           <div class="listen-deck" id="listenDeck">
             <div class="listen-tabs" role="tablist" aria-label="Direct plugin listening clips">
               <button type="button" class="listen-tab is-active" data-listen-idx="0" onclick="selectListenClip(0, true)">01 / Changes (Rap Flip)</button>
@@ -1666,13 +1787,93 @@
             </div>
             <audio id="heroDemoAudio" preload="none" style="display:none;" src="docs/assets/audio/real_00_changes_rap_drop.mp3?v=1"></audio>
           </div>
-          <div class="listen-quiet-bar" style="gap:10px;">
-            <a class="tier-btn tier-btn-gold" style="padding:10px 16px;font-size:13px;width:auto;" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Buy Complete Suite ($15 Lifetime)</a>
-            <a class="tier-btn" style="padding:10px 15px;font-size:13px;width:auto;border-color:#2db987;color:#7ef0c7;" href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">$5 Indie Mix Pack</a>
-            <a class="listen-quiet-btn" href="download/">5 Free Plugins (Win + Mac)</a>
-            <a class="listen-quiet-link warm" href="https://chroma-cdn.chromaaudio.workers.dev/pass">Free New Year Studio Pass</a>
-            <a class="listen-quiet-link" href="https://chroma-cdn.chromaaudio.workers.dev/play">Play Browser Synth</a>
+          <div class="listen-quiet-bar hero-cta-row">
+            <a id="heroPrimaryOsBtn" class="tier-btn tier-btn-cyan" href="https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaAudioSuite_Setup_x64.exe" download="ChromaAudioSuite_Setup_x64.exe">Download Free for Windows (1-Click Installer)</a>
+            <a class="tier-btn tier-btn-gold" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Buy All 25 Plugins ($15 Forever)</a>
+            <a class="tier-btn tier-btn-emerald" href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">$5 Mix Pack (Comp + Delay + Verb)</a>
+            <a id="heroAltOsLink" class="listen-quiet-link hero-os-alt" href="download/">Need Mac?</a>
           </div>
+          <div class="listen-sub-meta">
+            Works in 60 seconds: Download &rarr; Open DAW &rarr; Paste Key Once (No iLok, No Account, 3 Computers, 14-Day Refund) &middot; <a class="listen-quiet-link" href="https://mix-lab-production.up.railway.app/" target="_blank" rel="noopener">Try Live Online Mix Lab</a>
+          </div>
+        </section>
+
+        <section aria-label="Pricing and Direct Downloads">
+          <div class="section-head">
+            <h2>Simple One-Time Pricing &amp; Direct Downloads</h2>
+            <span class="section-head-note">25 native Windows VST3/VST2 + 26 Universal macOS AUv2 / 25 VST3 builds. 3 computers offline, 14-day refund.</span>
+          </div>
+          <div class="pricing-grid">
+            <div class="tier-card">
+              <div class="tier-name">Free Forever</div>
+              <div class="tier-price-row"><span class="tier-price">$0</span><span class="tier-term">no signup</span></div>
+              <p class="tier-desc">ChromaWidener, ChromaTransientShaper, ChromaShave, Chroma27, and ChromaMirror (all 5 on Windows &amp; Mac), plus Chroma Pocket web app. Direct download, no signup.</p>
+              <a class="tier-btn" href="download/">Download 5 Free Plugins</a>
+            </div>
+            <div class="tier-card">
+              <div class="tier-name">Indie Mix Pack</div>
+              <div class="tier-price-row"><span class="tier-price">$5</span><span class="tier-term">one-time</span></div>
+              <p class="tier-desc">Perpetual offline key for ChromaComp, ChromaDelay, and ChromaVerb (3 machines, Win/Mac) plus the 15.97 MB Holiday WAV &amp; MIDI Starter Pack.</p>
+              <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px;">
+                <div style="background:#080b10;border:1px solid #222b38;border-radius:6px;padding:8px 10px 2px;">
+                  <div style="font-size:11.5px;line-height:1.4;color:#9eb0c4;font-weight:500;">Hear the 24s A/B: Dry &rarr; + Free Widener &amp; Transient &rarr; + Comp, Delay &amp; Verb</div>
+                  <audio controls preload="none" style="width:100%;height:34px;margin:6px 0 10px;filter:invert(0.92) hue-rotate(180deg) contrast(0.95);border-radius:6px;" src="https://chroma-cdn.chromaaudio.workers.dev/stems/indie_mix_pack_ab_demo.mp3"></audio>
+                </div>
+                <a class="tier-btn tier-btn-emerald" href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">Buy Indie Mix Pack ($5)</a>
+              </div>
+            </div>
+            <div class="tier-card tier-card-featured">
+              <div class="tier-name">Complete Suite</div>
+              <div class="tier-price-row"><span class="tier-price">$15</span><span class="tier-term">one-time</span></div>
+              <p class="tier-desc">All 25 native Windows VST3/VST2 + 26 Universal macOS AUv2 / 25 VST3 builds plus the 15.97 MB Holiday WAV &amp; MIDI Starter Pack. Lifetime offline license for 3 computers, 14-day refund.</p>
+              <a class="tier-btn tier-btn-gold" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Buy All 25 Plugins ($15 Forever)</a>
+            </div>
+          </div>
+          <div class="setup-strip" aria-label="Ready in 60 Seconds">
+            <div class="setup-step">
+              <div class="setup-step-title">1. Run 1-Click Installer</div>
+              <div class="setup-step-desc">Double-click the Windows .exe or macOS .dmg installer. Zero background apps or extra accounts.</div>
+            </div>
+            <div class="setup-step">
+              <div class="setup-step-title">2. Open FL Studio, Ableton, Logic, or Reaper</div>
+              <div class="setup-step-desc">Rescan plugins once. Also runs natively in Cubase, Studio One, Bitwig, and GarageBand.</div>
+            </div>
+            <div class="setup-step">
+              <div class="setup-step-title">3. Keep Forever on 3 Computers: Zero iLok</div>
+              <div class="setup-step-desc">All 5 free plugins work immediately. Paid plugins include a 14-day trial and unlock with one offline key.</div>
+            </div>
+          </div>
+          <div class="installers-strip">
+            <span class="installers-label">1-Click Suite Installers</span>
+            <div class="installers-links">
+              <a class="hw-btn" style="border-color:#4ba8d4;color:#d6f1ff;" href="https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaAudioSuite_Setup_x64.exe" download="ChromaAudioSuite_Setup_x64.exe">Windows 1-Click Installer (.exe)</a>
+              <a class="hw-btn" style="border-color:#4ba8d4;color:#d6f1ff;" href="https://chroma-cdn.chromaaudio.workers.dev/download/macosau">macOS 1-Click AU/VST3 Suite (.dmg)</a>
+            </div>
+          </div>
+          <details class="advanced-installers">
+            <summary>Advanced: Terminal 1-Liners, Homebrew, Scoop &amp; Individual Free Mac ZIPs</summary>
+            <div class="advanced-installers-body">
+              <div class="installers-links">
+                <a class="hw-btn" href="https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaUpdater.exe" download="ChromaUpdater.exe">Windows Lightweight Updater (.exe)</a>
+                <a class="hw-btn" href="https://chroma-cdn.chromaaudio.workers.dev/download/macosvst3">macOS Universal VST3 Suite (25 Plugins .dmg)</a>
+                <a class="hw-btn" href="https://chroma-cdn.chromaaudio.workers.dev/download/macoswidener">Free Mac ChromaWidener</a>
+                <a class="hw-btn" href="https://chroma-cdn.chromaaudio.workers.dev/macos/Chroma27_macOS_Free_Universal.zip" download>Free Mac Chroma27</a>
+                <a class="hw-btn" href="https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaMirror_macOS_Free_Universal.zip" download>Free Mac ChromaMirror</a>
+                <a class="hw-btn" href="https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaShave_macOS_Free_Universal.zip" download>Free Mac ChromaShave</a>
+                <a class="hw-btn" href="https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaTransientShaper_macOS_Free_Universal.zip" download>Free Mac ChromaTransientShaper</a>
+                <a class="hw-btn" href="https://github.com/haidood/homebrew-chroma-audio" target="_blank" rel="noopener" title="brew tap haidood/chroma-audio">Homebrew Tap (macOS)</a>
+                <a class="hw-btn" href="https://github.com/haidood/scoop-chroma-audio" target="_blank" rel="noopener">Scoop Bucket (Win)</a>
+                <a class="hw-btn" href="https://chroma-cdn.chromaaudio.workers.dev/show">Live Studio Stage</a>
+                <a class="hw-btn" href="https://mix-lab-production.up.railway.app/" target="_blank" rel="noopener">Studio Mix Lab</a>
+              </div>
+              <div class="advanced-cmd-row">
+                <code style="color:#8de4ff;">curl -fsSL https://chroma-cdn.chromaaudio.workers.dev/install.sh | bash</code>
+                <button type="button" class="hw-btn" onclick="navigator.clipboard&&navigator.clipboard.writeText('curl -fsSL https://chroma-cdn.chromaaudio.workers.dev/install.sh | bash');this.textContent='Copied macOS';setTimeout(()=>this.textContent='Copy macOS',1600);">Copy macOS</button>
+                <code style="color:#3ce0a8;">irm https://chroma-cdn.chromaaudio.workers.dev/install.ps1 | iex</code>
+                <button type="button" class="hw-btn" onclick="navigator.clipboard&&navigator.clipboard.writeText('irm https://chroma-cdn.chromaaudio.workers.dev/install.ps1 | iex');this.textContent='Copied Windows';setTimeout(()=>this.textContent='Copy Windows',1600);">Copy Windows</button>
+              </div>
+            </div>
+          </details>
         </section>
 
         <section aria-label="Plugin Catalog">
@@ -1727,65 +1928,6 @@
         <div class="demo-card"><div class="demo-card-top"><span class="demo-card-badge" style="color:#e0b65a;">ChromaShave · Free ($0)</span><span class="demo-card-tag">Direct Output</span></div><div class="demo-card-title">Plain 808 &amp; Drums to Clip-Residue Tuned Air</div><div class="demo-card-preset">0:00-0:03.2 Dry 808 + Drums -&gt; 0:03.2+ ChromaShave Clip-Residue Tuned Air Engine</div><audio class="studio-audio" controls preload="none"><source src="docs/assets/audio/ChromaShave_ClipAir_808_Dry_vs_Wet.mp3?v=4" type="audio/mpeg"></audio></div>
         <div class="demo-card"><div class="demo-card-top"><span class="demo-card-badge" style="color:#6ec3e4;">ChromaMirror · Dry vs. Wet</span><span class="demo-card-tag">Direct Output</span></div><div class="demo-card-title">Live Chords to Dark Negative Harmony Reflection</div><div class="demo-card-preset">0:00-0:08.0 Original Chord Progression -&gt; 0:08.0+ Negative Harmony Reflection (Formant Lock + Sub Lock On)</div><audio class="studio-audio" controls preload="none"><source src="docs/assets/audio/ChromaMirror_NegativeHarmony_Dry_vs_Wet.mp3?v=4" type="audio/mpeg"></audio></div>
         <div class="demo-card"><div class="demo-card-top"><span class="demo-card-badge" style="color:#2db987;">ChromaMaster · Mastering</span><span class="demo-card-tag">Direct Output</span></div><div class="demo-card-title">Unmastered Synth Mix to Club Master</div><div class="demo-card-preset">0:00-0:04.0 Unmastered Mix -&gt; 0:04.0+ Preset #5 Club &amp; Festival Heavy (4x True-Peak Limiter + Mono Sub)</div><audio class="studio-audio" controls preload="none"><source src="docs/assets/audio/ChromaMaster_Mix_Dry_vs_Wet.mp3?v=4" type="audio/mpeg"></audio></div>
-          </div>
-        </section>
-
-        <section aria-label="Pricing and Direct Downloads">
-          <div class="section-head">
-            <h2>Pricing &amp; Direct Downloads</h2>
-            <span class="section-head-note">One-time offline licenses for up to 3 machines. 14-day refund.</span>
-          </div>
-          <div class="pricing-grid">
-            <div class="tier-card">
-              <div class="tier-name">Free Forever</div>
-              <div class="tier-price-row"><span class="tier-price">$0</span><span class="tier-term">no signup</span></div>
-              <p class="tier-desc">ChromaWidener, ChromaTransientShaper, ChromaShave, Chroma27, and ChromaMirror (all 5 on Windows + macOS Universal), plus Chroma Pocket web app. Direct download, no signup.</p>
-              <a class="tier-btn" href="download/">Download Free Plugins</a>
-            </div>
-            <div class="tier-card">
-              <div class="tier-name">Indie Mix Pack</div>
-              <div class="tier-price-row"><span class="tier-price">$5</span><span class="tier-term">one-time</span></div>
-              <p class="tier-desc">Perpetual offline key for ChromaComp, ChromaDelay, and ChromaVerb (3 machines, Win/Mac) plus the 15.97 MB Holiday WAV &amp; MIDI Starter Pack.</p>
-              <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px;">
-                <div style="background:#080b10;border:1px solid #222b38;border-radius:6px;padding:8px 10px 2px;">
-                  <div style="font-size:11.5px;line-height:1.4;color:#9eb0c4;font-weight:500;">Hear the 24s A/B: Dry -&gt; + Free Widener &amp; Transient -&gt; + Comp, Delay &amp; Verb</div>
-                  <audio controls preload="none" style="width:100%;height:34px;margin:6px 0 10px;filter:invert(0.92) hue-rotate(180deg) contrast(0.95);border-radius:6px;" src="https://chroma-cdn.chromaaudio.workers.dev/stems/indie_mix_pack_ab_demo.mp3"></audio>
-                </div>
-                <a class="tier-btn" href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">Buy Indie Mix Pack ($5)</a>
-              </div>
-            </div>
-            <div class="tier-card tier-card-featured">
-              <div class="tier-name">Complete Suite</div>
-              <div class="tier-price-row"><span class="tier-price">$15</span><span class="tier-term">one-time</span></div>
-              <p class="tier-desc">All 25 Windows VST3/VST2 and 26 Universal macOS AU / 25 VST3 builds plus the 15.97 MB Holiday WAV &amp; MIDI Starter Pack. Lifetime offline license for 3 machines, 14-day refund.</p>
-              <a class="tier-btn tier-btn-gold" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Buy Complete Suite ($15)</a>
-            </div>
-          </div>
-          <div class="installers-strip">
-            <span class="installers-label">Direct Installers</span>
-            <div class="installers-links">
-              <a class="hw-btn" href="https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaUpdater.exe">Windows Suite Installer (.exe)</a>
-              <a class="hw-btn" href="https://chroma-cdn.chromaaudio.workers.dev/download/macosau">macOS Universal AU Suite (26 Components)</a>
-              <a class="hw-btn" href="https://chroma-cdn.chromaaudio.workers.dev/download/macosvst3">macOS Universal VST3 Suite (25 Plugins)</a>
-              <a class="hw-btn" href="https://chroma-cdn.chromaaudio.workers.dev/download/macoswidener">Free Mac ChromaWidener</a>
-              <a class="hw-btn" href="https://chroma-cdn.chromaaudio.workers.dev/macos/Chroma27_macOS_Free_Universal.zip" download>Free Mac Chroma27</a>
-              <a class="hw-btn" href="https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaMirror_macOS_Free_Universal.zip" download>Free Mac ChromaMirror</a>
-              <a class="hw-btn" href="https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaShave_macOS_Free_Universal.zip" download>Free Mac ChromaShave</a>
-              <a class="hw-btn" href="https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaTransientShaper_macOS_Free_Universal.zip" download>Free Mac ChromaTransientShaper</a>
-              <a class="hw-btn" href="https://chroma-cdn.chromaaudio.workers.dev/show">Live Studio Stage</a>
-              <a class="hw-btn" href="https://mix-lab-production.up.railway.app/" target="_blank" rel="noopener">Studio Mix Lab</a>
-              <a class="hw-btn" href="https://github.com/haidood/homebrew-chroma-audio" target="_blank" rel="noopener" title="brew tap haidood/chroma-audio">Homebrew Tap (macOS)</a>
-            </div>
-          </div>
-          <div class="installers-strip" style="margin-top:10px;">
-            <span class="installers-label">1-Line Terminal (5 Free)</span>
-            <div class="installers-links" style="gap:8px;flex:1;align-items:center;">
-              <code style="background:#080b10;border:1px solid #222b38;border-radius:6px;padding:6px 10px;font-size:12px;color:#8de4ff;user-select:all;">curl -fsSL https://chroma-cdn.chromaaudio.workers.dev/install.sh | bash</code>
-              <button type="button" class="hw-btn" onclick="navigator.clipboard&&navigator.clipboard.writeText('curl -fsSL https://chroma-cdn.chromaaudio.workers.dev/install.sh | bash');this.textContent='Copied macOS';setTimeout(()=>this.textContent='Copy macOS',1600);">Copy macOS</button>
-              <code style="background:#080b10;border:1px solid #222b38;border-radius:6px;padding:6px 10px;font-size:12px;color:#3ce0a8;user-select:all;">irm https://chroma-cdn.chromaaudio.workers.dev/install.ps1 | iex</code>
-              <button type="button" class="hw-btn" onclick="navigator.clipboard&&navigator.clipboard.writeText('irm https://chroma-cdn.chromaaudio.workers.dev/install.ps1 | iex');this.textContent='Copied Windows';setTimeout(()=>this.textContent='Copy Windows',1600);">Copy Windows</button>
-              <a class="hw-btn" href="https://github.com/haidood/scoop-chroma-audio" target="_blank" rel="noopener">Scoop Bucket (Win)</a>
-            </div>
           </div>
         </section>
 
@@ -5133,8 +5275,40 @@ const MAC_VST3_URL = "https://chroma-cdn.chromaaudio.workers.dev/download/macosv
 const MAC_WIDENER_URL = "https://chroma-cdn.chromaaudio.workers.dev/download/macoswidener";
 const HOMEBREW_TAP_URL = "https://github.com/haidood/homebrew-chroma-audio";
 const INDIE_AB_DEMO_URL = "https://chroma-cdn.chromaaudio.workers.dev/stems/indie_mix_pack_ab_demo.mp3";
+const WIN_INSTALLER_URL = "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaAudioSuite_Setup_x64.exe";
 const WIN_UPDATER_URL = "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaUpdater.exe";
+const SCOOP_BUCKET_URL = "https://github.com/haidood/scoop-chroma-audio";
+const MIX_LAB_URL = "https://mix-lab-production.up.railway.app/";
 const DISCORD_URL = "https://discord.gg/PkSZBJ6uTU";
+
+function isMacPlatform() {
+  try {
+    const ua = (navigator.userAgent || "") + " " + (navigator.platform || "");
+    return /Mac|Macintosh|MacIntel|MacPPC|Mac68K/i.test(ua) && !/Windows/i.test(ua);
+  } catch (_) {
+    return false;
+  }
+}
+
+function applyOsAutoDetect() {
+  const isMac = isMacPlatform();
+  const primaryBtn = document.getElementById("heroPrimaryOsBtn");
+  const altLink = document.getElementById("heroAltOsLink");
+  if (primaryBtn) {
+    if (isMac) {
+      primaryBtn.textContent = "Download Free for Mac (1-Click Suite DMG)";
+      primaryBtn.setAttribute("href", MAC_AU_URL);
+      primaryBtn.removeAttribute("download");
+    } else {
+      primaryBtn.textContent = "Download Free for Windows (1-Click Installer)";
+      primaryBtn.setAttribute("href", WIN_INSTALLER_URL);
+      primaryBtn.setAttribute("download", "ChromaAudioSuite_Setup_x64.exe");
+    }
+  }
+  if (altLink) {
+    altLink.textContent = isMac ? "Need Windows?" : "Need Mac?";
+  }
+}
 
 let activePluginId = "suite_overview";
 let activeSubView = "overview";
@@ -5725,7 +5899,7 @@ function renderStudioHero(hubPrefix) {
     <section class="studio-hero listen-hero" aria-label="Chroma Audio Listening Room">
       <div class="listen-eyebrow">Charleston, SC &middot; Native C++ &middot; Direct Plugin Output</div>
       <h1 class="listen-h1">Hear it first.</h1>
-      <p class="listen-sub">25 Windows VST3/VST2 and 26 macOS AU / 25 VST3 instruments and mix tools. Zero subscriptions, zero iLok. Press play.</p>
+      <p class="listen-sub">25 studio synths, effects, and mastering plugins for Windows &amp; Mac. Works in FL Studio, Ableton, Logic, Reaper, and Cubase. Zero subscriptions, zero iLok.</p>
       <div class="listen-deck" id="listenDeck">
         <div class="listen-tabs" role="tablist" aria-label="Direct plugin listening clips">
           <button type="button" class="listen-tab is-active" data-listen-idx="0" onclick="selectListenClip(0, true)">01 / Changes (Rap Flip)</button>
@@ -5754,11 +5928,14 @@ function renderStudioHero(hubPrefix) {
         </div>
         <audio id="heroDemoAudio" preload="none" style="display:none;" src="${assetPrefix()}assets/audio/real_00_changes_rap_drop.mp3?v=1"></audio>
       </div>
-      <div class="listen-quiet-bar">
-        <a class="listen-quiet-btn" href="${hubPrefix}download/">Download 5 Free Plugins</a>
-        <a class="listen-quiet-link" href="${BUY_MIX_URL}" target="_blank" rel="noopener">$5 Mix Pack (Comp, Delay, Verb)</a>
-        <a class="listen-quiet-link warm" href="${BUY_SUITE_URL}" target="_blank" rel="noopener">$15 Full Suite (25 Win + 26 Mac AU / 25 VST3)</a>
-        <a class="listen-quiet-link" href="${hubPrefix}tools/sub-fixer/">Free Browser Tools</a>
+      <div class="listen-quiet-bar hero-cta-row">
+        <a id="heroPrimaryOsBtn" class="tier-btn tier-btn-cyan" href="${WIN_INSTALLER_URL}" download="ChromaAudioSuite_Setup_x64.exe">Download Free for Windows (1-Click Installer)</a>
+        <a class="tier-btn tier-btn-gold" href="${BUY_SUITE_URL}" target="_blank" rel="noopener">Buy All 25 Plugins ($15 Forever)</a>
+        <a class="tier-btn tier-btn-emerald" href="${BUY_MIX_URL}" target="_blank" rel="noopener">$5 Mix Pack (Comp + Delay + Verb)</a>
+        <a id="heroAltOsLink" class="listen-quiet-link hero-os-alt" href="${hubPrefix}download/">Need Mac?</a>
+      </div>
+      <div class="listen-sub-meta">
+        Works in 60 seconds: Download &rarr; Open DAW &rarr; Paste Key Once (No iLok, No Account, 3 Computers, 14-Day Refund) &middot; <a class="listen-quiet-link" href="${MIX_LAB_URL}" target="_blank" rel="noopener">Try Live Online Mix Lab</a>
       </div>
     </section>
   `;
@@ -5768,15 +5945,15 @@ function renderPricingAndInstallers(hubPrefix) {
   return `
     <section aria-label="Pricing and Direct Downloads">
       <div class="section-head">
-        <h2>Pricing &amp; Direct Downloads</h2>
-        <span class="section-head-note">One-time offline licenses for up to 3 machines. 14-day refund.</span>
+        <h2>Simple One-Time Pricing &amp; Direct Downloads</h2>
+        <span class="section-head-note">25 native Windows VST3/VST2 + 26 Universal macOS AUv2 / 25 VST3 builds. 3 computers offline, 14-day refund.</span>
       </div>
       <div class="pricing-grid">
         <div class="tier-card">
           <div class="tier-name">Free Forever</div>
           <div class="tier-price-row"><span class="tier-price">$0</span><span class="tier-term">no signup</span></div>
-          <p class="tier-desc">ChromaWidener, ChromaTransientShaper, ChromaShave, Chroma27, and ChromaMirror (all 5 on Windows + macOS Universal), plus Chroma Pocket web app. Direct download, no signup.</p>
-          <a class="tier-btn" href="${hubPrefix}download/">Download Free Plugins</a>
+          <p class="tier-desc">ChromaWidener, ChromaTransientShaper, ChromaShave, Chroma27, and ChromaMirror (all 5 on Windows &amp; Mac), plus Chroma Pocket web app. Direct download, no signup.</p>
+          <a class="tier-btn" href="${hubPrefix}download/">Download 5 Free Plugins</a>
         </div>
         <div class="tier-card">
           <div class="tier-name">Indie Mix Pack</div>
@@ -5784,34 +5961,64 @@ function renderPricingAndInstallers(hubPrefix) {
           <p class="tier-desc">Perpetual offline key for ChromaComp, ChromaDelay, and ChromaVerb (3 machines, Win/Mac) plus the 15.97 MB Holiday WAV &amp; MIDI Starter Pack.</p>
           <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px;">
             <div style="background:#080b10;border:1px solid #222b38;border-radius:6px;padding:8px 10px 2px;">
-              <div style="font-size:11.5px;line-height:1.4;color:#9eb0c4;font-weight:500;">Hear the 24s A/B: Dry -&gt; + Free Widener &amp; Transient -&gt; + Comp, Delay &amp; Verb</div>
+              <div style="font-size:11.5px;line-height:1.4;color:#9eb0c4;font-weight:500;">Hear the 24s A/B: Dry &rarr; + Free Widener &amp; Transient &rarr; + Comp, Delay &amp; Verb</div>
               <audio controls preload="none" style="width:100%;height:34px;margin:6px 0 10px;filter:invert(0.92) hue-rotate(180deg) contrast(0.95);border-radius:6px;" src="${INDIE_AB_DEMO_URL}"></audio>
             </div>
-            <a class="tier-btn" href="${BUY_MIX_URL}" target="_blank" rel="noopener">Buy Indie Mix Pack ($5)</a>
+            <a class="tier-btn tier-btn-emerald" href="${BUY_MIX_URL}" target="_blank" rel="noopener">Buy Indie Mix Pack ($5)</a>
           </div>
         </div>
         <div class="tier-card tier-card-featured">
           <div class="tier-name">Complete Suite</div>
           <div class="tier-price-row"><span class="tier-price">$15</span><span class="tier-term">one-time</span></div>
-          <p class="tier-desc">All 25 Windows VST3/VST2 and 26 Universal macOS AU / 25 VST3 builds plus the 15.97 MB Holiday WAV &amp; MIDI Starter Pack. Lifetime offline license for 3 machines, 14-day refund.</p>
-          <a class="tier-btn tier-btn-gold" href="${BUY_SUITE_URL}" target="_blank" rel="noopener">Buy Complete Suite ($15)</a>
+          <p class="tier-desc">All 25 native Windows VST3/VST2 + 26 Universal macOS AUv2 / 25 VST3 builds plus the 15.97 MB Holiday WAV &amp; MIDI Starter Pack. Lifetime offline license for 3 computers, 14-day refund.</p>
+          <a class="tier-btn tier-btn-gold" href="${BUY_SUITE_URL}" target="_blank" rel="noopener">Buy All 25 Plugins ($15 Forever)</a>
+        </div>
+      </div>
+      <div class="setup-strip" aria-label="Ready in 60 Seconds">
+        <div class="setup-step">
+          <div class="setup-step-title">1. Run 1-Click Installer</div>
+          <div class="setup-step-desc">Double-click the Windows .exe or macOS .dmg installer. Zero background apps or extra accounts.</div>
+        </div>
+        <div class="setup-step">
+          <div class="setup-step-title">2. Open FL Studio, Ableton, Logic, or Reaper</div>
+          <div class="setup-step-desc">Rescan plugins once. Also runs natively in Cubase, Studio One, Bitwig, and GarageBand.</div>
+        </div>
+        <div class="setup-step">
+          <div class="setup-step-title">3. Keep Forever on 3 Computers: Zero iLok</div>
+          <div class="setup-step-desc">All 5 free plugins work immediately. Paid plugins include a 14-day trial and unlock with one offline key.</div>
         </div>
       </div>
       <div class="installers-strip">
-        <span class="installers-label">Direct Installers</span>
+        <span class="installers-label">1-Click Suite Installers</span>
         <div class="installers-links">
-          <a class="hw-btn" href="${WIN_UPDATER_URL}">Windows Suite Installer (.exe)</a>
-          <a class="hw-btn" href="${MAC_AU_URL}">macOS Universal AU Suite (26 Components)</a>
-          <a class="hw-btn" href="${MAC_VST3_URL}">macOS Universal VST3 Suite (25 Plugins)</a>
-          <a class="hw-btn" href="${MAC_WIDENER_URL}">Free Mac ChromaWidener</a>
-          <a class="hw-btn" href="https://chroma-cdn.chromaaudio.workers.dev/macos/Chroma27_macOS_Free_Universal.zip" download>Free Mac Chroma27</a>
-              <a class="hw-btn" href="https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaMirror_macOS_Free_Universal.zip" download>Free Mac ChromaMirror</a>
-              <a class="hw-btn" href="https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaShave_macOS_Free_Universal.zip" download>Free Mac ChromaShave</a>
-              <a class="hw-btn" href="https://chroma-cdn.chromaaudio.workers.dev/show">Live Studio Stage</a>
-              <a class="hw-btn" href="https://mix-lab-production.up.railway.app/" target="_blank" rel="noopener">Studio Mix Lab</a>
-          <a class="hw-btn" href="${HOMEBREW_TAP_URL}" target="_blank" rel="noopener" title="brew tap haidood/chroma-audio">Homebrew Tap (macOS)</a>
+          <a class="hw-btn" style="border-color:#4ba8d4;color:#d6f1ff;" href="${WIN_INSTALLER_URL}" download="ChromaAudioSuite_Setup_x64.exe">Windows 1-Click Installer (.exe)</a>
+          <a class="hw-btn" style="border-color:#4ba8d4;color:#d6f1ff;" href="${MAC_AU_URL}">macOS 1-Click AU/VST3 Suite (.dmg)</a>
         </div>
       </div>
+      <details class="advanced-installers">
+        <summary>Advanced: Terminal 1-Liners, Homebrew, Scoop &amp; Individual Free Mac ZIPs</summary>
+        <div class="advanced-installers-body">
+          <div class="installers-links">
+            <a class="hw-btn" href="${WIN_UPDATER_URL}" download="ChromaUpdater.exe">Windows Lightweight Updater (.exe)</a>
+            <a class="hw-btn" href="${MAC_VST3_URL}">macOS Universal VST3 Suite (25 Plugins .dmg)</a>
+            <a class="hw-btn" href="${MAC_WIDENER_URL}">Free Mac ChromaWidener</a>
+            <a class="hw-btn" href="https://chroma-cdn.chromaaudio.workers.dev/macos/Chroma27_macOS_Free_Universal.zip" download>Free Mac Chroma27</a>
+            <a class="hw-btn" href="https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaMirror_macOS_Free_Universal.zip" download>Free Mac ChromaMirror</a>
+            <a class="hw-btn" href="https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaShave_macOS_Free_Universal.zip" download>Free Mac ChromaShave</a>
+            <a class="hw-btn" href="https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaTransientShaper_macOS_Free_Universal.zip" download>Free Mac ChromaTransientShaper</a>
+            <a class="hw-btn" href="${HOMEBREW_TAP_URL}" target="_blank" rel="noopener" title="brew tap haidood/chroma-audio">Homebrew Tap (macOS)</a>
+            <a class="hw-btn" href="${SCOOP_BUCKET_URL}" target="_blank" rel="noopener">Scoop Bucket (Win)</a>
+            <a class="hw-btn" href="https://chroma-cdn.chromaaudio.workers.dev/show">Live Studio Stage</a>
+            <a class="hw-btn" href="${MIX_LAB_URL}" target="_blank" rel="noopener">Studio Mix Lab</a>
+          </div>
+          <div class="advanced-cmd-row">
+            <code style="color:#8de4ff;">curl -fsSL https://chroma-cdn.chromaaudio.workers.dev/install.sh | bash</code>
+            <button type="button" class="hw-btn" onclick="navigator.clipboard&&navigator.clipboard.writeText('curl -fsSL https://chroma-cdn.chromaaudio.workers.dev/install.sh | bash');this.textContent='Copied macOS';setTimeout(()=>this.textContent='Copy macOS',1600);">Copy macOS</button>
+            <code style="color:#3ce0a8;">irm https://chroma-cdn.chromaaudio.workers.dev/install.ps1 | iex</code>
+            <button type="button" class="hw-btn" onclick="navigator.clipboard&&navigator.clipboard.writeText('irm https://chroma-cdn.chromaaudio.workers.dev/install.ps1 | iex');this.textContent='Copied Windows';setTimeout(()=>this.textContent='Copy Windows',1600);">Copy Windows</button>
+          </div>
+        </div>
+      </details>
     </section>
   `;
 }
@@ -5852,6 +6059,7 @@ function showSuiteOverview() {
   c.innerHTML = `
     <div class="content-inner">
       ${renderStudioHero(hubPrefix)}
+      ${renderPricingAndInstallers(hubPrefix)}
       <section aria-label="Plugin Catalog">
         <div class="section-head">
           <h2>All 25 Instruments, Effects &amp; Mastering</h2>
@@ -5860,12 +6068,12 @@ function showSuiteOverview() {
         <div class="plugin-catalog-grid">${gridCards}</div>
       </section>
       ${renderAudioDemoDeck(individualDemos, "Compiled Plugin Audio Demos", "Direct output rendered from the compiled C++ plugins.")}
-      ${renderPricingAndInstallers(hubPrefix)}
       ${renderStudioFooter(hubPrefix)}
     </div>
   `;
   c.scrollTop = 0;
   bindHeroDemoSync();
+  applyOsAutoDetect();
 }
 
 function selectPlugin(pid, subView) {
@@ -6067,7 +6275,7 @@ function showStorePortal(queryStr = "") {
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;">
         <a class="btn-primary-gold" style="padding:8px 16px;font-size:13px;" href="${BUY_SUITE_URL}" target="_blank" rel="noopener">Complete Suite ($15 Lifetime)</a>
-        <a class="hw-btn" href="${WIN_UPDATER_URL}">Download Suite Installer (Win x64)</a>
+        <a class="hw-btn" href="${WIN_INSTALLER_URL}" download="ChromaAudioSuite_Setup_x64.exe">Windows 1-Click Installer (.exe)</a>
       </div>
     </div>
   ` : "";
@@ -6122,7 +6330,7 @@ function showStorePortal(queryStr = "") {
         <div class="hero-type">Chroma Audio Store &middot; Perpetual Offline Licensing</div>
         <div class="hero-title"><span>Simple Pricing. Own Your Tools.</span></div>
         <div class="hero-summary">
-          Every Chroma Audio license is a perpetual one-time purchase via Stripe Checkout. Licenses run offline on up to 3 Windows or macOS machines with zero iLok, zero cloud accounts, and a 14-day refund. You can also test everything free with the <a href="${XMAS_URL}" target="_blank" rel="noopener" style="color:var(--ice-cyan);">Holiday Pass through Jan 5</a> or audition directly in the <a href="${DEMO_URL}" target="_blank" rel="noopener" style="color:var(--ice-cyan);">Browser DSP Test Bench</a>.
+          Every Chroma Audio license is a perpetual one-time purchase via Stripe Checkout. Licenses run offline on up to 3 Windows or macOS machines with zero iLok, zero cloud accounts, and a 14-day refund. Start with 5 free forever plugins, test any paid plugin with the built-in 14-day trial, or audition live in the <a href="${MIX_LAB_URL}" target="_blank" rel="noopener" style="color:var(--ice-cyan);">Online Mix Lab</a>.
         </div>
       </div>
 
@@ -6155,7 +6363,7 @@ function showStorePortal(queryStr = "") {
 
       <div class="section-head">
         <h2>Individual Plugin Licenses</h2>
-        <span class="section-head-note">Or unlock all 25 Win + 15 Mac AU / 14 VST3 builds permanently for $15.</span>
+        <span class="section-head-note">Or unlock all 25 native Windows VST3/VST2 + 26 Universal macOS AUv2 / 25 VST3 builds permanently for $15.</span>
       </div>
       <div class="plugin-catalog-grid">${singleCards}</div>
 
@@ -6480,6 +6688,7 @@ function routeFromHash() {
       _chromaFirstLoad = false;
       if (typeof renderSidebar === "function") renderSidebar();
       if (typeof bindHeroDemoSync === "function") bindHeroDemoSync();
+      if (typeof applyOsAutoDetect === "function") applyOsAutoDetect();
       return;
     }
     showSuiteOverview();
