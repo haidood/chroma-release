@@ -70,7 +70,7 @@
     },
     {
       "@type": "Offer",
-      "name": "Chroma Audio Complete Suite (25 Win64 + 12 Universal macOS Builds)",
+      "name": "Chroma Audio Complete Suite (25 native Windows VST3/VST2 + 26 Universal macOS AUv2 / 25 VST3 builds)",
       "price": "15.00",
       "priceCurrency": "USD",
       "availability": "https://schema.org/InStock",
@@ -1212,6 +1212,12 @@
         <span class="pill"><time datetime="2026-12-27">Updated 2026-12-27</time></span>
       </div>
       <h1 id="page-title">9-Genre Compiled-DLL A/B Listening Matrix</h1>
+      <div data-chroma-easy-bar="v1" role="region" aria-label="Quick Producer Actions" style="margin:12px 0 14px;padding:10px 12px;background:linear-gradient(135deg,#090d16 0%,#0f1624 100%);border:1px solid #263245;border-left:3px solid #6ec3e4;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+        <a href="https://mix-lab-production.up.railway.app/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;padding:8px 13px;border-radius:6px;background:linear-gradient(180deg,#1a4d66,#123447);border:1px solid #56aed4;color:#eef8ff;font-weight:700;font-size:12.5px;line-height:1.25;text-decoration:none;">Hear Instant Before/After Master (2s, No Upload)</a>
+        <a href="https://haidood.github.io/chroma-release/download/" style="display:inline-flex;align-items:center;justify-content:center;padding:8px 13px;border-radius:6px;background:linear-gradient(180deg,#249e73,#187252);border:1px solid #38c996;color:#ffffff;font-weight:700;font-size:12.5px;line-height:1.25;text-decoration:none;">Download 5 Free Plugins (Win + Mac)</a>
+        <a href="https://buy.stripe.com/4gM9AT7YgeZM9Ne0fBbwk0D?client_reference_id=seo_easy_bar" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;padding:8px 13px;border-radius:6px;background:linear-gradient(180deg,#24719c,#184e6d);border:1px solid #56aed4;color:#ffffff;font-weight:700;font-size:12.5px;line-height:1.25;text-decoration:none;">$5 Mix Pack (Comp + Delay + Verb)</a>
+        <a href="https://buy.stripe.com/5kQ3cv4M43h4e3u5zVbwk0l?client_reference_id=seo_easy_bar" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;padding:8px 13px;border-radius:6px;background:linear-gradient(180deg,#e0ae42,#a8781b);border:1px solid #f0d384;color:#0b0d12;font-weight:800;font-size:12.5px;line-height:1.25;text-decoration:none;">$15 All 25 Plugins Forever</a>
+      </div>
       <p class="lead">
         Judge with your ears in five seconds. Every track below is an unedited offline render processed directly through compiled 64-bit C++ Chroma Audio VST binaries. Switch genres instantaneously, watch the live 48-bar FFT spectrum and L/R phase correlation meter, and jump straight between Dry stems and the active Chroma signal chain.
       </p>
@@ -1363,7 +1369,7 @@
         <div class="conv-copy">
           <div class="eyebrow eyebrow-gold">ZERO-FRICTION STUDIO LICENSING / WIN64 VST3 &amp; VST2 + UNIVERSAL MACOS AU &amp; VST3</div>
           <h2 id="conv-heading" style="margin:0;">Load These Exact Compiled Binaries Into Your DAW</h2>
-          <p>Start with 5 permanently free plugins or test live inside your browser at /demo. Upgrade once to the $5 Indie Mix Pack (Comp, Delay, Verb + Holiday WAV/MIDI Pack) or own all 25 Win64 + 12 Universal macOS builds for $15 forever.</p>
+          <p>Start with 5 permanently free plugins or test live inside your browser at /demo. Upgrade once to the $5 Indie Mix Pack (Comp, Delay, Verb + Holiday WAV/MIDI Pack) or own all 25 native Windows VST3/VST2 + 26 Universal macOS AUv2 / 25 VST3 builds for $15 forever.</p>
         </div>
         <div class="conv-actions">
           <a class="btn btn-green" href="https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe" download="ChromaUpdater.exe">Direct Win Installer ($0 Free)</a>
@@ -1419,7 +1425,7 @@
     </footer>
   </main>
 
-  <audio id="primary-audio" crossorigin="anonymous" preload="metadata" style="display:none;"></audio>
+  <audio id="primary-audio" crossorigin="anonymous" preload="none" style="display:none;"></audio>
 
 <script>
 (function () {
@@ -2002,7 +2008,7 @@
 
     var fresh = document.createElement("audio");
     fresh.controls = true;
-    fresh.preload = "metadata";
+    fresh.preload="none";
     fresh.loop = isLooping;
     fresh.volume = isMuted ? 0 : lastVolume;
     els.fallbackSlot.innerHTML = "";
