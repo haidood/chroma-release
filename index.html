@@ -1506,129 +1506,171 @@
     border: 1px solid #3c4d66;
     box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
   }
-  /* Post-Download Helper Modal */
-  .chroma-dl-backdrop {
+  /* Post-Download Upgrade Bar */
+  .chroma-post-dl-bar[hidden] { display: none; }
+  .chroma-post-dl-bar {
     position: fixed;
-    inset: 0;
-    background: rgba(5, 7, 11, 0.78);
-    z-index: 9990;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-  }
-  .chroma-dl-backdrop.is-open { display: flex; }
-  .chroma-dl-dialog {
-    width: 100%;
-    max-width: 520px;
-    background: #10151f;
-    border: 1px solid var(--border-gunmetal);
+    left: 50%;
+    bottom: 16px;
+    z-index: 9500;
+    width: min(980px, calc(100vw - 24px));
+    background: linear-gradient(180deg, #111622 0%, #090c13 100%);
+    border: 1px solid #2b384b;
+    border-top: 2px solid #2db987;
     border-radius: 10px;
-    padding: 22px;
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+    padding: 14px 18px;
+    box-shadow: 0 20px 54px rgba(0, 0, 0, 0.78);
+    color: #eaeff5;
+    transform: translate(-50%, 18px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.24s ease, transform 0.24s ease;
   }
-  .chroma-dl-top {
+  .chroma-post-dl-bar.is-visible {
+    transform: translate(-50%, 0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .chroma-pdl-head {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 12px;
+    margin-bottom: 6px;
   }
-  .chroma-dl-badge {
-    font-family: Consolas, ui-monospace, monospace;
-    font-size: 11px;
-    color: var(--emerald);
-    margin-bottom: 4px;
+  .chroma-pdl-title-wrap {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
   }
-  .chroma-dl-title {
-    font-size: 19px;
+  .chroma-pdl-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2db987;
+    box-shadow: 0 0 8px rgba(45, 185, 135, 0.65);
+    flex-shrink: 0;
+  }
+  .chroma-pdl-title {
+    font-size: 14.5px;
     font-weight: 700;
-    color: var(--text-platinum);
+    color: #f3f7fc;
+    line-height: 1.3;
   }
-  .chroma-dl-close {
-    background: transparent;
-    border: 1px solid var(--border-gunmetal);
-    color: var(--text-titanium);
-    width: 30px;
-    height: 30px;
-    border-radius: 5px;
-    font-size: 18px;
-    cursor: pointer;
-    line-height: 1;
-  }
-  .chroma-dl-close:hover { color: var(--text-platinum); border-color: var(--ice-cyan); }
-  .chroma-dl-sub { font-size: 13.5px; color: var(--text-titanium); line-height: 1.5; }
-  .chroma-dl-paths {
-    background: #0b0e14;
-    border: 1px solid var(--border-subtle);
-    border-radius: 7px;
-    padding: 12px 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    font-size: 12.5px;
-    color: var(--text-titanium);
-  }
-  .chroma-dl-paths-hdr { font-weight: 600; color: var(--text-platinum); }
-  .chroma-dl-path-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .chroma-dl-path-row code {
-    font-family: Consolas, ui-monospace, monospace;
-    font-size: 11.5px;
-    color: var(--ice-cyan);
-    background: #121822;
-    padding: 2px 6px;
-    border-radius: 4px;
-  }
-  .chroma-dl-offer {
-    background: #131823;
-    border: 1px solid rgba(223, 179, 83, 0.35);
-    border-radius: 7px;
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-  }
-  .chroma-dl-offer-eyebrow {
+  .chroma-pdl-file {
     font-family: Consolas, ui-monospace, monospace;
     font-size: 11px;
-    color: #f0ca72;
-    font-weight: 600;
+    color: #8de4ff;
+    background: #0a1019;
+    border: 1px solid #243347;
+    border-radius: 4px;
+    padding: 2px 7px;
+    max-width: 280px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
-  .chroma-dl-offer-copy { font-size: 13px; color: var(--text-titanium); line-height: 1.5; }
-  .chroma-dl-offer-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chroma-dl-btn-gold {
+  .chroma-pdl-file[hidden] { display: none; }
+  .chroma-pdl-close {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: 1px solid #2d3a4d;
+    background: #141a26;
+    color: #c6d2e0;
+    font-family: Consolas, ui-monospace, monospace;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 8px 14px;
-    border-radius: 5px;
-    background: var(--brass);
-    color: #0b0d12;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .chroma-pdl-close:hover {
+    border-color: #6ec3e4;
+    color: #ffffff;
+  }
+  .chroma-pdl-copy {
     font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
+    color: #b4c1d1;
+    line-height: 1.45;
+    margin: 0 0 11px 0;
   }
-  .chroma-dl-btn-gold:hover { background: var(--brass-hover); }
-  .chroma-dl-foot {
+  .chroma-pdl-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    font-size: 12px;
-    color: var(--text-steel);
-    gap: 10px;
+    gap: 10px 12px;
   }
-  .chroma-dl-dismiss {
-    background: transparent;
-    border: 1px solid var(--border-gunmetal);
-    color: var(--text-titanium);
-    padding: 6px 12px;
+  .chroma-pdl-audio-wrap {
+    flex: 1 1 250px;
+    min-width: 210px;
+    max-width: 340px;
+    background: #05070c;
+    border: 1px solid #222b38;
+    border-radius: 7px;
+    padding: 3px 6px;
+  }
+  .chroma-pdl-audio {
+    display: block;
+    width: 100%;
+    height: 34px;
+    filter: invert(0.92) hue-rotate(180deg) contrast(0.95);
     border-radius: 5px;
-    font-size: 12px;
-    cursor: pointer;
   }
-  .chroma-dl-dismiss:hover { color: var(--text-platinum); border-color: var(--ice-cyan); }
+  .chroma-pdl-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    flex: 1 1 auto;
+  }
+  .chroma-pdl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 13px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-decoration: none !important;
+    border: 1px solid #2b384b;
+    transition: filter 0.15s ease, border-color 0.15s ease;
+    white-space: nowrap;
+  }
+  .chroma-pdl-btn:hover { filter: brightness(1.08); }
+  .chroma-pdl-btn-cyan {
+    background: linear-gradient(180deg, #1b4f6e, #12364d);
+    border-color: #56aed4;
+    color: #eef9ff !important;
+  }
+  .chroma-pdl-btn-emerald {
+    background: linear-gradient(180deg, #249e73, #187252);
+    border-color: #38c996;
+    color: #ffffff !important;
+  }
+  .chroma-pdl-btn-gold {
+    background: linear-gradient(180deg, #dfb353, #b28226);
+    border-color: #f0d285;
+    color: #0b0d12 !important;
+  }
+  @media (max-width: 680px) {
+    .chroma-post-dl-bar {
+      bottom: 10px;
+      width: calc(100vw - 16px);
+      padding: 12px 14px;
+      max-height: 78vh;
+      overflow-y: auto;
+    }
+    .chroma-pdl-audio-wrap { max-width: none; }
+    .chroma-pdl-btn { flex: 1 1 auto; text-align: center; white-space: normal; }
+  }
   /* Mobile Responsive */
   .mobile-menu-btn { display: none; }
   .sidebar-backdrop {
@@ -1973,6 +2015,28 @@
       </div>
     </main>
   </div>
+
+  <aside id="chromaPostDlBar" class="chroma-post-dl-bar" role="region" aria-live="polite" aria-label="Post-download upgrade bar" hidden>
+    <div class="chroma-pdl-head">
+      <div class="chroma-pdl-title-wrap">
+        <span class="chroma-pdl-dot" aria-hidden="true"></span>
+        <strong class="chroma-pdl-title" id="chromaPostDlTitle">Downloading your free Chroma Audio file now</strong>
+        <span class="chroma-pdl-file" id="chromaPostDlFile" hidden></span>
+      </div>
+      <button type="button" class="chroma-pdl-close" id="chromaPostDlClose" aria-label="Dismiss upgrade bar">X</button>
+    </div>
+    <p class="chroma-pdl-copy">While it finishes: hear what our $5 Indie Mix Pack (ChromaComp, ChromaDelay, ChromaVerb) adds to a raw track, or test your own mix live in browser.</p>
+    <div class="chroma-pdl-row">
+      <div class="chroma-pdl-audio-wrap">
+        <audio id="chromaPostDlAudio" class="chroma-pdl-audio" controls preload="none" src="https://chroma-cdn.chromaaudio.workers.dev/stems/indie_mix_pack_ab_demo.mp3"></audio>
+      </div>
+      <div class="chroma-pdl-actions">
+        <a class="chroma-pdl-btn chroma-pdl-btn-cyan" href="https://mix-lab-production.up.railway.app/" target="_blank" rel="noopener">Try Live Mix Lab (Zero Upload)</a>
+        <a class="chroma-pdl-btn chroma-pdl-btn-emerald" href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5&amp;ref=post_dl_bar" target="_blank" rel="noopener">Indie Mix Pack ($5 Forever)</a>
+        <a class="chroma-pdl-btn chroma-pdl-btn-gold" href="https://chroma-cdn.chromaaudio.workers.dev/buy?ref=post_dl_bar" target="_blank" rel="noopener">All 25 Plugins ($15 Forever)</a>
+      </div>
+    </div>
+  </aside>
 
 <script>
 const DATA = [
@@ -6555,106 +6619,131 @@ async function submitChromaFeedbackForm(ev) {
   return false;
 }
 
-(function initPostDownloadModal() {
-  if (window.__chromaPostDownloadModalInit) return;
-  window.__chromaPostDownloadModalInit = true;
+(function initPostDownloadBar() {
+  if (window.__chromaPostDownloadBarInit) return;
+  window.__chromaPostDownloadBarInit = true;
 
-  var modalEl = null;
+  var barEl = document.getElementById("chromaPostDlBar");
+  var fileEl = document.getElementById("chromaPostDlFile");
+  var closeBtn = document.getElementById("chromaPostDlClose");
+  var audioEl = document.getElementById("chromaPostDlAudio");
+  var hideTimer = null;
 
-  function isDownloadLink(anchor) {
+  function isFreeDownloadAnchor(anchor) {
     if (!anchor) return false;
-    if (anchor.hasAttribute("data-no-dl-modal")) return false;
-    if (anchor.closest && anchor.closest("#chroma-dl-backdrop")) return false;
+    if (anchor.hasAttribute("data-no-dl-bar") || anchor.hasAttribute("data-no-dl-modal")) return false;
+    if (anchor.closest && anchor.closest("#chromaPostDlBar")) return false;
     var rawHref = anchor.getAttribute("href") || "";
     var href = String(rawHref).trim();
     if (!href || href.charAt(0) === "#" || href.toLowerCase().indexOf("javascript:") === 0) return false;
-    if (anchor.hasAttribute("download")) return true;
     var lower = href.toLowerCase();
     var cleanPath = lower.split("?")[0].split("#")[0];
-    if (/\.(dll|vst3|dmg|zip|exe|apk|ipa)$/.test(cleanPath)) return true;
+    if (lower.indexOf("buy.stripe.com") !== -1) return false;
+    if (/\/buy(?:[/?#]|$)/.test(lower)) return false;
+    if (cleanPath === "download/" || cleanPath === "../download/" || cleanPath === "/download/" || /haidood\.github\.io\/chroma-release\/download\/?$/.test(cleanPath)) {
+      return false;
+    }
+    if (anchor.hasAttribute("download")) return true;
+    if (/\.(dll|vst3|dmg|zip|exe|apk|ipa|ps1|sh)$/.test(cleanPath)) return true;
+    if (lower.indexOf("chroma-cdn.chromaaudio.workers.dev/download/") !== -1) return true;
+    if (lower.indexOf("chroma-cdn.chromaaudio.workers.dev/precompiled/") !== -1) return true;
+    if (lower.indexOf("chroma-cdn.chromaaudio.workers.dev/macos/") !== -1) return true;
+    if (lower.indexOf("chroma-cdn.chromaaudio.workers.dev/packs/") !== -1) return true;
+    if (lower.indexOf("chroma-cdn.chromaaudio.workers.dev/install.ps1") !== -1) return true;
+    if (lower.indexOf("chroma-cdn.chromaaudio.workers.dev/install.sh") !== -1) return true;
     if (lower.indexOf("/r2/") !== -1) return true;
     if (lower.indexOf("/precompiled/") !== -1) return true;
     if (lower.indexOf("/macos/") !== -1) return true;
-    if (/\/download\/[^\/?#]+/.test(lower) && lower.indexOf("haidood.github.io/chroma-release/download/") === -1) return true;
+    if (lower.indexOf("/packs/") !== -1) return true;
+    if (lower.indexOf("/releases/download/") !== -1) return true;
+    if (/\/download\/[^\/?#]+/.test(lower) && lower.indexOf("haidood.github.io/chroma-release/download") === -1) return true;
     return false;
   }
 
-  function extractItemName(anchor) {
-    var href = String(anchor.getAttribute("href") || "").split("?")[0].split("#")[0];
+  function isFreeDownloadButton(btn) {
+    if (!btn) return false;
+    if (btn.hasAttribute("data-no-dl-bar")) return false;
+    if (btn.closest && btn.closest("#chromaPostDlBar")) return false;
+    var triggerAttr = String(btn.getAttribute("data-dl-trigger") || "").toLowerCase();
+    var onclickAttr = String(btn.getAttribute("onclick") || "").toLowerCase();
+    var combined = triggerAttr + " " + onclickAttr;
+    if (combined.indexOf("install.ps1") !== -1) return true;
+    if (combined.indexOf("install.sh") !== -1) return true;
+    if (combined.indexOf("chroma-cdn.chromaaudio.workers.dev/download/") !== -1) return true;
+    if (combined.indexOf("chroma-cdn.chromaaudio.workers.dev/packs/") !== -1) return true;
+    return false;
+  }
+
+  function extractLabel(el) {
+    if (!el) return "";
+    var tag = el.tagName ? el.tagName.toLowerCase() : "";
+    if (tag === "button") {
+      var onclickAttr = String(el.getAttribute("onclick") || "").toLowerCase();
+      if (onclickAttr.indexOf("install.ps1") !== -1) return "install.ps1 (Windows)";
+      if (onclickAttr.indexOf("install.sh") !== -1) return "install.sh (macOS)";
+      return (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 48);
+    }
+    var href = String(el.getAttribute("href") || "").split("?")[0].split("#")[0];
     var parts = href.split("/").filter(Boolean);
     var last = parts.length ? parts[parts.length - 1] : "";
     try { last = decodeURIComponent(last); } catch (_) {}
-    if (last && last.length <= 64) return last;
-    var txt = (anchor.textContent || "").replace(/\s+/g, " ").trim();
-    return txt.slice(0, 56);
+    if (last && last.length <= 56) return last;
+    return (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 48);
   }
 
-  function ensureModal() {
-    if (modalEl && document.body.contains(modalEl)) return modalEl;
-    var wrap = document.createElement("div");
-    wrap.id = "chroma-dl-backdrop";
-    wrap.className = "chroma-dl-backdrop";
-    wrap.setAttribute("role", "dialog");
-    wrap.setAttribute("aria-modal", "true");
-    wrap.setAttribute("aria-labelledby", "chroma-dl-title");
-    wrap.innerHTML =
-      '<div class="chroma-dl-dialog">' +
-        '<div class="chroma-dl-top">' +
-          '<div>' +
-            '<div class="chroma-dl-badge">DOWNLOAD STARTED</div>' +
-            '<h2 class="chroma-dl-title" id="chroma-dl-title">Download started</h2>' +
-          '</div>' +
-          '<button type="button" class="chroma-dl-close" id="chroma-dl-close-x" aria-label="Close download dialog">&times;</button>' +
-        '</div>' +
-        '<p class="chroma-dl-sub" id="chroma-dl-sub">Your browser is saving the installer now. Copy plugins into your standard DAW folder below and rescan.</p>' +
-        '<div class="chroma-dl-paths">' +
-          '<div class="chroma-dl-paths-hdr">Standard Plugin Folders (Zero iLok)</div>' +
-          '<div class="chroma-dl-path-row"><span><strong>Windows VST3:</strong></span><code>C:\\Program Files\\Common Files\\VST3\\</code></div>' +
-          '<div class="chroma-dl-path-row"><span><strong>macOS AU &amp; VST3:</strong></span><code>/Library/Audio/Plug-Ins/Components/</code><code>/Library/Audio/Plug-Ins/VST3/</code></div>' +
-        '</div>' +
-        '<div class="chroma-dl-offer">' +
-          '<div class="chroma-dl-offer-eyebrow">Perpetual Offline Licensing</div>' +
-          '<p class="chroma-dl-offer-copy">Own all <strong>25 Windows + 26 Universal macOS AU / 25 VST3</strong> builds plus the 15.97 MB Holiday WAV/MIDI Starter Pack permanently for <strong>$15</strong>, or grab the <strong>$5 Indie Mix Pack</strong> (Comp, Delay, Verb + Holiday Pack). 3 machines offline, 14-day refund.</p>' +
-          '<div class="chroma-dl-offer-actions">' +
-            '<a class="chroma-dl-btn-gold" href="' + BUY_SUITE_URL + '" target="_blank" rel="noopener">Complete Suite ($15)</a>' +
-            '<a class="hw-btn" href="' + BUY_MIX_URL + '" target="_blank" rel="noopener">Indie Mix Pack ($5)</a>' +
-            '<a class="hw-btn" href="' + DISCORD_URL + '" target="_blank" rel="noopener">Studio Discord</a>' +
-          '</div>' +
-        '</div>' +
-        '<div class="chroma-dl-foot">' +
-          '<span>Need help? chromaaudiosuite@gmail.com</span>' +
-          '<button type="button" class="chroma-dl-dismiss" id="chroma-dl-close-btn">Continue</button>' +
-        '</div>' +
-      '</div>';
-    document.body.appendChild(wrap);
-    modalEl = wrap;
-
-    var closeX = wrap.querySelector("#chroma-dl-close-x");
-    var closeBtn = wrap.querySelector("#chroma-dl-close-btn");
-    if (closeX) closeX.addEventListener("click", closeModal);
-    if (closeBtn) closeBtn.addEventListener("click", closeModal);
-    wrap.addEventListener("click", function(ev) {
-      if (ev.target === wrap) closeModal();
-    });
-    return wrap;
-  }
-
-  function openModal(itemName) {
-    var wrap = ensureModal();
-    var titleEl = wrap.querySelector("#chroma-dl-title");
-    if (titleEl) {
-      titleEl.textContent = itemName ? ("Download started: " + itemName) : "Download started";
+  function showBar(itemName) {
+    if (!barEl) barEl = document.getElementById("chromaPostDlBar");
+    if (!barEl) return;
+    if (!fileEl) fileEl = document.getElementById("chromaPostDlFile");
+    if (hideTimer) {
+      clearTimeout(hideTimer);
+      hideTimer = null;
     }
-    wrap.classList.add("is-open");
+    if (fileEl) {
+      if (itemName) {
+        fileEl.textContent = itemName;
+        fileEl.removeAttribute("hidden");
+      } else {
+        fileEl.textContent = "";
+        fileEl.setAttribute("hidden", "");
+      }
+    }
+    barEl.removeAttribute("hidden");
+    void barEl.offsetHeight;
+    barEl.classList.add("is-visible");
   }
 
-  function closeModal() {
-    if (modalEl) modalEl.classList.remove("is-open");
+  function hideBar() {
+    if (!barEl) barEl = document.getElementById("chromaPostDlBar");
+    if (!barEl) return;
+    barEl.classList.remove("is-visible");
+    if (!audioEl) audioEl = document.getElementById("chromaPostDlAudio");
+    if (audioEl && !audioEl.paused) {
+      try { audioEl.pause(); } catch (_) {}
+    }
+    if (hideTimer) clearTimeout(hideTimer);
+    hideTimer = setTimeout(function() {
+      if (barEl && !barEl.classList.contains("is-visible")) {
+        barEl.setAttribute("hidden", "");
+      }
+    }, 260);
+  }
+
+  if (closeBtn) {
+    closeBtn.addEventListener("click", hideBar);
+  }
+  if (audioEl) {
+    audioEl.addEventListener("play", function() {
+      var heroAudio = document.getElementById("heroDemoAudio");
+      if (heroAudio && !heroAudio.paused) {
+        try { heroAudio.pause(); } catch (_) {}
+      }
+    });
   }
 
   document.addEventListener("keydown", function(ev) {
-    if (ev.key === "Escape" && modalEl && modalEl.classList.contains("is-open")) {
-      closeModal();
+    if (ev.key === "Escape" && barEl && barEl.classList.contains("is-visible")) {
+      hideBar();
     }
   });
 
@@ -6662,20 +6751,31 @@ async function submitChromaFeedbackForm(ev) {
     if (ev.defaultPrevented) return;
     var node = ev.target;
     while (node && node !== document) {
-      if (node.tagName && node.tagName.toLowerCase() === "a") break;
+      var tag = node.tagName ? node.tagName.toLowerCase() : "";
+      if (tag === "a" || tag === "button") break;
       node = node.parentNode;
     }
     if (!node || node === document) return;
-    if (!isDownloadLink(node)) return;
-    try {
-      openModal(extractItemName(node));
-    } catch (_) {}
+    var tagName = node.tagName.toLowerCase();
+    if (tagName === "a") {
+      if (!isFreeDownloadAnchor(node)) return;
+      var hrefLower = String(node.getAttribute("href") || "").toLowerCase();
+      if (hrefLower.indexOf("chroma-cdn.chromaaudio.workers.dev/download/") !== -1 && !node.getAttribute("target")) {
+        node.setAttribute("target", "_blank");
+        node.setAttribute("rel", "noopener");
+      }
+      try { showBar(extractLabel(node)); } catch (_) {}
+    } else if (tagName === "button") {
+      if (!isFreeDownloadButton(node)) return;
+      try { showBar(extractLabel(node)); } catch (_) {}
+    }
   }, false);
 
-  window.ChromaPostDownloadModal = {
-    open: openModal,
-    close: closeModal
+  window.ChromaPostDownloadBar = {
+    open: showBar,
+    close: hideBar
   };
+  window.ChromaPostDownloadModal = window.ChromaPostDownloadBar;
 })();
 
 let _chromaFirstLoad = true;
