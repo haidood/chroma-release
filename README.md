@@ -192,3 +192,7 @@ Every plugin across the suite now ships with **32-bit DIB offscreen caches**, **
 3. Simply press **`Ctrl+V`** in Discord to send us your exact state, or click **`[ YES ]`** in the prompt to open a pre-filled [GitHub Bug Report](https://github.com/haidood/chroma-release/issues/new)!
 
 &copy; 2026 Chroma Audio LLC. All rights reserved.
+
+## License and Terms
+
+- Permanently free plugins (ChromaWidener, ChromaMirror, ChromaTransientShaper, ChromaShave, Chroma27) and commercial suite terms: [FREEWARE_LICENSE.md](FREEWARE_LICENSE.md) | [chromaaudiosuite.com/terms/](https://chromaaudiosuite.com/terms/)
