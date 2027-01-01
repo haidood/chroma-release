@@ -16,8 +16,8 @@ const CLOUD_API_BASE = 'https://chroma-pocket-beats.chromaaudio.workers.dev';
 const CLIENT_PLATFORM = /iPad|iPhone|iPod/i.test(navigator.userAgent) ? 'IOS' : 'WEB';
 const SUITE_URL = 'https://haidood.github.io/chroma-release/';
 const FREE_PLUGINS_URL = 'https://haidood.github.io/chroma-release/download/';
-const MIX_PACK_URL = 'https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5';
-const FULL_SUITE_URL = 'https://chroma-cdn.chromaaudio.workers.dev/buy';
+const MIX_PACK_URL = 'https://chromaaudiosuite.com/buy?sku=CHRM-SUPPORTER-5';
+const FULL_SUITE_URL = 'https://chromaaudiosuite.com/buy';
 const POCKET_WEB_URL = 'https://haidood.github.io/chroma-release/pocket/';
 const APK_URL = 'https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.3.0_Android.apk';
 const IPA_URL = 'https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.6/ChromaPocket_v0.2.6_iOS_unsigned.ipa';
@@ -1393,7 +1393,7 @@ function renderBeatCards(list) {
     };
     card.querySelector('.callout-b').onclick = () => {
       const seedVal = b.seed || arenaDailyData?.dailySeed || 404;
-      const calloutText = `Hit ${eloNum} ELO (#${rankNum}) on Chroma Pocket Arena. Try this seed: https://chroma-cdn.chromaaudio.workers.dev/challenge/${seedVal}`;
+      const calloutText = `Hit ${eloNum} ELO (#${rankNum}) on Chroma Pocket Arena. Try this seed: https://chromaaudiosuite.com/challenge/${seedVal}`;
       if (navigator.clipboard?.writeText) {
         navigator.clipboard.writeText(calloutText)
           .then(() => showArenaToast('Challenge link copied.', 'gold'))

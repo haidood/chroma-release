@@ -100,10 +100,10 @@ Part of Chroma Audio Suite (25 Win64 VST3/VST2 + 12 Universal macOS AUv2/VST3 pl
       <Application_XML_File_URL>https://haidood.github.io/chroma-release/docs/pad/pad_chroma_widener.xml</Application_XML_File_URL>
     </Application_URLs>
     <Download_URLs>
-      <Primary_Download_URL>https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaWidener.vst3</Primary_Download_URL>
+      <Primary_Download_URL>https://chromaaudiosuite.com/precompiled/ChromaWidener.vst3</Primary_Download_URL>
       <Secondary_Download_URL>https://github.com/haidood/chroma-release/releases/download/v2026.12.26/ChromaWidener.vst3</Secondary_Download_URL>
-      <Additional_Download_URL_1>https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaWidener_macOS_Free_Universal.zip</Additional_Download_URL_1>
-      <Additional_Download_URL_2>https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaAudioSuite_Setup_x64.exe</Additional_Download_URL_2>
+      <Additional_Download_URL_1>https://chromaaudiosuite.com/macos/ChromaWidener_macOS_Free_Universal.zip</Additional_Download_URL_1>
+      <Additional_Download_URL_2>https://chromaaudiosuite.com/precompiled/ChromaAudioSuite_Setup_x64.exe</Additional_Download_URL_2>
     </Download_URLs>
   </Web_Info>
   <Permissions>

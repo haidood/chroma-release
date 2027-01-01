@@ -105,9 +105,9 @@ Perpetual Licensing (Zero iLok, Zero Subscriptions):
       <Application_XML_File_URL>https://haidood.github.io/chroma-release/docs/pad/pad_chroma_audio.xml</Application_XML_File_URL>
     </Application_URLs>
     <Download_URLs>
-      <Primary_Download_URL>https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaAudioSuite_Setup_x64.exe</Primary_Download_URL>
+      <Primary_Download_URL>https://chromaaudiosuite.com/precompiled/ChromaAudioSuite_Setup_x64.exe</Primary_Download_URL>
       <Secondary_Download_URL>https://github.com/haidood/chroma-release/releases/download/v2026.12.26/ChromaAudioSuite_Setup_x64.exe</Secondary_Download_URL>
-      <Additional_Download_URL_1>https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaAudio_macOS_Universal_AU_Suite.dmg</Additional_Download_URL_1>
+      <Additional_Download_URL_1>https://chromaaudiosuite.com/macos/ChromaAudio_macOS_Universal_AU_Suite.dmg</Additional_Download_URL_1>
       <Additional_Download_URL_2>https://haidood.github.io/chroma-release/free-vst-plugins/</Additional_Download_URL_2>
     </Download_URLs>
   </Web_Info>

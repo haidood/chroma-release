@@ -2,7 +2,7 @@
   "version": "0.3.0",
   "build": 9,
   "notes": "Chroma Pocket v0.3.0: 1v1 Blind ELO Duels, Daily Seed Challenge mode, rank tiers, and shareable groove links.",
-  "android_apk_url": "https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaPocket_v0.3.0_Android.apk",
+  "android_apk_url": "https://chromaaudiosuite.com/precompiled/ChromaPocket_v0.3.0_Android.apk",
   "ios_ipa_url": "https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.6/ChromaPocket_v0.2.6_iOS_unsigned.ipa",
   "altstore_source_url": "https://haidood.github.io/chroma-release/altstore_source.json",
   "pwa_url": "https://haidood.github.io/chroma-release/pocket/"

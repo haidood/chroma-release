@@ -3,7 +3,7 @@
   "name": "Chroma Audio MCP Server",
   "version": "1.2.0",
   "description": "Glama-verified 9-tool public read-only Model Context Protocol server for searching 25 native Win64 VST3/VST2 and 12 Universal macOS AUv2 / 11 VST3 Chroma Audio plugins (v2026.12.26), building signal chains, generating Homebrew and Scoop install commands, comparing $0 free forever tools and 4 CC0 studio packs against the $5 Indie Mix Pack (/buy?sku=CHRM-SUPPORTER-5), $10 Complete Suite Upgrade (/buy?sku=CHRM-UPGRADE-10), and $15 Lifetime Complete Suite (/buy), verifying SHA-256 and Steinberg validator evidence, and reading live traction stats.",
-  "endpoint": "https://chroma-cdn.chromaaudio.workers.dev/mcp",
+  "endpoint": "https://chromaaudiosuite.com/mcp",
   "transport": "streamable-http",
   "auth": {
     "type": "none"
@@ -16,8 +16,8 @@
   "securityContact": "https://github.com/haidood/chroma-release/security",
   "termsOfUse": "https://haidood.github.io/chroma-release/compare/",
   "verificationProofs": {
-    "checksums_json_url": "https://chroma-cdn.chromaaudio.workers.dev/checksums.json",
-    "verify_api_url": "https://chroma-cdn.chromaaudio.workers.dev/api/verify",
+    "checksums_json_url": "https://chromaaudiosuite.com/checksums.json",
+    "verify_api_url": "https://chromaaudiosuite.com/api/verify",
     "vst3_validator_report_url": "https://haidood.github.io/chroma-release/benchmarks/vst3_validator_report.txt",
     "benchmark_results_json_url": "https://haidood.github.io/chroma-release/benchmarks/benchmark_results.json",
     "benchmarks_page_url": "https://haidood.github.io/chroma-release/benchmarks/",

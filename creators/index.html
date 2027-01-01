@@ -18,7 +18,7 @@
 <link rel="me" href="https://github.com/haidood/chroma-release">
 <link rel="me" href="https://github.com/haidood/scoop-chroma-audio">
 <link rel="me" href="https://github.com/haidood/awesome-free-vst-plugins">
-<link rel="me" href="https://chroma-cdn.chromaaudio.workers.dev/">
+<link rel="me" href="https://chromaaudiosuite.com/">
 <link rel="me" href="https://soundcloud.com/chromaaudiosuite">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Chroma Audio">
@@ -49,8 +49,8 @@
       "https://github.com/haidood/scoop-chroma-audio",
       "https://github.com/haidood/awesome-free-vst-plugins",
       "https://github.com/haidood/ChomaAudioSuite",
-      "https://chroma-cdn.chromaaudio.workers.dev/",
-      "https://chroma-cdn.chromaaudio.workers.dev/buy",
+      "https://chromaaudiosuite.com/",
+      "https://chromaaudiosuite.com/buy",
       "https://haidood.github.io/chroma-release/server.json",
       "https://soundcloud.com/chromaaudiosuite"
     ]
@@ -372,7 +372,7 @@
       <a class="btn" href="../free-vst-plugins/">Free Plugins</a>
       <a class="btn" href="../compare/">Compare</a>
       <a class="btn" href="../pocket/">Pocket App</a>
-      <a class="btn btn-gold" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Complete Suite ($15)</a>
+      <a class="btn btn-gold" href="https://chromaaudiosuite.com/buy" target="_blank" rel="noopener">Complete Suite ($15)</a>
     </div>
   </nav>
   <main class="wrap">
@@ -395,9 +395,9 @@
       <div class="studio-offer-box" role="region" aria-label="Studio Licensing Options">
         <div class="studio-offer-hdr">PERPETUAL STUDIO LICENSING</div>
         <div class="studio-offer-btns">
-          <a class="btn btn-gold" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Complete Suite ($15 Lifetime)</a>
-          <a class="btn btn-blue" href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">Indie Mix Pack ($5 Lifetime)</a>
-          <a class="btn btn-green" href="https://chroma-cdn.chromaaudio.workers.dev/xmas" target="_blank" rel="noopener">Free Holiday Pass through Jan 5</a>
+          <a class="btn btn-gold" href="https://chromaaudiosuite.com/buy" target="_blank" rel="noopener">Complete Suite ($15 Lifetime)</a>
+          <a class="btn btn-blue" href="https://chromaaudiosuite.com/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">Indie Mix Pack ($5 Lifetime)</a>
+          <a class="btn btn-green" href="https://chromaaudiosuite.com/xmas" target="_blank" rel="noopener">Free Holiday Pass through Jan 5</a>
         </div>
         <div class="studio-offer-note"><strong>Complete Suite ($15):</strong> All 38 Win64 + macOS plugins + Holiday WAV/MIDI Pack. &middot; <strong>Indie Mix Pack ($5):</strong> ChromaComp, ChromaDelay, ChromaVerb + Holiday WAV/MIDI Pack. Offline key for 3 machines, zero iLok, 14-day refund.</div>
       </div>
@@ -495,10 +495,10 @@
 - 5 free forever plugins with direct download (ChromaWidener Win+Mac, ChromaTransientShaper, ChromaShave, Chroma27, ChromaMirror).
 - Indie Mix Pack ($5 lifetime): ChromaComp, ChromaDelay, ChromaVerb + Holiday WAV/MIDI Pack.
 - Complete Suite ($15 lifetime): All 38 native C++ plugins (26 Windows VST3/VST2 + 12 Universal macOS AU/VST3) + Holiday WAV/MIDI Pack.
-- Free Holiday Pass through Jan 5 available at chroma-cdn.chromaaudio.workers.dev/xmas.
+- Free Holiday Pass through Jan 5 available at chromaaudiosuite.com/xmas.
 - Offline CHRM-V2 key covers 3 Windows or Mac machines. Zero iLok, zero subscriptions, 14-day refund.
 
-Link: https://chroma-cdn.chromaaudio.workers.dev/go/your-slug</textarea>
+Link: https://chromaaudiosuite.com/go/your-slug</textarea>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;">
         <button id="cr-copy-script-2" type="button" class="btn btn-gold" style="cursor:pointer;">Copy Outline</button>
         <a class="btn btn-green" href="../free-vst-plugins/">Download Free Plugins ($0) &rarr;</a>
@@ -580,7 +580,7 @@ Link: https://chroma-cdn.chromaaudio.workers.dev/go/your-slug</textarea>
         if (resAff) resAff.value = affUrl;
         if (resPortal) resPortal.value = portalUrl;
         if (openPortal) openPortal.href = portalUrl;
-        var caption = 'Native C++ Windows VST3/VST2 and Universal macOS AU/VST3 plugins with zero iLok and zero subscriptions. Start with 5 free plugins ($0), grab the $5 Indie Mix Pack (Comp, Delay, Verb + Holiday WAV/MIDI Pack), or own all 38 plugins permanently in the $15 Complete Suite: ' + affUrl + '\n\nFree Holiday Pass through Jan 5: https://chroma-cdn.chromaaudio.workers.dev/xmas #musicproducer #vst3 #mixing #chromaaudio';
+        var caption = 'Native C++ Windows VST3/VST2 and Universal macOS AU/VST3 plugins with zero iLok and zero subscriptions. Start with 5 free plugins ($0), grab the $5 Indie Mix Pack (Comp, Delay, Verb + Holiday WAV/MIDI Pack), or own all 38 plugins permanently in the $15 Complete Suite: ' + affUrl + '\n\nFree Holiday Pass through Jan 5: https://chromaaudiosuite.com/xmas #musicproducer #vst3 #mixing #chromaaudio';
         if (resCaption) resCaption.value = caption;
         if (scriptBox && affUrl) {
           scriptBox.value = scriptBox.value.replace(/Link:\s*https:\/\/chroma-cdn\.chromaaudio\.workers\.dev\/go\/[^\s]+/, 'Link: ' + affUrl);
@@ -610,7 +610,7 @@ Link: https://chroma-cdn.chromaaudio.workers.dev/go/your-slug</textarea>
         msg.style.color = '#a6b0c3';
         msg.textContent = 'Minting your 62% partner portal live...';
         try {
-          var res = await fetch('https://chroma-cdn.chromaaudio.workers.dev/api/creators/join', {
+          var res = await fetch('https://chromaaudiosuite.com/api/creators/join', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ handle: handle, email: email, platform: platform })
@@ -628,7 +628,7 @@ Link: https://chroma-cdn.chromaaudio.workers.dev/go/your-slug</textarea>
             msg.textContent = data.error === 'invalid_email' ? 'Please enter a valid email address.' : ('Could not mint link: ' + data.error);
             return;
           }
-          var fbRes = await fetch('https://chroma-cdn.chromaaudio.workers.dev/api/lead', {
+          var fbRes = await fetch('https://chromaaudiosuite.com/api/lead', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ email: email, source: 'creator:' + handle + ':' + platform })
@@ -645,7 +645,7 @@ Link: https://chroma-cdn.chromaaudio.workers.dev/go/your-slug</textarea>
           }
         } catch (e) {
           try {
-            var fbRes2 = await fetch('https://chroma-cdn.chromaaudio.workers.dev/api/lead', {
+            var fbRes2 = await fetch('https://chromaaudiosuite.com/api/lead', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ email: email, source: 'creator:' + handle + ':' + platform })
@@ -679,7 +679,7 @@ Link: https://chroma-cdn.chromaaudio.workers.dev/go/your-slug</textarea>
         }
         return 0;
       }
-      fetch('https://chroma-cdn.chromaaudio.workers.dev/api/pulse', { mode: 'cors' })
+      fetch('https://chromaaudiosuite.com/api/pulse', { mode: 'cors' })
         .then(function(r){ return r.ok ? r.json() : null; })
         .then(function(d){
           if (!d || d.ok === false) return;
@@ -764,9 +764,9 @@ Link: https://chroma-cdn.chromaaudio.workers.dev/go/your-slug</textarea>
   if (window.__chromaPostDownloadModalInit) return;
   window.__chromaPostDownloadModalInit = true;
 
-  var SUITE_URL = "https://chroma-cdn.chromaaudio.workers.dev/buy";
-  var MIX_URL = "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5";
-  var XMAS_URL = "https://chroma-cdn.chromaaudio.workers.dev/xmas";
+  var SUITE_URL = "https://chromaaudiosuite.com/buy";
+  var MIX_URL = "https://chromaaudiosuite.com/buy?sku=CHRM-SUPPORTER-5";
+  var XMAS_URL = "https://chromaaudiosuite.com/xmas";
   var DISCORD_URL = "https://discord.gg/PkSZBJ6uTU";
   var modalEl = null;
 

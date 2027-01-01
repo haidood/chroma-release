@@ -94,7 +94,7 @@ Key Features:
     </Application_URLs>
     <Download_URLs>
       <Primary_Download_URL>https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaWidener.vst3</Primary_Download_URL>
-      <Secondary_Download_URL>https://chroma-cdn.chromaaudio.workers.dev/download/ChromaWidener</Secondary_Download_URL>
+      <Secondary_Download_URL>https://chromaaudiosuite.com/download/ChromaWidener</Secondary_Download_URL>
       <Additional_Download_URL_1>https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe</Additional_Download_URL_1>
       <Additional_Download_URL_2>https://haidood.github.io/chroma-release/free-vst-plugins/</Additional_Download_URL_2>
     </Download_URLs>

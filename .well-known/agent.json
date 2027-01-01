@@ -1,7 +1,7 @@
 {
   "name": "Chroma Audio Studio Concierge",
   "description": "Public agent interface for Chroma Audio Suite (26 Windows x64 VST3/VST2 plugins, Universal macOS Apple Silicon M1-M4 + Intel AUv2 12-plugin and VST3 11-plugin Suite, and Chroma Pocket free mobile/browser synth), $0 free forever tools, $5 Indie Mix Pack, $15 Complete Suite, cryptographic SHA-256 proofs, and direct Cloudflare R2 downloads.",
-  "url": "https://chroma-cdn.chromaaudio.workers.dev/",
+  "url": "https://chromaaudiosuite.com/",
   "version": "2026.12.26",
   "lastUpdated": "2026-12-26",
   "defaultInputModes": [
@@ -22,8 +22,8 @@
   "securityContact": "https://github.com/haidood/chroma-release/security",
   "termsOfUse": "https://haidood.github.io/chroma-release/compare/",
   "verificationProofs": {
-    "checksums_json_url": "https://chroma-cdn.chromaaudio.workers.dev/checksums.json",
-    "verify_api_url": "https://chroma-cdn.chromaaudio.workers.dev/api/verify",
+    "checksums_json_url": "https://chromaaudiosuite.com/checksums.json",
+    "verify_api_url": "https://chromaaudiosuite.com/api/verify",
     "vst3_validator_report_url": "https://haidood.github.io/chroma-release/benchmarks/vst3_validator_report.txt",
     "benchmark_results_json_url": "https://haidood.github.io/chroma-release/benchmarks/benchmark_results.json",
     "benchmarks_page_url": "https://haidood.github.io/chroma-release/benchmarks/",
@@ -169,22 +169,22 @@
   },
   "platforms": {
     "windows": "Native x64 VST3 (Steinberg 3.8.1) & VST2 across all 26 plugins",
-    "macos": "Universal Apple Silicon M1-M4 arm64 + Intel x86_64: 12 AUv2 (.component, auval verified, Cocoa UI, 1,376 presets, https://chroma-cdn.chromaaudio.workers.dev/download/macosau) + 11 VST3 (.vst3, 47/47 Steinberg VST 3.8 validated, matching Windows FUIDs, https://chroma-cdn.chromaaudio.workers.dev/download/macosvst3) + Free Forever ChromaWidener AU & VST3 (https://chroma-cdn.chromaaudio.workers.dev/download/macoswidener)",
+    "macos": "Universal Apple Silicon M1-M4 arm64 + Intel x86_64: 12 AUv2 (.component, auval verified, Cocoa UI, 1,376 presets, https://chromaaudiosuite.com/download/macosau) + 11 VST3 (.vst3, 47/47 Steinberg VST 3.8 validated, matching Windows FUIDs, https://chromaaudiosuite.com/download/macosvst3) + Free Forever ChromaWidener AU & VST3 (https://chromaaudiosuite.com/download/macoswidener)",
     "mobile_web": "Chroma Pocket free Android APK, iOS AltStore, and Web PWA",
     "planned": "Expanded macOS catalog parity & Pro Tools Avid AAX"
   },
   "pricing": {
     "free_forever": "5 desktop plugins (ChromaWidener Win+Mac, ChromaTransientShaper, ChromaShave, Chroma27, ChromaMirror) plus Chroma Pocket ($0 forever)",
     "indie_mix_pack_usd": 5.0,
-    "indie_mix_pack_url": "https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5",
+    "indie_mix_pack_url": "https://chromaaudiosuite.com/buy?sku=CHRM-SUPPORTER-5",
     "complete_suite_usd": 15.0,
-    "complete_suite_url": "https://chroma-cdn.chromaaudio.workers.dev/buy",
-    "holiday_pass_url": "https://chroma-cdn.chromaaudio.workers.dev/xmas",
+    "complete_suite_url": "https://chromaaudiosuite.com/buy",
+    "holiday_pass_url": "https://chromaaudiosuite.com/xmas",
     "holiday_pass_ends": "2027-01-05"
   },
-  "mcp_endpoint": "https://chroma-cdn.chromaaudio.workers.dev/mcp",
-  "openapi_url": "https://chroma-cdn.chromaaudio.workers.dev/openapi.json",
-  "nlweb_url": "https://chroma-cdn.chromaaudio.workers.dev/ask",
+  "mcp_endpoint": "https://chromaaudiosuite.com/mcp",
+  "openapi_url": "https://chromaaudiosuite.com/openapi.json",
+  "nlweb_url": "https://chromaaudiosuite.com/ask",
   "skills": [
     {
       "id": "search_chroma_plugins",

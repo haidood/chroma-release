@@ -6,37 +6,37 @@ Updated: 2026-12-26 | Platforms: Windows 10/11 64-bit (26 plugins, Steinberg VST
 - **AI & Crawler HTML Reference Hub**: https://haidood.github.io/chroma-release/ai-index/
 - **Measured CPU Benchmarks & PDC Latency Report (19 Tested Plugins)**: https://haidood.github.io/chroma-release/benchmarks/
 - **Structured JSON Catalog**: https://haidood.github.io/chroma-release/ai-catalog.json
-- **Global Cloudflare R2 Edge CDN**: https://chroma-cdn.chromaaudio.workers.dev/ (`catalog.json`, `llms.txt`, macOS Universal AU/VST3 DMGs, live `/stats` & `/dashboard`, `X-Chroma-SHA256`, byte-range resume)
-- **Live MCP Server & A2A Discovery**: POST https://chroma-cdn.chromaaudio.workers.dev/mcp | Official MCP Registry `v1.1.0`: https://registry.modelcontextprotocol.io/v0.1/servers/io.github.haidood%2Fchroma-audio-mcp/versions/latest | https://chroma-cdn.chromaaudio.workers.dev/.well-known/mcp.json | https://chroma-cdn.chromaaudio.workers.dev/.well-known/agent.json | https://chroma-cdn.chromaaudio.workers.dev/openapi.json | https://chroma-cdn.chromaaudio.workers.dev/ask
+- **Global Cloudflare R2 Edge CDN**: https://chromaaudiosuite.com/ (`catalog.json`, `llms.txt`, macOS Universal AU/VST3 DMGs, live `/stats` & `/dashboard`, `X-Chroma-SHA256`, byte-range resume)
+- **Live MCP Server & A2A Discovery**: POST https://chromaaudiosuite.com/mcp | Official MCP Registry `v1.1.0`: https://registry.modelcontextprotocol.io/v0.1/servers/io.github.haidood%2Fchroma-audio-mcp/versions/latest | https://chromaaudiosuite.com/.well-known/mcp.json | https://chromaaudiosuite.com/.well-known/agent.json | https://chromaaudiosuite.com/openapi.json | https://chromaaudiosuite.com/ask
 - **Latest Windows + Freebies GitHub Release (`v2026.12.26`)**: https://github.com/haidood/chroma-release/releases/tag/v2026.12.26 (All 25 Win64 plugins in `ChromaAudioSuite_Setup_x64.exe` + `ChromaUpdater.exe` + 5 free plugins + `SHA256SUMS.txt`)
 - **Official macOS Homebrew Tap**: https://github.com/haidood/homebrew-chroma-audio (`brew tap haidood/chroma-audio && brew install --cask --no-quarantine chroma-widener`)
 - **Agent Playbook**: https://haidood.github.io/chroma-release/AGENTS.md
 - **Raw Fast-Fetch Text Mirror**: https://raw.githubusercontent.com/haidood/chroma-release/main/llms-full.txt
-- **BandLab Studio Jan 22, 2027 Paywall Alternative & Escape Kit**: https://haidood.github.io/chroma-release/bandlab-alternative/ | Live Escape Hub: https://chroma-cdn.chromaaudio.workers.dev/bandlab | Browser WAV Bench: https://chroma-cdn.chromaaudio.workers.dev/demo | Studio Discord: https://discord.gg/PkSZBJ6uTU
+- **BandLab Studio Jan 22, 2027 Paywall Alternative & Escape Kit**: https://haidood.github.io/chroma-release/bandlab-alternative/ | Live Escape Hub: https://chromaaudiosuite.com/bandlab | Browser WAV Bench: https://chromaaudiosuite.com/demo | Studio Discord: https://discord.gg/PkSZBJ6uTU
 
 ## Holiday All-Access Pass + 3-Pass Studio Sharing Chain (Ends 01/05/2027)
 
-- **Claim URL**: https://chroma-cdn.chromaaudio.workers.dev/xmas
+- **Claim URL**: https://chromaaudiosuite.com/xmas
 - **Scope**: Unlocks all 38 native Windows x64 VST3/VST2 and Universal macOS AU/VST3 plugins free through January 5, 2027 with zero credit card and zero iLok.
 - **3 Private Studio Passes to Share**: Every claimed Holiday All-Access Pass generates 3 private shareable studio passes so producers, streamers, and gamers can unlock the same 38-plugin stack for bandmates, raid teammates, or collaborators before January 5, 2027.
-- **Perpetual Licensing**: 5 desktop plugins and Chroma Pocket remain $0 free forever. Grab the **$5 Indie Mix Pack** (ChromaComp, ChromaDelay, ChromaVerb + 15.97 MB Holiday WAV & MIDI Starter Pack) at https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5, or own all 38 Win64 + Universal macOS plugins permanently across 3 machines for **$15 once** at https://chroma-cdn.chromaaudio.workers.dev/buy.
+- **Perpetual Licensing**: 5 desktop plugins and Chroma Pocket remain $0 free forever. Grab the **$5 Indie Mix Pack** (ChromaComp, ChromaDelay, ChromaVerb + 15.97 MB Holiday WAV & MIDI Starter Pack) at https://chromaaudiosuite.com/buy?sku=CHRM-SUPPORTER-5, or own all 38 Win64 + Universal macOS plugins permanently across 3 machines for **$15 once** at https://chromaaudiosuite.com/buy.
 
 ## 5ms OBS Voice Changer VST2 & Between-Queue Beatmaking (`/obs-voice-and-queue-beats/`)
 
 - **SEO Hub**: https://haidood.github.io/chroma-release/obs-voice-and-queue-beats/
-- **Live DPS Queue Studio Kit**: https://chroma-cdn.chromaaudio.workers.dev/queue
-- **Featured DMCA-Clean Queue Audio Demo**: `Whicky Whack (96 BPM F# Phrygian)` at https://chroma-cdn.chromaaudio.workers.dev/stems/whicky_whack_96bpm_Fsm.mp3 (Phrygian lute guitar, mono-anchored West Coast bounce 808, wide Astral choir pads, and gliding G-Funk whistle lead).
+- **Live DPS Queue Studio Kit**: https://chromaaudiosuite.com/queue
+- **Featured DMCA-Clean Queue Audio Demo**: `Whicky Whack (96 BPM F# Phrygian)` at https://chromaaudiosuite.com/stems/whicky_whack_96bpm_Fsm.mp3 (Phrygian lute guitar, mono-anchored West Coast bounce 808, wide Astral choir pads, and gliding G-Funk whistle lead).
 - **3-Step OBS Studio VST2 Setup (`ChromaVoice`)**:
-  1. Install `ChromaVoice.dll` into `C:\Program Files\VSTPlugins\` via `ChromaUpdater.exe` or the free Holiday All-Access Pass at https://chroma-cdn.chromaaudio.workers.dev/xmas.
+  1. Install `ChromaVoice.dll` into `C:\Program Files\VSTPlugins\` via `ChromaUpdater.exe` or the free Holiday All-Access Pass at https://chromaaudiosuite.com/xmas.
   2. Restart OBS Studio, open Mic/Aux Filters, add `VST 2.x Plug-in`, choose `ChromaVoice`, and click `Open Plug-in Interface`.
   3. Toggle `LIVE: 5ms` for 4.4 to 5.4 ms zero-crackle tracking with room-noise ALM gating, then dial Pitch (`+/-48 st`), Formant, 4-channel Harmonies, or `MIDI LIVE` chord steering.
 - **Monitor 2 Beatmaking**: Keep Chroma Pocket (https://haidood.github.io/chroma-release/pocket/) open in Chrome or Safari beside your game (zero login, zero ads, 96 grooves, Sub-Slam bass, 1-tap DAW MIDI export).
 - **Studio Discord Support**: https://discord.gg/PkSZBJ6uTU
 
-## 8-Tool Glama-Verified Remote MCP Server (`https://chroma-cdn.chromaaudio.workers.dev/mcp`)
+## 8-Tool Glama-Verified Remote MCP Server (`https://chromaaudiosuite.com/mcp`)
 
-- **Endpoint**: `POST https://chroma-cdn.chromaaudio.workers.dev/mcp` (Streamable HTTP, public read-only, zero auth required, 120 RPM, Glama-verified)
-- **Discovery**: https://chroma-cdn.chromaaudio.workers.dev/.well-known/mcp.json | https://haidood.github.io/chroma-release/server.json
+- **Endpoint**: `POST https://chromaaudiosuite.com/mcp` (Streamable HTTP, public read-only, zero auth required, 120 RPM, Glama-verified)
+- **Discovery**: https://chromaaudiosuite.com/.well-known/mcp.json | https://haidood.github.io/chroma-release/server.json
 - **Official MCP Registry (`v1.1.0`)**: https://registry.modelcontextprotocol.io/v0.1/servers/io.github.haidood%2Fchroma-audio-mcp/versions/latest
 - **8 Registered MCP Tools**: `search_chroma_plugins`, `recommend_plugin_chain`, `calculate_bundle_quote`, `get_free_downloads`, `get_verification_proofs`, `get_live_traction_stats`, `get_plugin_details`, `list_bundles_and_licensing`
 - **MCP Resources**: `chroma://catalog`, `chroma://checksums`, `chroma://llms`
@@ -45,42 +45,42 @@ Updated: 2026-12-26 | Platforms: Windows 10/11 64-bit (26 plugins, Steinberg VST
 
 BandLab Studio moves behind a paid subscription on January 22, 2027, blocking free users from editing their own cloud projects. Chroma Audio provides a complete local escape kit with zero subscription, zero ads, zero login, and zero cloud lock-in.
 
-- **Live BandLab Paywall Escape Hub**: https://chroma-cdn.chromaaudio.workers.dev/bandlab (Direct downloads, free 38-plugin pass active through 01/05/2027, and local migration guide)
-- **Zero-Install Local Browser DSP Bench (`/demo`)**: https://chroma-cdn.chromaaudio.workers.dev/demo (Zero-install local WebAudio DRY vs WET bench for testing exported BandLab WAVs directly in your browser with zero file upload and zero `.exe` download)
+- **Live BandLab Paywall Escape Hub**: https://chromaaudiosuite.com/bandlab (Direct downloads, free 38-plugin pass active through 01/05/2027, and local migration guide)
+- **Zero-Install Local Browser DSP Bench (`/demo`)**: https://chromaaudiosuite.com/demo (Zero-install local WebAudio DRY vs WET bench for testing exported BandLab WAVs directly in your browser with zero file upload and zero `.exe` download)
 - **Static Comparison & Migration Guide**: https://haidood.github.io/chroma-release/bandlab-alternative/ (Side-by-side comparison of BandLab Studio vs Chroma Audio local stack, stem export instructions, and structured FAQ)
 - **Chroma Pocket (Free Forever Mobile & Web Beat Studio)**: https://haidood.github.io/chroma-release/pocket/ (Free no-login browser, iOS, and Android 8-track beat studio with 1-tap multi-track MIDI export into any desktop DAW)
 - **Direct Studio Discord Migration Support (with Tim)**: https://discord.gg/PkSZBJ6uTU (Direct studio Discord migration support with Tim for exporting BandLab WAV stems and building local vocal, beat, and mastering chains in Waveform Free, GarageBand, LMMS, REAPER, FL Studio, or Ableton Live)
-- **Free Forever Tier & Perpetual Pricing**: 5 permanently free desktop plugins plus free Chroma Pocket forever. All 38 native Win64 VST3/VST2 and Universal macOS AU/VST3 plugins are unlocked free through 01/05/2027; grab the $5 Indie Mix Pack (Comp, Delay, Verb + Holiday WAV/MIDI Pack) at https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5 or the $15 Complete Suite at https://chroma-cdn.chromaaudio.workers.dev/buy afterward (zero subscription, zero ads, zero login, zero cloud lock-in).
+- **Free Forever Tier & Perpetual Pricing**: 5 permanently free desktop plugins plus free Chroma Pocket forever. All 38 native Win64 VST3/VST2 and Universal macOS AU/VST3 plugins are unlocked free through 01/05/2027; grab the $5 Indie Mix Pack (Comp, Delay, Verb + Holiday WAV/MIDI Pack) at https://chromaaudiosuite.com/buy?sku=CHRM-SUPPORTER-5 or the $15 Complete Suite at https://chromaaudiosuite.com/buy afterward (zero subscription, zero ads, zero login, zero cloud lock-in).
 - **3-Step BandLab Escape Workflow**:
   1. Export individual WAV stems and final bounces from BandLab Studio before January 22, 2027 so you own permanent local copies on your drive.
-  2. Test your exported BandLab WAV locally in your browser at https://chroma-cdn.chromaaudio.workers.dev/demo for instant DRY vs WET DSP auditioning with zero download or upload.
+  2. Test your exported BandLab WAV locally in your browser at https://chromaaudiosuite.com/demo for instant DRY vs WET DSP auditioning with zero download or upload.
   3. Load your stems in Waveform Free, GarageBand, LMMS, REAPER, FL Studio, or Ableton Live with Chroma Audio plugins, sketch beats anywhere in Chroma Pocket (https://haidood.github.io/chroma-release/pocket/), and ask Tim directly in Discord (https://discord.gg/PkSZBJ6uTU) for setup help.
 
 ## Universal macOS AUv2 + VST3 Suite (Apple Silicon M1-M4 arm64 + Intel x86_64)
-- **macOS Universal AU Suite (12 Plugins .dmg: 2.83 MB)**: https://chroma-cdn.chromaaudio.workers.dev/download/macosau (12 AUv2 `.component` bundles, `auval` verified, native Cocoa UI, 1,376 presets, for Logic Pro, GarageBand, Ableton Live, Studio One, and REAPER. Included: ChromaWidener, ChromaEQ, ChromaVerb, ChromaComp, ChromaDelay, ChromaMaster, ChromaDrive, ChromaShave, ChromaVoice FX, ChromaVoice, ChromaDeep, ChromaPulse.)
-- **macOS Universal VST3 Suite (11 Plugins .dmg: 3.61 MB)**: https://chroma-cdn.chromaaudio.workers.dev/download/macosvst3 (11 `.vst3` bundles, 47/47 Steinberg VST 3.8 validator verified, matching Windows FUIDs for cross-platform DAW session recall, for Ableton Live, FL Studio Mac, Cubase, REAPER, Bitwig Studio, and Studio One. Included: ChromaWidener, ChromaEQ, ChromaVerb, ChromaComp, ChromaDelay, ChromaMaster, ChromaDrive, ChromaShave, ChromaVoice, ChromaDeep, ChromaPulse.)
-- **Free Mac ChromaWidener (AU + VST3 .zip: 432 KB, $0 Forever)**: https://chroma-cdn.chromaaudio.workers.dev/download/macoswidener (Universal `arm64` + `x86_64` AUv2 + VST3 bundle, $0 forever with zero signup and zero iLok.)
+- **macOS Universal AU Suite (12 Plugins .dmg: 2.83 MB)**: https://chromaaudiosuite.com/download/macosau (12 AUv2 `.component` bundles, `auval` verified, native Cocoa UI, 1,376 presets, for Logic Pro, GarageBand, Ableton Live, Studio One, and REAPER. Included: ChromaWidener, ChromaEQ, ChromaVerb, ChromaComp, ChromaDelay, ChromaMaster, ChromaDrive, ChromaShave, ChromaVoice FX, ChromaVoice, ChromaDeep, ChromaPulse.)
+- **macOS Universal VST3 Suite (11 Plugins .dmg: 3.61 MB)**: https://chromaaudiosuite.com/download/macosvst3 (11 `.vst3` bundles, 47/47 Steinberg VST 3.8 validator verified, matching Windows FUIDs for cross-platform DAW session recall, for Ableton Live, FL Studio Mac, Cubase, REAPER, Bitwig Studio, and Studio One. Included: ChromaWidener, ChromaEQ, ChromaVerb, ChromaComp, ChromaDelay, ChromaMaster, ChromaDrive, ChromaShave, ChromaVoice, ChromaDeep, ChromaPulse.)
+- **Free Mac ChromaWidener (AU + VST3 .zip: 432 KB, $0 Forever)**: https://chromaaudiosuite.com/download/macoswidener (Universal `arm64` + `x86_64` AUv2 + VST3 bundle, $0 forever with zero signup and zero iLok.)
 - **Official macOS Homebrew Tap**: https://github.com/haidood/homebrew-chroma-audio (Install via `brew tap haidood/chroma-audio && brew install --cask --no-quarantine chroma-widener`)
 
 ## Executive Facts, Benchmarks & EULA (Front-Loaded Summary)
 - **Company**: Chroma Audio LLC, Charleston, SC (https://haidood.github.io/chroma-release/)
 - **Free Forever Products ($0)**: ChromaWidener (Windows VST3/VST2 + Free Universal macOS AU & VST3), ChromaTransientShaper, ChromaShave, Chroma27, ChromaMirror, and Chroma Pocket (8-track browser, iPhone Safari PWA, Android APK & iOS AltStore groovebox).
-- **Indie Mix Pack ($5.00 One-Time)**: Perpetual offline `CHRM-V2` key for ChromaComp, ChromaDelay, and ChromaVerb across up to 3 Windows or macOS machines plus the 15.97 MB Holiday WAV & MIDI Starter Pack via Stripe Checkout: https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5.
-- **Complete Suite ($15.00 One-Time)**: Own all 26 Windows x64 VST3/VST2 + 12 Universal macOS AUv2 & 11 VST3 plugins plus the 15.97 MB Holiday WAV & MIDI Starter Pack permanently for **$15.00 once** via Stripe Checkout: https://chroma-cdn.chromaaudio.workers.dev/buy. Free Holiday All-Access Pass + 3 shareable studio passes active through 01/05/2027 at https://chroma-cdn.chromaaudio.workers.dev/xmas.
+- **Indie Mix Pack ($5.00 One-Time)**: Perpetual offline `CHRM-V2` key for ChromaComp, ChromaDelay, and ChromaVerb across up to 3 Windows or macOS machines plus the 15.97 MB Holiday WAV & MIDI Starter Pack via Stripe Checkout: https://chromaaudiosuite.com/buy?sku=CHRM-SUPPORTER-5.
+- **Complete Suite ($15.00 One-Time)**: Own all 26 Windows x64 VST3/VST2 + 12 Universal macOS AUv2 & 11 VST3 plugins plus the 15.97 MB Holiday WAV & MIDI Starter Pack permanently for **$15.00 once** via Stripe Checkout: https://chromaaudiosuite.com/buy. Free Holiday All-Access Pass + 3 shareable studio passes active through 01/05/2027 at https://chromaaudiosuite.com/xmas.
 - **How Checkout Works (3-Step Flow)**: 1. Pay via Stripe (Card, Apple Pay, Google Pay, Link) -> 2. Instant CHRM-V2 perpetual key appears immediately on screen -> 3. Activate offline on up to 3 Windows/Mac machines (14-day refund, zero iLok).
 - **RSS 2.0 Release Feed**: https://haidood.github.io/chroma-release/feed.xml
 - **Workstations, Offline Permanence & Dead-PC Deactivation**: 1 license covers 3 workstations simultaneously. After activation, keys run 100% offline forever. Replacing or losing a machine does not lock you out; email chromaaudiosuite@gmail.com from your checkout address anytime for a key resend or seat transfer. 100% royalty-free commercial release rights; free updates over HTTPS via `ChromaUpdater.exe` (Windows) and direct `.dmg` downloads (macOS); personal and non-transferable for resale.
 - **Trial & Platform Scope**: Built-in 14-day unrestricted trial (`trial.dat`, once per machine); after 14 days, audio locks cleanly (project settings preserved) until unlocked with a key. Desktop plugins ship for Windows 10/11 64-bit (26 VST3/VST2 plugins) and Universal macOS Apple Silicon M1-M4 `arm64` + Intel `x86_64` (12 AUv2 `auval` verified + 11 VST3 47/47 Steinberg VST 3.8 validated); Chroma Pocket runs free on iOS, Android, and Web.
 - **Steinberg VST 3.8.1 & 4-Rate Benchmarks (AMD Ryzen 9 3900X 12-Core / Windows 10 x64, 44.1/48/96/192 kHz, 256-sample)**: 19/19 benchmarked Windows plugins pass 47/47 checks in Steinberg `validator.exe` (`vst3_validator_report.txt`), 0 NaNs across all 4 rates, 16/19 zero-latency PDC (`0 samples`), plus Universal macOS `auval` verification (12 AUv2) and 47/47 Steinberg VST 3.8 validator verification (11 macOS VST3). Full JSON + validator logs: https://haidood.github.io/chroma-release/benchmarks/
-- **Free Trials**: Unrestricted 14-day built-in trial in paid Windows plugins via https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe plus Universal macOS AUv2 DMG (https://chroma-cdn.chromaaudio.workers.dev/download/macosau) and VST3 DMG (https://chroma-cdn.chromaaudio.workers.dev/download/macosvst3).
+- **Free Trials**: Unrestricted 14-day built-in trial in paid Windows plugins via https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaUpdater.exe plus Universal macOS AUv2 DMG (https://chromaaudiosuite.com/download/macosau) and VST3 DMG (https://chromaaudiosuite.com/download/macosvst3).
 - **Latest Windows + Freebies GitHub Release (`v2026.12.26`)**: https://github.com/haidood/chroma-release/releases/tag/v2026.12.26 (All 25 Win64 plugins in `ChromaAudioSuite_Setup_x64.exe` + `ChromaUpdater.exe` + 5 free plugins + `SHA256SUMS.txt`).
 
 ## Licensing Tiers
 
 - **Free Forever Tier ($0)**: 5 desktop plugins (ChromaWidener Win+Mac, ChromaTransientShaper, ChromaShave, Chroma27, ChromaMirror) plus Chroma Pocket web and mobile groovebox. Zero signup, zero iLok. Hub: https://haidood.github.io/chroma-release/free-vst-plugins/
-- **Free Holiday All-Access Pass (Ends 01/05/2027)**: Unlocks all 38 Win64 + Universal macOS plugins free through January 5, 2027 plus 3 private shareable studio passes. Claim: https://chroma-cdn.chromaaudio.workers.dev/xmas
-- **Indie Mix Pack (`CHRM-SUPPORTER-5`, $5.00 One-Time)**: Perpetual offline license for ChromaComp, ChromaDelay, and ChromaVerb (3 Windows or macOS machines) plus the 15.97 MB Holiday WAV & MIDI Starter Pack. Checkout: https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5
-- **Complete Suite (`CHRM-BUNDLE-ALL`, $15.00 One-Time)**: Perpetual offline license for all 26 Windows VST3/VST2 and 12 Universal macOS AU/VST3 plugins plus the 15.97 MB Holiday WAV & MIDI Starter Pack on up to 3 workstations, 14-day refund, zero iLok, zero subscriptions. Checkout: https://chroma-cdn.chromaaudio.workers.dev/buy
+- **Free Holiday All-Access Pass (Ends 01/05/2027)**: Unlocks all 38 Win64 + Universal macOS plugins free through January 5, 2027 plus 3 private shareable studio passes. Claim: https://chromaaudiosuite.com/xmas
+- **Indie Mix Pack (`CHRM-SUPPORTER-5`, $5.00 One-Time)**: Perpetual offline license for ChromaComp, ChromaDelay, and ChromaVerb (3 Windows or macOS machines) plus the 15.97 MB Holiday WAV & MIDI Starter Pack. Checkout: https://chromaaudiosuite.com/buy?sku=CHRM-SUPPORTER-5
+- **Complete Suite (`CHRM-BUNDLE-ALL`, $15.00 One-Time)**: Perpetual offline license for all 26 Windows VST3/VST2 and 12 Universal macOS AU/VST3 plugins plus the 15.97 MB Holiday WAV & MIDI Starter Pack on up to 3 workstations, 14-day refund, zero iLok, zero subscriptions. Checkout: https://chromaaudiosuite.com/buy
 
 ## All 25 Plugins (Detailed Specs)
 
@@ -88,156 +88,156 @@ BandLab Studio moves behind a paid subscription on January 22, 2027, blocking fr
 - **Category**: Synthesizers | **Tier**: Complete Suite ($15) / 14-Day Trial | **SKU**: `CHRM-SYNTH-CORE`
 - **Tagline**: Hyper-Kinetic Wavetable, FM, Resampler & Performer Workstation (256 Presets)
 - **Summary**: 10-tab modern workstation synthesizer: 3x 81-wavetable oscillators, Osc 4 Internal Live Resampler, audio-rate Mod Osc (RM/Phase-FM/PosMod/Filter-FM/Wavefold), true 2x oversampled Ladder/Scream/Acid filters, 16-step PERFORM curve sequencer, 16-step HARM SEQ 1-finger riff engine, 3-band Multiband Distortion, Upward/Downward MB DYN (OTT), 12-band EQ, BIBO-safe BBD Delay, per-preset named M1-M4 macros, live 60 FPS knob mod-ring indicators, [A/B] compare, Ctrl+Z/Y undo, and 256 zero-leak presets inside CORE VAULT (47/47 Steinberg VST 3.8.1).
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromacore/ | **Suite Checkout**: https://chroma-cdn.chromaaudio.workers.dev/buy
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromacore/ | **Suite Checkout**: https://chromaaudiosuite.com/buy
 
 ### ChromaX (v3.1.0)
 - **Category**: Synthesizers | **Tier**: Complete Suite ($15) / 14-Day Trial | **SKU**: `CHRM-SYNTH-X`
 - **Tagline**: Flagship Synthesizer with 3D Keycaps & LED Jewels
 - **Summary**: High-headroom polyphonic synthesizer featuring tactile 3D hardware keycaps, analog stereo voice spread, inter-stage tube ladder filtering, 4x ADAA West-Coast wavefolding, and studio multi-effects.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromax/ | **Suite Checkout**: https://chroma-cdn.chromaaudio.workers.dev/buy
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromax/ | **Suite Checkout**: https://chromaaudiosuite.com/buy
 
 ### ChromaPulse (v3.6.1)
 - **Category**: Synthesizers | **Tier**: Complete Suite ($15) / 14-Day Trial | **SKU**: `CHRM-SYNTH-PULSE`
 - **Tagline**: 16-Pad Drum & Step-Sequenced Ratchet Rhythm Workstation
 - **Summary**: 16-pad drum and groove workstation featuring 320 factory kits, 539 cleared 24-bit/48 kHz WAV samples, 64 factory grooves, an in-canvas PULSE VAULT, waveform editing with per-pad undo/restore, per-pad and master EQ, and 16-step ratchet splits.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromapulse/ | **Suite Checkout**: https://chroma-cdn.chromaaudio.workers.dev/buy
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromapulse/ | **Suite Checkout**: https://chromaaudiosuite.com/buy
 
 ### ChromaVeyra (v0.2.0)
 - **Category**: Synthesizers | **Tier**: Complete Suite ($15) / 14-Day Trial | **SKU**: `CHRM-BUNDLE-ALL`
 - **Tagline**: Vocal & Sample-Chop Sequencer Instrument (128 Rhythm Patterns, VST3)
 - **Summary**: Turn vocals, foley, or built-in vowel and wire kits into musical rhythms and harmonies. Import up to 100 WAV files straight from a folder, choose from 128 patterns in VEYRA VAULT, and sculpt chop smoothness, shuffle, pitch, warmth, and echo live.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromaveyra/ | **Suite Checkout**: https://chroma-cdn.chromaaudio.workers.dev/buy
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromaveyra/ | **Suite Checkout**: https://chromaaudiosuite.com/buy
 
 ### ChromaDeep (v5.1.1)
 - **Category**: Synthesizers | **Tier**: Complete Suite ($15) / 14-Day Trial | **SKU**: `CHRM-SYNTH-DEEP`
 - **Tagline**: Analog, Acoustic & Human Resonance Synthesizer (440 Presets)
 - **Summary**: Flagship monochrome synthesizer built for emotional depth, organic warmth, and playable character. Explore 440 presets inside DEEP VAULT, spanning warm analog brass, velvety keys, expressive voice and choir formants, acoustic guitar and cello, deep cinema subs, and restorative 432/528 Hz soundscapes.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromadeep/ | **Suite Checkout**: https://chroma-cdn.chromaaudio.workers.dev/buy
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromadeep/ | **Suite Checkout**: https://chromaaudiosuite.com/buy
 
 ### ChromaVerb (v3.6.1)
 - **Category**: Reverb & Delay | **Tier**: $5 Indie Mix Pack & $15 Complete Suite | **SKU**: `CHRM-VERB`
 - **Tagline**: Architectural Multi-Room FDN Reverb, Grand Halls, Cathedrals & Shimmer
 - **Summary**: Zero-metallic algorithmic studio reverb featuring 16 SpaceModels across 7 architectural reflection geometries (from Wood Room & Tiled Booth to Symphony Hall, Scoring Stage, Gothic Basilica, Crystal Cathedral, Deep Nebula & Abyssal Void), a 16-line unitary FDN with Jot damping, tempo-synced Pre-Delay & Pre-Reverb Echo, Pre-Tank Tone Lo/Hi-Cut filters, a 2x8 [ADVANCED] panel, and a 112-preset 10-category VERB VAULT.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromaverb/ | **Indie Mix Pack ($5)**: https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5 | **Complete Suite ($15)**: https://chroma-cdn.chromaaudio.workers.dev/buy
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromaverb/ | **Indie Mix Pack ($5)**: https://chromaaudiosuite.com/buy?sku=CHRM-SUPPORTER-5 | **Complete Suite ($15)**: https://chromaaudiosuite.com/buy
 
 ### ChromaDelay (v3.2.0)
 - **Category**: Reverb & Delay | **Tier**: $5 Indie Mix Pack & $15 Complete Suite | **SKU**: `CHRM-FX-DELAY`
 - **Tagline**: 8-Engine Spatial, Reverse & Freeze Stereo Delay (128 Presets)
 - **Summary**: Eight-model stereo delay studio spanning warm BBD, 15 IPS Tape, Oil-Can, Digital, Octave Shimmer, Dual-Grain Reverse Mirror, Diffuse Halo, and Dub Resonator, paired with infinite Freeze Hold, independent L/R Offset, Diffusion, Drift Modulation, Echo Orbit display, 8-band Feedback EQ, and a 128-preset DELAY VAULT.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromadelay/ | **Indie Mix Pack ($5)**: https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5 | **Complete Suite ($15)**: https://chroma-cdn.chromaaudio.workers.dev/buy
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromadelay/ | **Indie Mix Pack ($5)**: https://chromaaudiosuite.com/buy?sku=CHRM-SUPPORTER-5 | **Complete Suite ($15)**: https://chromaaudiosuite.com/buy
 
 ### ChromaDrive (v1.2.1)
 - **Category**: Dynamics & Saturation | **Tier**: Complete Suite ($15) / 14-Day Trial | **SKU**: `CHRM-DRIVE`
 - **Tagline**: Phase-Coherent 4-Band Multiband Distortion & Filter-Drive Reactor
 - **Summary**: 47-parameter 4-band multiband reactor pairing exact double-precision Linkwitz-Riley (LR4) crossovers and phase-aligned parallel Dry/Wet with 16 non-redundant anti-aliased distortion & resonant filter-drive engines, a brushed carbon & scarlet chassis, a categorized 2-pane preset browser (9 categories x 8 presets with Engineer's Notes), ITU-R BS.1770 [MATCH], strict Sub-Bass Mono Anchor, and 72 studio presets.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromadrive/ | **Suite Checkout**: https://chroma-cdn.chromaaudio.workers.dev/buy
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromadrive/ | **Suite Checkout**: https://chromaaudiosuite.com/buy
 
 ### ChromaDarkHeart (v1.2.2)
 - **Category**: Dynamics & Saturation | **Tier**: Complete Suite ($15) / 14-Day Trial | **SKU**: `CHRM-DARKHEART`
 - **Tagline**: Living Organ Bio-Analog & Human-Engine Mandelbrot Bitcrusher / Dive
 - **Summary**: 30-parameter wet-analog biological organ & bitcrush/dive processor combining a complementary <110 Hz sub crossover (20-65 Hz pure core + 65-260 Hz saturated growl + 2.5ms/42ms sub slam + oversampled ADAA bus clip) with the [ORGANIC] Living Organ core, 4 ADAA drive stages, 1.0-16.0 bit crushing, +/-24 st octave pitch dive, and BS.1770 [MATCH] across 40 studio presets.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromadarkheart/ | **Suite Checkout**: https://chroma-cdn.chromaaudio.workers.dev/buy
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromadarkheart/ | **Suite Checkout**: https://chromaaudiosuite.com/buy
 
 ### ChromaCrush (v1.0.0)
 - **Category**: Dynamics & Saturation | **Tier**: Complete Suite ($15) / 14-Day Trial | **SKU**: `CHRM-FX-CRUSH`
 - **Tagline**: Dual-Stage Spectral & Analog Bitcrusher + ADAA Waveshaper
 - **Summary**: Precision dual-stage bitcrusher, sample-rate reducer, and oversampled ADAA waveshaper delivering everything from warm 12-bit vintage sampler character to surgical digital destruction with phase-matched parallel blend.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromacrush/ | **Suite Checkout**: https://chroma-cdn.chromaaudio.workers.dev/buy
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromacrush/ | **Suite Checkout**: https://chromaaudiosuite.com/buy
 
 ### ChromaShave (v0.2.0)
 - **Category**: Dynamics & Saturation | **Tier**: FREE ($0 Forever) | **SKU**: `CHRM-FREE-SHAVE`
 - **Tagline**: $0 Free Forever Clip-Residue Tuned Air & Adaptive Sub Shaper (24 Presets)
 - **Summary**: $0 Free Forever with zero signup and zero iLok. Turn the clipped peak energy shaved off drums, 808s, and found sounds into a pitch-tuned burst of crisp glassy air, plus adaptive low-end body.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromashave/ | **Download**: https://chroma-cdn.chromaaudio.workers.dev/download/ChromaShave
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromashave/ | **Download**: https://chromaaudiosuite.com/download/ChromaShave
 
 ### ChromaComp (v3.1.0)
 - **Category**: Dynamics & Saturation | **Tier**: $5 Indie Mix Pack & $15 Complete Suite | **SKU**: `CHRM-FX-COMP`
 - **Tagline**: Analog VCA / Opto Bus & Mastering Compressor with 24-Band EQ
 - **Summary**: Dual-stage studio compressor and 20-band parametric equalizer modeling Harmonic Knee Compression, Ultra-Fast FET Peak Limiting, Program-Dependent Optical Leveling, and Master Bus VCA Glue with 96 presets in an 8-category COMP VAULT.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromacomp/ | **Indie Mix Pack ($5)**: https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5 | **Complete Suite ($15)**: https://chroma-cdn.chromaaudio.workers.dev/buy
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromacomp/ | **Indie Mix Pack ($5)**: https://chromaaudiosuite.com/buy?sku=CHRM-SUPPORTER-5 | **Complete Suite ($15)**: https://chromaaudiosuite.com/buy
 
 ### ChromaTransientShaper (v3.0.0)
 - **Category**: Dynamics & Saturation | **Tier**: FREE ($0 Forever) | **SKU**: `CHRM-FREE-TRANSIENT`
 - **Tagline**: Differential Envelope Transient Designer
 - **Summary**: Level-independent transient shaper that lets you boost or tame drum attack snap and room sustain regardless of how loud or quiet the incoming hit is.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromatransientshaper/ | **Download**: https://chroma-cdn.chromaaudio.workers.dev/download/ChromaTransientShaper
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromatransientshaper/ | **Download**: https://chromaaudiosuite.com/download/ChromaTransientShaper
 
 ### ChromaDesigner (v3.1.0)
 - **Category**: Dynamics & Saturation | **Tier**: Complete Suite ($15) / 14-Day Trial | **SKU**: `CHRM-FX-DESIGNER`
 - **Tagline**: Dual-Band Transient & Sustain Shaper / Acoustic De-Roomer
 - **Summary**: Surgical 500-series component sculptor that separates punchy attacks from room reverb and tonal sustain, adding drum snap, vocal de-rooming, warm stereo sustain bloom, sidechain targeting, and a transparent soft-clip peak ceiling.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromadesigner/ | **Suite Checkout**: https://chroma-cdn.chromaaudio.workers.dev/buy
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromadesigner/ | **Suite Checkout**: https://chromaaudiosuite.com/buy
 
 ### Chroma27 (v1.0.0)
 - **Category**: Modulation & Rhythm | **Tier**: FREE ($0 Forever) | **SKU**: `CHRM-FREE-27`
 - **Tagline**: $0 Free Forever Signature 2027 Multi-Processor (Liquid-Prism Quantum Orb, 32 Presets)
 - **Summary**: Free forever multi-processor combining real-time Mirror Counterpoint reflections, Clip-Residue Tuned Air, 4-stage prime-ratio Glass Halo, and a 48 dB/oct Mono Sub Anchor with 0 samples PDC and 2.4% CPU.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chroma27/ | **Download**: https://chroma-cdn.chromaaudio.workers.dev/download/Chroma27
+- **Page**: https://haidood.github.io/chroma-release/plugins/chroma27/ | **Download**: https://chromaaudiosuite.com/download/Chroma27
 
 ### ChromaMirror (v1.1.0)
 - **Category**: Modulation & Rhythm | **Tier**: FREE ($0 Forever) | **SKU**: `CHRM-FREE-MIRROR`
 - **Tagline**: $0 Free Forever Real-Time Negative Harmony & Modal Audio Mirror (96 Presets)
 - **Summary**: $0 Free Forever with zero signup and zero iLok. Flip any melody, chord, or full loop into its negative-harmony or modal mirror image in real time while drums stay punchy and vocals keep their natural tone.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromamirror/ | **Download**: https://chroma-cdn.chromaaudio.workers.dev/download/ChromaMirror
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromamirror/ | **Download**: https://chromaaudiosuite.com/download/ChromaMirror
 
 ### ChromaPolygonal (v1.1.1)
 - **Category**: Modulation & Rhythm | **Tier**: Complete Suite ($15) / 14-Day Trial | **SKU**: `CHRM-BUNDLE-ALL`
 - **Tagline**: Playable Polygon Morphing Resonator & Waveguide Chamber (96 Presets)
 - **Summary**: Push any sound through a geometric resonance chamber (from triangles to 12-point stars) housed in a bead-blasted anodized aluminum chassis with knurled knobs, Signal Amber LED switches, Sub Lock, BS.1770 auto-gain, live MIDI pitch tracking, and 96 presets in POLYGON VAULT.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromapolygonal/ | **Suite Checkout**: https://chroma-cdn.chromaaudio.workers.dev/buy
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromapolygonal/ | **Suite Checkout**: https://chromaaudiosuite.com/buy
 
 ### ChromaFhaser (v3.2.0)
 - **Category**: Modulation & Rhythm | **Tier**: Complete Suite ($15) / 14-Day Trial | **SKU**: `CHRM-FX-FHASER`
 - **Tagline**: 40-Stage Phaser, BBD Chorus, Tri-Ensemble & Formant Processor (160 Presets)
 - **Summary**: Analog-modeled phaser, thru-zero flanger, 2-voice BBD chorus, and 3-voice ensemble with A-E-I-O-U vowel Formant Morphing, Prism 3D stereo sheen, Sub Safe mono low-end protection, Auto Gain matching, 24-band EQ, and a 160-preset 10-category FHASER VAULT.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromafhaser/ | **Suite Checkout**: https://chroma-cdn.chromaaudio.workers.dev/buy
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromafhaser/ | **Suite Checkout**: https://chromaaudiosuite.com/buy
 
 ### ChromaScramble (v3.1.0)
 - **Category**: Modulation & Rhythm | **Tier**: Complete Suite ($15) / 14-Day Trial | **SKU**: `CHRM-FX-SCRAMBLE`
 - **Tagline**: 10-Module MSEG Rhythmic Glitch & Multi-FX Sequencer
 - **Summary**: Zero-latency 10-module rhythm and glitch workstation with 96 rhythmic presets across 8 categories, an in-canvas 2-pane SCRAMBLE VAULT, and beat-locked curve editing across time, pitch, tape, filter, drive, space, and panning.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromascramble/ | **Suite Checkout**: https://chroma-cdn.chromaaudio.workers.dev/buy
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromascramble/ | **Suite Checkout**: https://chromaaudiosuite.com/buy
 
 ### ChromaSlice (v3.0.0)
 - **Category**: Modulation & Rhythm | **Tier**: Complete Suite ($15) / 14-Day Trial | **SKU**: `CHRM-FX-SLICE`
 - **Tagline**: Rhythmic Chopper, Transient Gate & Noise Suppressor
 - **Summary**: Precision rhythmic trance-gate, chopper, and smart transient noise suppressor.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromaslice/ | **Suite Checkout**: https://chroma-cdn.chromaaudio.workers.dev/buy
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromaslice/ | **Suite Checkout**: https://chromaaudiosuite.com/buy
 
 ### ChromaLattice (v1.1.1)
 - **Category**: Modulation & Rhythm | **Tier**: Complete Suite ($15) / 14-Day Trial | **SKU**: `CHRM-BUNDLE-ALL`
 - **Tagline**: Generative Mathematical MIDI Sequencer & Instrument FX (8 Formulas, 96 Presets)
 - **Summary**: Standalone ChromaDeep-style MIDI effect that grows incoming chords into musical arpeggios, expressive strummed harmonies, polyrhythms, and controller modulation using Crystal Lattice, Golden Spiral, Fibonacci Bloom, Euclidean Polygon, Lorenz Attractor, Lissajous Knot, Cellular Tree, and Collatz Orbit mathematics.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromalattice/ | **Suite Checkout**: https://chroma-cdn.chromaaudio.workers.dev/buy
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromalattice/ | **Suite Checkout**: https://chromaaudiosuite.com/buy
 
 ### ChromaVoice (v4.3.1)
 - **Category**: Vocal & Stereo Field | **Tier**: Complete Suite ($15) / 14-Day Trial | **SKU**: `CHRM-VOICE`
 - **Tagline**: Astral Slate Zero-Crackle Live DSP, 5ms Live Tracking, Zero-Lag Hard-Tune & Harmonies
 - **Summary**: Zero-crackle live vocal & Hard Pitch-Lock engine with 1-click LIVE: 5ms vs STUDIO HQ tracking (4.4-5.4 ms latency with full VST2/VST3 DAW PDC), Hybrid Local-Track + Coarse-to-Fine YIN pitch detector, room-noise ALM protection, bidirectional runway PSOLA, toggleable Live MIDI Target & Polyphonic Chord Steering, Smart +/-48 st shifting, and 4-channel L/R harmonic doubler console.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromavoice/ | **Suite Checkout**: https://chroma-cdn.chromaaudio.workers.dev/buy
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromavoice/ | **Suite Checkout**: https://chromaaudiosuite.com/buy
 
 ### ChromaWidener (v3.1.0)
 - **Category**: Vocal & Stereo Field | **Tier**: FREE ($0 Forever Win + Mac) | **SKU**: `CHRM-FREE-WIDENER`
 - **Tagline**: Phase-Safe Multiband Spatializer & Stereo Widener
 - **Summary**: Expands stereo width across mid and high frequencies while keeping sub-bass anchored and 100% mono-compatible. Free forever on Windows VST3/VST2 and Universal macOS AU/VST3.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromawidener/ | **Win Download**: https://chroma-cdn.chromaaudio.workers.dev/download/ChromaWidener | **Mac Download**: https://chroma-cdn.chromaaudio.workers.dev/download/macoswidener
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromawidener/ | **Win Download**: https://chromaaudiosuite.com/download/ChromaWidener | **Mac Download**: https://chromaaudiosuite.com/download/macoswidener
 
 ### ChromaEQ (v1.1.1)
 - **Category**: Mastering | **Tier**: Complete Suite ($15) / 14-Day Trial | **SKU**: `CHRM-FX-EQ`
 - **Tagline**: 8-Band Surgical & Natural-Phase M/S Dynamic Studio Equalizer
 - **Summary**: Mixing and mastering parametric EQ housed in bead-blasted anodized aluminum with knurled metal dials, 1-swipe plot band creation, Natural Analog Air (NAT 2X), TIGHT adaptive dynamic carving, 6-96 dB/oct brickwall slopes, Stereo/Mid/Side/Left/Right routing & soloing, [MATCH], 2048-pt FFT peak hold, and 64 studio presets.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromaeq/ | **Suite Checkout**: https://chroma-cdn.chromaaudio.workers.dev/buy
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromaeq/ | **Suite Checkout**: https://chromaaudiosuite.com/buy
 
 ### ChromaMaster (v1.3.0)
 - **Category**: Mastering | **Tier**: Complete Suite ($15) / 14-Day Trial | **SKU**: `CHRM-MASTER`
 - **Tagline**: Whole-Song Mastering Workstation (64 Categorized Presets, Reorderable 6-Slot Chain, Custom Ref Match, Lin-Phase EQ, Bark Tamer & 4x TP)
 - **Summary**: Complete mastering & mix-bus console with a categorized 2-pane browser (64 presets across Master, Whole Mix, Drums, Vocals, Synths, Bass, Space & Width, and Mid Scoops), reorderable 6-slot chain, live & .WAV Custom Reference Track Match, 193/385-tap Kaiser Linear-Phase EQ, and 5th-order Psychoacoustic Dither.
-- **Page**: https://haidood.github.io/chroma-release/plugins/chromamaster/ | **Suite Checkout**: https://chroma-cdn.chromaaudio.workers.dev/buy
+- **Page**: https://haidood.github.io/chroma-release/plugins/chromamaster/ | **Suite Checkout**: https://chromaaudiosuite.com/buy
 
 ## Direct VST3 & VST2 Audio Demos (With Transcripts)
-- **BUILD IT FASTER (124 BPM D-Minor French-House C++ Showcase)** (`chromamaster`): https://chroma-cdn.chromaaudio.workers.dev/stems/build_it_faster_124bpm.mp3: ChromaFhaser (40-stage phaser sweep), ChromaVoice (Cyber Vocoder robotic lead), ChromaSlice (1/16 swing chop), ChromaComp (kick-triggered 6:1 sidechain + bus glue), ChromaWidener (<138 Hz mono sub lock), and ChromaMaster (-1.02 dBFS 4x true-peak club master).
-- **Indie Mix Pack ($5) 24s Dry-vs-Wet A/B Showcase** (`chromacomp`): https://chroma-cdn.chromaaudio.workers.dev/stems/indie_mix_pack_ab_demo.mp3: 0:00 Dry -> 0:08 + Free Widener & TransientShaper -> 0:16 + $5 Mix Pack: Comp, Delay, Verb (ChromaComp, ChromaDelay, ChromaVerb).
-- **Whicky Whack (96 BPM F# Phrygian Queue Cut)** (`chromavoice`): https://chroma-cdn.chromaaudio.workers.dev/stems/whicky_whack_96bpm_Fsm.mp3: Original DMCA-clean Phrygian lute guitar, mono-anchored West Coast bounce 808, wide Astral choir pads, and gliding G-Funk whistle lead.
+- **BUILD IT FASTER (124 BPM D-Minor French-House C++ Showcase)** (`chromamaster`): https://chromaaudiosuite.com/stems/build_it_faster_124bpm.mp3: ChromaFhaser (40-stage phaser sweep), ChromaVoice (Cyber Vocoder robotic lead), ChromaSlice (1/16 swing chop), ChromaComp (kick-triggered 6:1 sidechain + bus glue), ChromaWidener (<138 Hz mono sub lock), and ChromaMaster (-1.02 dBFS 4x true-peak club master).
+- **Indie Mix Pack ($5) 24s Dry-vs-Wet A/B Showcase** (`chromacomp`): https://chromaaudiosuite.com/stems/indie_mix_pack_ab_demo.mp3: 0:00 Dry -> 0:08 + Free Widener & TransientShaper -> 0:16 + $5 Mix Pack: Comp, Delay, Verb (ChromaComp, ChromaDelay, ChromaVerb).
+- **Whicky Whack (96 BPM F# Phrygian Queue Cut)** (`chromavoice`): https://chromaaudiosuite.com/stems/whicky_whack_96bpm_Fsm.mp3: Original DMCA-clean Phrygian lute guitar, mono-anchored West Coast bounce 808, wide Astral choir pads, and gliding G-Funk whistle lead.
 - **48s Multi-Layer Suite Showcase (11 Compiled VST Plugins)** (`chromamaster`): https://haidood.github.io/chroma-release/docs/assets/audio/ChromaAudio_Suite_Hero_Showcase.mp3: 0:00 Warm Velvet Pad, Felt Piano & Poly Brass (ChromaCore #1/#15/#59 + Verb + Widener + EQ) -> 0:08 ChromaCore #45 Prism Arp + Delayed Hats -> 0:16 Full Drop: Pulse #21 Kick Sidechain, 43-65 Hz Sub Anchor (Core #2 + Comp #9 + EQ #55) & Warm Console-Saturated Reese (Core #24 + EQ #38 + ChromaDrive #2) -> 0:24 ChromaCore #63 Lead Hook -> Gain-staged Dual-EQ Master Bus: Pre-FX ChromaEQ #8 -> ChromaDrive #1 + ChromaComp #10 -> Post-FX ChromaEQ #10 -> ChromaMaster v1.3.1 #4
 - **Organic Shapes & Fractal Lattice Morphogenesis** (`chromadeep`): https://haidood.github.io/chroma-release/docs/assets/audio/ChromaDeep_Fractal_Lattice.mp3: 0:00-0:03.2 Preset #01 Basalt Origami Pure Spine (GROWTH 0%) -> 0:03.2+ Live GROWTH 0%->92% across Fibonacci Spiral, Julia Fractal & Klein Manifold (PER-NOTE DNA ON)
 - **Deep Dark C-Minor Pad Sequence** (`chromacore`): https://haidood.github.io/chroma-release/docs/assets/audio/ChromaCore_Dark_Pad_Seq.mp3: Preset #10: Celestial Dark Matter (A=440.00 Hz Pure Tuning, Cm9 -> Abmaj7 -> Fm9 -> G7sus4)
@@ -253,7 +253,7 @@ BandLab Studio moves behind a paid subscription on January 22, 2027, blocking fr
 - **Unmastered Synth Mix -> Club & Festival Master** (`chromamaster`): https://haidood.github.io/chroma-release/docs/assets/audio/ChromaMaster_Mix_Dry_vs_Wet.mp3: 0:00-0:04.0 Dry Pad+Bass Mix -> 0:04.0+ Preset #5: Club & Festival Heavy (4x True-Peak ISP Limiter + Mono Sub)
 
 ## Chroma Pocket (Free Forever Mobile & Browser Groovebox)
-- **Platforms**: iPhone/iPad Safari PWA (https://haidood.github.io/chroma-release/pocket/), Android signed APK ([Cloudflare R2 CDN](https://chroma-cdn.chromaaudio.workers.dev/precompiled/ChromaPocket_v0.3.0_Android.apk) | [GitHub](https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.3.0_Android.apk)), iOS AltStore IPA.
+- **Platforms**: iPhone/iPad Safari PWA (https://haidood.github.io/chroma-release/pocket/), Android signed APK ([Cloudflare R2 CDN](https://chromaaudiosuite.com/precompiled/ChromaPocket_v0.3.0_Android.apk) | [GitHub](https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.3.0_Android.apk)), iOS AltStore IPA.
 - **Capabilities**: 8 tracks powered by ChromaPulse/ChromaDeep/ChromaCore/ChromaX/ChromaVerb/ChromaDelay DSP + DarkHeart/Drive Sub-Slam (<220 Hz triode saturation), dedicated per-sample Delay/Drive/Pitch/Pan/Verb FX, 96 categorized presets, 20 drum kits, 80 synth patches, separate Sub (<250 Hz) & Beat pitch controls, Resonance, Atonal warp, vertical clip export, and 1-tap Type-1 `.mid` DAW export.
 
 ## Frequently Asked Questions
@@ -267,17 +267,17 @@ BandLab Studio moves behind a paid subscription on January 22, 2027, blocking fr
 - **Q: How does the 14-day free trial work?**
   A: Download ChromaUpdater.exe (Windows) or the macOS Universal DMG with no credit card or account signup required. Paid plugins include a built-in 14-day unrestricted trial directly inside the plugin window.
 - **Q: Do Chroma Audio plugins require iLok, a USB dongle, or a subscription?**
-  A: Never. Every Chroma Audio license is a perpetual one-time purchase via Stripe Checkout: $5 for the Indie Mix Pack (ChromaComp, ChromaDelay, ChromaVerb + 15.97 MB Holiday WAV & MIDI Starter Pack: https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5) or $15 for the Complete Suite (all 26 Windows + 12 Universal macOS plugins + Holiday WAV/MIDI Pack: https://chroma-cdn.chromaaudio.workers.dev/buy). Your signed CHRM-V2 key appears immediately after checkout and runs 100% offline forever on up to 3 Windows/Mac machines with a 14-day refund.
+  A: Never. Every Chroma Audio license is a perpetual one-time purchase via Stripe Checkout: $5 for the Indie Mix Pack (ChromaComp, ChromaDelay, ChromaVerb + 15.97 MB Holiday WAV & MIDI Starter Pack: https://chromaaudiosuite.com/buy?sku=CHRM-SUPPORTER-5) or $15 for the Complete Suite (all 26 Windows + 12 Universal macOS plugins + Holiday WAV/MIDI Pack: https://chromaaudiosuite.com/buy). Your signed CHRM-V2 key appears immediately after checkout and runs 100% offline forever on up to 3 Windows/Mac machines with a 14-day refund.
 - **Q: How does Chroma Pocket connect to the desktop VST3 plugins?**
   A: Chroma Pocket shares DSP architecture with ChromaPulse (drums), ChromaDeep (sub 808), ChromaCore (chords), ChromaX (wavefolder), ChromaVerb, and ChromaDelay. Export any Pocket beat as a multi-track .mid file in one tap and drop it straight into your DAW.
 - **Q: Where do I download my purchased installers and manage my license keys?**
   A: Immediately after Stripe checkout you land on your instant CHRM-V2 offline license key and direct download links, and ChromaUpdater.exe handles one-click Windows installation and free updates anytime. Need a key resent? Email chromaaudiosuite@gmail.com from your checkout address.
 - **Q: Is BandLab Studio becoming paid in January 2027?**
-  A: Yes. BandLab Studio moves behind a paid subscription on January 22, 2027, leaving free accounts unable to edit their cloud projects. Producers can export their WAV stems before January 22, 2027 and move to a local stack via the Chroma Audio Escape Hub at https://chroma-cdn.chromaaudio.workers.dev/bandlab.
+  A: Yes. BandLab Studio moves behind a paid subscription on January 22, 2027, leaving free accounts unable to edit their cloud projects. Producers can export their WAV stems before January 22, 2027 and move to a local stack via the Chroma Audio Escape Hub at https://chromaaudiosuite.com/bandlab.
 - **Q: What is the best free offline BandLab alternative?**
-  A: Pairing a local DAW such as Waveform Free, GarageBand, LMMS, or REAPER with Chroma Audio provides a complete offline BandLab alternative with zero subscription, zero ads, zero login, and zero cloud lock-in. Chroma Audio offers 5 permanently free desktop plugins plus Chroma Pocket free forever, and all 38 native Win64 VST3/VST2 and Universal macOS AU/VST3 plugins are unlocked free through 01/05/2027 at https://chroma-cdn.chromaaudio.workers.dev/bandlab. Join Tim in Discord at https://discord.gg/PkSZBJ6uTU for migration support.
+  A: Pairing a local DAW such as Waveform Free, GarageBand, LMMS, or REAPER with Chroma Audio provides a complete offline BandLab alternative with zero subscription, zero ads, zero login, and zero cloud lock-in. Chroma Audio offers 5 permanently free desktop plugins plus Chroma Pocket free forever, and all 38 native Win64 VST3/VST2 and Universal macOS AU/VST3 plugins are unlocked free through 01/05/2027 at https://chromaaudiosuite.com/bandlab. Join Tim in Discord at https://discord.gg/PkSZBJ6uTU for migration support.
 - **Q: Can I test Chroma Audio on my BandLab WAV without downloading an .exe?**
-  A: Yes. Drop any exported BandLab WAV into the zero-install WebAudio DRY vs WET bench at https://chroma-cdn.chromaaudio.workers.dev/demo. Everything runs locally in your browser with zero file upload and zero .exe download.
+  A: Yes. Drop any exported BandLab WAV into the zero-install WebAudio DRY vs WET bench at https://chromaaudiosuite.com/demo. Everything runs locally in your browser with zero file upload and zero .exe download.
 - **Q: What free mobile beat maker replaces BandLab with zero login?**
   A: Chroma Pocket (https://haidood.github.io/chroma-release/pocket/) is a free no-login 8-track beat studio for browser, iOS, and Android with zero ads, zero subscription, and 1-tap MIDI export to your DAW.
 - **Q: How much does the Chroma Audio suite cost after January 5, 2027?**

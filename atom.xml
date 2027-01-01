@@ -28,7 +28,7 @@
     <id>https://haidood.github.io/chroma-release/feeds/universal-macos-homebrew-tap</id>
     <title>Universal macOS AUv2 &amp; VST3 Homebrew Tap (Apple Silicon M1-M4 &amp; Intel)</title>
     <link href="https://github.com/haidood/homebrew-chroma-audio" rel="alternate" />
-    <link href="https://chroma-cdn.chromaaudio.workers.dev/macos/ChromaWidener_macOS_Free_Universal.zip" rel="enclosure" type="application/zip" length="433619" title="Free Universal macOS ChromaWidener AU + VST3 ZIP" />
+    <link href="https://chromaaudiosuite.com/macos/ChromaWidener_macOS_Free_Universal.zip" rel="enclosure" type="application/zip" length="433619" title="Free Universal macOS ChromaWidener AU + VST3 ZIP" />
     <published>2026-12-26T20:40:00Z</published>
     <updated>2026-12-26T20:40:00Z</updated>
     <category term="macOS" />
@@ -38,8 +38,8 @@
   <entry>
     <id>https://haidood.github.io/chroma-release/feeds/free-50-midi-pack</id>
     <title>Free 50-MIDI Starter Pack (CC0 Royalty-Free Progressions, 808s &amp; Melodies)</title>
-    <link href="https://chroma-cdn.chromaaudio.workers.dev/packs/midi" rel="alternate" />
-    <link href="https://chroma-cdn.chromaaudio.workers.dev/packs/midi" rel="enclosure" type="application/zip" length="41715" title="ChromaAudio_50_Free_MIDI_Starter.zip" />
+    <link href="https://chromaaudiosuite.com/packs/midi" rel="alternate" />
+    <link href="https://chromaaudiosuite.com/packs/midi" rel="enclosure" type="application/zip" length="41715" title="ChromaAudio_50_Free_MIDI_Starter.zip" />
     <published>2026-12-26T20:35:00Z</published>
     <updated>2026-12-26T20:35:00Z</updated>
     <category term="Free Studio Packs" />
@@ -49,8 +49,8 @@
   <entry>
     <id>https://haidood.github.io/chroma-release/feeds/free-45-file-compiled-drum-kit</id>
     <title>Free 45-File Compiled Drum Kit (24-bit/48 kHz WAV One-Shots, 808s &amp; Loops)</title>
-    <link href="https://chroma-cdn.chromaaudio.workers.dev/packs/drums" rel="alternate" />
-    <link href="https://chroma-cdn.chromaaudio.workers.dev/packs/drums" rel="enclosure" type="application/zip" length="54856069" title="ChromaAudio_Compiled_Drum_Kit_WAV.zip" />
+    <link href="https://chromaaudiosuite.com/packs/drums" rel="alternate" />
+    <link href="https://chromaaudiosuite.com/packs/drums" rel="enclosure" type="application/zip" length="54856069" title="ChromaAudio_Compiled_Drum_Kit_WAV.zip" />
     <published>2026-12-26T20:30:00Z</published>
     <updated>2026-12-26T20:30:00Z</updated>
     <category term="Free Studio Packs" />
@@ -60,8 +60,8 @@
   <entry>
     <id>https://haidood.github.io/chroma-release/feeds/free-16-chromaverb-irs</id>
     <title>Free 16 ChromaVerb Studio Impulse Responses (24-bit/48 kHz Stereo WAV IRs)</title>
-    <link href="https://chroma-cdn.chromaaudio.workers.dev/packs/irs" rel="alternate" />
-    <link href="https://chroma-cdn.chromaaudio.workers.dev/packs/irs" rel="enclosure" type="application/zip" length="17109269" title="ChromaAudio_Free_Studio_IRs_WAV.zip" />
+    <link href="https://chromaaudiosuite.com/packs/irs" rel="alternate" />
+    <link href="https://chromaaudiosuite.com/packs/irs" rel="enclosure" type="application/zip" length="17109269" title="ChromaAudio_Free_Studio_IRs_WAV.zip" />
     <published>2026-12-26T20:25:00Z</published>
     <updated>2026-12-26T20:25:00Z</updated>
     <category term="Free Studio Packs" />
@@ -71,8 +71,8 @@
   <entry>
     <id>https://haidood.github.io/chroma-release/feeds/free-daw-routing-templates</id>
     <title>Free DAW Routing Templates &amp; Signal Chain Guides (REAPER, Ableton, FL Studio, Logic, OBS)</title>
-    <link href="https://chroma-cdn.chromaaudio.workers.dev/packs/templates" rel="alternate" />
-    <link href="https://chroma-cdn.chromaaudio.workers.dev/packs/templates" rel="enclosure" type="application/zip" length="24228" title="ChromaAudio_DAW_Routing_Templates.zip" />
+    <link href="https://chromaaudiosuite.com/packs/templates" rel="alternate" />
+    <link href="https://chromaaudiosuite.com/packs/templates" rel="enclosure" type="application/zip" length="24228" title="ChromaAudio_DAW_Routing_Templates.zip" />
     <published>2026-12-26T20:20:00Z</published>
     <updated>2026-12-26T20:20:00Z</updated>
     <category term="Free Studio Packs" />
@@ -103,7 +103,7 @@
     <id>https://haidood.github.io/chroma-release/feeds/7-genre-ab-listening-matrix</id>
     <title>7-Genre Compiled-DLL A/B Listening Matrix &amp; Interactive Proof Player</title>
     <link href="https://haidood.github.io/chroma-release/tools/ab-matrix/" rel="alternate" />
-    <link href="https://chroma-cdn.chromaaudio.workers.dev/stems/indie_mix_pack_ab_demo.mp3" rel="enclosure" type="audio/mpeg" length="962046" title="Indie Mix Pack ($5) 24s Dry vs Wet A/B Showcase MP3" />
+    <link href="https://chromaaudiosuite.com/stems/indie_mix_pack_ab_demo.mp3" rel="enclosure" type="audio/mpeg" length="962046" title="Indie Mix Pack ($5) 24s Dry vs Wet A/B Showcase MP3" />
     <published>2026-12-26T20:05:00Z</published>
     <updated>2026-12-26T20:05:00Z</updated>
     <category term="Audio Proofs" />
@@ -113,7 +113,7 @@
   <entry>
     <id>https://haidood.github.io/chroma-release/feeds/5-dollar-indie-mix-pack</id>
     <title>$5 Indie Mix Pack: ChromaComp, ChromaDelay &amp; ChromaVerb + Holiday WAV/MIDI Pack ($10 Upgrade Path)</title>
-    <link href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" rel="alternate" />
+    <link href="https://chromaaudiosuite.com/buy?sku=CHRM-SUPPORTER-5" rel="alternate" />
     <published>2026-12-26T20:00:00Z</published>
     <updated>2026-12-26T20:00:00Z</updated>
     <category term="Pricing &amp; Licensing" />
@@ -123,7 +123,7 @@
   <entry>
     <id>https://haidood.github.io/chroma-release/feeds/15-dollar-complete-suite</id>
     <title>$15 Complete Suite: All 25 Win64 VST3/VST2 + 12 Universal macOS AUv2 / 11 VST3 Plugins Permanently</title>
-    <link href="https://chroma-cdn.chromaaudio.workers.dev/buy" rel="alternate" />
+    <link href="https://chromaaudiosuite.com/buy" rel="alternate" />
     <published>2026-12-26T19:55:00Z</published>
     <updated>2026-12-26T19:55:00Z</updated>
     <category term="Pricing &amp; Licensing" />
@@ -133,12 +133,12 @@
   <entry>
     <id>https://haidood.github.io/chroma-release/feeds/official-mcp-server-v1-2-0</id>
     <title>Official Chroma Audio MCP Server v1.2.0: 9 Read-Only Tools, CLI Install Commands &amp; Verified Checksums</title>
-    <link href="https://chroma-cdn.chromaaudio.workers.dev/.well-known/mcp.json" rel="alternate" />
+    <link href="https://chromaaudiosuite.com/.well-known/mcp.json" rel="alternate" />
     <published>2026-12-26T19:50:00Z</published>
     <updated>2026-12-26T19:50:00Z</updated>
     <category term="AI &amp; MCP" />
     <summary type="text">Public zero-auth Streamable HTTP Model Context Protocol server (io.github.haidood/chroma-audio-mcp v1.2.0) providing 9 read-only tools including get_install_commands, 3 resources, 4 prompts, and SHA-256 verification proofs.</summary>
-    <content type="text">Connect Claude Desktop, Cursor, Antigravity, Gemini CLI, or any Streamable HTTP MCP client directly to https://chroma-cdn.chromaaudio.workers.dev/mcp with zero authentication. Version 1.2.0 syncs all 9 read-only tools (search_chroma_plugins, recommend_plugin_chain, calculate_bundle_quote, get_free_downloads, get_verification_proofs, get_live_traction_stats, get_plugin_details, list_bundles_and_licensing, get_install_commands) with live SHA-256 binary hashes and $0/$5/$10/$15 tiers.</content>
+    <content type="text">Connect Claude Desktop, Cursor, Antigravity, Gemini CLI, or any Streamable HTTP MCP client directly to https://chromaaudiosuite.com/mcp with zero authentication. Version 1.2.0 syncs all 9 read-only tools (search_chroma_plugins, recommend_plugin_chain, calculate_bundle_quote, get_free_downloads, get_verification_proofs, get_live_traction_stats, get_plugin_details, list_bundles_and_licensing, get_install_commands) with live SHA-256 binary hashes and $0/$5/$10/$15 tiers.</content>
   </entry>
 </feed>
 
