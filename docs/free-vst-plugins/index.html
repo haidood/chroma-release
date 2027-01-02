@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free VST3 &amp; macOS AU Plugins (Windows &amp; macOS) | Chroma Audio</title>
+  <meta name="description" content="Download 5 permanently free native C++ VST3, VST2, and Universal macOS AU plugins with no signup or iLok: ChromaWidener, ChromaTransientShaper, ChromaShave, ChromaMirror, and Chroma27.">
+  <link rel="canonical" href="https://chromaaudiosuite.com/free-vst-plugins/">
+  <link rel="icon" type="image/png" href="https://chromaaudiosuite.com/favicon.png">
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #111114;
+      --surface-2: #18181c;
+      --border: #222228;
+      --border-strong: #34343e;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --subtle: #71717a;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #09090b; }
+    ::-webkit-scrollbar-thumb { background: #26262e; border-radius: 5px; }
+    a { color: inherit; }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 9, 11, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .wordmark { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; color: var(--text); }
+    .nav { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+    .nav a { font-size: 14px; color: var(--muted); text-decoration: none; }
+    .nav a:hover, .nav a.active { color: var(--white); }
+
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 52px 24px 72px; }
+    h1 { margin: 0 0 12px; font-size: clamp(30px, 5vw, 44px); font-weight: 600; letter-spacing: -0.03em; color: var(--white); line-height: 1.1; }
+    .lead { margin: 0 0 28px; color: var(--muted); font-size: 16px; max-width: 680px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      background: transparent;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--white); color: #09090b; border-color: var(--white); font-weight: 600; }
+    .btn-primary:hover { background: #e4e4e7; border-color: #e4e4e7; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .section { padding: 32px 0; border-top: 1px solid var(--border); }
+    .section h2 { margin: 0 0 8px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; color: var(--white); }
+    .section-sub { margin: 0 0 20px; font-size: 14px; color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-pad { padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; flex: 1; }
+    .shot {
+      background: #0c0c0f;
+      border-bottom: 1px solid var(--border);
+      aspect-ratio: 16 / 10;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .shot img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+    .card h3 { margin: 0 0 4px; font-size: 16px; font-weight: 600; color: var(--white); display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .ver { font-size: 12px; font-weight: 400; color: var(--subtle); }
+    .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    .dl-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 13.5px;
+    }
+    .dl-table th, .dl-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .dl-table th { font-size: 12px; font-weight: 500; color: var(--subtle); background: #0c0c0f; }
+    .dl-table tr:last-child td { border-bottom: none; }
+    .dl-table a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+    .dl-table a:hover { color: var(--white); }
+
+    .cta-box {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 24px;
+    }
+    .cta-box h2 { margin: 0 0 8px; font-size: 19px; color: var(--white); }
+    .cta-box p { margin: 0 0 16px; font-size: 14px; color: var(--muted); max-width: 680px; }
+
+    .dl-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      width: min(740px, calc(100vw - 32px));
+      background: #111114;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 14px 18px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      z-index: 90;
+    }
+    .dl-toast.is-open { display: flex; }
+    .dl-toast-text { font-size: 13px; color: var(--muted); flex: 1 1 260px; }
+    .dl-toast-text strong { color: var(--white); font-weight: 600; }
+    .dl-toast .btn { height: 34px; padding: 0 13px; font-size: 13px; }
+
+    .site-footer {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--subtle);
+    }
+    .site-footer a { color: var(--muted); text-decoration: none; }
+    .site-footer a:hover { color: var(--white); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+
+    @media (max-width: 860px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .header-inner { height: auto; min-height: 54px; padding: 10px 18px; flex-wrap: wrap; gap: 8px 14px; }
+      .nav { gap: 14px; }
+      .nav a { font-size: 13px; }
+      .wrap { padding: 36px 18px 56px; }
+      .dl-table th:nth-child(3), .dl-table td:nth-child(3) { display: none; }
+    }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="https://chromaaudiosuite.com/">Chroma Audio</a>
+      <nav class="nav" aria-label="Main">
+        <a class="active" href="https://chromaaudiosuite.com/#plugins">Plugins</a>
+        <a href="https://mixlab.chromaaudiosuite.com/">Mix Lab</a>
+        <a href="https://chromaaudiosuite.com/music">Music</a>
+        <a href="https://chromaaudiosuite.com/2027">2027</a>
+        <a href="https://discord.gg/PkSZBJ6uTU" target="_blank" rel="noopener">Discord</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>5 permanently free plugins.</h1>
+    <p class="lead">
+      Native C++ VST3, VST2, and Universal macOS AU plugins for FL Studio, Ableton Live, Logic Pro, Reaper, and Cubase.
+      Free for personal and commercial music with no account, no iLok, and no time limit.
+      <a href="https://chromaaudiosuite.com/terms/" style="color:var(--text);text-decoration:underline;text-underline-offset:3px;">Read Freeware License</a>.
+    </p>
+    <div class="btn-row" style="margin-bottom: 32px;">
+      <a class="btn btn-primary dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaAudioSuite_Setup_x64.exe">Windows 1-Click Installer (.exe)</a>
+      <a class="btn dl-track" href="https://chromaaudiosuite.com/download/macosau">macOS Universal AU Suite (.dmg)</a>
+      <a class="btn dl-track" href="https://chromaaudiosuite.com/download/macosvst3">macOS Universal VST3 Suite (.dmg)</a>
+    </div>
+
+    <div class="grid-2" style="margin-bottom: 36px;">
+      <article class="card">
+  <div class="shot">
+    <img src="https://chromaaudiosuite.com/docs/assets/ChromaWidener_Screen.png" alt="ChromaWidener interface" loading="lazy">
+  </div>
+  <div class="card-pad">
+    <div>
+      <h3><span>ChromaWidener</span><span class="ver">v3.1.0</span></h3>
+      <p>Stereo widener with a clean mono-safe sub anchor and natural room depth.</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-primary dl-track" href="https://chromaaudiosuite.com/download/ChromaWidener">Windows VST3</a>
+      <a class="btn dl-track" href="https://chromaaudiosuite.com/download/ChromaWidener?fmt=vst2">Windows VST2</a>
+      <a class="btn dl-track" href="https://chromaaudiosuite.com/download/macoswidener">macOS AU / VST3</a>
+    </div>
+  </div>
+</article><article class="card">
+  <div class="shot">
+    <img src="https://chromaaudiosuite.com/docs/assets/ChromaTransientShaper_Screen.png" alt="ChromaTransientShaper interface" loading="lazy">
+  </div>
+  <div class="card-pad">
+    <div>
+      <h3><span>ChromaTransientShaper</span><span class="ver">v3.0.0</span></h3>
+      <p>Attack and sustain shaper for drums, percussion, and acoustic tracks.</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-primary dl-track" href="https://chromaaudiosuite.com/download/ChromaTransientShaper">Windows VST3</a>
+      <a class="btn dl-track" href="https://chromaaudiosuite.com/download/ChromaTransientShaper?fmt=vst2">Windows VST2</a>
+      <a class="btn dl-track" href="https://chromaaudiosuite.com/download/macosau">macOS AU / VST3</a>
+    </div>
+  </div>
+</article><article class="card">
+  <div class="shot">
+    <img src="https://chromaaudiosuite.com/docs/assets/ChromaShave_Screen.png" alt="ChromaShave interface" loading="lazy">
+  </div>
+  <div class="card-pad">
+    <div>
+      <h3><span>ChromaShave</span><span class="ver">v0.2.0</span></h3>
+      <p>Soft clipper and sub-clean transient trimmer for loud, controlled drums.</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-primary dl-track" href="https://chromaaudiosuite.com/download/ChromaShave">Windows VST3</a>
+      <a class="btn dl-track" href="https://chromaaudiosuite.com/download/ChromaShave?fmt=vst2">Windows VST2</a>
+      <a class="btn dl-track" href="https://chromaaudiosuite.com/download/macosau">macOS AU / VST3</a>
+    </div>
+  </div>
+</article><article class="card">
+  <div class="shot">
+    <img src="https://chromaaudiosuite.com/docs/assets/ChromaMirror_Screen.png" alt="ChromaMirror interface" loading="lazy">
+  </div>
+  <div class="card-pad">
+    <div>
+      <h3><span>ChromaMirror</span><span class="ver">v1.1.0</span></h3>
+      <p>Harmonic pitch mirror and dark octave texture generator.</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-primary dl-track" href="https://chromaaudiosuite.com/download/ChromaMirror">Windows VST3</a>
+      <a class="btn dl-track" href="https://chromaaudiosuite.com/download/ChromaMirror?fmt=vst2">Windows VST2</a>
+      <a class="btn dl-track" href="https://chromaaudiosuite.com/download/macosau">macOS AU / VST3</a>
+    </div>
+  </div>
+</article><article class="card">
+  <div class="shot">
+    <img src="https://chromaaudiosuite.com/docs/assets/Chroma27_Screen.png" alt="Chroma27 interface" loading="lazy">
+  </div>
+  <div class="card-pad">
+    <div>
+      <h3><span>Chroma27</span><span class="ver">v1.0.0</span></h3>
+      <p>Multi-mode rhythmic modulation and character processor.</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-primary dl-track" href="https://chromaaudiosuite.com/download/Chroma27">Windows VST3</a>
+      <a class="btn dl-track" href="https://chromaaudiosuite.com/download/Chroma27?fmt=vst2">Windows VST2</a>
+      <a class="btn dl-track" href="https://chromaaudiosuite.com/download/macosau">macOS AU / VST3</a>
+    </div>
+  </div>
+</article>
+    </div>
+
+    <section class="cta-box">
+      <h2>Need the rest of the studio suite?</h2>
+      <p>Start with the $5 Indie Mix Pack (ChromaEQ, ChromaComp, ChromaVerb, ChromaDelay, ChromaWidener) or unlock all 25 native Windows VST3/VST2 plugins and all 26 Universal macOS AU / 25 VST3 builds for $15 once. Offline license for 3 computers, 14-day full refund.</p>
+      <div class="btn-row">
+        <a class="btn" href="https://chromaaudiosuite.com/buy?sku=CHRM-SUPPORTER-5&ref=free_page">Buy Indie Mix Pack ($5)</a>
+        <a class="btn btn-primary" href="https://chromaaudiosuite.com/buy?ref=free_page">Buy Complete Suite ($15)</a>
+        <a class="btn" href="https://mixlab.chromaaudiosuite.com/">Test in Online Mix Lab</a>
+      </div>
+    </section>
+    <footer class="site-footer">
+      <div>Chroma Audio &middot; <a href="mailto:support@chromaaudiosuite.com">support@chromaaudiosuite.com</a></div>
+      <div class="footer-links">
+        <a href="https://chromaaudiosuite.com/">Storefront</a>
+        <a href="https://chromaaudiosuite.com/terms/">Terms &amp; Freeware License</a>
+        <a href="https://github.com/haidood/chroma-release" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://discord.gg/PkSZBJ6uTU" target="_blank" rel="noopener">Discord</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="dl-toast" id="dlToast" role="status" aria-live="polite">
+    <div class="dl-toast-text">
+      <strong>Download started.</strong> All 5 free plugins work forever with no signup. Unlock the Mix Pack ($5) or all 25 plugins ($15) once.
+    </div>
+    <div class="btn-row">
+      <a class="btn" href="https://chromaaudiosuite.com/buy?sku=CHRM-SUPPORTER-5&ref=post_dl_sub">Mix Pack ($5)</a>
+      <a class="btn btn-primary" href="https://chromaaudiosuite.com/buy?ref=post_dl_sub">All 25 Plugins ($15)</a>
+      <button type="button" class="btn" onclick="document.getElementById('dlToast').classList.remove('is-open')">Close</button>
+    </div>
+  </div>
+  <script>
+    document.querySelectorAll("a.dl-track").forEach(function (a) {
+      a.addEventListener("click", function () {
+        document.getElementById("dlToast").classList.add("is-open");
+      });
+    });
+  </script>
+</body>
+</html>

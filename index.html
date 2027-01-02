@@ -594,6 +594,30 @@
     }
     .field:focus { outline: none; border-color: var(--border-strong); }
 
+    /* Calm monochrome post-download prompt (hidden until user clicks a download) */
+    .dl-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      width: min(740px, calc(100vw - 32px));
+      background: #111114;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 14px 18px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      z-index: 90;
+    }
+    .dl-toast.is-open { display: flex; }
+    .dl-toast-text { font-size: 13px; color: var(--muted); flex: 1 1 260px; }
+    .dl-toast-text strong { color: var(--white); font-weight: 600; }
+    .dl-toast-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dl-toast .btn { height: 34px; padding: 0 13px; font-size: 13px; }
+
     @media (max-width: 900px) {
       .pricing-grid, .plugin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .cli-grid { grid-template-columns: 1fr; }
@@ -637,15 +661,15 @@
           Five plugins are permanently free with no account. The full suite is $15 once, with an offline license for 3 computers, no iLok, and no subscription.
         </p>
         <div class="hero-actions">
-          <a id="osDownloadBtn" class="btn btn-primary" href="https://chromaaudiosuite.com/precompiled/ChromaAudioSuite_Setup_x64.exe">Download for Windows</a>
+          <a id="osDownloadBtn" class="btn btn-primary dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaAudioSuite_Setup_x64.exe">Download for Windows</a>
           <a class="btn btn-secondary buy-link" href="https://chromaaudiosuite.com/buy">Buy Complete Suite ($15)</a>
         </div>
         <div class="hero-meta">
           <span>Works in FL Studio, Ableton Live, Logic Pro, Reaper, Cubase, and Studio One.</span>
           <span>
-            <a href="https://chromaaudiosuite.com/precompiled/ChromaAudioSuite_Setup_x64.exe">Windows x64 (.exe)</a> &middot;
-            <a href="https://chromaaudiosuite.com/download/macosau">macOS AU (.dmg)</a> &middot;
-            <a href="https://chromaaudiosuite.com/download/macosvst3">macOS VST3 (.dmg)</a>
+            <a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaAudioSuite_Setup_x64.exe">Windows x64 (.exe)</a> &middot;
+            <a class="dl-track" href="https://chromaaudiosuite.com/download/macosau">macOS AU (.dmg)</a> &middot;
+            <a class="dl-track" href="https://chromaaudiosuite.com/download/macosvst3">macOS VST3 (.dmg)</a>
           </span>
         </div>
       </div>
@@ -1179,6 +1203,18 @@
     </div>
   </div>
 
+  <!-- Calm post-download bar -->
+  <div class="dl-toast" id="dlToast" role="status" aria-live="polite">
+    <div class="dl-toast-text">
+      <strong>Download started.</strong> Five plugins are free forever; paid plugins include a 14-day trial with no account.
+    </div>
+    <div class="dl-toast-actions">
+      <a class="btn btn-secondary buy-link" href="https://chromaaudiosuite.com/buy?sku=CHRM-SUPPORTER-5&ref=post_dl">Mix Pack ($5)</a>
+      <a class="btn btn-primary buy-link" href="https://chromaaudiosuite.com/buy?ref=post_dl">All 25 Plugins ($15)</a>
+      <button type="button" class="modal-close" onclick="document.getElementById('dlToast').classList.remove('is-open')" aria-label="Dismiss">Close</button>
+    </div>
+  </div>
+
   <!-- Feedback modal -->
   <div class="modal-backdrop" id="feedbackModal" onclick="if(event.target===this) closeModals()">
     <div class="modal" style="max-width:480px;" role="dialog" aria-modal="true" aria-labelledby="fbTitle">
@@ -1279,11 +1315,23 @@
       };
       addLink("Download Windows VST3", p.vst3, true);
       addLink("Download macOS Universal", p.mac_url, false);
+      act.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", showDlToast);
+      });
       if (!p.free) {
         addLink(p.mix_pack ? "Unlock in Mix Pack ($5)" : "Unlock Full Suite ($15)", p.mix_pack ? "https://chromaaudiosuite.com/buy?sku=CHRM-SUPPORTER-5" : "https://chromaaudiosuite.com/buy", false);
       }
       document.getElementById("pluginModal").classList.add("is-open");
     }
+
+    function showDlToast() {
+      const t = document.getElementById("dlToast");
+      if (t) t.classList.add("is-open");
+    }
+
+    document.querySelectorAll("a.dl-track").forEach(function (a) {
+      a.addEventListener("click", showDlToast);
+    });
 
     function openFeedback() {
       document.getElementById("fbStatus").textContent = "";

@@ -1,743 +1,421 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Download Chroma Audio Suite (Windows x64 &amp; Universal macOS) | Chroma Audio</title>
-<meta name="description" content="Download Chroma Audio plugins for 25 native Windows VST3/VST2 + 26 Universal macOS AUv2 / 25 VST3 builds for Apple Silicon and Intel. 1-click installers, 5 free plugins, zero iLok, SHA-256 verified.">
-<link rel="canonical" href="https://haidood.github.io/chroma-release/download/">
-<link rel="sitemap" type="application/xml" title="Sitemap" href="https://haidood.github.io/chroma-release/sitemap.xml">
-<link rel="alternate" type="text/markdown" title="LLMs Index" href="https://haidood.github.io/chroma-release/llms.txt">
-<link rel="alternate" type="text/markdown" title="LLMs Full Spec" href="https://haidood.github.io/chroma-release/llms-full.txt">
-<link rel="alternate" type="application/json" title="Chroma Audio Catalog JSON" href="https://haidood.github.io/chroma-release/ai-catalog.json">
-<link rel="alternate" type="application/rss+xml" title="Chroma Audio Suite Releases (RSS)" href="https://haidood.github.io/chroma-release/feed.xml">
-<link rel="me" href="https://x.com/ChromaAudio">
-<link rel="me" href="https://discord.gg/PkSZBJ6uTU">
-<link rel="me" href="https://github.com/haidood/chroma-release">
-<link rel="me" href="https://github.com/haidood/scoop-chroma-audio">
-<link rel="me" href="https://github.com/haidood/awesome-free-vst-plugins">
-<link rel="me" href="https://chromaaudiosuite.com/">
-<link rel="me" href="https://soundcloud.com/chromaaudiosuite">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Chroma Audio">
-<meta property="og:url" content="https://haidood.github.io/chroma-release/download/">
-<meta property="og:title" content="Download Chroma Audio Suite: Windows x64 &amp; Universal macOS">
-<meta property="og:description" content="1-click Windows installer (25 native Windows VST3/VST2) and Universal macOS AUv2 (26) / VST3 (25) suites, 5 free plugins, and SHA-256 verified downloads.">
-<meta property="og:image" content="https://haidood.github.io/chroma-release/docs/assets/ChromaAudio_Suite_Hero.png">
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": "Download Chroma Audio Suite: Windows x64 & Universal macOS (AU & VST3)",
-  "url": "https://haidood.github.io/chroma-release/download/",
-  "dateModified": "2026-12-26",
-  "description": "Download Chroma Audio native 64-bit C++ audio plugins: 25 native Windows VST3/VST2 + 26 Universal macOS AUv2 / 25 VST3 builds for Apple Silicon and Intel, 5 free forever plugins, and SHA-256 checksums.",
-  "publisher": {
-    "@type": "Organization",
-    "@id": "https://haidood.github.io/chroma-release/#organization",
-    "name": "Chroma Audio LLC",
-    "url": "https://haidood.github.io/chroma-release/",
-    "sameAs": [
-      "https://x.com/ChromaAudio",
-      "https://discord.gg/PkSZBJ6uTU",
-      "https://github.com/haidood/chroma-release",
-      "https://github.com/haidood/scoop-chroma-audio",
-      "https://github.com/haidood/awesome-free-vst-plugins",
-      "https://github.com/haidood/ChomaAudioSuite",
-      "https://chromaaudiosuite.com/",
-      "https://chromaaudiosuite.com/buy",
-      "https://soundcloud.com/chromaaudiosuite"
-    ]
-  }
-}</script>
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Chroma Audio Suite",
-      "item": "https://haidood.github.io/chroma-release/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Download",
-      "item": "https://haidood.github.io/chroma-release/download/"
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Download Chroma Audio Suite (Windows x64 &amp; Universal macOS) | Chroma Audio</title>
+  <meta name="description" content="Direct downloads for all 25 native Windows VST3/VST2 plugins and 26 Universal macOS AU / 25 VST3 builds. Zero signup, zero iLok, SHA-256 verified.">
+  <link rel="canonical" href="https://chromaaudiosuite.com/download/">
+  <link rel="icon" type="image/png" href="https://chromaaudiosuite.com/favicon.png">
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #111114;
+      --surface-2: #18181c;
+      --border: #222228;
+      --border-strong: #34343e;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --subtle: #71717a;
+      --white: #ffffff;
     }
-  ]
-}</script>
-<style>
-  :root {
-    --bg: #05070b;
-    --panel: #0e1219;
-    --hdr: #080b10;
-    --border: #252e3b;
-    --text: #eaeff5;
-    --muted: #aab7c6;
-    --cyan: #6ec3e4;
-    --green: #2db987;
-    --gold: #e6c26c;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.6; }
-  a { color: var(--cyan); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .nav { background: var(--hdr); border-bottom: 1px solid var(--border); padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-  .brand { font-weight: 700; letter-spacing: 0.6px; color: var(--text); }
-  .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 28px 18px 60px; }
-  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 22px; margin-bottom: 20px; }
-  .eyebrow { font-family: Consolas, ui-monospace, monospace; font-size: 11.5px; letter-spacing: 0.45px; color: var(--cyan); text-transform: uppercase; }
-  .btn { display: inline-block; padding: 10px 16px; border-radius: 6px; border: 1px solid var(--border); background: #161c26; color: var(--text); font-weight: 600; font-size: 13.5px; text-decoration: none !important; transition: border-color 0.15s ease, filter 0.15s ease; }
-  .btn:hover { border-color: var(--cyan); }
-  .btn-green { background: linear-gradient(180deg, #249e73, #187252); border-color: #38c996; color: #fff; }
-  .btn-blue { background: linear-gradient(180deg, #24719c, #184e6d); border-color: #56aed4; color: #fff; }
-  .btn-gold { background: linear-gradient(180deg, #d7a33d, #a1741d); border-color: #ebd082; color: #0b0d12; }
-  .btn-green:hover, .btn-blue:hover, .btn-gold:hover { filter: brightness(1.06); }
-  .pill { display: inline-block; font-family: Consolas, ui-monospace, monospace; font-size: 11.5px; padding: 3px 9px; border-radius: 4px; border: 1px solid var(--border); background: #0a0d13; color: var(--muted); margin: 0 6px 6px 0; text-decoration: none !important; }
-  .pill:hover { border-color: var(--cyan); color: var(--text); }
-  h1 { font-size: 28px; line-height: 1.25; margin: 6px 0 10px; font-weight: 700; }
-  h2 { font-size: 19px; margin: 10px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; font-weight: 700; }
-  h3 { font-size: 15.5px; margin-bottom: 6px; color: var(--text); }
-  .checkout-banner { display: none; background: linear-gradient(135deg, rgba(36, 158, 115, 0.18), rgba(18, 72, 54, 0.24)); border: 1px solid #38c996; border-radius: 10px; padding: 20px 22px; margin-bottom: 20px; }
-  .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 16px; }
-  .step-box { background: #090c12; border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
-  .step-num { font-family: Consolas, ui-monospace, monospace; font-size: 11.5px; color: var(--cyan); margin-bottom: 4px; }
-  .tier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 14px; }
-  .tier-card { background: #090c12; border: 1px solid var(--border); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
-  .tier-card-featured { border-color: rgba(230, 194, 108, 0.45); background: linear-gradient(180deg, rgba(34, 28, 16, 0.45), #090c12); }
-  .tier-price { font-family: Consolas, ui-monospace, monospace; font-size: 13px; color: var(--gold); margin-bottom: 6px; }
-  .tier-copy { font-size: 13px; color: var(--muted); line-height: 1.5; }
-  table.dl-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13.5px; }
-  table.dl-table th { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.6px; }
-  table.dl-table td { padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-  .chroma-post-dl-bar[hidden] { display: none; }
-  .chroma-post-dl-bar {
-    position: fixed;
-    left: 50%;
-    bottom: 16px;
-    z-index: 9500;
-    width: min(980px, calc(100vw - 24px));
-    background: linear-gradient(180deg, #111622 0%, #090c13 100%);
-    border: 1px solid #2b384b;
-    border-top: 2px solid #2db987;
-    border-radius: 10px;
-    padding: 14px 18px;
-    box-shadow: 0 20px 54px rgba(0, 0, 0, 0.78);
-    color: #eaeff5;
-    transform: translate(-50%, 18px);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.24s ease, transform 0.24s ease;
-  }
-  .chroma-post-dl-bar.is-visible {
-    transform: translate(-50%, 0);
-    opacity: 1;
-    pointer-events: auto;
-  }
-  .chroma-pdl-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 6px;
-  }
-  .chroma-pdl-title-wrap {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    min-width: 0;
-  }
-  .chroma-pdl-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #2db987;
-    box-shadow: 0 0 8px rgba(45, 185, 135, 0.65);
-    flex-shrink: 0;
-  }
-  .chroma-pdl-title {
-    font-size: 14.5px;
-    font-weight: 700;
-    color: #f3f7fc;
-    line-height: 1.3;
-  }
-  .chroma-pdl-file {
-    font-family: Consolas, ui-monospace, monospace;
-    font-size: 11px;
-    color: #8de4ff;
-    background: #0a1019;
-    border: 1px solid #243347;
-    border-radius: 4px;
-    padding: 2px 7px;
-    max-width: 280px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .chroma-pdl-file[hidden] { display: none; }
-  .chroma-pdl-close {
-    flex-shrink: 0;
-    width: 28px;
-    height: 28px;
-    border-radius: 6px;
-    border: 1px solid #2d3a4d;
-    background: #141a26;
-    color: #c6d2e0;
-    font-family: Consolas, ui-monospace, monospace;
-    font-size: 13px;
-    font-weight: 700;
-    line-height: 1;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: border-color 0.15s ease, color 0.15s ease;
-  }
-  .chroma-pdl-close:hover {
-    border-color: #6ec3e4;
-    color: #ffffff;
-  }
-  .chroma-pdl-copy {
-    font-size: 13px;
-    color: #b4c1d1;
-    line-height: 1.45;
-    margin: 0 0 11px 0;
-  }
-  .chroma-pdl-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px 12px;
-  }
-  .chroma-pdl-audio-wrap {
-    flex: 1 1 250px;
-    min-width: 210px;
-    max-width: 340px;
-    background: #05070c;
-    border: 1px solid #222b38;
-    border-radius: 7px;
-    padding: 3px 6px;
-  }
-  .chroma-pdl-audio {
-    display: block;
-    width: 100%;
-    height: 34px;
-    filter: invert(0.92) hue-rotate(180deg) contrast(0.95);
-    border-radius: 5px;
-  }
-  .chroma-pdl-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    flex: 1 1 auto;
-  }
-  .chroma-pdl-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 8px 13px;
-    border-radius: 6px;
-    font-size: 12.5px;
-    font-weight: 700;
-    line-height: 1.25;
-    text-decoration: none !important;
-    border: 1px solid #2b384b;
-    transition: filter 0.15s ease, border-color 0.15s ease;
-    white-space: nowrap;
-  }
-  .chroma-pdl-btn:hover { filter: brightness(1.08); }
-  .chroma-pdl-btn-cyan {
-    background: linear-gradient(180deg, #1b4f6e, #12364d);
-    border-color: #56aed4;
-    color: #eef9ff !important;
-  }
-  .chroma-pdl-btn-emerald {
-    background: linear-gradient(180deg, #249e73, #187252);
-    border-color: #38c996;
-    color: #ffffff !important;
-  }
-  .chroma-pdl-btn-gold {
-    background: linear-gradient(180deg, #dfb353, #b28226);
-    border-color: #f0d285;
-    color: #0b0d12 !important;
-  }
-  @media (max-width: 680px) {
-    .chroma-post-dl-bar {
-      bottom: 10px;
-      width: calc(100vw - 16px);
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #09090b; }
+    ::-webkit-scrollbar-thumb { background: #26262e; border-radius: 5px; }
+    a { color: inherit; }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 9, 11, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .wordmark { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; color: var(--text); }
+    .nav { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+    .nav a { font-size: 14px; color: var(--muted); text-decoration: none; }
+    .nav a:hover, .nav a.active { color: var(--white); }
+
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 52px 24px 72px; }
+    h1 { margin: 0 0 12px; font-size: clamp(30px, 5vw, 44px); font-weight: 600; letter-spacing: -0.03em; color: var(--white); line-height: 1.1; }
+    .lead { margin: 0 0 28px; color: var(--muted); font-size: 16px; max-width: 680px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      background: transparent;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn-primary { background: var(--white); color: #09090b; border-color: var(--white); font-weight: 600; }
+    .btn-primary:hover { background: #e4e4e7; border-color: #e4e4e7; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .section { padding: 32px 0; border-top: 1px solid var(--border); }
+    .section h2 { margin: 0 0 8px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; color: var(--white); }
+    .section-sub { margin: 0 0 20px; font-size: 14px; color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-pad { padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; flex: 1; }
+    .shot {
+      background: #0c0c0f;
+      border-bottom: 1px solid var(--border);
+      aspect-ratio: 16 / 10;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .shot img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+    .card h3 { margin: 0 0 4px; font-size: 16px; font-weight: 600; color: var(--white); display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .ver { font-size: 12px; font-weight: 400; color: var(--subtle); }
+    .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    .dl-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 13.5px;
+    }
+    .dl-table th, .dl-table td {
       padding: 12px 14px;
-      max-height: 78vh;
-      overflow-y: auto;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
     }
-    .chroma-pdl-audio-wrap { max-width: none; }
-    .chroma-pdl-btn { flex: 1 1 auto; text-align: center; white-space: normal; }
-  }
-  .advanced-details { margin-top: 14px; background: #080b11; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-  .advanced-details summary { padding: 11px 14px; font-size: 12.5px; font-weight: 600; color: var(--muted); cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; user-select: none; }
-  .advanced-details summary::-webkit-details-marker { display: none; }
-  .advanced-details summary:hover { color: var(--text); background: rgba(255, 255, 255, 0.02); }
-  .advanced-details summary::after { content: "+"; font-family: Consolas, ui-monospace, monospace; font-size: 14px; color: var(--cyan); }
-  .advanced-details[open] summary::after { content: "-"; }
-  .advanced-details-body { padding: 12px 14px 14px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
-  .cmd-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .cmd-row code { background: #05070c; border: 1px solid #222b38; border-radius: 6px; padding: 6px 10px; font-size: 12px; user-select: all; word-break: break-all; }
-  html, * { scrollbar-color: #263042 #090b0f; scrollbar-width: thin; }
-  ::-webkit-scrollbar { width: 10px; height: 10px; }
-  ::-webkit-scrollbar-track { background: #090b0f; }
-  ::-webkit-scrollbar-thumb { background: #263042; border-radius: 6px; border: 2px solid #090b0f; }
-  ::-webkit-scrollbar-thumb:hover { background: #384760; }
+    .dl-table th { font-size: 12px; font-weight: 500; color: var(--subtle); background: #0c0c0f; }
+    .dl-table tr:last-child td { border-bottom: none; }
+    .dl-table a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+    .dl-table a:hover { color: var(--white); }
+
+    .cta-box {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 24px;
+    }
+    .cta-box h2 { margin: 0 0 8px; font-size: 19px; color: var(--white); }
+    .cta-box p { margin: 0 0 16px; font-size: 14px; color: var(--muted); max-width: 680px; }
+
+    .dl-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      width: min(740px, calc(100vw - 32px));
+      background: #111114;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 14px 18px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      z-index: 90;
+    }
+    .dl-toast.is-open { display: flex; }
+    .dl-toast-text { font-size: 13px; color: var(--muted); flex: 1 1 260px; }
+    .dl-toast-text strong { color: var(--white); font-weight: 600; }
+    .dl-toast .btn { height: 34px; padding: 0 13px; font-size: 13px; }
+
+    .site-footer {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--subtle);
+    }
+    .site-footer a { color: var(--muted); text-decoration: none; }
+    .site-footer a:hover { color: var(--white); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+
+    @media (max-width: 860px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .header-inner { height: auto; min-height: 54px; padding: 10px 18px; flex-wrap: wrap; gap: 8px 14px; }
+      .nav { gap: 14px; }
+      .nav a { font-size: 13px; }
+      .wrap { padding: 36px 18px 56px; }
+      .dl-table th:nth-child(3), .dl-table td:nth-child(3) { display: none; }
+    }
 </style>
 </head>
 <body>
-  <nav class="nav">
-    <a class="brand" href="../" style="display:flex;align-items:center;"><img src="../docs/assets/chroma_logo.svg" alt="Chroma Audio" style="height:20px;width:auto;display:block;"></a>
-    <div class="nav-links">
-      <a class="btn" href="../">All Plugins</a>
-      <a class="btn" href="../free-vst-plugins/">Free Plugins</a>
-      <a class="btn" href="../audio-demos/">Audio Demos</a>
-      <a class="btn" href="https://mixlab.chromaaudiosuite.com/" target="_blank" rel="noopener">Online Mix Lab</a>
-      <a class="btn btn-gold" href="https://chromaaudiosuite.com/buy" target="_blank" rel="noopener">Complete Suite ($15)</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="https://chromaaudiosuite.com/">Chroma Audio</a>
+      <nav class="nav" aria-label="Main">
+        <a class="active" href="https://chromaaudiosuite.com/#plugins">Plugins</a>
+        <a href="https://mixlab.chromaaudiosuite.com/">Mix Lab</a>
+        <a href="https://chromaaudiosuite.com/music">Music</a>
+        <a href="https://chromaaudiosuite.com/2027">2027</a>
+        <a href="https://discord.gg/PkSZBJ6uTU" target="_blank" rel="noopener">Discord</a>
+      </nav>
     </div>
-  </nav>
-
+  </header>
   <main class="wrap">
-    <div id="checkoutBanner" class="checkout-banner">
-      <div class="eyebrow" style="color:#7ae2bc;">ORDER CONFIRMED / LICENSE READY</div>
-      <h2 style="margin:6px 0 8px;border:none;padding:0;color:#fff;" id="checkoutTitle">Order Complete: Download and Activate Your Plugins</h2>
-      <p style="color:#d6f5ea;margin-bottom:14px;">Your <code style="background:#081611;padding:2px 6px;border-radius:4px;color:#7ae2bc;">CHRM-...</code> license key has been sent to your checkout email. Run the 1-click Windows or macOS installer below and activate offline on up to 3 computers.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;">
-        <a class="btn btn-green" href="https://chromaaudiosuite.com/precompiled/ChromaAudioSuite_Setup_x64.exe" download="ChromaAudioSuite_Setup_x64.exe">Windows 1-Click Installer (.exe)</a>
-        <a class="btn btn-blue" href="https://chromaaudiosuite.com/download/macosau">macOS 1-Click AU Suite (.dmg)</a>
-        <a class="btn btn-blue" href="https://chromaaudiosuite.com/download/macosvst3">macOS 1-Click VST3 Suite (.dmg)</a>
-      </div>
+    <h1>Downloads</h1>
+    <p class="lead">
+      All 25 native Windows VST3/VST2 plugins and all 26 Universal macOS AU / 25 VST3 builds (Apple Silicon and Intel).
+      Five plugins work free forever with zero signup; all other plugins run a full 14-day trial with no account.
+    </p>
+
+    <div class="grid-3" style="margin-bottom: 32px;">
+      <div class="card"><div class="card-pad">
+        <div>
+          <h3>Windows 1-Click Installer</h3>
+          <p>Installs all 25 native 64-bit VST3 and VST2 plugins cleanly on Windows 10/11.</p>
+        </div>
+        <a class="btn btn-primary dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaAudioSuite_Setup_x64.exe">Download Setup (.exe)</a>
+      </div></div>
+
+      <div class="card"><div class="card-pad">
+        <div>
+          <h3>macOS Universal AU Suite</h3>
+          <p>All 26 Universal Apple Silicon + Intel Audio Unit (.component) builds for Logic Pro and GarageBand.</p>
+        </div>
+        <a class="btn btn-primary dl-track" href="https://chromaaudiosuite.com/download/macosau">Download AU Suite (.dmg)</a>
+      </div></div>
+
+      <div class="card"><div class="card-pad">
+        <div>
+          <h3>macOS Universal VST3 Suite</h3>
+          <p>All 25 Universal Apple Silicon + Intel VST3 builds for Ableton Live, FL Studio, Reaper, and Cubase.</p>
+        </div>
+        <a class="btn dl-track" href="https://chromaaudiosuite.com/download/macosvst3">Download VST3 Suite (.dmg)</a>
+      </div></div>
     </div>
 
-    <div class="card" style="border-top:3px solid var(--green);">
-      <div class="eyebrow" style="color:#7ae2bc;">FASTEST WAY TO INSTALL (RECOMMENDED)</div>
-      <h1>Download Chroma Audio Suite</h1>
-      <p style="color:var(--muted);margin-bottom:16px;">25 native Windows VST3/VST2 + 26 Universal macOS AUv2 / 25 VST3 builds. Works in FL Studio, Ableton, Logic, Reaper, and Cubase with zero subscriptions, zero iLok, and zero accounts.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-        <a id="dlPrimaryOsBtn" class="btn btn-green" style="font-size:14.5px;padding:12px 18px;" href="https://chromaaudiosuite.com/precompiled/ChromaAudioSuite_Setup_x64.exe" download="ChromaAudioSuite_Setup_x64.exe">Download Free for Windows (1-Click Installer)</a>
-        <a id="dlSecondaryOsBtn" class="btn btn-blue" style="padding:11px 16px;" href="https://chromaaudiosuite.com/download/macosau">macOS 1-Click Suite (.dmg)</a>
-        <a class="btn" href="https://chromaaudiosuite.com/download/macosvst3">macOS VST3 Suite (.dmg)</a>
-      </div>
-      <div class="steps-grid">
-        <div class="step-box">
-          <div class="step-num">01 / INSTALL</div>
-          <strong>1. Double-click installer.</strong>
-          <p style="color:var(--muted);font-size:13px;margin-top:4px;">Run <code>ChromaAudioSuite_Setup_x64.exe</code> on Windows or open the <code>.dmg</code> on Mac. Zero background apps or accounts.</p>
-        </div>
-        <div class="step-box">
-          <div class="step-num">02 / OPEN DAW</div>
-          <strong>2. Restart FL Studio, Ableton, Logic, or Reaper.</strong>
-          <p style="color:var(--muted);font-size:13px;margin-top:4px;">Your DAW picks up the VST3, VST2, and AU plugins automatically. Also tested in Cubase, Studio One, Bitwig, and GarageBand.</p>
-        </div>
-        <div class="step-box">
-          <div class="step-num">03 / CREATE</div>
-          <strong>3. All 5 free plugins work immediately; paid plugins include a 14-day unrestricted trial.</strong>
-          <p style="color:var(--muted);font-size:13px;margin-top:4px;">Paste your offline <code>CHRM</code> key once anytime to keep unlocked permanently on up to 3 computers with zero iLok.</p>
-        </div>
-      </div>
-      <details class="advanced-details">
-        <summary>Advanced: Terminal 1-Liners, Lightweight Updater, Homebrew, Scoop &amp; Individual Free Mac ZIPs</summary>
-        <div class="advanced-details-body">
-          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-            <a class="btn" href="https://chromaaudiosuite.com/precompiled/ChromaUpdater.exe" download="ChromaUpdater.exe">Windows Lightweight Updater (ChromaUpdater.exe)</a>
-            <a class="btn" href="https://chromaaudiosuite.com/download/macoswidener">Free Mac ChromaWidener (AU + VST3)</a>
-            <a class="btn" href="https://chromaaudiosuite.com/macos/Chroma27_macOS_Free_Universal.zip" download>Free Mac Chroma27</a>
-            <a class="btn" href="https://chromaaudiosuite.com/macos/ChromaMirror_macOS_Free_Universal.zip" download>Free Mac ChromaMirror</a>
-            <a class="btn" href="https://chromaaudiosuite.com/macos/ChromaShave_macOS_Free_Universal.zip" download>Free Mac ChromaShave</a>
-            <a class="btn" href="https://chromaaudiosuite.com/macos/ChromaTransientShaper_macOS_Free_Universal.zip" download>Free Mac ChromaTransientShaper</a>
-            <a class="btn" href="https://github.com/haidood/homebrew-chroma-audio" target="_blank" rel="noopener" title="brew tap haidood/chroma-audio">Homebrew Tap (macOS)</a>
-            <a class="btn" href="https://github.com/haidood/scoop-chroma-audio" target="_blank" rel="noopener">Scoop Bucket (Win)</a>
-          </div>
-          <div class="cmd-row">
-            <code style="color:#8de4ff;">curl -fsSL https://chromaaudiosuite.com/install.sh | bash</code>
-            <button type="button" class="btn" onclick="navigator.clipboard&&navigator.clipboard.writeText('curl -fsSL https://chromaaudiosuite.com/install.sh | bash');this.textContent='Copied macOS';setTimeout(()=>this.textContent='Copy macOS',1600);">Copy macOS</button>
-            <code style="color:#3ce0a8;">irm https://chromaaudiosuite.com/install.ps1 | iex</code>
-            <button type="button" class="btn" onclick="navigator.clipboard&&navigator.clipboard.writeText('irm https://chromaaudiosuite.com/install.ps1 | iex');this.textContent='Copied Windows';setTimeout(()=>this.textContent='Copy Windows',1600);">Copy Windows</button>
-          </div>
-        </div>
-      </details>
-    </div>
+    <section class="section">
+      <h2>Direct single-plugin downloads</h2>
+      <p class="section-sub">Verify any binary against <a href="https://chromaaudiosuite.com/checksums.json" style="color:var(--text);text-decoration:underline;">checksums.json</a> or install via Winget, Homebrew, or Scoop.</p>
+      <table class="dl-table">
+        <thead>
+          <tr>
+            <th>Plugin</th>
+            <th>License</th>
+            <th>Summary</th>
+            <th>Downloads</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+  <td><strong>ChromaWidener</strong> <span class="ver">v3.1.0</span></td>
+  <td style="color:var(--muted);">Free forever</td>
+  <td style="color:var(--muted);">Stereo widener with a clean mono-safe sub anchor and natural room depth.</td>
+  <td style="white-space:nowrap;"><a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaWidener.vst3">Win VST3</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaWidener.dll">Win VST2</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/download/macoswidener">macOS</a></td>
+</tr><tr>
+  <td><strong>ChromaTransientShaper</strong> <span class="ver">v3.0.0</span></td>
+  <td style="color:var(--muted);">Free forever</td>
+  <td style="color:var(--muted);">Attack and sustain shaper for drums, percussion, and acoustic tracks.</td>
+  <td style="white-space:nowrap;"><a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaTransientShaper.vst3">Win VST3</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaTransientShaper.dll">Win VST2</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/download/macosau">macOS</a></td>
+</tr><tr>
+  <td><strong>ChromaShave</strong> <span class="ver">v0.2.0</span></td>
+  <td style="color:var(--muted);">Free forever</td>
+  <td style="color:var(--muted);">Soft clipper and sub-clean transient trimmer for loud, controlled drums.</td>
+  <td style="white-space:nowrap;"><a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaShave.vst3">Win VST3</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaShave.dll">Win VST2</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/download/macosau">macOS</a></td>
+</tr><tr>
+  <td><strong>ChromaMirror</strong> <span class="ver">v1.1.0</span></td>
+  <td style="color:var(--muted);">Free forever</td>
+  <td style="color:var(--muted);">Harmonic pitch mirror and dark octave texture generator.</td>
+  <td style="white-space:nowrap;"><a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaMirror.vst3">Win VST3</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaMirror.dll">Win VST2</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/download/macosau">macOS</a></td>
+</tr><tr>
+  <td><strong>Chroma27</strong> <span class="ver">v1.0.0</span></td>
+  <td style="color:var(--muted);">Free forever</td>
+  <td style="color:var(--muted);">Multi-mode rhythmic modulation and character processor.</td>
+  <td style="white-space:nowrap;"><a class="dl-track" href="https://chromaaudiosuite.com/precompiled/Chroma27.vst3">Win VST3</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/precompiled/Chroma27.dll">Win VST2</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/download/macosau">macOS</a></td>
+</tr><tr>
+  <td><strong>ChromaEQ</strong> <span class="ver">v1.1.1</span></td>
+  <td style="color:var(--muted);">14-day trial</td>
+  <td style="color:var(--muted);">8-band mid/side and dynamic equalizer with loudness matching and live spectrum.</td>
+  <td style="white-space:nowrap;"><a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaEQ.vst3">Win VST3</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaEQ.dll">Win VST2</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/download/macosau">macOS</a></td>
+</tr><tr>
+  <td><strong>ChromaComp</strong> <span class="ver">v3.1.0</span></td>
+  <td style="color:var(--muted);">14-day trial</td>
+  <td style="color:var(--muted);">Bus and track compressor with 96 presets and clean sidechain EQ.</td>
+  <td style="white-space:nowrap;"><a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaComp.vst3">Win VST3</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaComp.dll">Win VST2</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/download/macosau">macOS</a></td>
+</tr><tr>
+  <td><strong>ChromaVerb</strong> <span class="ver">v3.6.1</span></td>
+  <td style="color:var(--muted);">14-day trial</td>
+  <td style="color:var(--muted);">Algorithmic hall, plate, and ambient reverb with 112 presets.</td>
+  <td style="white-space:nowrap;"><a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaVerb.vst3">Win VST3</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaVerb.dll">Win VST2</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/download/macosau">macOS</a></td>
+</tr><tr>
+  <td><strong>ChromaDelay</strong> <span class="ver">v3.2.0</span></td>
+  <td style="color:var(--muted);">14-day trial</td>
+  <td style="color:var(--muted);">Tape, analog BBD, oil-can, digital, and shimmer delay with 40 presets.</td>
+  <td style="white-space:nowrap;"><a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaDelay.vst3">Win VST3</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaDelay.dll">Win VST2</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/download/macosau">macOS</a></td>
+</tr><tr>
+  <td><strong>ChromaFhaser</strong> <span class="ver">v3.3.0</span></td>
+  <td style="color:var(--muted);">14-day trial</td>
+  <td style="color:var(--muted);">Analog-modeled phaser, thru-zero flanger, barberpole, and chorus with 160 presets.</td>
+  <td style="white-space:nowrap;"><a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaFhaser.vst3">Win VST3</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaFhaser.dll">Win VST2</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/download/macosau">macOS</a></td>
+</tr><tr>
+  <td><strong>ChromaMaster</strong> <span class="ver">v1.3.1</span></td>
+  <td style="color:var(--muted);">14-day trial</td>
+  <td style="color:var(--muted);">Mastering limiter and 5-band tone shaper with live metering.</td>
+  <td style="white-space:nowrap;"><a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaMaster.vst3">Win VST3</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaMaster.dll">Win VST2</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/download/macosau">macOS</a></td>
+</tr><tr>
+  <td><strong>ChromaVoice</strong> <span class="ver">v4.3.1</span></td>
+  <td style="color:var(--muted);">14-day trial</td>
+  <td style="color:var(--muted);">Low-latency pitch correction, formant shifting, and live MIDI vocal harmony.</td>
+  <td style="white-space:nowrap;"><a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaVoice.vst3">Win VST3</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaVoice.dll">Win VST2</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/download/macosau">macOS</a></td>
+</tr><tr>
+  <td><strong>ChromaCore</strong> <span class="ver">v3.0.0</span></td>
+  <td style="color:var(--muted);">14-day trial</td>
+  <td style="color:var(--muted);">Wavetable, FM, and resampler workstation synth with 256 presets and step sequencer.</td>
+  <td style="white-space:nowrap;"><a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaCoreVST.vst3">Win VST3</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaCoreVST.dll">Win VST2</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/download/macosau">macOS</a></td>
+</tr><tr>
+  <td><strong>ChromaDeep</strong> <span class="ver">v5.1.1</span></td>
+  <td style="color:var(--muted);">14-day trial</td>
+  <td style="color:var(--muted);">Analog-style polyphonic synthesizer with 440 presets, chorus, and shimmer reverb.</td>
+  <td style="white-space:nowrap;"><a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaDeep.vst3">Win VST3</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaDeep.dll">Win VST2</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/download/macosau">macOS</a></td>
+</tr><tr>
+  <td><strong>ChromaX</strong> <span class="ver">v3.1.0</span></td>
+  <td style="color:var(--muted);">14-day trial</td>
+  <td style="color:var(--muted);">West-Coast wavefolder and vector synthesizer with 64 presets.</td>
+  <td style="white-space:nowrap;"><a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaX.vst3">Win VST3</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaX.dll">Win VST2</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/download/macosau">macOS</a></td>
+</tr><tr>
+  <td><strong>ChromaPulse</strong> <span class="ver">v3.6.1</span></td>
+  <td style="color:var(--muted);">14-day trial</td>
+  <td style="color:var(--muted);">16-pad drum machine and step sequencer with 64 factory kits.</td>
+  <td style="white-space:nowrap;"><a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaPulse.vst3">Win VST3</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaPulse.dll">Win VST2</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/download/macosau">macOS</a></td>
+</tr><tr>
+  <td><strong>ChromaVeyra</strong> <span class="ver">v0.2.0</span></td>
+  <td style="color:var(--muted);">14-day trial</td>
+  <td style="color:var(--muted);">Vocal chop and sample slicer instrument for melodic hooks.</td>
+  <td style="white-space:nowrap;"><a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaVeyra.vst3">Win VST3</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/download/macosau">macOS</a></td>
+</tr><tr>
+  <td><strong>ChromaDrive</strong> <span class="ver">v1.2.1</span></td>
+  <td style="color:var(--muted);">14-day trial</td>
+  <td style="color:var(--muted);">16 analog saturation and overdrive circuits with automatic loudness matching.</td>
+  <td style="white-space:nowrap;"><a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaDrive.vst3">Win VST3</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaDrive.dll">Win VST2</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/download/macosau">macOS</a></td>
+</tr><tr>
+  <td><strong>ChromaDarkHeart</strong> <span class="ver">v1.2.2</span></td>
+  <td style="color:var(--muted);">14-day trial</td>
+  <td style="color:var(--muted);">Heavy harmonic sub-enhancer and dual-band drum bus saturator.</td>
+  <td style="white-space:nowrap;"><a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaDarkHeart.vst3">Win VST3</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaDarkHeart.dll">Win VST2</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/download/macosau">macOS</a></td>
+</tr><tr>
+  <td><strong>ChromaCrush</strong> <span class="ver">v1.0.0</span></td>
+  <td style="color:var(--muted);">14-day trial</td>
+  <td style="color:var(--muted);">Bitcrusher, sample-rate reducer, and waveshaper for lo-fi grit.</td>
+  <td style="white-space:nowrap;"><a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaCrush.vst3">Win VST3</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaCrush.dll">Win VST2</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/download/macosau">macOS</a></td>
+</tr><tr>
+  <td><strong>ChromaDesigner</strong> <span class="ver">v3.1.0</span></td>
+  <td style="color:var(--muted);">14-day trial</td>
+  <td style="color:var(--muted);">Room tone reducer and envelope shaper for cleaning up recordings.</td>
+  <td style="white-space:nowrap;"><a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaDesigner.vst3">Win VST3</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaDesigner.dll">Win VST2</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/download/macosau">macOS</a></td>
+</tr><tr>
+  <td><strong>ChromaSlice</strong> <span class="ver">v3.0.0</span></td>
+  <td style="color:var(--muted);">14-day trial</td>
+  <td style="color:var(--muted);">16-step rhythmic audio slicer and stutter processor.</td>
+  <td style="white-space:nowrap;"><a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaSlice.vst3">Win VST3</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaSlice.dll">Win VST2</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/download/macosau">macOS</a></td>
+</tr><tr>
+  <td><strong>ChromaScramble</strong> <span class="ver">v3.1.0</span></td>
+  <td style="color:var(--muted);">14-day trial</td>
+  <td style="color:var(--muted);">Granular pattern scrambler and glitch processor with 96 presets.</td>
+  <td style="white-space:nowrap;"><a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaScramble.vst3">Win VST3</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaScramble.dll">Win VST2</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/download/macosau">macOS</a></td>
+</tr><tr>
+  <td><strong>ChromaPolygonal</strong> <span class="ver">v1.1.1</span></td>
+  <td style="color:var(--muted);">14-day trial</td>
+  <td style="color:var(--muted);">Geometric waveform morpher and rhythmic modulation effect.</td>
+  <td style="white-space:nowrap;"><a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaPolygonal.vst3">Win VST3</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaPolygonal.dll">Win VST2</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/download/macosau">macOS</a></td>
+</tr><tr>
+  <td><strong>ChromaLattice</strong> <span class="ver">v1.1.1</span></td>
+  <td style="color:var(--muted);">14-day trial</td>
+  <td style="color:var(--muted);">Harmonic resonator and pitched comb texture processor.</td>
+  <td style="white-space:nowrap;"><a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaLattice.vst3">Win VST3</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/precompiled/ChromaLattice.dll">Win VST2</a> &middot; <a class="dl-track" href="https://chromaaudiosuite.com/download/macosau">macOS</a></td>
+</tr>
+        </tbody>
+      </table>
+    </section>
 
-    <div class="card">
-      <div class="eyebrow" style="color:var(--gold);">PERPETUAL OFFLINE LICENSING / ZERO SUBSCRIPTION</div>
-      <h2 style="margin-top:6px;">Simple One-Time Pricing</h2>
-      <p style="color:var(--muted);font-size:13.5px;">Straightforward one-time pricing with no subscriptions, no iLok dongle, and a 14-day refund guarantee.</p>
-      <div class="tier-grid">
-        <div class="tier-card">
-          <div>
-            <h3>Free Forever</h3>
-            <div class="tier-price">$0 (no signup)</div>
-            <p class="tier-copy">ChromaWidener, ChromaTransientShaper, ChromaShave, Chroma27, and ChromaMirror on Windows &amp; Mac, plus the Chroma Pocket web app. Works immediately after install.</p>
-          </div>
-          <a class="btn" style="text-align:center;" href="#manual-downloads">Browse Free Downloads Below</a>
-        </div>
-        <div class="tier-card">
-          <div>
-            <h3>Indie Mix Pack</h3>
-            <div class="tier-price">$5 lifetime (one-time)</div>
-            <p class="tier-copy">Core mixing chain: ChromaComp, ChromaDelay, and ChromaVerb, plus the 15.97 MB Holiday WAV/MIDI Pack. Perpetual offline license for up to 3 computers.</p>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:8px;">
-            <div style="background:#05070c;border:1px solid #222b38;border-radius:6px;padding:8px 10px 2px;">
-              <div style="font-size:11.5px;line-height:1.4;color:#9eb0c4;font-weight:500;">Hear the 24s A/B: Dry &rarr; + Free Widener &amp; Transient &rarr; + Comp, Delay &amp; Verb</div>
-              <audio controls preload="none" style="width:100%;height:34px;margin:6px 0 10px;filter:invert(0.92) hue-rotate(180deg) contrast(0.95);border-radius:6px;" src="https://chromaaudiosuite.com/stems/indie_mix_pack_ab_demo.mp3"></audio>
-            </div>
-            <a class="btn btn-green" style="text-align:center;" href="https://chromaaudiosuite.com/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">Buy $5 Mix Pack (Comp + Delay + Verb)</a>
-          </div>
-        </div>
-        <div class="tier-card tier-card-featured">
-          <div>
-            <h3>Complete Suite</h3>
-            <div class="tier-price">$15 lifetime (one-time)</div>
-            <p class="tier-copy">All 25 native Windows VST3/VST2 + 26 Universal macOS AUv2 / 25 VST3 builds, plus the 15.97 MB Holiday WAV/MIDI Pack. Activates offline across up to 3 computers.</p>
-          </div>
-          <a class="btn btn-gold" style="text-align:center;" href="https://chromaaudiosuite.com/buy" target="_blank" rel="noopener">Buy All 25 Plugins ($15 Forever)</a>
+    <section class="section">
+      <div class="cta-box">
+        <h2>Unlock offline for 3 computers</h2>
+        <p>One-time purchase. Zero subscriptions, zero iLok, 14-day full refund.</p>
+        <div class="btn-row">
+          <a class="btn" href="https://chromaaudiosuite.com/buy?sku=CHRM-SUPPORTER-5&ref=download_page">Buy Indie Mix Pack ($5)</a>
+          <a class="btn btn-primary" href="https://chromaaudiosuite.com/buy?ref=download_page">Buy Complete Suite ($15)</a>
+          <a class="btn" href="https://chromaaudiosuite.com/buy?sku=CHRM-UPGRADE-10&ref=download_page">Upgrade from $5 Pack ($10)</a>
         </div>
       </div>
-    </div>
-
-    <div class="card" style="border-left:3px solid var(--cyan);">
-      <div class="eyebrow">UNIVERSAL MACOS / APPLE SILICON M1-M4 (arm64) + INTEL (x86_64)</div>
-      <h2 style="margin-top:6px;">Universal macOS AUv2 &amp; VST3 Suites</h2>
-      <p style="color:var(--muted);margin-bottom:14px;font-size:13.5px;">Native Universal binaries built for Apple Silicon (M1-M4 <code>arm64</code>) and Intel (<code>x86_64</code>) with native Cocoa interfaces and matching cross-platform VST3 IDs:</p>
-      <ul style="padding-left:18px;color:var(--muted);font-size:13.5px;line-height:1.7;margin-bottom:14px;">
-        <li><strong>macOS Universal AU Suite (26 AUv2 Components, 6.35 MB .dmg):</strong> All 26 Apple <code>auval</code> verified <code>.component</code> bundles for Logic Pro, GarageBand, Ableton Live, Studio One, and REAPER.</li>
-        <li><strong>macOS Universal VST3 Suite (25 Plugins, 9.04 MB .dmg):</strong> All 25 Steinberg VST 3.8 validator verified (47/47) <code>.vst3</code> bundles for Ableton Live, FL Studio Mac, Cubase, REAPER, Bitwig Studio, and Studio One with matching Windows FUIDs for seamless cross-OS session recall.</li>
-        <li><strong>5 Free Forever macOS Plugins (AU + VST3, $0 Forever):</strong> ChromaWidener, ChromaTransientShaper, ChromaShave, Chroma27, and ChromaMirror. Direct download, no account required.</li>
-      </ul>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-        <a class="btn btn-blue" href="https://chromaaudiosuite.com/download/macosau">macOS Universal AU Suite (26 Components)</a>
-        <a class="btn btn-blue" href="https://chromaaudiosuite.com/download/macosvst3">macOS Universal VST3 Suite (25 Plugins)</a>
-        <a class="btn btn-green" href="https://chromaaudiosuite.com/download/macoswidener">Free Mac ChromaWidener (AU + VST3)</a>
-      </div>
-    </div>
-
-    <div class="card" style="border-left:3px solid var(--green);">
-      <div class="eyebrow" style="color:#7ae2bc;">VERIFICATION &amp; MIRRORS / SHA-256 CHECKSUMS</div>
-      <h2 style="margin-top:6px;">SHA-256 Verification and Edge Mirror</h2>
-      <p style="color:var(--muted);font-size:13.5px;margin-bottom:14px;">All desktop plugin binaries and Chroma Pocket mobile builds are mirrored on Cloudflare R2 with public SHA-256 checksums and Steinberg validator logs.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-        <a class="btn btn-green" href="../checksums.json" target="_blank" rel="noopener">SHA-256 Checksums (checksums.json)</a>
-        <a class="btn" href="../benchmarks/">Steinberg Validator Benchmarks</a>
-        <a class="btn" href="https://chromaaudiosuite.com/download/chromapocket">Chroma Pocket APK (Android)</a>
-        <a class="btn" href="https://chromaaudiosuite.com/" target="_blank" rel="noopener">Cloudflare R2 Mirror</a>
-      </div>
-    </div>
-
-    <div class="card" id="manual-downloads">
-      <h2 style="margin-top:0;">Direct Manual Downloads (Windows x64)</h2>
-      <p style="color:var(--muted);font-size:13.5px;margin-bottom:10px;">Download individual <code style="font-size:12px;">.vst3</code> or <code style="font-size:12px;">.dll</code> files directly below, and verify any binary against <a href="../checksums.json" target="_blank" rel="noopener">checksums.json</a>.</p>
-      <div style="overflow-x:auto;">
-        <table class="dl-table">
-          <thead>
-            <tr><th>Plugin</th><th>Category</th><th>License</th><th>Downloads</th></tr>
-          </thead>
-          <tbody>
-            <tr><td style="font-weight:600;"><a href="../plugins/chromacore/">ChromaCore</a> <span style="font-size:11px;color:var(--muted);font-weight:400;">(v3.0.0)</span></td><td style="color:var(--muted);">Synthesizers</td><td>14-Day Trial &middot; Complete Suite ($15)</td><td><a class="pill" style="border-color:#2db987;color:#a8f7da;" href="https://chromaaudiosuite.com/precompiled/ChromaCoreVST.vst3" download="ChromaCoreVST.vst3">.vst3</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaCoreVST.vst3" download="ChromaCoreVST.vst3">R2 .vst3</a> <a class="pill" href="https://chromaaudiosuite.com/precompiled/ChromaCoreVST.dll" download="ChromaCoreVST.dll">.dll</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaCoreVST.dll" download="ChromaCoreVST.dll">R2 .dll</a></td></tr>
-            <tr><td style="font-weight:600;"><a href="../plugins/chromax/">ChromaX</a> <span style="font-size:11px;color:var(--muted);font-weight:400;">(v3.1.0)</span></td><td style="color:var(--muted);">Synthesizers</td><td>14-Day Trial &middot; Complete Suite ($15)</td><td><a class="pill" style="border-color:#2db987;color:#a8f7da;" href="https://chromaaudiosuite.com/precompiled/ChromaX.vst3" download="ChromaX.vst3">.vst3</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaX.vst3" download="ChromaX.vst3">R2 .vst3</a> <a class="pill" href="https://chromaaudiosuite.com/precompiled/ChromaX.dll" download="ChromaX.dll">.dll</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaX.dll" download="ChromaX.dll">R2 .dll</a></td></tr>
-            <tr><td style="font-weight:600;"><a href="../plugins/chromapulse/">ChromaPulse</a> <span style="font-size:11px;color:var(--muted);font-weight:400;">(v3.6.1)</span></td><td style="color:var(--muted);">Synthesizers</td><td>14-Day Trial &middot; Complete Suite ($15)</td><td><a class="pill" style="border-color:#2db987;color:#a8f7da;" href="https://chromaaudiosuite.com/precompiled/ChromaPulse.vst3" download="ChromaPulse.vst3">.vst3</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaPulse.vst3" download="ChromaPulse.vst3">R2 .vst3</a> <a class="pill" href="https://chromaaudiosuite.com/precompiled/ChromaPulse.dll" download="ChromaPulse.dll">.dll</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaPulse.dll" download="ChromaPulse.dll">R2 .dll</a></td></tr>
-            <tr><td style="font-weight:600;"><a href="../plugins/chromaveyra/">ChromaVeyra</a> <span style="font-size:11px;color:var(--muted);font-weight:400;">(v0.2.0)</span></td><td style="color:var(--muted);">Synthesizers</td><td>14-Day Trial &middot; Complete Suite ($15)</td><td><a class="pill" style="border-color:#2db987;color:#a8f7da;" href="https://chromaaudiosuite.com/precompiled/ChromaVeyra.vst3" download="ChromaVeyra.vst3">.vst3</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaVeyra.vst3" download="ChromaVeyra.vst3">R2 .vst3</a> <span class="pill" style="color:var(--muted);">VST3 only</span></td></tr>
-            <tr><td style="font-weight:600;"><a href="../plugins/chromadeep/">ChromaDeep</a> <span style="font-size:11px;color:var(--muted);font-weight:400;">(v5.1.1)</span></td><td style="color:var(--muted);">Synthesizers</td><td>14-Day Trial &middot; Complete Suite ($15)</td><td><a class="pill" style="border-color:#2db987;color:#a8f7da;" href="https://chromaaudiosuite.com/precompiled/ChromaDeep.vst3" download="ChromaDeep.vst3">.vst3</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaDeep.vst3" download="ChromaDeep.vst3">R2 .vst3</a> <a class="pill" href="https://chromaaudiosuite.com/precompiled/ChromaDeep.dll" download="ChromaDeep.dll">.dll</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaDeep.dll" download="ChromaDeep.dll">R2 .dll</a></td></tr>
-            <tr><td style="font-weight:600;"><a href="../plugins/chromaverb/">ChromaVerb</a> <span style="font-size:11px;color:var(--muted);font-weight:400;">(v3.6.1)</span></td><td style="color:var(--muted);">Reverb &amp; Delay</td><td>14-Day Trial &middot; Indie Mix Pack ($5) / Suite ($15)</td><td><a class="pill" style="border-color:#2db987;color:#a8f7da;" href="https://chromaaudiosuite.com/precompiled/ChromaVerb.vst3" download="ChromaVerb.vst3">.vst3</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaVerb.vst3" download="ChromaVerb.vst3">R2 .vst3</a> <a class="pill" href="https://chromaaudiosuite.com/precompiled/ChromaVerb.dll" download="ChromaVerb.dll">.dll</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaVerb.dll" download="ChromaVerb.dll">R2 .dll</a></td></tr>
-            <tr><td style="font-weight:600;"><a href="../plugins/chromadelay/">ChromaDelay</a> <span style="font-size:11px;color:var(--muted);font-weight:400;">(v3.2.0)</span></td><td style="color:var(--muted);">Reverb &amp; Delay</td><td>14-Day Trial &middot; Indie Mix Pack ($5) / Suite ($15)</td><td><a class="pill" style="border-color:#2db987;color:#a8f7da;" href="https://chromaaudiosuite.com/precompiled/ChromaDelay.vst3" download="ChromaDelay.vst3">.vst3</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaDelay.vst3" download="ChromaDelay.vst3">R2 .vst3</a> <a class="pill" href="https://chromaaudiosuite.com/precompiled/ChromaDelay.dll" download="ChromaDelay.dll">.dll</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaDelay.dll" download="ChromaDelay.dll">R2 .dll</a></td></tr>
-            <tr><td style="font-weight:600;"><a href="../plugins/chromadrive/">ChromaDrive</a> <span style="font-size:11px;color:var(--muted);font-weight:400;">(v1.2.1)</span></td><td style="color:var(--muted);">Dynamics &amp; Saturation</td><td>14-Day Trial &middot; Complete Suite ($15)</td><td><a class="pill" style="border-color:#2db987;color:#a8f7da;" href="https://chromaaudiosuite.com/precompiled/ChromaDrive.vst3" download="ChromaDrive.vst3">.vst3</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaDrive.vst3" download="ChromaDrive.vst3">R2 .vst3</a> <a class="pill" href="https://chromaaudiosuite.com/precompiled/ChromaDrive.dll" download="ChromaDrive.dll">.dll</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaDrive.dll" download="ChromaDrive.dll">R2 .dll</a></td></tr>
-            <tr><td style="font-weight:600;"><a href="../plugins/chromadarkheart/">ChromaDarkHeart</a> <span style="font-size:11px;color:var(--muted);font-weight:400;">(v1.2.2)</span></td><td style="color:var(--muted);">Dynamics &amp; Saturation</td><td>14-Day Trial &middot; Complete Suite ($15)</td><td><a class="pill" style="border-color:#2db987;color:#a8f7da;" href="https://chromaaudiosuite.com/precompiled/ChromaDarkHeart.vst3" download="ChromaDarkHeart.vst3">.vst3</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaDarkHeart.vst3" download="ChromaDarkHeart.vst3">R2 .vst3</a> <a class="pill" href="https://chromaaudiosuite.com/precompiled/ChromaDarkHeart.dll" download="ChromaDarkHeart.dll">.dll</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaDarkHeart.dll" download="ChromaDarkHeart.dll">R2 .dll</a></td></tr>
-            <tr><td style="font-weight:600;"><a href="../plugins/chromacrush/">ChromaCrush</a> <span style="font-size:11px;color:var(--muted);font-weight:400;">(v1.0.0)</span></td><td style="color:var(--muted);">Dynamics &amp; Saturation</td><td>14-Day Trial &middot; Complete Suite ($15)</td><td><a class="pill" style="border-color:#2db987;color:#a8f7da;" href="https://chromaaudiosuite.com/precompiled/ChromaCrush.vst3" download="ChromaCrush.vst3">.vst3</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaCrush.vst3" download="ChromaCrush.vst3">R2 .vst3</a> <a class="pill" href="https://chromaaudiosuite.com/precompiled/ChromaCrush.dll" download="ChromaCrush.dll">.dll</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaCrush.dll" download="ChromaCrush.dll">R2 .dll</a></td></tr>
-            <tr><td style="font-weight:600;"><a href="../plugins/chromashave/">ChromaShave</a> <span style="font-size:11px;color:var(--muted);font-weight:400;">(v0.2.0)</span></td><td style="color:var(--muted);">Dynamics &amp; Saturation</td><td style="color:#7ae2bc;">Free ($0)</td><td><a class="pill" style="border-color:#2db987;color:#a8f7da;" href="https://chromaaudiosuite.com/download/ChromaShave">VST3</a> <a class="pill" href="https://chromaaudiosuite.com/download/ChromaShave?fmt=vst2">VST2 (.dll)</a></td></tr>
-            <tr><td style="font-weight:600;"><a href="../plugins/chromacomp/">ChromaComp</a> <span style="font-size:11px;color:var(--muted);font-weight:400;">(v3.1.0)</span></td><td style="color:var(--muted);">Dynamics &amp; Saturation</td><td>14-Day Trial &middot; Indie Mix Pack ($5) / Suite ($15)</td><td><a class="pill" style="border-color:#2db987;color:#a8f7da;" href="https://chromaaudiosuite.com/precompiled/ChromaComp.vst3" download="ChromaComp.vst3">.vst3</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaComp.vst3" download="ChromaComp.vst3">R2 .vst3</a> <a class="pill" href="https://chromaaudiosuite.com/precompiled/ChromaComp.dll" download="ChromaComp.dll">.dll</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaComp.dll" download="ChromaComp.dll">R2 .dll</a></td></tr>
-            <tr><td style="font-weight:600;"><a href="../plugins/chromatransientshaper/">ChromaTransientShaper</a> <span style="font-size:11px;color:var(--muted);font-weight:400;">(v3.0.0)</span></td><td style="color:var(--muted);">Dynamics &amp; Saturation</td><td style="color:#7ae2bc;">Free ($0)</td><td><a class="pill" style="border-color:#2db987;color:#a8f7da;" href="https://chromaaudiosuite.com/download/ChromaTransientShaper">VST3</a> <a class="pill" href="https://chromaaudiosuite.com/download/ChromaTransientShaper?fmt=vst2">VST2 (.dll)</a></td></tr>
-            <tr><td style="font-weight:600;"><a href="../plugins/chromadesigner/">ChromaDesigner</a> <span style="font-size:11px;color:var(--muted);font-weight:400;">(v3.1.0)</span></td><td style="color:var(--muted);">Dynamics &amp; Saturation</td><td>14-Day Trial &middot; Complete Suite ($15)</td><td><a class="pill" style="border-color:#2db987;color:#a8f7da;" href="https://chromaaudiosuite.com/precompiled/ChromaDesigner.vst3" download="ChromaDesigner.vst3">.vst3</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaDesigner.vst3" download="ChromaDesigner.vst3">R2 .vst3</a> <a class="pill" href="https://chromaaudiosuite.com/precompiled/ChromaDesigner.dll" download="ChromaDesigner.dll">.dll</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaDesigner.dll" download="ChromaDesigner.dll">R2 .dll</a></td></tr>
-            <tr><td style="font-weight:600;"><a href="../plugins/chroma27/">Chroma27</a> <span style="font-size:11px;color:var(--muted);font-weight:400;">(v1.0.0)</span></td><td style="color:var(--muted);">Modulation &amp; Rhythm</td><td style="color:#7ae2bc;">Free ($0)</td><td><a class="pill" style="border-color:#2db987;color:#a8f7da;" href="https://chromaaudiosuite.com/download/Chroma27">VST3</a> <a class="pill" href="https://chromaaudiosuite.com/download/Chroma27?fmt=vst2">VST2 (.dll)</a></td></tr>
-            <tr><td style="font-weight:600;"><a href="../plugins/chromamirror/">ChromaMirror</a> <span style="font-size:11px;color:var(--muted);font-weight:400;">(v1.1.0)</span></td><td style="color:var(--muted);">Modulation &amp; Rhythm</td><td style="color:#7ae2bc;">Free ($0)</td><td><a class="pill" style="border-color:#2db987;color:#a8f7da;" href="https://chromaaudiosuite.com/download/ChromaMirror">VST3</a> <a class="pill" href="https://chromaaudiosuite.com/download/ChromaMirror?fmt=vst2">VST2 (.dll)</a></td></tr>
-            <tr><td style="font-weight:600;"><a href="../plugins/chromapolygonal/">ChromaPolygonal</a> <span style="font-size:11px;color:var(--muted);font-weight:400;">(v1.1.1)</span></td><td style="color:var(--muted);">Modulation &amp; Rhythm</td><td>14-Day Trial &middot; Complete Suite ($15)</td><td><a class="pill" style="border-color:#2db987;color:#a8f7da;" href="https://chromaaudiosuite.com/precompiled/ChromaPolygonal.vst3" download="ChromaPolygonal.vst3">.vst3</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaPolygonal.vst3" download="ChromaPolygonal.vst3">R2 .vst3</a> <a class="pill" href="https://chromaaudiosuite.com/precompiled/ChromaPolygonal.dll" download="ChromaPolygonal.dll">.dll</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaPolygonal.dll" download="ChromaPolygonal.dll">R2 .dll</a></td></tr>
-            <tr><td style="font-weight:600;"><a href="../plugins/chromafhaser/">ChromaFhaser</a> <span style="font-size:11px;color:var(--muted);font-weight:400;">(v3.2.0)</span></td><td style="color:var(--muted);">Modulation &amp; Rhythm</td><td>14-Day Trial &middot; Complete Suite ($15)</td><td><a class="pill" style="border-color:#2db987;color:#a8f7da;" href="https://chromaaudiosuite.com/precompiled/ChromaFhaser.vst3" download="ChromaFhaser.vst3">.vst3</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaFhaser.vst3" download="ChromaFhaser.vst3">R2 .vst3</a> <a class="pill" href="https://chromaaudiosuite.com/precompiled/ChromaFhaser.dll" download="ChromaFhaser.dll">.dll</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaFhaser.dll" download="ChromaFhaser.dll">R2 .dll</a></td></tr>
-            <tr><td style="font-weight:600;"><a href="../plugins/chromascramble/">ChromaScramble</a> <span style="font-size:11px;color:var(--muted);font-weight:400;">(v3.1.0)</span></td><td style="color:var(--muted);">Modulation &amp; Rhythm</td><td>14-Day Trial &middot; Complete Suite ($15)</td><td><a class="pill" style="border-color:#2db987;color:#a8f7da;" href="https://chromaaudiosuite.com/precompiled/ChromaScramble.vst3" download="ChromaScramble.vst3">.vst3</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaScramble.vst3" download="ChromaScramble.vst3">R2 .vst3</a> <a class="pill" href="https://chromaaudiosuite.com/precompiled/ChromaScramble.dll" download="ChromaScramble.dll">.dll</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaScramble.dll" download="ChromaScramble.dll">R2 .dll</a></td></tr>
-            <tr><td style="font-weight:600;"><a href="../plugins/chromaslice/">ChromaSlice</a> <span style="font-size:11px;color:var(--muted);font-weight:400;">(v3.0.0)</span></td><td style="color:var(--muted);">Modulation &amp; Rhythm</td><td>14-Day Trial &middot; Complete Suite ($15)</td><td><a class="pill" style="border-color:#2db987;color:#a8f7da;" href="https://chromaaudiosuite.com/precompiled/ChromaSlice.vst3" download="ChromaSlice.vst3">.vst3</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaSlice.vst3" download="ChromaSlice.vst3">R2 .vst3</a> <a class="pill" href="https://chromaaudiosuite.com/precompiled/ChromaSlice.dll" download="ChromaSlice.dll">.dll</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaSlice.dll" download="ChromaSlice.dll">R2 .dll</a></td></tr>
-            <tr><td style="font-weight:600;"><a href="../plugins/chromalattice/">ChromaLattice</a> <span style="font-size:11px;color:var(--muted);font-weight:400;">(v1.1.1)</span></td><td style="color:var(--muted);">Modulation &amp; Rhythm</td><td>14-Day Trial &middot; Complete Suite ($15)</td><td><a class="pill" style="border-color:#2db987;color:#a8f7da;" href="https://chromaaudiosuite.com/precompiled/ChromaLattice.vst3" download="ChromaLattice.vst3">.vst3</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaLattice.vst3" download="ChromaLattice.vst3">R2 .vst3</a> <a class="pill" href="https://chromaaudiosuite.com/precompiled/ChromaLattice.dll" download="ChromaLattice.dll">.dll</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaLattice.dll" download="ChromaLattice.dll">R2 .dll</a></td></tr>
-            <tr><td style="font-weight:600;"><a href="../plugins/chromavoice/">ChromaVoice</a> <span style="font-size:11px;color:var(--muted);font-weight:400;">(v4.3.1)</span></td><td style="color:var(--muted);">Vocal &amp; Stereo Field</td><td>14-Day Trial &middot; Complete Suite ($15)</td><td><a class="pill" style="border-color:#2db987;color:#a8f7da;" href="https://chromaaudiosuite.com/precompiled/ChromaVoice.vst3" download="ChromaVoice.vst3">.vst3</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaVoice.vst3" download="ChromaVoice.vst3">R2 .vst3</a> <a class="pill" href="https://chromaaudiosuite.com/precompiled/ChromaVoice.dll" download="ChromaVoice.dll">.dll</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaVoice.dll" download="ChromaVoice.dll">R2 .dll</a></td></tr>
-            <tr><td style="font-weight:600;"><a href="../plugins/chromawidener/">ChromaWidener</a> <span style="font-size:11px;color:var(--muted);font-weight:400;">(v3.1.0)</span></td><td style="color:var(--muted);">Vocal &amp; Stereo Field</td><td style="color:#7ae2bc;">Free ($0, Win + Mac)</td><td><a class="pill" style="border-color:#2db987;color:#a8f7da;" href="https://chromaaudiosuite.com/download/ChromaWidener">Win VST3</a> <a class="pill" href="https://chromaaudiosuite.com/download/ChromaWidener?fmt=vst2">Win VST2 (.dll)</a> <a class="pill" style="border-color:#56aed4;color:#b8e5f8;" href="https://chromaaudiosuite.com/download/macoswidener">macOS AU+VST3</a></td></tr>
-            <tr><td style="font-weight:600;"><a href="../plugins/chromaeq/">ChromaEQ</a> <span style="font-size:11px;color:var(--muted);font-weight:400;">(v1.1.1)</span></td><td style="color:var(--muted);">Mastering</td><td>14-Day Trial &middot; Complete Suite ($15)</td><td><a class="pill" style="border-color:#2db987;color:#a8f7da;" href="https://chromaaudiosuite.com/precompiled/ChromaEQ.vst3" download="ChromaEQ.vst3">.vst3</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaEQ.vst3" download="ChromaEQ.vst3">R2 .vst3</a> <a class="pill" href="https://chromaaudiosuite.com/precompiled/ChromaEQ.dll" download="ChromaEQ.dll">.dll</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaEQ.dll" download="ChromaEQ.dll">R2 .dll</a></td></tr>
-            <tr><td style="font-weight:600;"><a href="../plugins/chromamaster/">ChromaMaster</a> <span style="font-size:11px;color:var(--muted);font-weight:400;">(v1.3.0)</span></td><td style="color:var(--muted);">Mastering</td><td>14-Day Trial &middot; Complete Suite ($15)</td><td><a class="pill" style="border-color:#2db987;color:#a8f7da;" href="https://chromaaudiosuite.com/precompiled/ChromaMaster.vst3" download="ChromaMaster.vst3">.vst3</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaMaster.vst3" download="ChromaMaster.vst3">R2 .vst3</a> <a class="pill" href="https://chromaaudiosuite.com/precompiled/ChromaMaster.dll" download="ChromaMaster.dll">.dll</a> <a class="pill" style="border-color:#d99b26;color:#f6cd7a;" href="https://chromaaudiosuite.com/precompiled/ChromaMaster.dll" download="ChromaMaster.dll">R2 .dll</a></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <footer style="margin-top:26px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:12px;">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-        <span>Chroma Audio LLC &middot; Native 64-bit Windows VST3/VST2 &amp; Universal macOS AU/VST3 &middot; Perpetual Offline Licensing</span>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;" aria-label="Official Chroma Audio Channels">
-          <a class="pill" style="border-color:rgba(114,137,218,0.58);color:#dce3ff;" href="https://discord.gg/PkSZBJ6uTU" target="_blank" rel="noopener">Studio Discord</a>
-          <a class="pill" style="border-color:rgba(110,195,228,0.48);color:#eaf4ff;" href="https://x.com/ChromaAudio" target="_blank" rel="noopener">X @ChromaAudio</a>
-          <a class="pill" href="https://github.com/haidood/chroma-release" target="_blank" rel="noopener">GitHub Releases</a>
-          <a class="pill" href="https://github.com/haidood/scoop-chroma-audio" target="_blank" rel="noopener">Scoop Bucket</a>
-          <a class="pill" href="https://github.com/haidood/awesome-free-vst-plugins" target="_blank" rel="noopener">Awesome Free VSTs</a>
-          <a class="pill" href="https://soundcloud.com/chromaaudiosuite" target="_blank" rel="noopener">SoundCloud</a>
-        </div>
-      </div>
-      <div style="display:flex;flex-wrap:wrap;gap:6px;">
-        <a class="pill" href="../free-vst-plugins/">Free VST3 &amp; AU Plugins</a>
-        <a class="pill" href="../audio-demos/">Audio Demos</a>
-        <a class="pill" href="https://mixlab.chromaaudiosuite.com/" target="_blank" rel="noopener">Online Mix Lab</a>
-        <a class="pill" href="../checksums.json">SHA-256 Checksums</a>
-        <a class="pill" href="../benchmarks/">Benchmarks</a>
-        <a class="pill" href="../best-free-stereo-widener-vst/">Free Stereo Widener</a>
-        <a class="pill" href="../best-free-transient-shaper-vst/">Free Transient Shaper</a>
-        <a class="pill" href="../fl-studio-free-vst-plugins/">FL Studio Free VSTs</a>
-        <a class="pill" href="../ableton-free-vst-plugins/">Ableton Free VSTs</a>
-        <a class="pill" href="../reaper-free-vst3-plugins/">REAPER Free VST3s</a>
-        <a class="pill" href="../no-ilok-vst-plugins/">No-iLok VSTs</a>
-        <a class="pill" href="../why/">Why Chroma</a>
-        <a class="pill" href="../pocket/">Chroma Pocket</a>
-        <a class="pill" href="../dynamic-mid-side-eq-vst3/">Dynamic M/S EQ</a>
-        <a class="pill" href="../low-latency-live-vocal-pitch-vst/">5ms Vocal Pitch VST</a>
-        <a class="pill" href="../multiband-distortion-saturation-vst/">Multiband Distortion</a>
-        <a class="pill" href="../algorithmic-fdn-reverb-vst3/">FDN Reverb VST3</a>
-        <a class="pill" href="../obs-vst-plugins/">OBS VST Plugins</a>
-        <a class="pill" href="../podcast-vst-plugins/">Podcast VSTs</a>
-        <a class="pill" href="../audacity-free-vst-plugins/">Audacity Free VSTs</a>
-        <a class="pill" href="../feed.xml">RSS Feed</a>
-        <a class="pill" href="../sitemap.xml">Sitemap</a>
+    </section>
+    <footer class="site-footer">
+      <div>Chroma Audio &middot; <a href="mailto:support@chromaaudiosuite.com">support@chromaaudiosuite.com</a></div>
+      <div class="footer-links">
+        <a href="https://chromaaudiosuite.com/">Storefront</a>
+        <a href="https://chromaaudiosuite.com/terms/">Terms &amp; Freeware License</a>
+        <a href="https://github.com/haidood/chroma-release" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://discord.gg/PkSZBJ6uTU" target="_blank" rel="noopener">Discord</a>
       </div>
     </footer>
   </main>
 
-<script>
-(function() {
-  var params = new URLSearchParams(window.location.search);
-  var checkoutId = params.get("checkout_id");
-  var sku = params.get("sku") || "";
-  var skuMap = {
-    "CHRM-SUPPORTER-5": "Chroma Indie Mix Pack (ChromaComp, ChromaDelay, ChromaVerb)",
-    "CHRM-BUNDLE-ALL": "Chroma Complete Suite (25 native Windows VST3/VST2 + 26 Universal macOS AUv2 / 25 VST3 builds)",
-    "CHRM-SYNTH-CORE": "ChromaCore",
-    "CHRM-MASTER": "ChromaMaster",
-    "CHRM-VOICE": "ChromaVoice",
-    "CHRM-VERB": "ChromaVerb",
-    "CHRM-DRIVE": "ChromaDrive",
-    "CHRM-DARKHEART": "ChromaDarkHeart",
-    "CHRM-SYNTH-PULSE": "ChromaPulse",
-    "CHRM-SYNTH-X": "ChromaX",
-    "CHRM-SYNTH-DEEP": "ChromaDeep",
-    "CHRM-FX-COMP": "ChromaComp",
-    "CHRM-FX-DELAY": "ChromaDelay",
-    "CHRM-FX-FHASER": "ChromaFhaser",
-    "CHRM-FX-SLICE": "ChromaSlice",
-    "CHRM-FX-SCRAMBLE": "ChromaScramble",
-    "CHRM-FX-DESIGNER": "ChromaDesigner",
-    "CHRM-FX-CRUSH": "ChromaCrush",
-    "CHRM-FREE-WIDENER": "ChromaWidener",
-    "CHRM-FREE-TRANSIENT": "ChromaTransientShaper",
-    "CHRM-FX-EQ": "ChromaEQ",
-    "CHRM-FREE-27": "Chroma27",
-    "CHRM-FREE-MIRROR": "ChromaMirror",
-    "CHRM-FREE-SHAVE": "ChromaShave"
-  };
-  if (checkoutId) {
-    var banner = document.getElementById("checkoutBanner");
-    var titleEl = document.getElementById("checkoutTitle");
-    if (banner) banner.style.display = "block";
-    if (titleEl && sku && skuMap[sku]) {
-      titleEl.textContent = "Order Complete (" + skuMap[sku] + "): Download and Activate Your Plugins";
-    }
-  }
-  try {
-    var ua = (navigator.userAgent || "") + " " + (navigator.platform || "");
-    var isMac = /Mac|Macintosh|MacIntel|MacPPC|Mac68K/i.test(ua) && !/Windows/i.test(ua);
-    var pri = document.getElementById("dlPrimaryOsBtn");
-    var sec = document.getElementById("dlSecondaryOsBtn");
-    if (isMac && pri && sec) {
-      pri.textContent = "Download Free for Mac (1-Click Suite DMG)";
-      pri.setAttribute("href", "https://chromaaudiosuite.com/download/macosau");
-      pri.removeAttribute("download");
-      sec.textContent = "Windows 1-Click Installer (.exe)";
-      sec.setAttribute("href", "https://chromaaudiosuite.com/precompiled/ChromaAudioSuite_Setup_x64.exe");
-      sec.setAttribute("download", "ChromaAudioSuite_Setup_x64.exe");
-    }
-  } catch (_) {}
-})();
-</script>
-
-  <aside id="chromaPostDlBar" class="chroma-post-dl-bar" role="region" aria-live="polite" aria-label="Post-download upgrade bar" hidden>
-    <div class="chroma-pdl-head">
-      <div class="chroma-pdl-title-wrap">
-        <span class="chroma-pdl-dot" aria-hidden="true"></span>
-        <strong class="chroma-pdl-title" id="chromaPostDlTitle">Downloading your free Chroma Audio file now</strong>
-        <span class="chroma-pdl-file" id="chromaPostDlFile" hidden></span>
-      </div>
-      <button type="button" class="chroma-pdl-close" id="chromaPostDlClose" aria-label="Dismiss upgrade bar">X</button>
+  <div class="dl-toast" id="dlToast" role="status" aria-live="polite">
+    <div class="dl-toast-text">
+      <strong>Download started.</strong> All 5 free plugins work forever with no signup. Unlock the Mix Pack ($5) or all 25 plugins ($15) once.
     </div>
-    <p class="chroma-pdl-copy">While it finishes: hear what our $5 Indie Mix Pack (ChromaComp, ChromaDelay, ChromaVerb) adds to a raw track, or test your own mix live in browser.</p>
-    <div class="chroma-pdl-row">
-      <div class="chroma-pdl-audio-wrap">
-        <audio id="chromaPostDlAudio" class="chroma-pdl-audio" controls preload="none" src="https://chromaaudiosuite.com/stems/indie_mix_pack_ab_demo.mp3"></audio>
-      </div>
-      <div class="chroma-pdl-actions">
-        <a class="chroma-pdl-btn chroma-pdl-btn-cyan" href="https://mixlab.chromaaudiosuite.com/" target="_blank" rel="noopener">Try Live Mix Lab (Zero Upload)</a>
-        <a class="chroma-pdl-btn chroma-pdl-btn-emerald" href="https://chromaaudiosuite.com/buy?sku=CHRM-SUPPORTER-5&amp;ref=post_dl_bar" target="_blank" rel="noopener">Indie Mix Pack ($5 Forever)</a>
-        <a class="chroma-pdl-btn chroma-pdl-btn-gold" href="https://chromaaudiosuite.com/buy?ref=post_dl_bar" target="_blank" rel="noopener">All 25 Plugins ($15 Forever)</a>
-      </div>
+    <div class="btn-row">
+      <a class="btn" href="https://chromaaudiosuite.com/buy?sku=CHRM-SUPPORTER-5&ref=post_dl_sub">Mix Pack ($5)</a>
+      <a class="btn btn-primary" href="https://chromaaudiosuite.com/buy?ref=post_dl_sub">All 25 Plugins ($15)</a>
+      <button type="button" class="btn" onclick="document.getElementById('dlToast').classList.remove('is-open')">Close</button>
     </div>
-  </aside>
-
-<script>
-(function initPostDownloadBar() {
-  if (window.__chromaPostDownloadBarInit) return;
-  window.__chromaPostDownloadBarInit = true;
-
-  var barEl = document.getElementById("chromaPostDlBar");
-  var fileEl = document.getElementById("chromaPostDlFile");
-  var closeBtn = document.getElementById("chromaPostDlClose");
-  var audioEl = document.getElementById("chromaPostDlAudio");
-  var hideTimer = null;
-
-  function isFreeDownloadAnchor(anchor) {
-    if (!anchor) return false;
-    if (anchor.hasAttribute("data-no-dl-bar") || anchor.hasAttribute("data-no-dl-modal")) return false;
-    if (anchor.closest && (anchor.closest("#chromaPostDlBar") || anchor.closest("#checkoutBanner"))) return false;
-    var rawHref = anchor.getAttribute("href") || "";
-    var href = String(rawHref).trim();
-    if (!href || href.charAt(0) === "#" || href.toLowerCase().indexOf("javascript:") === 0) return false;
-    var lower = href.toLowerCase();
-    var cleanPath = lower.split("?")[0].split("#")[0];
-    if (lower.indexOf("buy.stripe.com") !== -1) return false;
-    if (/\/buy(?:[/?#]|$)/.test(lower)) return false;
-    if (cleanPath === "download/" || cleanPath === "../download/" || cleanPath === "/download/" || /haidood\.github\.io\/chroma-release\/download\/?$/.test(cleanPath)) {
-      return false;
-    }
-    if (anchor.hasAttribute("download")) return true;
-    if (/\.(dll|vst3|dmg|zip|exe|apk|ipa|ps1|sh)$/.test(cleanPath)) return true;
-    if (lower.indexOf("chromaaudiosuite.com/download/") !== -1) return true;
-    if (lower.indexOf("chromaaudiosuite.com/precompiled/") !== -1) return true;
-    if (lower.indexOf("chromaaudiosuite.com/macos/") !== -1) return true;
-    if (lower.indexOf("chromaaudiosuite.com/packs/") !== -1) return true;
-    if (lower.indexOf("chromaaudiosuite.com/install.ps1") !== -1) return true;
-    if (lower.indexOf("chromaaudiosuite.com/install.sh") !== -1) return true;
-    if (lower.indexOf("/r2/") !== -1) return true;
-    if (lower.indexOf("/precompiled/") !== -1) return true;
-    if (lower.indexOf("/macos/") !== -1) return true;
-    if (lower.indexOf("/packs/") !== -1) return true;
-    if (lower.indexOf("/releases/download/") !== -1) return true;
-    if (/\/download\/[^\/?#]+/.test(lower) && lower.indexOf("haidood.github.io/chroma-release/download") === -1) return true;
-    return false;
-  }
-
-  function isFreeDownloadButton(btn) {
-    if (!btn) return false;
-    if (btn.hasAttribute("data-no-dl-bar")) return false;
-    if (btn.closest && (btn.closest("#chromaPostDlBar") || btn.closest("#checkoutBanner"))) return false;
-    var triggerAttr = String(btn.getAttribute("data-dl-trigger") || "").toLowerCase();
-    var onclickAttr = String(btn.getAttribute("onclick") || "").toLowerCase();
-    var combined = triggerAttr + " " + onclickAttr;
-    if (combined.indexOf("install.ps1") !== -1) return true;
-    if (combined.indexOf("install.sh") !== -1) return true;
-    if (combined.indexOf("chromaaudiosuite.com/download/") !== -1) return true;
-    if (combined.indexOf("chromaaudiosuite.com/packs/") !== -1) return true;
-    return false;
-  }
-
-  function extractLabel(el) {
-    if (!el) return "";
-    var tag = el.tagName ? el.tagName.toLowerCase() : "";
-    if (tag === "button") {
-      var onclickAttr = String(el.getAttribute("onclick") || "").toLowerCase();
-      if (onclickAttr.indexOf("install.ps1") !== -1) return "install.ps1 (Windows)";
-      if (onclickAttr.indexOf("install.sh") !== -1) return "install.sh (macOS)";
-      return (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 48);
-    }
-    var href = String(el.getAttribute("href") || "").split("?")[0].split("#")[0];
-    var parts = href.split("/").filter(Boolean);
-    var last = parts.length ? parts[parts.length - 1] : "";
-    try { last = decodeURIComponent(last); } catch (_) {}
-    if (last && last.length <= 56) return last;
-    return (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 48);
-  }
-
-  function showBar(itemName) {
-    if (!barEl) barEl = document.getElementById("chromaPostDlBar");
-    if (!barEl) return;
-    if (!fileEl) fileEl = document.getElementById("chromaPostDlFile");
-    if (hideTimer) {
-      clearTimeout(hideTimer);
-      hideTimer = null;
-    }
-    if (fileEl) {
-      if (itemName) {
-        fileEl.textContent = itemName;
-        fileEl.removeAttribute("hidden");
-      } else {
-        fileEl.textContent = "";
-        fileEl.setAttribute("hidden", "");
-      }
-    }
-    barEl.removeAttribute("hidden");
-    void barEl.offsetHeight;
-    barEl.classList.add("is-visible");
-  }
-
-  function hideBar() {
-    if (!barEl) barEl = document.getElementById("chromaPostDlBar");
-    if (!barEl) return;
-    barEl.classList.remove("is-visible");
-    if (!audioEl) audioEl = document.getElementById("chromaPostDlAudio");
-    if (audioEl && !audioEl.paused) {
-      try { audioEl.pause(); } catch (_) {}
-    }
-    if (hideTimer) clearTimeout(hideTimer);
-    hideTimer = setTimeout(function() {
-      if (barEl && !barEl.classList.contains("is-visible")) {
-        barEl.setAttribute("hidden", "");
-      }
-    }, 260);
-  }
-
-  if (closeBtn) {
-    closeBtn.addEventListener("click", hideBar);
-  }
-
-  document.addEventListener("keydown", function(ev) {
-    if (ev.key === "Escape" && barEl && barEl.classList.contains("is-visible")) {
-      hideBar();
-    }
-  });
-
-  document.addEventListener("click", function(ev) {
-    if (ev.defaultPrevented) return;
-    var node = ev.target;
-    while (node && node !== document) {
-      var tag = node.tagName ? node.tagName.toLowerCase() : "";
-      if (tag === "a" || tag === "button") break;
-      node = node.parentNode;
-    }
-    if (!node || node === document) return;
-    var tagName = node.tagName.toLowerCase();
-    if (tagName === "a") {
-      if (!isFreeDownloadAnchor(node)) return;
-      var hrefLower = String(node.getAttribute("href") || "").toLowerCase();
-      if (hrefLower.indexOf("chromaaudiosuite.com/download/") !== -1 && !node.getAttribute("target")) {
-        node.setAttribute("target", "_blank");
-        node.setAttribute("rel", "noopener");
-      }
-      try { showBar(extractLabel(node)); } catch (_) {}
-    } else if (tagName === "button") {
-      if (!isFreeDownloadButton(node)) return;
-      try { showBar(extractLabel(node)); } catch (_) {}
-    }
-  }, false);
-
-  window.ChromaPostDownloadBar = {
-    open: showBar,
-    close: hideBar
-  };
-  window.ChromaPostDownloadModal = window.ChromaPostDownloadBar;
-})();
-</script>
+  </div>
+  <script>
+    document.querySelectorAll("a.dl-track").forEach(function (a) {
+      a.addEventListener("click", function () {
+        document.getElementById("dlToast").classList.add("is-open");
+      });
+    });
+  </script>
 </body>
 </html>
