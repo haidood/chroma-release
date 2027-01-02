@@ -117,7 +117,12 @@
       align-items: center;
       gap: 6px;
       padding: 6px 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
+    .header::-webkit-scrollbar { display: none; }
+    .pill-btn.game-sfx-btn { min-width: 68px; color: var(--ice-cyan); border-color: var(--border-bright); }
+    .pill-btn.game-sfx-btn.active { background: var(--text-platinum); color: var(--bg-obsidian); border-color: #FFFFFF; }
     .brand { cursor: pointer; min-width: 112px; }
     .brand-title { font-size: 12px; letter-spacing: 0.16em; font-weight: 300; }
     .brand-title span { color: var(--text-titanium); }
@@ -618,7 +623,7 @@
     </div>
     <canvas id="scopeCanvas"></canvas>
     <button class="pill-btn" id="playBtn" style="min-width:54px;">PLAY</button>
-    <button class="pill-btn" id="gameSfxBtn" title="Game Audio BGM Loop WAV & Procedural Chiptune SFX Studio" style="min-width:68px;color:var(--ice-cyan);border-color:var(--border-bright);">GAME SFX</button>
+    <button class="pill-btn game-sfx-btn" id="gameSfxBtn" title="Game Audio BGM Loop WAV & Procedural Chiptune SFX Studio">GAME SFX</button>
     <button class="pill-btn" id="hdrFlipBtn" title="Flip a fresh melody lick over your beat (Key: L)" style="min-width:68px;color:#f6d887;border-color:#d99b26;">FLIP LICK</button>
     <button class="pill-btn" id="rndBtn" style="min-width:40px;">RND</button>
     <button class="pill-btn" id="chalBtn" title="30-Second Beat Challenge" style="min-width:38px;color:#3ce0a8;border-color:#266d56;">30s</button>
