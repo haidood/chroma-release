@@ -7,29 +7,35 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Chroma Pocket">
   <meta name="theme-color" content="#040507">
-  <title>Chroma Pocket: Free 8-Track Mobile Synth &amp; Groovebox</title>
-  <meta name="description" content="Free 8-track mobile synth, drum machine, and chord groovebox for iPhone, Android, and web. Jam with 96 presets and export multi-track MIDI to any DAW.">
-  <link rel="canonical" href="https://haidood.github.io/chroma-release/pocket/">
+  <title>Chroma Pocket: Free Game Audio Synth, BGM Loop &amp; SFX</title>
+  <meta name="description" content="Free browser game-audio synth, seamless BGM loop WAV exporter, 8-track sequencer, MIDI sketchpad, and procedural chiptune SFX generator for indie games.">
+  <link rel="canonical" href="https://chromaaudiosuite.com/pocket/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Chroma Audio">
-  <meta property="og:title" content="Chroma Pocket: Free 8-Track Synth &amp; Beat Sketchpad">
-  <meta property="og:description" content="96 presets, 20 drum kits, 80 synth patches, separate Sub/Beat pitch &amp; 1-tap DAW MIDI export. Free forever on iPhone, Android &amp; browser.">
-  <meta property="og:url" content="https://haidood.github.io/chroma-release/pocket/">
+  <meta property="og:title" content="Chroma Pocket: Free Game Audio Synth, BGM Loop &amp; SFX">
+  <meta property="og:description" content="Zero-login browser game-audio synth, seamless loop WAV exporter for Unity/Godot/Unreal, 8 procedural chiptune SFX generators, 96 presets, and MIDI export.">
+  <meta property="og:url" content="https://chromaaudiosuite.com/pocket/">
   <meta property="og:image" content="https://haidood.github.io/chroma-release/docs/assets/ChromaPocket_Screen.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Chroma Pocket: Free 8-Track Mobile Synth &amp; Groovebox">
-  <meta name="twitter:description" content="Make beats on iPhone or Android in seconds, share globally, and export .mid straight to your DAW.">
+  <meta name="twitter:title" content="Chroma Pocket: Free Game Audio Synth, BGM Loop &amp; SFX">
+  <meta name="twitter:description" content="Prototype game BGM loops, export seamless loop WAVs and multi-track MIDI, and synthesize procedural chiptune SFX right in your browser.">
   <meta name="twitter:image" content="https://haidood.github.io/chroma-release/docs/assets/ChromaPocket_Screen.png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Chroma Pocket",
-    "applicationCategory": "MusicApplication",
-    "operatingSystem": "iOS, Android, Web Browser",
-    "url": "https://haidood.github.io/chroma-release/pocket/",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web Browser, iOS, Android",
+    "url": "https://chromaaudiosuite.com/pocket/",
     "image": "https://haidood.github.io/chroma-release/docs/assets/ChromaPocket_Screen.png",
-    "description": "Free 8-track mobile synthesizer, drum sequencer, and MIDI sketchpad powered by Chroma Audio DSP engines.",
+    "description": "Free zero-login browser game-audio synthesizer, seamless BGM loop WAV exporter (Unity, Godot, Unreal), procedural chiptune SFX generator, and 8-track MIDI sketchpad.",
+    "featureList": [
+      "Seamless tail-wrapped game BGM loop 16-bit WAV export (1, 2, or 4 bars)",
+      "8 procedural game SFX generators (Coin, Jump, Laser, Hit, Power-Up, Explosion, UI Blip, Boss Alarm) with seed mutation and WAV export",
+      "Built-in game BGM templates (8-Bit Boss Battle, Pixel Overworld, Cyber Dungeon, Sci-Fi Title Menu)",
+      "8-track sequencer with chiptune leads, retro arps, 96 factory grooves, and instant multi-track MIDI export"
+    ],
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -38,7 +44,7 @@
     "publisher": {
       "@type": "Organization",
       "name": "Chroma Audio LLC",
-      "url": "https://haidood.github.io/chroma-release/"
+      "url": "https://chromaaudiosuite.com/"
     }
   }
   </script>
@@ -368,8 +374,24 @@
     .slider-row { display: flex; flex-direction: column; gap: 3px; font-family: var(--mono); font-size: 9px; color: var(--text-titanium); }
     input[type=range] { width: 100%; accent-color: var(--ice-cyan); }
 
-    .nav-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
-    .nav-btn { height: 34px; font-size: 10px; }
+    .nav-bar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+    .nav-btn { height: 34px; font-size: 9.5px; padding: 0 3px; }
+    .sfx-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .sfx-pad {
+      background: var(--bg-well); border: 1px solid var(--border-steel); border-radius: 6px;
+      padding: 8px 4px; color: var(--text-platinum); font-family: var(--mono); font-size: 9.5px;
+      font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .sfx-pad.active { border-color: var(--ice-cyan); background: #18202D; color: #FFFFFF; }
+    .sfx-pad span { font-size: 7.5px; font-weight: 400; color: var(--text-titanium); text-align: center; }
+    .game-tpl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
+    .game-tpl-btn {
+      background: var(--bg-well); border: 1px solid var(--border-steel); border-radius: 6px;
+      padding: 7px 8px; text-align: left; cursor: pointer; color: var(--text-platinum);
+      font-family: var(--mono); font-size: 9.5px; font-weight: 700;
+    }
+    .game-tpl-btn small { display: block; font-size: 8px; color: var(--text-titanium); font-weight: 400; margin-top: 2px; }
+    .game-tpl-btn:hover, .game-tpl-btn.active { border-color: var(--ice-cyan); background: #18202D; }
 
     /* Modal Backdrop */
     .modal-back {
@@ -586,16 +608,17 @@
   </style>
 </head>
 <body>
-<h1 class="sr-only">Chroma Pocket: Free 8-Track Mobile Synth, Drum Machine &amp; Groovebox</h1>
+<h1 class="sr-only">Chroma Pocket: Free Browser Game Audio Synth, Seamless BGM Loop WAV Exporter &amp; Procedural SFX Studio</h1>
 <div class="app-shell">
   <!-- HEADER -->
   <div class="header panel">
-    <div class="brand" id="brandBtn" title="Export, Desktop Plugins & App Info">
+    <div class="brand" id="brandBtn" title="Export Game WAV, MIDI, Desktop Plugins & App Info">
       <div class="brand-title">CHROMA <span>POCKET</span></div>
-      <div class="brand-sub">v0.3.6 // 8-TRACK</div>
+      <div class="brand-sub">v0.3.7 // GAME BGM &amp; SFX</div>
     </div>
     <canvas id="scopeCanvas"></canvas>
     <button class="pill-btn" id="playBtn" style="min-width:54px;">PLAY</button>
+    <button class="pill-btn" id="gameSfxBtn" title="Game Audio BGM Loop WAV & Procedural Chiptune SFX Studio" style="min-width:68px;color:var(--ice-cyan);border-color:var(--border-bright);">GAME SFX</button>
     <button class="pill-btn" id="hdrFlipBtn" title="Flip a fresh melody lick over your beat (Key: L)" style="min-width:68px;color:#f6d887;border-color:#d99b26;">FLIP LICK</button>
     <button class="pill-btn" id="rndBtn" style="min-width:40px;">RND</button>
     <button class="pill-btn" id="chalBtn" title="30-Second Beat Challenge" style="min-width:38px;color:#3ce0a8;border-color:#266d56;">30s</button>
@@ -704,6 +727,11 @@
     <div class="tab-view" id="tab4">
       <div class="scroll-pane" id="fxPane"></div>
     </div>
+
+    <!-- TAB 5: GAME AUDIO BGM LOOP WAV & PROCEDURAL SFX STUDIO -->
+    <div class="tab-view" id="tab5">
+      <div class="scroll-pane" id="gameAudioPane"></div>
+    </div>
   </div>
 
   <!-- BOTTOM TABS -->
@@ -713,6 +741,7 @@
     <button class="pill-btn nav-btn" data-tab="2">MIX</button>
     <button class="pill-btn nav-btn" data-tab="3">ARENA</button>
     <button class="pill-btn nav-btn" data-tab="4">FX</button>
+    <button class="pill-btn nav-btn" data-tab="5">GAME SFX</button>
   </div>
 </div>
 
@@ -790,8 +819,8 @@
             <button class="pill-btn" style="height:28px;" onclick="navigator.clipboard.writeText('https://haidood.github.io/chroma-release/pocket/');this.textContent='COPIED';">COPY</button>
           </div>
           <a class="suite-link" href="https://haidood.github.io/chroma-release/download/" target="_blank" rel="noopener">Free Desktop Plugins ($0)</a>
-          <a class="suite-link" href="https://chromaaudiosuite.com/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">Desktop Mix Pack ($5)</a>
-          <a class="suite-link" style="border-color:#566073;color:#EDF2F8;" href="https://chromaaudiosuite.com/buy" target="_blank" rel="noopener">Full 38-Plugin Desktop Suite ($15)</a>
+          <a class="suite-link" href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">Desktop Mix Pack ($5)</a>
+          <a class="suite-link" style="border-color:#566073;color:#EDF2F8;" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Full 38-Plugin Desktop Suite ($15)</a>
         </div>`;
       mb.classList.add('open');
     });
@@ -833,8 +862,8 @@
           <button class="pill-btn" style="flex:1;height:34px;border-color:#ff7b8a;color:#ff7b8a;" id="chalReRollBtn">NEW SEED</button>
         </div>
         <a class="suite-link" href="https://haidood.github.io/chroma-release/download/" target="_blank" rel="noopener">Free Desktop Plugins ($0)</a>
-        <a class="suite-link" href="https://chromaaudiosuite.com/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">Desktop Mix Pack ($5)</a>
-        <a class="suite-link" style="border-color:#566073;color:#EDF2F8;" href="https://chromaaudiosuite.com/buy" target="_blank" rel="noopener">Full 38-Plugin Desktop Suite ($15)</a>
+        <a class="suite-link" href="https://chroma-cdn.chromaaudio.workers.dev/buy?sku=CHRM-SUPPORTER-5" target="_blank" rel="noopener">Desktop Mix Pack ($5)</a>
+        <a class="suite-link" style="border-color:#566073;color:#EDF2F8;" href="https://chroma-cdn.chromaaudio.workers.dev/buy" target="_blank" rel="noopener">Full 38-Plugin Desktop Suite ($15)</a>
       </div>`;
     mbody.querySelector('#copyChalUrlBtn').onclick = function () {
       navigator.clipboard?.writeText(shareUrl);
@@ -1043,7 +1072,7 @@
       vCtx.fillText('FREE IN BROWSER / NO SIGNUP / NO DOWNLOAD', 360, 1152);
       vCtx.fillStyle = '#38E8FF';
       vCtx.font = 'bold 24px Consolas, monospace';
-      vCtx.fillText('haidood.github.io/chroma-release/pocket', 360, 1196);
+      vCtx.fillText('chromaaudiosuite.com/pocket', 360, 1196);
 
       recRaf = requestAnimationFrame(drawFrame);
     }

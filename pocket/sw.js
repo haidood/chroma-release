@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chroma-pocket-v0.3.7-studio';
+const CACHE_NAME = 'chroma-pocket-v0.3.8-gameaudio';
 const ASSETS = [
   './',
   './index.html',

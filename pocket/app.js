@@ -8,17 +8,17 @@ import {
   PRESET_CATEGORIES,
   FACTORY_PRESETS
 } from './presets.js';
-import { ChromaWebEngine } from './engine.js';
+import { ChromaWebEngine, GAME_SFX_CATALOG, GAME_BGM_TEMPLATES } from './engine.js';
 
-const POCKET_VERSION = '0.3.6';
-const POCKET_BUILD = 11;
+const POCKET_VERSION = '0.3.7';
+const POCKET_BUILD = 12;
 const CLOUD_API_BASE = 'https://chroma-pocket-beats.chromaaudio.workers.dev';
 const CLIENT_PLATFORM = /iPad|iPhone|iPod/i.test(navigator.userAgent) ? 'IOS' : 'WEB';
-const SUITE_URL = 'https://haidood.github.io/chroma-release/';
-const FREE_PLUGINS_URL = 'https://haidood.github.io/chroma-release/download/';
+const SUITE_URL = 'https://chromaaudiosuite.com/';
+const FREE_PLUGINS_URL = 'https://chromaaudiosuite.com/#free';
 const MIX_PACK_URL = 'https://chromaaudiosuite.com/buy?sku=CHRM-SUPPORTER-5';
 const FULL_SUITE_URL = 'https://chromaaudiosuite.com/buy';
-const POCKET_WEB_URL = 'https://haidood.github.io/chroma-release/pocket/';
+const POCKET_WEB_URL = 'https://chromaaudiosuite.com/pocket/';
 const APK_URL = 'https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.3.0_Android.apk';
 const IPA_URL = 'https://github.com/haidood/chroma-release/releases/download/pocket-v0.2.6/ChromaPocket_v0.2.6_iOS_unsigned.ipa';
 const ALTSTORE_URL = 'altstore://source?url=https://haidood.github.io/chroma-release/altstore_source.json';
@@ -884,18 +884,170 @@ function buildFxPane() {
       Export all 8 tracks as a multi-track <code>.mid</code> file and load the desktop VST3 plugins in Ableton, FL Studio, Reaper, or Logic.
     </div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
-      <button class="pill-btn active" id="fxExportMidBtn" style="flex:1;min-width:140px;height:34px;">EXPORT .MID TO DAW</button>
-      <button class="pill-btn" id="fxEnginesBtn" style="flex:1;min-width:125px;height:34px;">Desktop Engines</button>
+      <button class="pill-btn active" id="fxExportWavBtn" style="flex:1;min-width:140px;height:34px;">GAME LOOP .WAV</button>
+      <button class="pill-btn" id="fxExportMidBtn" style="flex:1;min-width:125px;height:34px;">EXPORT .MID</button>
+      <button class="pill-btn" id="fxEnginesBtn" style="flex:1;min-width:115px;height:34px;">Desktop VSTs</button>
     </div>
     <div style="display:flex;flex-direction:column;gap:6px;">
       <a class="suite-link" style="border-color:#3ce0a8;color:#6cf0be;" href="${FREE_PLUGINS_URL}" target="_blank" rel="noopener">Free Desktop Plugins ($0)</a>
       <a class="suite-link" style="color:#D6E8FF;border-color:#566073;" href="${MIX_PACK_URL}" target="_blank" rel="noopener">Desktop Mix Pack ($5)</a>
-      <a class="suite-link" style="color:#EDF2F8;border-color:#566073;" href="${FULL_SUITE_URL}" target="_blank" rel="noopener">Full 38-Plugin Desktop Suite ($15)</a>
+      <a class="suite-link" style="color:#EDF2F8;border-color:#566073;" href="${FULL_SUITE_URL}" target="_blank" rel="noopener">Full Desktop Suite: 25 Win / 26 Mac ($15)</a>
     </div>
   `;
   fxPane.appendChild(suiteCard);
+  suiteCard.querySelector('#fxExportWavBtn').onclick = () => downloadSeamlessGameLoopWav(2);
   suiteCard.querySelector('#fxExportMidBtn').onclick = () => downloadBeatMidi();
   suiteCard.querySelector('#fxEnginesBtn').onclick = () => openDawHandoffModal('');
+}
+
+// ==================== GAME AUDIO BGM LOOP & PROCEDURAL SFX STUDIO ====================
+const gameAudioPane = document.getElementById('gameAudioPane');
+const gameSfxBtn = document.getElementById('gameSfxBtn');
+let activeGameSfxId = 'coin';
+let activeGameSfxSeed = 101;
+let activeGameTplId = '';
+
+function triggerBlobDownload(bytes, mime, filename) {
+  const blob = new Blob([bytes], { type: mime });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+}
+
+async function downloadSeamlessGameLoopWav(bars = 2) {
+  const statusEl = document.getElementById('gameWavStatus');
+  if (statusEl) statusEl.textContent = `Rendering ${bars}-bar tail-wrapped 44.1 kHz loop...`;
+  try {
+    const res = await engine.renderSeamlessGameLoopWav(bars, 44100);
+    const base = (activeGameTplId || FACTORY_PRESETS[grooveIdx]?.name || 'chroma_bgm_loop')
+      .toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+    const fname = `${base}_${res.bpm}bpm_${res.bars}bar_loop.wav`;
+    triggerBlobDownload(res.wavBytes, 'audio/wav', fname);
+    const msg = `Saved ${fname} (${res.loopSeconds}s seamless loop, 16-bit 44.1 kHz stereo WAV)`;
+    if (statusEl) statusEl.textContent = msg;
+    showArenaToast(msg, 'green');
+  } catch (err) {
+    const msg = `WAV export error: ${err?.message || err}`;
+    if (statusEl) statusEl.textContent = msg;
+    showArenaToast(msg, 'cyan');
+  }
+}
+
+async function downloadGameSfxWav(kind = activeGameSfxId, seed = activeGameSfxSeed) {
+  const statusEl = document.getElementById('gameSfxStatus');
+  if (statusEl) statusEl.textContent = `Rendering procedural ${kind.toUpperCase()} #${seed}...`;
+  try {
+    const bytes = await engine.renderGameSfxWav(kind, seed, 44100);
+    const fname = `chroma_sfx_${kind}_s${seed}.wav`;
+    triggerBlobDownload(bytes, 'audio/wav', fname);
+    const msg = `Saved ${fname} (44.1 kHz 16-bit WAV ready for Godot, Unity, Unreal)`;
+    if (statusEl) statusEl.textContent = msg;
+    showArenaToast(msg, 'green');
+  } catch (err) {
+    const msg = `SFX WAV error: ${err?.message || err}`;
+    if (statusEl) statusEl.textContent = msg;
+    showArenaToast(msg, 'cyan');
+  }
+}
+
+function buildGameAudioPane() {
+  if (!gameAudioPane) return;
+  gameAudioPane.innerHTML = '';
+
+  const loopCard = document.createElement('div');
+  loopCard.className = 'card';
+  loopCard.innerHTML = `
+    <div class="card-hdr">
+      <span>SEAMLESS GAME BGM LOOP EXPORTER</span>
+      <span style="color:var(--text-titanium);font-weight:400;">44.1 kHz / 16-BIT WAV</span>
+    </div>
+    <div class="muted-copy" style="margin-bottom:8px;">
+      Renders offline with a 1-bar reverb and delay pre-roll tail wrap so loop seams stay click-free inside Godot, Unity, Unreal Engine, and GameMaker.
+    </div>
+    <div class="game-tpl-grid" id="gameTplGrid" style="margin-bottom:8px;">
+      ${GAME_BGM_TEMPLATES.map((t) => `
+        <button class="game-tpl-btn ${activeGameTplId === t.id ? 'active' : ''}" data-tpl="${t.id}">
+          ${escHtml(t.name)}
+          <small>${escHtml(t.tag)}</small>
+        </button>
+      `).join('')}
+    </div>
+    <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;">
+      <button class="pill-btn active" id="gameWav1Btn" style="flex:1;min-width:86px;height:33px;">1-BAR .WAV</button>
+      <button class="pill-btn active" id="gameWav2Btn" style="flex:1;min-width:86px;height:33px;">2-BAR .WAV</button>
+      <button class="pill-btn active" id="gameWav4Btn" style="flex:1;min-width:86px;height:33px;">4-BAR .WAV</button>
+      <button class="pill-btn" id="gameMidBtn" style="flex:1;min-width:78px;height:33px;">EXPORT .MID</button>
+    </div>
+    <div id="gameWavStatus" style="font-family:var(--mono);font-size:9px;color:var(--text-titanium);">
+      Active pattern: ${Math.round(engine.bpm)} BPM (${(4 * 60 / engine.bpm).toFixed(2)}s per bar). Zero signup, royalty-free CC0 export.
+    </div>
+  `;
+  gameAudioPane.appendChild(loopCard);
+
+  loopCard.querySelectorAll('[data-tpl]').forEach((btn) => {
+    btn.onclick = () => {
+      const id = btn.dataset.tpl;
+      const tpl = engine.loadGameBgmTemplate(id);
+      activeGameTplId = tpl.id;
+      if (!engine.isPlaying) engine.setPlaying(true);
+      syncKnobs(); buildSeq(); buildPads(); refreshUi();
+      grooveBtn.textContent = tpl.name;
+      buildGameAudioPane();
+      showArenaToast(`Loaded ${tpl.name} (${tpl.bpm} BPM)`, 'cyan');
+    };
+  });
+  loopCard.querySelector('#gameWav1Btn').onclick = () => downloadSeamlessGameLoopWav(1);
+  loopCard.querySelector('#gameWav2Btn').onclick = () => downloadSeamlessGameLoopWav(2);
+  loopCard.querySelector('#gameWav4Btn').onclick = () => downloadSeamlessGameLoopWav(4);
+  loopCard.querySelector('#gameMidBtn').onclick = () => downloadBeatMidi();
+
+  const sfxCard = document.createElement('div');
+  sfxCard.className = 'card';
+  const curSfx = GAME_SFX_CATALOG.find((s) => s.id === activeGameSfxId) || GAME_SFX_CATALOG[0];
+  sfxCard.innerHTML = `
+    <div class="card-hdr">
+      <span>PROCEDURAL GAME SFX SYNTH</span>
+      <span id="gameSfxSeedLbl" style="color:var(--ice-cyan);">SEED #${activeGameSfxSeed}</span>
+    </div>
+    <div class="muted-copy" style="margin-bottom:8px;">
+      Tap any pad to synthesize and audition in Web Audio, click Mutate for fresh pitch and decay variations, then export a 16-bit WAV directly to your game project.
+    </div>
+    <div class="sfx-grid" id="gameSfxGrid" style="margin-bottom:8px;">
+      ${GAME_SFX_CATALOG.map((s) => `
+        <button class="sfx-pad ${activeGameSfxId === s.id ? 'active' : ''}" data-sfx="${s.id}">
+          ${escHtml(s.label)}
+          <span>${escHtml(s.desc.split(' ').slice(0, 2).join(' '))}</span>
+        </button>
+      `).join('')}
+    </div>
+    <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;">
+      <button class="pill-btn" id="gameSfxPlayBtn" style="flex:1;min-width:90px;height:33px;">PLAY ${escHtml(curSfx.label)}</button>
+      <button class="pill-btn" id="gameSfxMutateBtn" style="flex:1;min-width:90px;height:33px;color:var(--ice-cyan);border-color:var(--border-bright);">MUTATE SEED</button>
+      <button class="pill-btn active" id="gameSfxWavBtn" style="flex:1.3;min-width:120px;height:33px;">EXPORT ${escHtml(curSfx.label)} .WAV</button>
+    </div>
+    <div id="gameSfxStatus" style="font-family:var(--mono);font-size:9px;color:var(--text-titanium);">
+      Selected: ${escHtml(curSfx.label)} (${escHtml(curSfx.desc)}) / Seed #${activeGameSfxSeed}
+    </div>
+  `;
+  gameAudioPane.appendChild(sfxCard);
+
+  sfxCard.querySelectorAll('[data-sfx]').forEach((btn) => {
+    btn.onclick = () => {
+      activeGameSfxId = btn.dataset.sfx;
+      engine.playGameSfx(activeGameSfxId, activeGameSfxSeed);
+      buildGameAudioPane();
+    };
+  });
+  sfxCard.querySelector('#gameSfxPlayBtn').onclick = () => engine.playGameSfx(activeGameSfxId, activeGameSfxSeed);
+  sfxCard.querySelector('#gameSfxMutateBtn').onclick = () => {
+    activeGameSfxSeed = 100 + Math.floor(Math.random() * 899);
+    engine.playGameSfx(activeGameSfxId, activeGameSfxSeed);
+    buildGameAudioPane();
+  };
+  sfxCard.querySelector('#gameSfxWavBtn').onclick = () => downloadGameSfxWav(activeGameSfxId, activeGameSfxSeed);
 }
 
 // ==================== CHROMA BEAT ARENA v2.0 + SHAREABLE URL HASH ====================
@@ -1393,7 +1545,7 @@ function renderBeatCards(list) {
     };
     card.querySelector('.callout-b').onclick = () => {
       const seedVal = b.seed || arenaDailyData?.dailySeed || 404;
-      const calloutText = `Hit ${eloNum} ELO (#${rankNum}) on Chroma Pocket Arena. Try this seed: https://chromaaudiosuite.com/challenge/${seedVal}`;
+      const calloutText = `Hit ${eloNum} ELO (#${rankNum}) on Chroma Pocket Arena. Try this seed: https://chroma-cdn.chromaaudio.workers.dev/challenge/${seedVal}`;
       if (navigator.clipboard?.writeText) {
         navigator.clipboard.writeText(calloutText)
           .then(() => showArenaToast('Challenge link copied.', 'gold'))
@@ -1788,7 +1940,7 @@ function openDawHandoffModal(exportedFilename) {
       <div style="display:flex;flex-direction:column;gap:7px;">
         <a class="suite-link" style="background:linear-gradient(180deg,#24a879,#197856);border-color:#3ce0a8;color:#fff;" href="${FREE_PLUGINS_URL}" target="_blank" rel="noopener">Free Desktop Plugins ($0)</a>
         <a class="suite-link" style="color:#D6E8FF;border-color:#566073;" href="${MIX_PACK_URL}" target="_blank" rel="noopener">Desktop Mix Pack ($5)</a>
-        <a class="suite-link" style="color:#EDF2F8;border-color:#566073;" href="${FULL_SUITE_URL}" target="_blank" rel="noopener">Full 38-Plugin Desktop Suite ($15)</a>
+        <a class="suite-link" style="color:#EDF2F8;border-color:#566073;" href="${FULL_SUITE_URL}" target="_blank" rel="noopener">Full Desktop Suite: 25 Win / 26 Mac ($15)</a>
         <button class="pill-btn" id="mKeepJammingBtn" style="height:34px;">Keep Jamming in Pocket</button>
       </div>
     </div>
@@ -1811,12 +1963,14 @@ function openShareSheet() {
         Unsigned iOS builds install via AltStore or SideStore.
       </div>
       <div style="display:flex;flex-direction:column;gap:7px;">
-        <button class="pill-btn" id="mExportMidBtn" style="height:36px;border-color:#3ce0a8;color:#3ce0a8;">EXPORT .MID BEAT TO DAW</button>
-        <button class="pill-btn active" id="mTikTokRecBtn" style="height:36px;border-color:#ff7b8a;color:#040507;background:#ff7b8a;">EXPORT 15s 9:16 VIDEO CLIP</button>
-        <button class="pill-btn active" id="mShareBtn" style="height:36px;">SHARE LINK WITH FRIENDS</button>
+        <button class="pill-btn active" id="mExportGameWavBtn" style="height:36px;">EXPORT SEAMLESS GAME LOOP (.WAV)</button>
+        <button class="pill-btn" id="mExportMidBtn" style="height:36px;border-color:#3ce0a8;color:#3ce0a8;">EXPORT .MID BEAT TO DAW / ENGINE</button>
+        <button class="pill-btn" id="mOpenGameSfxBtn" style="height:36px;border-color:var(--border-bright);color:var(--ice-cyan);">OPEN GAME BGM &amp; PROCEDURAL SFX STUDIO</button>
+        <button class="pill-btn" id="mTikTokRecBtn" style="height:36px;border-color:#ff7b8a;color:#ff7b8a;">EXPORT 15s 9:16 VIDEO CLIP</button>
+        <button class="pill-btn" id="mShareBtn" style="height:36px;">COPY CHROMA POCKET LINK</button>
         <a class="suite-link" style="border-color:#3ce0a8;color:#6cf0be;" href="${FREE_PLUGINS_URL}" target="_blank" rel="noopener">Free Desktop Plugins ($0)</a>
         <a class="suite-link" style="color:#D6E8FF;border-color:#566073;" href="${MIX_PACK_URL}" target="_blank" rel="noopener">Desktop Mix Pack ($5)</a>
-        <a class="suite-link" style="color:#EDF2F8;border-color:#566073;" href="${FULL_SUITE_URL}" target="_blank" rel="noopener">Full 38-Plugin Desktop Suite ($15)</a>
+        <a class="suite-link" style="color:#EDF2F8;border-color:#566073;" href="${FULL_SUITE_URL}" target="_blank" rel="noopener">Full Desktop Suite: 25 Win / 26 Mac ($15)</a>
         <a class="suite-link" href="${APK_URL}">Download Android APK v${POCKET_VERSION}</a>
         <a class="suite-link" href="${IPA_URL}">Download iOS Unsigned .ipa v0.2.6</a>
         <a class="suite-link" href="${ALTSTORE_URL}">Add AltStore Auto-Update Source</a>
@@ -1824,6 +1978,14 @@ function openShareSheet() {
       </div>
     </div>
   `;
+  modalBody.querySelector('#mExportGameWavBtn').onclick = () => {
+    modalBack.classList.remove('open');
+    downloadSeamlessGameLoopWav(2);
+  };
+  modalBody.querySelector('#mOpenGameSfxBtn').onclick = () => {
+    modalBack.classList.remove('open');
+    switchTab(5);
+  };
   modalBody.querySelector('#mTikTokRecBtn').onclick = () => {
     modalBack.classList.remove('open');
     if (typeof window.__chromaRecordTikTokClip === 'function') window.__chromaRecordTikTokClip();
@@ -2070,15 +2232,22 @@ document.getElementById('clrTrkBtn').onclick = () => {
   buildSeq();
 };
 
+function switchTab(idx) {
+  activeTab = idx;
+  document.querySelectorAll('#navBar .nav-btn').forEach((b, i) => b.classList.toggle('active', i === activeTab));
+  document.querySelectorAll('.tab-view').forEach((v, i) => v.classList.toggle('active', i === activeTab));
+  if (gameSfxBtn) gameSfxBtn.classList.toggle('active', activeTab === 5);
+  if (activeTab === 3) renderBeatHub(true);
+  if (activeTab === 4) buildFxPane();
+  if (activeTab === 5) buildGameAudioPane();
+}
+
 document.querySelectorAll('#navBar .nav-btn').forEach((btn) => {
-  btn.onclick = () => {
-    activeTab = +btn.dataset.tab;
-    document.querySelectorAll('#navBar .nav-btn').forEach((b, i) => b.classList.toggle('active', i === activeTab));
-    document.querySelectorAll('.tab-view').forEach((v, i) => v.classList.toggle('active', i === activeTab));
-    if (activeTab === 3) renderBeatHub(true);
-    if (activeTab === 4) buildFxPane();
-  };
+  btn.onclick = () => switchTab(+btn.dataset.tab);
 });
+if (gameSfxBtn) {
+  gameSfxBtn.onclick = () => switchTab(activeTab === 5 ? 0 : 5);
+}
 
 // ==================== INIT ====================
 buildTrackStrip();
@@ -2086,15 +2255,22 @@ buildPads();
 buildSeq();
 buildMix();
 buildFxPane();
+buildGameAudioPane();
 renderBeatHub();
 syncKnobs();
 refreshUi();
+if (new URLSearchParams(location.search).get('tab') === 'game' || location.hash === '#game') {
+  switchTab(5);
+}
 window.__chromaPocket = {
   engine,
   syncKnobs,
   buildSeq,
   buildPads,
   refreshUi,
+  switchTab,
+  downloadSeamlessGameLoopWav,
+  downloadGameSfxWav,
   showToast: showArenaToast,
   grooveBtn,
   FACTORY_PRESETS,

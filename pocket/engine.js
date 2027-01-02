@@ -1536,4 +1536,442 @@ export class ChromaWebEngine {
     });
     this.syncAudioParams();
   }
+
+  _scheduleGameSfx(c, dest, kind, seed = 1, when = 0) {
+    const s = ((Math.abs(seed | 0) * 1664525 + 1013904223) >>> 0);
+    const r1 = (s & 0xffff) / 65535;
+    const r2 = ((s >>> 16) & 0xffff) / 65535;
+    const pitchScale = 0.88 + r1 * 0.26;
+    const timeScale = 0.85 + r2 * 0.30;
+
+    const makeNoise = (dur) => {
+      const len = Math.max(128, Math.floor(c.sampleRate * dur));
+      const buf = c.createBuffer(1, len, c.sampleRate);
+      const d = buf.getChannelData(0);
+      let x = (s ^ 0x9e3779b9) >>> 0;
+      for (let i = 0; i < len; i++) {
+        x ^= x << 13; x ^= x >>> 17; x ^= x << 5;
+        d[i] = ((x >>> 0) / 2147483648) - 1.0;
+      }
+      const src = c.createBufferSource();
+      src.buffer = buf;
+      return src;
+    };
+
+    const g = c.createGain();
+    g.connect(dest);
+
+    if (kind === 'coin') {
+      const f1 = 987.77 * pitchScale;
+      const f2 = 1318.51 * pitchScale;
+      const dur = 0.34 * timeScale;
+      const osc = c.createOscillator();
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(f1, when);
+      osc.frequency.setValueAtTime(f2, when + 0.065 * timeScale);
+      g.gain.setValueAtTime(0.001, when);
+      g.gain.linearRampToValueAtTime(0.32, when + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.001, when + dur);
+      osc.connect(g);
+      osc.start(when);
+      osc.stop(when + dur + 0.02);
+      return dur + 0.04;
+    }
+
+    if (kind === 'jump') {
+      const dur = 0.26 * timeScale;
+      const osc = c.createOscillator();
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(195 * pitchScale, when);
+      osc.frequency.exponentialRampToValueAtTime(720 * pitchScale, when + dur * 0.85);
+      g.gain.setValueAtTime(0.001, when);
+      g.gain.linearRampToValueAtTime(0.30, when + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.001, when + dur);
+      osc.connect(g);
+      osc.start(when);
+      osc.stop(when + dur + 0.02);
+      return dur + 0.04;
+    }
+
+    if (kind === 'laser') {
+      const dur = 0.24 * timeScale;
+      const osc = c.createOscillator();
+      const lpf = c.createBiquadFilter();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(1550 * pitchScale, when);
+      osc.frequency.exponentialRampToValueAtTime(115 * pitchScale, when + dur);
+      lpf.type = 'lowpass';
+      lpf.frequency.setValueAtTime(4800, when);
+      lpf.frequency.exponentialRampToValueAtTime(420, when + dur);
+      lpf.Q.value = 3.2;
+      g.gain.setValueAtTime(0.001, when);
+      g.gain.linearRampToValueAtTime(0.34, when + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.001, when + dur);
+      osc.connect(lpf);
+      lpf.connect(g);
+      osc.start(when);
+      osc.stop(when + dur + 0.02);
+      return dur + 0.04;
+    }
+
+    if (kind === 'hit') {
+      const dur = 0.22 * timeScale;
+      const osc = c.createOscillator();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(175 * pitchScale, when);
+      osc.frequency.exponentialRampToValueAtTime(42, when + dur * 0.75);
+      const nz = makeNoise(dur);
+      const bpf = c.createBiquadFilter();
+      bpf.type = 'bandpass';
+      bpf.frequency.setValueAtTime(1100 * pitchScale, when);
+      bpf.Q.value = 1.4;
+      const ng = c.createGain();
+      ng.gain.setValueAtTime(0.38, when);
+      ng.gain.exponentialRampToValueAtTime(0.001, when + dur * 0.7);
+      nz.connect(bpf);
+      bpf.connect(ng);
+      ng.connect(dest);
+      g.gain.setValueAtTime(0.45, when);
+      g.gain.exponentialRampToValueAtTime(0.001, when + dur);
+      osc.connect(g);
+      osc.start(when);
+      osc.stop(when + dur + 0.02);
+      nz.start(when);
+      nz.stop(when + dur + 0.02);
+      return dur + 0.04;
+    }
+
+    if (kind === 'powerup') {
+      const step = 0.055 * timeScale;
+      const notes = [523.25, 659.25, 783.99, 1046.5, 1318.51];
+      const dur = step * notes.length + 0.16;
+      const osc = c.createOscillator();
+      osc.type = 'square';
+      notes.forEach((f, idx) => osc.frequency.setValueAtTime(f * pitchScale, when + idx * step));
+      g.gain.setValueAtTime(0.001, when);
+      g.gain.linearRampToValueAtTime(0.28, when + 0.008);
+      g.gain.setValueAtTime(0.26, when + step * (notes.length - 1));
+      g.gain.exponentialRampToValueAtTime(0.001, when + dur);
+      osc.connect(g);
+      osc.start(when);
+      osc.stop(when + dur + 0.02);
+      return dur + 0.04;
+    }
+
+    if (kind === 'explode') {
+      const dur = 0.62 * timeScale;
+      const nz = makeNoise(dur);
+      const lpf = c.createBiquadFilter();
+      lpf.type = 'lowpass';
+      lpf.frequency.setValueAtTime(1600 * pitchScale, when);
+      lpf.frequency.exponentialRampToValueAtTime(95, when + dur);
+      lpf.Q.value = 1.8;
+      const sub = c.createOscillator();
+      sub.type = 'sine';
+      sub.frequency.setValueAtTime(112 * pitchScale, when);
+      sub.frequency.exponentialRampToValueAtTime(28, when + dur * 0.8);
+      const sg = c.createGain();
+      sg.gain.setValueAtTime(0.42, when);
+      sg.gain.exponentialRampToValueAtTime(0.001, when + dur * 0.85);
+      sub.connect(sg);
+      sg.connect(dest);
+      g.gain.setValueAtTime(0.001, when);
+      g.gain.linearRampToValueAtTime(0.46, when + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.001, when + dur);
+      nz.connect(lpf);
+      lpf.connect(g);
+      nz.start(when);
+      nz.stop(when + dur + 0.02);
+      sub.start(when);
+      sub.stop(when + dur + 0.02);
+      return dur + 0.05;
+    }
+
+    if (kind === 'alarm') {
+      const dur = 0.56 * timeScale;
+      const o1 = c.createOscillator();
+      const o2 = c.createOscillator();
+      const lpf = c.createBiquadFilter();
+      o1.type = 'sawtooth';
+      o2.type = 'sawtooth';
+      o1.frequency.setValueAtTime(220 * pitchScale, when);
+      o2.frequency.setValueAtTime(223.2 * pitchScale, when);
+      o1.frequency.linearRampToValueAtTime(311.1 * pitchScale, when + dur * 0.45);
+      o2.frequency.linearRampToValueAtTime(314.8 * pitchScale, when + dur * 0.45);
+      o1.frequency.linearRampToValueAtTime(185 * pitchScale, when + dur);
+      o2.frequency.linearRampToValueAtTime(187.5 * pitchScale, when + dur);
+      lpf.type = 'lowpass';
+      lpf.frequency.setValueAtTime(1900, when);
+      lpf.Q.value = 2.6;
+      g.gain.setValueAtTime(0.001, when);
+      g.gain.linearRampToValueAtTime(0.24, when + 0.03);
+      g.gain.setValueAtTime(0.22, when + dur * 0.72);
+      g.gain.exponentialRampToValueAtTime(0.001, when + dur);
+      o1.connect(lpf);
+      o2.connect(lpf);
+      lpf.connect(g);
+      o1.start(when);
+      o2.start(when);
+      o1.stop(when + dur + 0.02);
+      o2.stop(when + dur + 0.02);
+      return dur + 0.04;
+    }
+
+    // Default: 'blip' UI select / dialogue tick
+    const dur = 0.095 * timeScale;
+    const osc = c.createOscillator();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(840 * pitchScale, when);
+    osc.frequency.setValueAtTime(1120 * pitchScale, when + 0.032 * timeScale);
+    g.gain.setValueAtTime(0.001, when);
+    g.gain.linearRampToValueAtTime(0.30, when + 0.003);
+    g.gain.exponentialRampToValueAtTime(0.001, when + dur);
+    osc.connect(g);
+    osc.start(when);
+    osc.stop(when + dur + 0.02);
+    return dur + 0.03;
+  }
+
+  playGameSfx(kind, seed = 1) {
+    this.ensureAudio();
+    const out = this.masterClip || this.ctx.destination;
+    this._scheduleGameSfx(this.ctx, out, kind, seed, this.ctx.currentTime + 0.005);
+  }
+
+  async renderGameSfxWav(kind, seed = 1, sampleRate = 44100) {
+    const OfflineAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    if (!OfflineAC) throw new Error('OfflineAudioContext unavailable in this browser.');
+    const probeLen = Math.ceil(sampleRate * 0.95);
+    const off = new OfflineAC(2, probeLen, sampleRate);
+    const dur = this._scheduleGameSfx(off, off.destination, kind, seed, 0.004);
+    const rendered = await off.startRendering();
+    const frames = Math.min(rendered.length, Math.max(2048, Math.ceil((dur + 0.02) * sampleRate)));
+    return encodeStereoWav16(rendered, 0, frames);
+  }
+
+  async renderSeamlessGameLoopWav(bars = 2, sampleRate = 44100) {
+    const OfflineAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    if (!OfflineAC) throw new Error('OfflineAudioContext unavailable in this browser.');
+    const clampedBars = Math.max(1, Math.min(8, Math.round(bars || 2)));
+    const warmupBars = 1;
+    const totalBars = clampedBars + warmupBars;
+    const bpm = Math.max(60, Math.min(185, this.bpm));
+    const baseStep = (60 / bpm) * 0.25;
+    const barSec = baseStep * 16;
+    const startFrame = Math.round(warmupBars * barSec * sampleRate);
+    const loopFrames = Math.round(clampedBars * barSec * sampleRate);
+    const totalFrames = startFrame + loopFrames + Math.round(0.25 * sampleRate);
+
+    const clone = new ChromaWebEngine();
+    clone.importBeatJson(this.exportBeatJson());
+    clone.ctx = new OfflineAC(2, totalFrames, sampleRate);
+    clone._buildGraph();
+
+    let when = 0.002;
+    for (let bar = 0; bar < totalBars; bar++) {
+      for (let step = 0; step < 16; step++) {
+        clone._fireStepAt(step, when);
+        const swingMul = (step & 1) === 0 ? (1 + clone.swing * 0.44) : (1 - clone.swing * 0.44);
+        when += baseStep * swingMul;
+      }
+    }
+
+    const rendered = await clone.ctx.startRendering();
+    return {
+      wavBytes: encodeStereoWav16(rendered, startFrame, loopFrames),
+      bars: clampedBars,
+      bpm: Math.round(bpm),
+      sampleRate,
+      loopSeconds: +(clampedBars * barSec).toFixed(3),
+      loopFrames
+    };
+  }
+
+  loadGameBgmTemplate(templateId) {
+    const tpl = GAME_BGM_TEMPLATES.find((t) => t.id === templateId) || GAME_BGM_TEMPLATES[0];
+    this.clearPattern();
+    this.bpm = tpl.bpm;
+    this.swing = tpl.swing;
+    this.rootMidi = tpl.rootMidi;
+    this.scaleIdx = tpl.scaleIdx;
+    this.atonality = 0.0;
+    this.subPitchSemi = 0;
+    this.beatPitchSemi = 0;
+    this.verbMix = tpl.verbMix;
+    this.delayMix = tpl.delayMix;
+    this.masterCutoff = 0.94;
+    this.masterResonance = 0.20;
+    this.masterSubSlam = 0.32;
+    this.masterFold = 0.08;
+
+    this.tracks.forEach((tr, i) => {
+      tr.muted = false;
+      tr.atonality = 0.0;
+      tr.drive = 0.08;
+      tr.pitchSemi = 0;
+      tr.soundVariant = tpl.variants[i];
+      if (tpl.volumes && tpl.volumes[i] != null) tr.volume = tpl.volumes[i];
+    });
+    for (let t = 0; t < 8; t++) {
+      const row = tpl.notes[t] || [];
+      for (let s = 0; s < 16; s++) {
+        this.patternNotes[t][s] = row[s] || 0;
+        this.patternVels[t][s] = (t === 2 && (s % 2 === 0)) ? 0.48 : 0.92;
+      }
+    }
+    this.syncAudioParams();
+    return tpl;
+  }
 }
+
+export function encodeStereoWav16(audioBuffer, startFrame = 0, frameCount = null) {
+  const sr = audioBuffer.sampleRate;
+  const ch0 = audioBuffer.getChannelData(0);
+  const ch1 = audioBuffer.numberOfChannels > 1 ? audioBuffer.getChannelData(1) : ch0;
+  const s0 = Math.max(0, Math.min(audioBuffer.length, startFrame | 0));
+  const len = Math.max(1, Math.min(audioBuffer.length - s0, (frameCount ?? (audioBuffer.length - s0)) | 0));
+
+  let peak = 0;
+  for (let i = 0; i < len; i++) {
+    const a = Math.abs(ch0[s0 + i]);
+    const b = Math.abs(ch1[s0 + i]);
+    if (a > peak) peak = a;
+    if (b > peak) peak = b;
+  }
+  const gain = peak > 0.92 ? (0.92 / peak) : 1.0;
+
+  const dataBytes = len * 4;
+  const buf = new ArrayBuffer(44 + dataBytes);
+  const view = new DataView(buf);
+  const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+
+  writeStr(0, 'RIFF');
+  view.setUint32(4, 36 + dataBytes, true);
+  writeStr(8, 'WAVE');
+  writeStr(12, 'fmt ');
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, 2, true);
+  view.setUint32(24, sr, true);
+  view.setUint32(28, sr * 4, true);
+  view.setUint16(32, 4, true);
+  view.setUint16(34, 16, true);
+  writeStr(36, 'data');
+  view.setUint32(40, dataBytes, true);
+
+  let pos = 44;
+  for (let i = 0; i < len; i++) {
+    const l = Math.max(-1, Math.min(1, ch0[s0 + i] * gain));
+    const r = Math.max(-1, Math.min(1, ch1[s0 + i] * gain));
+    view.setInt16(pos, l < 0 ? Math.round(l * 32768) : Math.round(l * 32767), true);
+    view.setInt16(pos + 2, r < 0 ? Math.round(r * 32768) : Math.round(r * 32767), true);
+    pos += 4;
+  }
+  return new Uint8Array(buf);
+}
+
+export const GAME_SFX_CATALOG = [
+  { id: 'coin', label: 'COIN', desc: '2-tone retro pickup chime' },
+  { id: 'jump', label: 'JUMP', desc: 'Rising square pitch sweep' },
+  { id: 'laser', label: 'LASER', desc: 'Filtered saw blaster zap' },
+  { id: 'hit', label: 'HIT', desc: 'Sub thump + impact noise' },
+  { id: 'powerup', label: 'POWERUP', desc: '5-step ascending triad arp' },
+  { id: 'explode', label: 'EXPLODE', desc: 'Low-pass noise + sub drop' },
+  { id: 'blip', label: 'UI BLIP', desc: 'Menu select / dialogue tick' },
+  { id: 'alarm', label: 'ALARM', desc: 'Detuned boss warning swell' }
+];
+
+export const GAME_BGM_TEMPLATES = [
+  {
+    id: 'boss',
+    name: '8-BIT BOSS BATTLE',
+    tag: '148 BPM / C Minor',
+    bpm: 148,
+    swing: 0.02,
+    rootMidi: 48,
+    scaleIdx: 0,
+    verbMix: 0.22,
+    delayMix: 0.18,
+    variants: [8, 8, 8, 8, 0, 18, 17, 19],
+    volumes: [0.84, 0.72, 0.44, 0.56, 0.78, 0.54, 0.56, 0.36],
+    notes: [
+      [36, 0, 0, 36, 0, 0, 36, 0, 36, 0, 36, 0, 0, 36, 0, 0],
+      [0, 0, 0, 0, 36, 0, 0, 0, 0, 0, 0, 0, 36, 0, 0, 36],
+      [36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36],
+      [0, 0, 0, 0, 0, 0, 0, 36, 0, 0, 0, 0, 0, 0, 36, 0],
+      [36, 0, 36, 0, 39, 0, 36, 0, 43, 0, 41, 0, 39, 0, 34, 0],
+      [48, 0, 0, 0, 0, 0, 51, 0, 55, 0, 0, 0, 53, 0, 0, 0],
+      [72, 75, 79, 75, 72, 0, 70, 72, 75, 79, 82, 79, 77, 75, 74, 70],
+      [60, 0, 0, 0, 0, 0, 0, 0, 58, 0, 0, 0, 0, 0, 0, 0]
+    ]
+  },
+  {
+    id: 'overworld',
+    name: 'PIXEL OVERWORLD',
+    tag: '124 BPM / C Major',
+    bpm: 124,
+    swing: 0.06,
+    rootMidi: 48,
+    scaleIdx: 1,
+    verbMix: 0.24,
+    delayMix: 0.20,
+    variants: [2, 2, 2, 2, 4, 18, 17, 1],
+    volumes: [0.80, 0.66, 0.42, 0.48, 0.72, 0.56, 0.52, 0.34],
+    notes: [
+      [36, 0, 0, 0, 36, 0, 0, 0, 36, 0, 0, 0, 36, 0, 36, 0],
+      [0, 0, 0, 0, 36, 0, 0, 0, 0, 0, 0, 0, 36, 0, 0, 0],
+      [0, 0, 36, 0, 0, 0, 36, 0, 0, 0, 36, 0, 0, 0, 36, 36],
+      [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 36, 0, 0, 0, 0],
+      [36, 0, 0, 43, 0, 0, 41, 0, 43, 0, 0, 36, 0, 0, 38, 0],
+      [48, 0, 0, 0, 53, 0, 0, 0, 55, 0, 0, 0, 52, 0, 0, 0],
+      [72, 0, 76, 79, 84, 0, 79, 76, 74, 0, 77, 79, 76, 0, 72, 0],
+      [60, 0, 0, 0, 0, 0, 0, 0, 64, 0, 0, 0, 0, 0, 0, 0]
+    ]
+  },
+  {
+    id: 'dungeon',
+    name: 'CYBER DUNGEON',
+    tag: '112 BPM / C Phrygian',
+    bpm: 112,
+    swing: 0.04,
+    rootMidi: 48,
+    scaleIdx: 2,
+    verbMix: 0.42,
+    delayMix: 0.34,
+    variants: [6, 6, 6, 6, 1, 13, 9, 10],
+    volumes: [0.82, 0.64, 0.36, 0.50, 0.80, 0.48, 0.48, 0.46],
+    notes: [
+      [36, 0, 0, 0, 0, 0, 36, 0, 0, 0, 36, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 36, 0, 0, 0, 0, 0, 0, 0, 36, 0, 0, 0],
+      [36, 0, 36, 0, 36, 0, 36, 36, 36, 0, 36, 0, 36, 0, 36, 0],
+      [0, 0, 0, 36, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 36, 0],
+      [36, 0, 0, 37, 0, 0, 36, 0, 43, 0, 0, 37, 0, 0, 36, 0],
+      [48, 0, 0, 0, 0, 0, 0, 0, 49, 0, 0, 0, 0, 0, 0, 0],
+      [72, 0, 0, 73, 0, 79, 0, 0, 75, 0, 73, 0, 72, 0, 67, 0],
+      [60, 0, 0, 0, 0, 0, 0, 0, 61, 0, 0, 0, 0, 0, 0, 0]
+    ]
+  },
+  {
+    id: 'menu',
+    name: 'SCI-FI TITLE MENU',
+    tag: '96 BPM / C Dorian',
+    bpm: 96,
+    swing: 0.08,
+    rootMidi: 48,
+    scaleIdx: 3,
+    verbMix: 0.48,
+    delayMix: 0.36,
+    variants: [4, 4, 4, 4, 2, 13, 3, 5],
+    volumes: [0.68, 0.50, 0.34, 0.36, 0.70, 0.60, 0.46, 0.54],
+    notes: [
+      [36, 0, 0, 0, 0, 0, 0, 0, 36, 0, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 36, 0, 0, 0],
+      [0, 0, 36, 0, 0, 0, 36, 0, 0, 0, 36, 0, 0, 0, 36, 0],
+      [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      [36, 0, 0, 0, 0, 0, 41, 0, 43, 0, 0, 0, 0, 0, 38, 0],
+      [48, 0, 0, 0, 0, 0, 0, 0, 53, 0, 0, 0, 0, 0, 0, 0],
+      [72, 0, 0, 75, 0, 0, 79, 0, 0, 0, 77, 0, 74, 0, 0, 0],
+      [60, 0, 0, 0, 0, 0, 0, 0, 62, 0, 0, 0, 0, 0, 0, 0]
+    ]
+  }
+];
