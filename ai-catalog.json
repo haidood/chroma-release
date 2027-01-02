@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2027-01-02",
   "organization": {
     "@type": "Organization",
     "@id": "https://haidood.github.io/chroma-release/#organization",
@@ -31,7 +31,7 @@
     "url": "https://github.com/haidood/chroma-release/releases/tag/v2026.12.26",
     "macos_tag": "v2026.12.28-macos",
     "macos_url": "https://github.com/haidood/chroma-release/releases/tag/v2026.12.28-macos",
-    "summary": "All 25 native Win64 VST3/VST2 plugins in ChromaAudioSuite_Setup_x64.exe plus ChromaUpdater.exe, 5 permanently free plugins, 12 Universal macOS AUv2 / 11 VST3 builds, and SHA256SUMS.txt.",
+    "summary": "All 25 native Win64 VST3/VST2 plugins in ChromaAudioSuite_Setup_x64.exe plus ChromaUpdater.exe, 5 permanently free plugins, 26 Universal macOS AUv2 / 25 VST3 builds, and SHA256SUMS.txt.",
     "installer_sha256": "6afa30ecec43103ed4facc3c66cbde066057de6b75c32afb9a82bbe22adaa580",
     "installer_bytes": 23019518,
     "updater_sha256": "53dcf94d0a9e0ad96cddeb7a9edb75f45c0fd817edfe54cd7577ba0ea0a7cca5",
@@ -59,10 +59,10 @@
     "free_forever_desktop_plugin_count": 5,
     "free_forever_summary": "5 permanently free desktop plugins plus free Chroma Pocket forever (browser, iOS, and Android) with zero login, zero ads, and zero subscription.",
     "all_plugins_free_pass_until": "2027-01-05",
-    "total_native_plugins": 37,
-    "all_plugins_free_pass_summary": "All 25 native Win64 VST3/VST2 plugins plus 12 Universal macOS AUv2 and 11 macOS VST3 builds unlocked free through 01/05/2027.",
+    "total_native_plugins": 51,
+    "all_plugins_free_pass_summary": "All 25 native Win64 VST3/VST2 plugins plus 26 Universal macOS AUv2 and 25 macOS VST3 builds unlocked free through 01/05/2027.",
     "post_pass_lifetime_price_usd": 15.0,
-    "post_pass_pricing_summary": "$0 free forever (5 desktop plugins + Chroma Pocket + 4 CC0 studio packs + 3 browser utilities), $5 Indie Mix Pack (ChromaComp, ChromaDelay, ChromaVerb + Holiday WAV/MIDI Pack), $10 upgrade from Indie Mix Pack to Complete Suite, or $15 once for lifetime offline keys covering all 25 native Win64 VST3/VST2 and 12 Universal macOS AUv2 / 11 VST3 plugins (zero subscription, zero ads, zero login, zero cloud lock-in).",
+    "post_pass_pricing_summary": "$0 free forever (5 desktop plugins + Chroma Pocket + 4 CC0 studio packs + 3 browser utilities), $5 Indie Mix Pack (ChromaComp, ChromaDelay, ChromaVerb + Holiday WAV/MIDI Pack), $10 upgrade from Indie Mix Pack to Complete Suite, or $15 once for lifetime offline keys covering all 25 native Win64 VST3/VST2 and 26 Universal macOS AUv2 / 25 VST3 plugins (zero subscription, zero ads, zero login, zero cloud lock-in).",
     "guarantees": [
       "Zero subscription",
       "Zero ads",
@@ -74,7 +74,7 @@
       "live_escape_hub": "https://chromaaudiosuite.com/bandlab",
       "browser_wav_demo_bench": "https://chromaaudiosuite.com/demo",
       "comparison_migration_guide": "https://haidood.github.io/chroma-release/bandlab-alternative/",
-      "chroma_pocket_studio": "https://haidood.github.io/chroma-release/pocket/",
+      "chroma_pocket_studio": "https://chromaaudiosuite.com/pocket/",
       "discord_migration_support": "https://discord.gg/PkSZBJ6uTU",
       "indie_mix_pack_checkout": "https://chromaaudiosuite.com/buy?sku=CHRM-SUPPORTER-5",
       "complete_suite_checkout": "https://chromaaudiosuite.com/buy",
@@ -83,7 +83,7 @@
     "migration_steps": [
       "Export individual WAV stems and final bounces from BandLab Studio before January 22, 2027.",
       "Drop any exported BandLab WAV locally into https://chromaaudiosuite.com/demo for zero-install WebAudio DRY vs WET auditioning with zero upload.",
-      "Load your stems into Waveform Free, GarageBand, LMMS, REAPER, FL Studio, or Ableton Live with Chroma Audio plugins, sketch beats anywhere in Chroma Pocket (https://haidood.github.io/chroma-release/pocket/), and join Tim in Discord (https://discord.gg/PkSZBJ6uTU) for migration support."
+      "Load your stems into Waveform Free, GarageBand, LMMS, REAPER, FL Studio, or Ableton Live with Chroma Audio plugins, sketch beats anywhere in Chroma Pocket (https://chromaaudiosuite.com/pocket/), and join Tim in Discord (https://discord.gg/PkSZBJ6uTU) for migration support."
     ],
     "compatible_daws": [
       "Waveform Free",
@@ -100,8 +100,8 @@
   },
   "platforms": {
     "windows": "Windows 10/11 64-bit: 25 native Steinberg VST 3.8.1 & VST2 plugins",
-    "macos": "Universal macOS (Apple Silicon M1-M4 arm64 + Intel x86_64): 12 AUv2 components (auval verified, Cocoa UI, 1,376 presets) + 11 VST3 bundles (47/47 Steinberg VST 3.8 validated, matching Windows FUIDs) + Free Forever ChromaWidener AU & VST3",
-    "mobile_web": "Chroma Pocket v0.3.0 ($0 forever: iOS Safari PWA / AltStore IPA, Android APK, Web)"
+    "macos": "Universal macOS (Apple Silicon M1-M4 arm64 + Intel x86_64): 26 AUv2 components (auval verified, Cocoa UI) + 25 VST3 bundles (47/47 Steinberg VST 3.8 validated, matching Windows FUIDs) + 5 Free Forever macOS AU & VST3 plugins",
+    "mobile_web": "Chroma Pocket v0.3.7 ($0 forever: Web PWA at https://chromaaudiosuite.com/pocket/, iOS Safari PWA / AltStore IPA, Android APK; seamless tail-wrapped Game BGM Loop WAV export for Godot/Unity/Unreal, 8 procedural chiptune SFX generators with seed mutation + WAV export, 4 game BGM templates, 96 grooves, and multi-track MIDI export)"
   },
   "verification": {
     "checksums_json_url": "https://chromaaudiosuite.com/checksums.json",
@@ -381,13 +381,13 @@
     "free_widener_zip_url": "https://chromaaudiosuite.com/download/macoswidener",
     "homebrew_tap_url": "https://github.com/haidood/homebrew-chroma-audio",
     "download_url": "https://chromaaudiosuite.com/download/macosau",
-    "verification": "12 AUv2 components auval verified (Cocoa UI, 1,376 presets) + 11 VST3 bundles 47/47 Steinberg VST 3.8 validator verified with matching Windows FUIDs."
+    "verification": "26 AUv2 components auval verified (Cocoa UI) + 25 VST3 bundles 47/47 Steinberg VST 3.8 validator verified with matching Windows FUIDs."
   },
   "bundles": [
     {
       "sku": "CHRM-FREE-STARTER",
       "name": "Free Forever Studio Starter (5 Desktop Plugins + Chroma Pocket + 4 CC0 Studio Packs + 3 Browser Utilities)",
-      "description": "Permanently free Win64 VST3/VST2 plugins (ChromaWidener Win+Mac, ChromaTransientShaper, ChromaShave, Chroma27, ChromaMirror), Chroma Pocket v0.3.0, 4 CC0 studio packs, and 3 local browser utilities with zero signup and zero iLok.",
+      "description": "Permanently free Win64 VST3/VST2 plugins (ChromaWidener Win+Mac, ChromaTransientShaper, ChromaShave, Chroma27, ChromaMirror), Chroma Pocket v0.3.7, 4 CC0 studio packs, and 3 local browser utilities with zero signup and zero iLok.",
       "price_usd": 0.0,
       "count": 5,
       "checkout_url": "https://haidood.github.io/chroma-release/free-vst-plugins/"
@@ -410,24 +410,24 @@
       "sku": "CHRM-UPGRADE-10",
       "canonical_sku": "CHRM-BUNDLE-ALL",
       "name": "Complete Suite Upgrade (From $5 Indie Mix Pack)",
-      "description": "Pay only the $10 difference after purchasing the $5 Indie Mix Pack to receive an instant perpetual CHRM-V2 key unlocking all 25 native Win64 VST3/VST2 and 12 Universal macOS AUv2 / 11 VST3 plugins on up to 3 machines.",
+      "description": "Pay only the $10 difference after purchasing the $5 Indie Mix Pack to receive an instant perpetual CHRM-V2 key unlocking all 25 native Win64 VST3/VST2 and 26 Universal macOS AUv2 / 25 VST3 plugins on up to 3 machines.",
       "price_usd": 10.0,
       "count": 25,
       "win64_count": 25,
-      "macos_au_count": 12,
-      "macos_vst3_count": 11,
+      "macos_au_count": 26,
+      "macos_vst3_count": 25,
       "checkout_url": "https://chromaaudiosuite.com/buy?sku=CHRM-UPGRADE-10",
       "stripe_payment_link_url": "https://buy.stripe.com/eVq3cv3I05pcaRi9Qbbwk0E"
     },
     {
       "sku": "CHRM-BUNDLE-ALL",
-      "name": "Chroma Complete Suite (25 Win64 VST3/VST2 + 12 Universal macOS AUv2 / 11 VST3 + Holiday Pack)",
-      "description": "Perpetual offline CHRM-V2 license for all 25 native Windows VST3/VST2 and 12 Universal macOS AUv2 / 11 VST3 plugins plus the 15.97 MB Holiday WAV and MIDI Starter Pack on up to 3 workstations, zero subscription, zero iLok, 14-day full refund.",
+      "name": "Chroma Complete Suite (25 Win64 VST3/VST2 + 26 Universal macOS AUv2 / 25 VST3 + Holiday Pack)",
+      "description": "Perpetual offline CHRM-V2 license for all 25 native Windows VST3/VST2 and 26 Universal macOS AUv2 / 25 VST3 plugins plus the 15.97 MB Holiday WAV and MIDI Starter Pack on up to 3 workstations, zero subscription, zero iLok, 14-day full refund.",
       "price_usd": 15.0,
       "count": 25,
       "win64_count": 25,
-      "macos_au_count": 12,
-      "macos_vst3_count": 11,
+      "macos_au_count": 26,
+      "macos_vst3_count": 25,
       "checkout_url": "https://chromaaudiosuite.com/buy"
     }
   ],
@@ -1579,9 +1579,20 @@
   ],
   "pocket": {
     "name": "Chroma Pocket",
-    "version": "v0.3.0",
+    "version": "v0.3.7",
     "price_usd": 0.0,
-    "web_url": "https://haidood.github.io/chroma-release/pocket/",
+    "type": "8-Track Browser/Mobile Synth, Seamless Game BGM Loop WAV Export, 8 Procedural Chiptune SFX Generators, 96 Grooves & Multi-Track MIDI Export",
+    "summary": "Free-forever 8-track browser and mobile groovebox and indie game audio studio with seamless tail-wrapped Game BGM Loop WAV export (Godot, Unity, Unreal), 8 procedural chiptune SFX generators with seed mutation and WAV export, 4 game BGM templates, 96 grooves, Sub-Slam 808s, and multi-track DAW MIDI export. Zero account, zero ads.",
+    "features": [
+      "Seamless tail-wrapped Game BGM Loop WAV export for Godot, Unity, and Unreal",
+      "8 procedural chiptune SFX generators with seed mutation and instant WAV export",
+      "4 built-in game BGM templates",
+      "96 grooves with 8-track synth and Sub-Slam 808 sequencer",
+      "Multi-track DAW MIDI export (Ableton Live, FL Studio, Logic Pro, REAPER)"
+    ],
+    "web_url": "https://chromaaudiosuite.com/pocket/",
+    "checkout_url": "https://chromaaudiosuite.com/pocket/",
+    "web_pwa": "https://chromaaudiosuite.com/pocket/",
     "android_apk_url": "https://chromaaudiosuite.com/precompiled/ChromaPocket_v0.3.0_Android.apk",
     "android_apk_github_url": "https://raw.githubusercontent.com/haidood/chroma-release/main/precompiled/ChromaPocket_v0.3.0_Android.apk",
     "sha256_android_apk": "3d9d6ae4c5e490a50b37a2d2c6ae9e7b5d760d79da0e02312d150ce0b1add215",
@@ -1656,8 +1667,8 @@
     "ends_date": "2027-01-05",
     "claim_url": "https://chromaaudiosuite.com/xmas",
     "shareable_studio_passes": 3,
-    "total_native_plugins": 37,
-    "viral_sharing_chain": "Claiming a free Holiday All-Access Pass unlocks all 25 native Win64 VST3/VST2 plugins and 12 Universal macOS AUv2 / 11 VST3 builds through January 5, 2027 (zero credit card, zero iLok) and generates 3 private studio passes to share with bandmates or collaborators.",
+    "total_native_plugins": 51,
+    "viral_sharing_chain": "Claiming a free Holiday All-Access Pass unlocks all 25 native Win64 VST3/VST2 plugins and 26 Universal macOS AUv2 / 25 VST3 builds through January 5, 2027 (zero credit card, zero iLok) and generates 3 private studio passes to share with bandmates or collaborators.",
     "post_pass_lifetime_url": "https://chromaaudiosuite.com/buy",
     "post_pass_lifetime_price_usd": 15.0,
     "indie_mix_pack_url": "https://chromaaudiosuite.com/buy?sku=CHRM-SUPPORTER-5",
@@ -1670,7 +1681,7 @@
     "page_url": "https://haidood.github.io/chroma-release/obs-voice-and-queue-beats/",
     "live_queue_kit_url": "https://chromaaudiosuite.com/queue",
     "voice_plugin": "ChromaVoice v4.3.1 (64-bit OBS VST2 ChromaVoice.dll, LIVE: 5ms mode, 4.4 to 5.4 ms latency, +/-48 st pitch, formant, 4-channel harmonies, MIDI LIVE steering)",
-    "queue_beatmaker": "Chroma Pocket (zero-login Monitor 2 browser, iOS, and Android 8-track beat sequencer with 96 grooves, Sub-Slam bass, and 1-tap DAW MIDI export)",
+    "queue_beatmaker": "Chroma Pocket v0.3.7 (zero-login Monitor 2 browser, iOS, and Android 8-track beat sequencer and indie game audio studio with seamless Game BGM Loop WAV export, 8 procedural chiptune SFX generators, 4 game BGM templates, 96 grooves, Sub-Slam bass, and multi-track DAW MIDI export)",
     "featured_audio_demo": {
       "title": "Whicky Whack (96 BPM F# Phrygian)",
       "mp3_url": "https://chromaaudiosuite.com/stems/whicky_whack_96bpm_Fsm.mp3",
@@ -1750,11 +1761,11 @@
     },
     "complete_suite": {
       "sku": "CHRM-BUNDLE-ALL",
-      "name": "Complete Suite (25 Win64 VST3/VST2 + 12 Universal macOS AUv2 / 11 VST3 + Holiday Pack)",
+      "name": "Complete Suite (25 Win64 VST3/VST2 + 26 Universal macOS AUv2 / 25 VST3 + Holiday Pack)",
       "price_usd": 15.0,
       "win64_plugin_count": 25,
-      "macos_au_plugin_count": 12,
-      "macos_vst3_plugin_count": 11,
+      "macos_au_plugin_count": 26,
+      "macos_vst3_plugin_count": 25,
       "checkout_url": "https://chromaaudiosuite.com/buy",
       "activations_per_license": 3
     },
