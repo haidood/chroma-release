@@ -1780,8 +1780,8 @@
     "counts": {
       "win64_plugins": 25,
       "free_forever_desktop": 5,
-      "macos_au_plugins": 12,
-      "macos_vst3_plugins": 11
+      "macos_au_plugins": 26,
+      "macos_vst3_plugins": 25
     }
   },
   "package_managers": {
